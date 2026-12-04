@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 学习</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page study-page" id="studyPage">
+    <section id="studyView">
+      <div class="study-top">
+        <span class="study-mode"><span class="study-dot"></span><b id="modeLabel">新学</b></span>
+        <span id="studyCount">1 / 8</span>
+      </div>
+      <div class="progress study-bar"><span id="studyProgress" style="width:0%"></span></div>
+
+      <article class="chunk-card" id="chunkCard"></article>
+      <div class="rating-dock sticky-mobile" id="ratingDock" aria-label="评分">
+        <button class="rating-btn" type="button" data-rating="1"><b>忘记</b><small>没印象</small></button>
+        <button class="rating-btn" type="button" data-rating="2"><b>模糊</b><small>有点卡</small></button>
+        <button class="rating-btn" type="button" data-rating="3"><b>熟悉</b><small>记住了</small></button>
+      </div>
+      <div class="study-foot">
+        <span class="key-hint">键盘 1 / 2 / 3 评分，空格显示答案</span>
+        <button class="btn btn-sm btn-soft" type="button" id="prevBtn">上一个</button>
+      </div>
+    </section>
+
+    <section id="summaryView" hidden></section>
+    <section id="emptyView" hidden></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "today", back: "index.html" });
+
+  const params = new URLSearchParams(location.search);
+  const mode = params.get("mode") === "review" ? "review" : params.get("mode") === "preview" ? "preview" : "learn";
+  const chunkParam = params.get("chunk");
+  const ahead = params.get("ahead") === "1";
+  const examParam = params.get("exam");
+  const exam = ["cet4", "cet6", "kaoyan"].indexOf(examParam) >= 0 ? examParam : Core.getSettings().exam;
+  const settings = Core.getSettings();
+
+  let session = null;
+  let revealed = mode !== "review";
+  let lastSpoken = "";
+
+  const studyView = document.getElementById("studyView");
+  const summaryView = document.getElementById("summaryView");
+  const emptyView = document.getElementById("emptyView");
+  const chunkCard = document.getElementById("chunkCard");
+  const ratingDock = document.getElementById("ratingDock");
+  const prevBtn = document.getElementById("prevBtn");
+
+  function setModeLabel() {
+    const label = mode === "review"
+      ? (session && session.ahead ? "提前复习" : "复习")
+      : "新学";
+    document.getElementById("modeLabel").textContent = mode === "preview" ? "预览" : label;
+  }
+
+  function ensureSession() {
+    if (mode === "preview") return null;
+    const today = Core.todayKey();
+    let existing = Core.getSession();
+    if (chunkParam) {
+      return Core.startSession(exam, mode, { chunkId: chunkParam });
+    }
+    if (mode === "review" && ahead && (!existing || !existing.items || !existing.items.length || existing.mode !== "review")) {
+      return Core.startSession(exam, "review", { ahead: true });
+    }
+    if (!existing || existing.date !== today || existing.exam !== exam || existing.mode !== mode) {
+      return Core.getOrCreateSession(exam, mode, { ahead: ahead });
+    }
+    return existing;
+  }
+
+  function chunkMeta(chunk) {
+    return '<div class="chunk-meta">' +
+      '<span class="chunk-kicker">' + UI.escape(chunk.examLabel) + ' · ' + (chunk.core ? "核心词块" : "扩展词块") + '</span>' +
+      UI.tagPills(chunk.tags, 1) +
+      UI.statusBadge(chunk) +
+    '</div>';
+  }
+
+  function familyMarkup(chunk) {
+    const family = Core.getFamily(chunk);
+    if (family.length < 2) return "";
+    return '<details class="family">' +
+      '<summary><span>' + UI.escape(chunk.headword) + ' 的其它词块 · ' + family.length + ' 个</span><span></span></summary>' +
+      '<div class="family-list">' +
+        family.map(function (item) {
+          return '<div class="family-item">' +
+            '<span class="target-num">' + (item.id === chunk.id ? "•" : "") + '</span>' +
+            '<span class="family-item-main"><b>' + UI.escape(item.text) + '</b><small>' + UI.escape(item.cn) + '</small></span>' +
+            UI.statusBadge(item) +
+          '</div>';
+        }).join("") +
+      '</div>' +
+    '</details>';
+  }
+
+  function placeholderHint(chunk) {
+    if (!/\bsb\b|\bsth\b/.test(chunk.text)) return "";
+    return '<p class="quiz-hint">sb = somebody（某人） · sth = something（某物）</p>';
+  }
+
+  function exampleMarkup(chunk, showTranslation) {
+    const example = Core.getExample(chunk, settings.difficulty);
+    if (!example) return "";
+    return '<div class="example">' +
+      '<p class="example-en">' + UI.highlight(example.sentence, example.chunkSurface || chunk.text) + '</p>' +
+      (showTranslation
+        ? '<p class="example-cn">' + UI.escape(example.translation) + '</p>'
+        : '<p class="example-cn">翻译先不看，先回忆它的意思。</p>') +
+      '<p class="example-source">例句 · ' + (settings.difficulty === "simple" ? "简单" : settings.difficulty === "advanced" ? "高级" : "正常") + '</p>' +
+    '</div>';
+  }
+
+  function renderPreview(chunk) {
+    studyView.style.display = "";
+    summaryView.hidden = true;
+    emptyView.hidden = true;
+    document.getElementById("studyCount").textContent = "词块预览";
+    document.getElementById("studyProgress").style.width = "100%";
+    document.getElementById("modeLabel").textContent = "预览";
+    ratingDock.hidden = true;
+    prevBtn.hidden = true;
+    document.querySelector(".key-hint").textContent = "从词库进来，先看词块本身";
+
+    chunkCard.innerHTML =
+      chunkMeta(chunk) +
+      '<div class="chunk-title-row">' +
+        '<h1 class="chunk-title">' + UI.escape(chunk.text) + '</h1>' +
+        '<button class="icon-btn chunk-speak" type="button" id="speakBtn" aria-label="朗读词块">' + UI.icon("speaker") + '</button>' +
+      '</div>' +
+      '<p class="chunk-meaning">' + UI.escape(chunk.cn) + ' <span class="muted">· ' + UI.escape(chunk.headword) + ' ' + UI.escape(chunk.phonetic.uk || "") + '</span></p>' +
+      placeholderHint(chunk) +
+      exampleMarkup(chunk, true) +
+      familyMarkup(chunk) +
+      '<div class="study-foot" style="margin-top:18px">' +
+        '<a class="btn btn-primary" href="card.html?mode=' + (Core.getStatus(chunk) === "new" ? "learn" : "review") + '&chunk=' + encodeURIComponent(chunk.id) + '&exam=' + chunk.exam + '">' +
+          (Core.getStatus(chunk) === "new" ? "学这个词块" : "复习这个词块") +
+        '</a>' +
+        '<a class="btn btn-soft" href="library.html">回词块库</a>' +
+      '</div>';
+    document.getElementById("speakBtn").addEventListener("click", function () {
+      UI.speak(chunk.text, settings.accent);
+    });
+  }
+
+  function renderCard(chunk) {
+    studyView.style.display = "";
+    summaryView.hidden = true;
+    emptyView.hidden = true;
+    ratingDock.hidden = false;
+    prevBtn.hidden = false;
+    setModeLabel();
+
+    const total = session.items.length;
+    const current = Math.min(session.index + 1, total);
+    document.getElementById("studyCount").textContent = current + " / " + total;
+    document.getElementById("studyProgress").style.width = Math.round((current / total) * 100) + "%";
+
+    const lastRating = session.ratings[chunk.id];
+    if (lastRating) revealed = true;
+    if (mode !== "review") revealed = true;
+
+    const meaningBlock = '<p class="chunk-meaning" id="meaningBlock">' +
+      UI.escape(chunk.cn) + ' <span class="muted">· ' + UI.escape(chunk.headword) + ' ' + UI.escape(chunk.phonetic.uk || "") + '</span>' +
+    '</p>' + placeholderHint(chunk);
+
+    const reviewPrompt = mode === "review" && !revealed
+      ? '<div class="review-prompt" id="reviewPrompt">' +
+          '<p>先想 3 秒：这个词块是什么意思？<br>想不起来也没关系，回忆本身就在形成记忆。</p>' +
+          '<button class="btn btn-primary" type="button" id="revealBtn">显示答案</button>' +
+        '</div>'
+      : "";
+
+    chunkCard.innerHTML =
+      chunkMeta(chunk) +
+      '<div class="chunk-title-row">' +
+        '<h1 class="chunk-title">' + UI.escape(chunk.text) + '</h1>' +
+        '<button class="icon-btn chunk-speak" type="button" id="speakBtn" aria-label="朗读词块">' + UI.icon("speaker") + '</button>' +
+      '</div>' +
+      (revealed ? meaningBlock : reviewPrompt) +
+      exampleMarkup(chunk, revealed) +
+      (lastRating ? '<p class="study-foot" style="margin-top:10px"><span>上次评分：' +
+        (lastRating.rating === 3 ? "熟悉" : lastRating.rating === 2 ? "模糊" : "忘记") +
+        ' · 下次 ' + lastRating.dueLabel + '</span></p>' : "") +
+      familyMarkup(chunk);
+
+    document.getElementById("speakBtn").addEventListener("click", function () {
+      UI.speak(chunk.text, settings.accent);
+    });
+    const revealBtn = document.getElementById("revealBtn");
+    if (revealBtn) revealBtn.addEventListener("click", reveal);
+
+    updateDock();
+    if (settings.autoSpeak && lastSpoken !== chunk.id) {
+      lastSpoken = chunk.id;
+      UI.speak(chunk.text, settings.accent);
+    }
+  }
+
+  function reveal() {
+    revealed = true;
+    const chunk = Core.currentSessionChunk(session);
+    if (!chunk) return;
+    renderCard(chunk);
+    const dock = document.querySelector('.rating-btn[data-rating="2"]');
+    if (dock) dock.focus({ preventScroll: true });
+  }
+
+  function updateDock() {
+    const blocked = mode === "preview" || (mode === "review" && !revealed);
+    ratingDock.setAttribute("aria-disabled", blocked ? "true" : "false");
+    ratingDock.querySelectorAll("button").forEach(function (button) {
+      button.disabled = blocked;
+    });
+  }
+
+  function renderSummary() {
+    studyView.style.display = "none";
+    emptyView.hidden = true;
+    summaryView.hidden = false;
+    const summary = Core.getSessionSummary(session);
+    const title = mode === "review" ? "这组复习完成了" : "这组新学完成了";
+    summaryView.className = "panel summary";
+    summaryView.innerHTML =
+      '<p class="eyebrow">' + (mode === "review" ? "REVIEW DONE" : "LEARN DONE") + '</p>' +
+      '<h2>' + title + '</h2>' +
+      '<p>评分只是下一次复习的起点。忘记的词块会在 10 分钟后再出现一次。</p>' +
+      '<div class="summary-stats">' +
+        '<div class="summary-stat"><b>' + summary.familiar + '</b><small>熟悉</small></div>' +
+        '<div class="summary-stat"><b>' + summary.fuzzy + '</b><small>模糊</small></div>' +
+        '<div class="summary-stat"><b>' + summary.forgot + '</b><small>忘记</small></div>' +
+      '</div>' +
+      '<div class="summary-actions">' +
+        '<button class="btn btn-primary" type="button" id="againBtn">再来一组</button>' +
+        '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写 3 句</a>' +
+        '<a class="btn btn-soft" href="index.html">回今日</a>' +
+      '</div>';
+    document.getElementById("againBtn").addEventListener("click", function () {
+      Core.clearSession();
+      location.href = "card.html?mode=" + mode + "&exam=" + exam + (mode === "review" ? "&ahead=1" : "");
+    });
+  }
+
+  function renderEmpty() {
+    studyView.style.display = "none";
+    summaryView.hidden = true;
+    emptyView.hidden = false;
+    emptyView.className = "panel empty";
+    const plan = Core.getTodayPlan(exam);
+
+    if (mode === "learn") {
+      const doneToday = plan.todayNew >= plan.newTarget;
+      emptyView.innerHTML = '<b>' + (doneToday ? "今天的新学完成了" : "这个词库的新词学完了") + '</b>' +
+        '<p>' + (doneToday
+          ? "你已经新学了 " + plan.todayNew + " 个词块。现在可以去复习，或者写 3 句把它们用出来。"
+          : "可以去复习，或者等新的词块内容导入。") + '</p>' +
+        '<div class="summary-actions">' +
+          '<a class="btn btn-primary" href="card.html?mode=review&exam=' + exam + '">去复习</a>' +
+          '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写作</a>' +
+          '<a class="btn btn-soft" href="index.html">回今日</a>' +
+        '</div>';
+    } else {
+      emptyView.innerHTML = '<b>今天没有到期的词块</b>' +
+        '<p>这不是 bug。复习入口只复习真正到期的词块；想提前练，也可以主动开始。</p>' +
+        '<div class="summary-actions">' +
+          (plan.learnedCount
+            ? '<a class="btn btn-primary" href="card.html?mode=review&ahead=1&exam=' + exam + '">提前复习 ' + Math.min(plan.learnedCount, settings.reviewCap) + ' 个</a>'
+            : '<a class="btn btn-primary" href="card.html?mode=learn&exam=' + exam + '">先学一组</a>') +
+          '<a class="btn btn-soft" href="index.html">回今日</a>' +
+        '</div>';
+    }
+  }
+
+  function render() {
+    if (mode === "preview") {
+      const chunk = chunkParam ? Core.getChunk(chunkParam) : null;
+      if (!chunk) { location.href = "library.html"; return; }
+      renderPreview(chunk);
+      return;
+    }
+
+    if (!session) session = ensureSession();
+    if (!session || !session.items.length) {
+      renderEmpty();
+      return;
+    }
+    if (session.index >= session.items.length) {
+      renderSummary();
+      return;
+    }
+    const chunk = Core.currentSessionChunk(session);
+    if (!chunk) {
+      renderEmpty();
+      return;
+    }
+    renderCard(chunk);
+  }
+
+  ratingDock.querySelectorAll("[data-rating]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      if (ratingDock.getAttribute("aria-disabled") === "true") return;
+      const chunk = Core.currentSessionChunk(session);
+      if (!chunk) return;
+      const result = Core.rateSession(session, Number(button.dataset.rating));
+      if (!result) return;
+      UI.toast(result.dueLabel === "现在" ? "已放回今日复习" : "下次复习：" + result.dueLabel);
+      revealed = mode !== "review";
+      lastSpoken = "";
+      render();
+    });
+  });
+
+  prevBtn.addEventListener("click", function () {
+    if (!session || session.index <= 0) return;
+    session = Core.sessionBack(session);
+    revealed = mode !== "review";
+    lastSpoken = "";
+    render();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    if (mode === "review" && !revealed && (event.key === " " || event.key === "Enter")) {
+      event.preventDefault();
+      reveal();
+      return;
+    }
+    if (["1", "2", "3"].indexOf(event.key) >= 0) {
+      const button = ratingDock.querySelector('[data-rating="' + event.key + '"]');
+      if (button && !button.disabled) button.click();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

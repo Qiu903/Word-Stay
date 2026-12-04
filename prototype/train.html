@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 训练</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page">
+    <section class="page-head">
+      <p class="eyebrow">TRAIN THE OUTPUT</p>
+      <h1 class="page-title">学完，还要练出来。</h1>
+      <p class="lede">检测看“认不认得出”，辨析看“混不混”，写作看“用不用得出”。三个环节都只围绕你学过的词块。</p>
+    </section>
+
+    <section class="panel panel--accent" style="margin-bottom:16px">
+      <div class="quiz-top">
+        <span class="quiz-kicker">TODAY</span>
+        <span id="planMeta">今日计划</span>
+      </div>
+      <div class="plan-metrics" style="margin-top:14px">
+        <div class="plan-metric"><b id="planDue">0</b><small>待复习词块</small></div>
+        <div class="plan-metric"><b><span id="planNew">0</span><span class="of"> / <span id="planTarget">8</span></span></b><small>今日新学词块</small></div>
+      </div>
+      <div class="plan-actions" style="margin-top:14px">
+        <a class="btn btn-primary" id="planReviewBtn" href="card.html?mode=review">开始复习</a>
+        <a class="btn btn-soft" id="planLearnBtn" href="card.html?mode=learn">新学词块</a>
+      </div>
+    </section>
+
+    <div class="train-grid">
+      <a class="train-card" href="detect.html">
+        <span class="train-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </span>
+        <b>检测</b>
+        <p>从已学词块里抽 5 题，混合“选意思”和“选词块填空”。答错自动回今日复习。</p>
+        <span class="train-stat" id="detectStat">已学 0 个词块</span>
+      </a>
+
+      <a class="train-card" href="write.html">
+        <span class="train-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
+        </span>
+        <b>写作输出</b>
+        <p>用 3 个目标词块写一小段。检查完成度，不假装给你一个语法分数。</p>
+        <span class="train-stat" id="writeStat">今天 0 句</span>
+      </a>
+
+      <a class="train-card" href="confuse.html">
+        <span class="train-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M17 12l4 4-4 4"/><path d="M3 8h12a4 4 0 0 1 4 4"/><path d="M21 16H9a4 4 0 0 1-4-4"/></svg>
+        </span>
+        <b>混淆快判</b>
+        <p>同一个词的不同词块最容易混。二选一，答完立刻给辨析，答错回到复习。</p>
+        <span class="train-stat" id="confuseStat">今天 0 题</span>
+      </a>
+    </div>
+
+    <section class="panel" style="margin-top:16px">
+      <div class="section-head">
+        <span class="section-title">怎么选</span>
+        <span class="section-note">不用一次全做</span>
+      </div>
+      <div class="record-list">
+        <div class="record-row"><span>刚学完一组</span><b>先做检测</b></div>
+        <div class="record-row"><span>总把词块混在一起</span><b>做混淆快判</b></div>
+        <div class="record-row"><span>能认出但写不出</span><b>去写作输出</b></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "train" });
+
+  function render() {
+    const exam = Core.getSettings().exam;
+    const plan = Core.getTodayPlan(exam);
+    const stats = Core.getStats(exam);
+    document.getElementById("planMeta").textContent = Core.examLabel(exam) + " · 今日计划";
+    document.getElementById("planDue").textContent = plan.dueCount;
+    document.getElementById("planNew").textContent = plan.todayNew;
+    document.getElementById("planTarget").textContent = plan.newTarget;
+
+    const reviewBtn = document.getElementById("planReviewBtn");
+    const learnBtn = document.getElementById("planLearnBtn");
+    if (!plan.reviewCount) {
+      reviewBtn.textContent = plan.learnedCount ? "提前复习" : "暂无到期";
+      reviewBtn.href = plan.learnedCount ? "card.html?mode=review&ahead=1" : "card.html?mode=review";
+    } else {
+      reviewBtn.textContent = "开始复习 · " + plan.reviewCount;
+      reviewBtn.href = "card.html?mode=review";
+    }
+    learnBtn.textContent = plan.newCount ? "新学 · " + plan.newCount : "今日新学已完成";
+    learnBtn.href = "card.html?mode=learn";
+
+    document.getElementById("detectStat").textContent = "已学 " + stats.learned + " 个词块";
+    document.getElementById("writeStat").textContent = "今天 " + stats.writing.today + " 句";
+    document.getElementById("confuseStat").textContent = stats.confuse.today
+      ? "今天 " + stats.confuse.today + " 题 · 正确率 " + stats.confuse.accuracy + "%"
+      : "今天还没有练";
+  }
+
+  window.addEventListener("cizhuhui:settings", render);
+  window.addEventListener("cizhuhui:reset", render);
+  render();
+</script>
+</body>
+</html>

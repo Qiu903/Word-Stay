@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 写作输出</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page write-layout">
+    <section class="page-main">
+      <div class="page-head">
+        <p class="eyebrow">OUTPUT PRACTICE</p>
+        <h1 class="page-title">背过 ≠ 会用。写 3 句。</h1>
+        <p class="lede">用今天的 3 个词块写一小段英文。检查的是“有没有用上”，不是假装评价你的语法。</p>
+      </div>
+
+      <section class="panel write-panel">
+        <div class="quiz-top">
+          <span class="quiz-kicker">TODAY'S CHUNKS</span>
+          <span id="targetMeta">3 个目标词块</span>
+        </div>
+        <div class="target-list" id="targetList"></div>
+        <p class="plan-foot" id="targetHint"></p>
+
+        <div class="write-box">
+          <textarea class="write-area" id="answerInput" placeholder="用上这三个词块，写 20–80 词。先写完整，再回来检查。"></textarea>
+          <div class="write-meta">
+            <span><b id="wordCount">0</b> 词 · 建议 20–80 词</span>
+            <span>只写英文 · 不检查语法</span>
+          </div>
+        </div>
+
+        <div id="checkArea"></div>
+
+        <div class="write-actions">
+          <button class="btn btn-primary" type="button" id="checkBtn">检查完成度</button>
+          <button class="btn btn-soft" type="button" id="newTargetsBtn">换一组目标</button>
+          <button class="btn btn-soft" type="button" id="saveBtn" hidden>保存这句</button>
+        </div>
+        <p class="completion-note">完成度只检查：3 个词块是否用上、长度、是否纯英文、标点和大写。它不评价语法和用词质量。</p>
+      </section>
+    </section>
+
+    <aside class="page-aside write-side">
+      <section class="panel aside-card">
+        <p class="aside-title">今日写作</p>
+        <div class="aside-big" id="writeToday">0<small> 句</small></div>
+        <div class="aside-row"><span>平均完成度</span><b id="writeAvg">—</b></div>
+        <div class="aside-row"><span>累计句子</span><b id="writeTotal">0</b></div>
+      </section>
+
+      <section class="panel aside-card">
+        <p class="aside-title">最近写过</p>
+        <div class="recent-list" id="recentList"></div>
+      </section>
+
+      <section class="panel aside-card">
+        <p class="aside-title">写作提示</p>
+        <p class="setting-hint" style="margin-top:10px">先把三个词块放进同一个场景里，再检查介词和冠词。词块法最容易丢的就是 `for`、`to`、`of` 这些小零件。</p>
+      </section>
+    </aside>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "train", back: "train.html" });
+
+  const params = new URLSearchParams(location.search);
+  const examParam = params.get("exam");
+  const exam = ["cet4", "cet6", "kaoyan"].indexOf(examParam) >= 0 ? examParam : Core.getSettings().exam;
+  const settings = Core.getSettings();
+
+  let targets = Core.getWritingTargets(exam, 3);
+  let lastCheck = null;
+
+  const targetList = document.getElementById("targetList");
+  const answer = document.getElementById("answerInput");
+  const checkArea = document.getElementById("checkArea");
+  const saveBtn = document.getElementById("saveBtn");
+  const wordCount = document.getElementById("wordCount");
+
+  function countWords(text) {
+    const words = String(text || "").trim().match(/[A-Za-z']+/g);
+    return words ? words.length : 0;
+  }
+
+  function updateCount() {
+    const count = countWords(answer.value);
+    wordCount.textContent = count;
+    wordCount.classList.toggle("bad", count > 0 && (count < 20 || count > 80));
+  }
+
+  function renderTargets() {
+    const currentSettings = Core.getSettings();
+    document.getElementById("targetMeta").textContent = targets.length + " 个目标词块";
+    targetList.innerHTML = targets.map(function (target, index) {
+      const example = Core.getExample(target, currentSettings.difficulty);
+      return '<div class="target-card">' +
+        '<span class="target-num">' + (index + 1) + '</span>' +
+        '<span class="target-main">' +
+          '<b>' + UI.escape(target.text) + ' ' + UI.statusBadge(target) + '</b>' +
+          '<small>' + UI.escape(target.cn) + '</small>' +
+          (example
+            ? '<details class="target-example"><summary>参考例句（写不出来再看）</summary>' +
+                '<p>' + UI.highlight(example.sentence, example.chunkSurface || target.text) + '</p>' +
+                '<p style="margin-top:4px;color:var(--muted)">' + UI.escape(example.translation) + '</p>' +
+              '</details>'
+            : "") +
+        '</span>' +
+      '</div>';
+    }).join("");
+    const newCount = targets.filter(function (target) { return Core.getStatus(target) === "new"; }).length;
+    document.getElementById("targetHint").textContent = newCount === targets.length
+      ? "这 " + targets.length + " 个词块你还没学过。建议先去卡片过一遍，也可以参考例句直接试写。"
+      : "";
+  }
+
+  function renderSide() {
+    const summary = Core.getWritingSummary(exam);
+    document.getElementById("writeToday").innerHTML = summary.today + '<small> 句</small>';
+    document.getElementById("writeAvg").textContent = summary.total ? summary.avgScore : "—";
+    document.getElementById("writeTotal").textContent = summary.total;
+    const recent = summary.log.slice(-5).reverse();
+    document.getElementById("recentList").innerHTML = recent.length
+      ? recent.map(function (entry) {
+          const targetText = (entry.chunkIds || []).map(function (id) {
+            const chunk = Core.getChunk(id);
+            return chunk ? chunk.text : "";
+          }).filter(Boolean).join(" · ");
+          return '<div class="recent-item">' +
+            '<b>' + UI.escape(targetText || "写作练习") + '</b>' +
+            '<p>' + UI.escape(entry.text || "") + '</p>' +
+            '<small>' + entry.date + ' · 完成度 ' + (entry.score || 0) + '</small>' +
+          '</div>';
+        }).join("")
+      : '<p class="empty" style="padding:18px 0">还没有记录。写下第一句吧。</p>';
+  }
+
+  function renderCheck(result) {
+    checkArea.innerHTML =
+      '<div class="completion"><b>' + result.score + '</b><small>完成度 / 100</small></div>' +
+      '<p class="completion-note">这是任务完成度，不是作文分数；语法和用词不在检查范围内。</p>' +
+      '<div class="checks">' +
+        result.checks.map(function (check) {
+          return '<div class="check ' + (check.ok ? "ok" : "") + '">' +
+            '<span class="check-icon">' + (check.ok ? UI.icon("check") : "○") + '</span>' +
+            '<span>' + UI.escape(check.text) + '</span>' +
+          '</div>';
+        }).join("") +
+      '</div>';
+    saveBtn.hidden = false;
+    saveBtn.disabled = !result.complete;
+    saveBtn.textContent = result.complete ? "保存这句" : "三个词块都用上才能保存";
+  }
+
+  function check() {
+    const text = answer.value.trim();
+    if (!text) {
+      UI.toast("先写一句英文");
+      return;
+    }
+    lastCheck = Core.checkWriting(text, targets);
+    renderCheck(lastCheck);
+    checkArea.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function save() {
+    if (!lastCheck || !lastCheck.complete) return;
+    Core.logWriting({
+      exam: exam,
+      chunkIds: targets.map(function (target) { return target.id; }),
+      text: answer.value.trim(),
+      score: lastCheck.score,
+      checks: lastCheck.checks
+    });
+    UI.toast("已保存。换个场景，再写一组。");
+    answer.value = "";
+    checkArea.innerHTML = "";
+    lastCheck = null;
+    saveBtn.hidden = true;
+    newTargets();
+    renderSide();
+    updateCount();
+  }
+
+  function newTargets() {
+    targets = Core.getWritingTargets(exam, 3);
+    renderTargets();
+  }
+
+  answer.addEventListener("input", function () {
+    updateCount();
+    if (lastCheck) {
+      lastCheck = null;
+      checkArea.innerHTML = "";
+      saveBtn.hidden = true;
+    }
+  });
+  document.getElementById("checkBtn").addEventListener("click", check);
+  document.getElementById("newTargetsBtn").addEventListener("click", function () {
+    newTargets();
+    checkArea.innerHTML = "";
+    lastCheck = null;
+    saveBtn.hidden = true;
+    UI.toast("换了一组目标词块");
+  });
+  saveBtn.addEventListener("click", save);
+
+  document.addEventListener("keydown", function (event) {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      if (saveBtn.hidden || saveBtn.disabled) check();
+      else save();
+    }
+  });
+
+  window.addEventListener("cizhuhui:settings", function () {
+    renderTargets();
+    renderSide();
+  });
+
+  renderTargets();
+  renderSide();
+  updateCount();
+</script>
+</body>
+</html>

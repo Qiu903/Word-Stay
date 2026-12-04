@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 混淆快判</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page quiz-page">
+    <section class="page-head">
+      <p class="eyebrow">DISCRIMINATION DRILL</p>
+      <h1 class="page-title">同一个词的不同词块，分得清吗？</h1>
+      <p class="lede">从你正在学的词块里生成词对。答错会给出辨析，并把正确的词块放回今日复习。</p>
+    </section>
+
+    <section class="panel" id="startPanel">
+      <div class="quiz-top">
+        <span class="quiz-kicker">SHARP</span>
+        <span>一组 6 题 · 约 2 分钟</span>
+      </div>
+      <div class="segmented" id="examSwitch" style="margin-top:16px" aria-label="选择题库"></div>
+      <h2 class="page-title" style="font-size:1.25rem;margin-top:18px" id="pairTitle">从当前词块里生成词对</h2>
+      <p class="lede" id="pairInfo"></p>
+      <div class="plan-actions" style="margin-top:18px">
+        <button class="btn btn-primary" type="button" id="startBtn">开始快判</button>
+        <a class="btn btn-soft" href="train.html">回训练</a>
+      </div>
+      <p class="plan-foot" id="pairNote"></p>
+    </section>
+
+    <section class="quiz-card" id="quizPanel" hidden>
+      <div class="quiz-top">
+        <span class="quiz-kicker">选词块填空</span>
+        <span id="quizCount">1 / 6</span>
+      </div>
+      <div class="quiz-dots" id="quizDots" style="margin-top:10px"></div>
+      <div id="questionBox"></div>
+      <div id="feedbackBox"></div>
+      <div class="quiz-actions sticky-mobile">
+        <button class="btn btn-primary" type="button" id="nextBtn" hidden>下一题</button>
+      </div>
+    </section>
+
+    <section class="panel quiz-result" id="resultPanel" hidden></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "train", back: "train.html" });
+
+  const settings = Core.getSettings();
+  let exam = settings.exam;
+  let allPairs = [];
+  let questions = [];
+  let index = 0;
+  let score = 0;
+  let answered = false;
+  let wrongPairs = [];
+
+  const startPanel = document.getElementById("startPanel");
+  const quizPanel = document.getElementById("quizPanel");
+  const resultPanel = document.getElementById("resultPanel");
+  const questionBox = document.getElementById("questionBox");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const nextBtn = document.getElementById("nextBtn");
+  const examSwitch = document.getElementById("examSwitch");
+
+  function shuffle(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function renderExamSwitch() {
+    examSwitch.innerHTML = Core.getExams().map(function (item) {
+      return '<button type="button" data-exam="' + item.key + '"' + (item.key === exam ? ' class="active"' : '') + '>' +
+        UI.escape(item.label) + '</button>';
+    }).join("");
+    examSwitch.querySelectorAll("[data-exam]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        exam = button.dataset.exam;
+        Core.saveSettings({ exam: exam });
+        renderStart();
+        UI.toast("已切换到「" + Core.examLabel(exam) + "」");
+      });
+    });
+  }
+
+  function renderStart() {
+    startPanel.hidden = false;
+    quizPanel.hidden = true;
+    resultPanel.hidden = true;
+    allPairs = Core.getConfusionPairs(exam, Core.getSettings().difficulty);
+    document.getElementById("pairTitle").textContent = allPairs.length
+      ? "为你准备了 " + allPairs.length + " 组词对"
+      : "这个考试暂时没有可练的词对";
+    document.getElementById("pairInfo").textContent = allPairs.length
+      ? "优先练同一个词的不同词块：它们长得像、意思不同，最容易在阅读和写作里混。"
+      : "先去学一组词块，再回来练混淆。";
+    document.getElementById("startBtn").disabled = allPairs.length < 2;
+    document.getElementById("pairNote").textContent = allPairs.length
+      ? "一轮 6 题；不足 6 组时会按现有词对出题。答错会回到今日复习。"
+      : "至少需要 2 组词对才能开始。";
+    renderExamSwitch();
+  }
+
+  function startRound() {
+    allPairs = Core.getConfusionPairs(exam, Core.getSettings().difficulty);
+    questions = shuffle(allPairs).slice(0, Math.min(6, allPairs.length)).map(function (pair) {
+      return {
+        pair: pair,
+        options: shuffle(pair.options.slice()),
+        correct: pair.answer
+      };
+    });
+    index = 0;
+    score = 0;
+    answered = false;
+    wrongPairs = [];
+    startPanel.hidden = true;
+    resultPanel.hidden = true;
+    quizPanel.hidden = false;
+    renderQuestion();
+  }
+
+  function renderDots() {
+    document.getElementById("quizDots").innerHTML = questions.map(function (item, i) {
+      return '<span class="quiz-dot' + (i < index ? " done" : i === index ? " current" : "") + '"></span>';
+    }).join("");
+  }
+
+  function renderQuestion() {
+    const question = questions[index];
+    if (!question) { renderResult(); return; }
+    answered = false;
+    nextBtn.hidden = true;
+    feedbackBox.innerHTML = "";
+    document.getElementById("quizCount").textContent = (index + 1) + " / " + questions.length;
+    renderDots();
+
+    questionBox.innerHTML =
+      '<p class="quiz-prompt">这句话里应该填哪个词块？</p>' +
+      '<p class="quiz-sentence">' + UI.escape(question.pair.question) + '</p>' +
+      '<div class="options" id="optionList">' +
+        question.options.map(function (option, i) {
+          return '<button class="option" type="button" data-index="' + i + '">' +
+            '<span class="opt-index">' + (i + 1) + '</span>' + UI.escape(option) +
+          '</button>';
+        }).join("") +
+      '</div>';
+
+    questionBox.querySelectorAll("[data-index]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        choose(Number(button.dataset.index));
+      });
+    });
+    questionBox.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function choose(optionIndex) {
+    if (answered) return;
+    const question = questions[index];
+    const option = question.options[optionIndex];
+    if (option == null) return;
+    answered = true;
+    const correct = option === question.correct;
+    if (correct) {
+      score += 1;
+    } else {
+      wrongPairs.push(question.pair);
+      const target = Core.getChunk(question.pair.answerId);
+      if (target) {
+        Core.rateChunk(target, 1, "confuse", "confuse");
+        Core.markDue(target, "confuse");
+      }
+    }
+    Core.logConfuse({
+      exam: exam,
+      pairId: question.pair.id,
+      correct: correct,
+      chunkIds: [question.pair.a.id, question.pair.b.id]
+    });
+
+    questionBox.querySelectorAll("[data-index]").forEach(function (button) {
+      const i = Number(button.dataset.index);
+      button.disabled = true;
+      if (question.options[i] === question.correct) button.classList.add("correct");
+      else if (i === optionIndex) button.classList.add("wrong");
+    });
+
+    feedbackBox.innerHTML =
+      '<div class="feedback ' + (correct ? "ok" : "bad") + '">' +
+        '<div class="feedback-title">' + (correct ? "答对了" : "正确答案：" + UI.escape(question.correct)) + '</div>' +
+        '<p>' + UI.escape(question.pair.note) + '</p>' +
+        '<p style="margin-top:6px">' + UI.escape(question.pair.question.replace("______", question.pair.answer)) + '</p>' +
+        '<p>' + UI.escape(question.pair.translation || "") + '</p>' +
+        (correct ? "" : '<p>正确的词块已经放回今日复习。</p>') +
+      '</div>';
+    nextBtn.hidden = false;
+    nextBtn.textContent = index + 1 >= questions.length ? "看结果" : "下一题";
+    feedbackBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function nextQuestion() {
+    if (!answered) return;
+    index += 1;
+    if (index >= questions.length) renderResult();
+    else renderQuestion();
+  }
+
+  function renderResult() {
+    quizPanel.hidden = true;
+    startPanel.hidden = true;
+    resultPanel.hidden = false;
+    const accuracy = questions.length ? Math.round((score / questions.length) * 100) : 0;
+    const wrongMarkup = wrongPairs.length
+      ? '<div class="result-list">' + wrongPairs.map(function (pair) {
+          return '<div class="result-item"><b>' + UI.escape(pair.a.text) + ' / ' + UI.escape(pair.b.text) + '</b><small>' + UI.escape(pair.note) + '</small></div>';
+        }).join("") + '</div>'
+      : '<p class="result-copy">全对。可以换一组，或者去写作把这些词块用进句子里。</p>';
+
+    resultPanel.innerHTML =
+      '<p class="eyebrow">SHARP RESULT</p>' +
+      '<div class="result-score">' + score + '<small> / ' + questions.length + '</small></div>' +
+      '<div class="result-title">正确率 ' + accuracy + '%</div>' +
+      '<p class="result-copy">' + (wrongPairs.length
+        ? "错过的词对已经回到今日复习。下次再遇到时，先想它们的搭配差别。"
+        : "这一组没有混。继续用写作把这些词块变成主动表达。") + '</p>' +
+      wrongMarkup +
+      '<div class="result-actions">' +
+        '<button class="btn btn-primary" type="button" id="againBtn">再来一组</button>' +
+        '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写作</a>' +
+        '<a class="btn btn-soft" href="train.html">回训练</a>' +
+      '</div>';
+
+    document.getElementById("againBtn").addEventListener("click", startRound);
+  }
+
+  document.getElementById("startBtn").addEventListener("click", startRound);
+  nextBtn.addEventListener("click", nextQuestion);
+
+  document.addEventListener("keydown", function (event) {
+    if (quizPanel.hidden) return;
+    if (!answered && /^[1-2]$/.test(event.key)) {
+      const button = document.querySelector('[data-index="' + (Number(event.key) - 1) + '"]');
+      if (button) button.click();
+    }
+    if (answered && event.key === "Enter") nextQuestion();
+  });
+
+  window.addEventListener("cizhuhui:settings", function (event) {
+    const next = event.detail || Core.getSettings();
+    if (next.exam && next.exam !== exam) {
+      exam = next.exam;
+      renderStart();
+    }
+  });
+
+  renderStart();
+</script>
+</body>
+</html>

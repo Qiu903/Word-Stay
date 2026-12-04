@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 我的</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page">
+    <section class="page-head page-head--split">
+      <div>
+        <p class="eyebrow">YOUR CHUNKS</p>
+        <h1 class="page-title">看见积累，<br class="mobile-break">才不容易放弃。</h1>
+        <p class="lede" id="scopeNote">当前考试：六级</p>
+      </div>
+      <div class="segmented" id="scopeSwitch" aria-label="统计范围">
+        <button type="button" data-scope="exam" class="active">当前考试</button>
+        <button type="button" data-scope="all">全部</button>
+      </div>
+    </section>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-value" id="statMastered">0</div><div class="stat-label">稳定词块</div></div>
+      <div class="stat-card"><div class="stat-value" id="statNew">0</div><div class="stat-label">今日新学</div></div>
+      <div class="stat-card"><div class="stat-value" id="statReview">0</div><div class="stat-label">今日复习</div></div>
+      <div class="stat-card"><div class="stat-value" id="statDue">0</div><div class="stat-label">待复习</div></div>
+    </div>
+
+    <section class="panel" style="margin-top:14px">
+      <div class="section-head">
+        <span class="section-title">最近 7 天</span>
+        <span class="section-note">每天动过的词块</span>
+      </div>
+      <div class="chart" id="weekChart"></div>
+      <div class="aside-row" style="margin-top:8px"><span>连续学习</span><b id="streakText">0 天</b></div>
+    </section>
+
+    <div class="split-grid">
+      <section class="panel">
+        <div class="section-head">
+          <span class="section-title">掌握分布</span>
+          <span class="section-note" id="masteryTotal">0 个词块</span>
+        </div>
+        <div id="masteryList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <span class="section-title">写作与辨析</span>
+          <span class="section-note">今天的训练</span>
+        </div>
+        <div class="record-list" id="practiceList"></div>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:14px">
+      <div class="section-head">
+        <span class="section-title">表达类型</span>
+        <span class="section-note">学过的 / 全部</span>
+      </div>
+      <div id="tagList"></div>
+    </section>
+
+    <div class="split-grid">
+      <section class="panel">
+        <div class="section-head">
+          <span class="section-title">复习预测</span>
+          <span class="section-note">按到期日</span>
+        </div>
+        <div class="forecast-list" id="forecastList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <span class="section-title">写作缺口</span>
+          <span class="section-note">还没在写作里用过</span>
+        </div>
+        <div class="gap-list" id="gapList"></div>
+      </section>
+    </div>
+
+    <button class="settings-bar" type="button" id="settingsBar">
+      <span class="settings-bar-icon" aria-hidden="true" id="settingsIcon"></span>
+      <span class="settings-bar-text"><b>设置</b><small>学习节奏 · 主题 · 导出备份</small></span>
+      <span class="settings-bar-arrow">›</span>
+    </button>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "me" });
+
+  const settings = Core.getSettings();
+  let scope = "exam";
+  const exam = settings.exam;
+
+  document.getElementById("settingsIcon").innerHTML = UI.icon("gear");
+
+  function renderWeek(stats) {
+    const max = Math.max.apply(null, stats.days.map(function (day) { return day.count; }).concat([1]));
+    document.getElementById("weekChart").innerHTML = stats.days.map(function (day) {
+      const height = day.count ? Math.max(10, Math.round((day.count / max) * 68)) : 4;
+      return '<div class="bar-col">' +
+        '<div class="bar' + (day.count ? "" : " bar--empty") + '" style="height:' + height + 'px"></div>' +
+        '<span class="bar-label">' + day.label + '</span>' +
+      '</div>';
+    }).join("");
+    document.getElementById("streakText").textContent = stats.streak + " 天";
+  }
+
+  function renderMastery(stats) {
+    const total = stats.totalChunks || 1;
+    const rows = [
+      { key: "new", label: "未学", count: stats.counts.new },
+      { key: "learning", label: "学习中", count: stats.counts.learning },
+      { key: "review", label: "复习中", count: stats.counts.review },
+      { key: "mastered", label: "稳定", count: stats.counts.mastered }
+    ];
+    document.getElementById("masteryTotal").textContent = stats.totalChunks + " 个词块";
+    document.getElementById("masteryList").innerHTML = rows.map(function (row) {
+      const width = Math.round((row.count / total) * 100);
+      return '<div class="mastery-row">' +
+        '<span>' + row.label + '</span>' +
+        '<span class="mastery-track"><span class="mastery-fill ' + row.key + '" style="width:' + width + '%"></span></span>' +
+        '<span class="mastery-count">' + row.count + '</span>' +
+      '</div>';
+    }).join("");
+  }
+
+  function renderPractice(stats) {
+    const lastDetect = Core.getLastDetect();
+    document.getElementById("practiceList").innerHTML =
+      '<div class="record-row"><span>今天写作</span><b>' + stats.writing.today + ' 句</b></div>' +
+      '<div class="record-row"><span>平均完成度</span><b>' + (stats.writing.total ? stats.writing.avgScore : "—") + '</b></div>' +
+      '<div class="record-row"><span>累计写作</span><b>' + stats.writing.total + ' 句</b></div>' +
+      '<div class="record-row"><span>今天辨析</span><b>' + stats.confuse.today + ' 题</b></div>' +
+      '<div class="record-row"><span>辨析正确率</span><b>' + (stats.confuse.today ? stats.confuse.accuracy + "%" : "—") + '</b></div>' +
+      '<div class="record-row"><span>最近检测</span><b>' + (lastDetect ? lastDetect.score + " / " + lastDetect.total : "—") + '</b></div>';
+  }
+
+  function renderTags(stats) {
+    const tags = stats.tags.slice(0, 6);
+    document.getElementById("tagList").innerHTML = tags.length
+      ? tags.map(function (tag) {
+          const width = Math.round((tag.learned / tag.total) * 100);
+          return '<div class="tag-row">' +
+            '<span>' + UI.escape(tag.tag) + '</span>' +
+            '<span class="tag-track"><span class="tag-fill" style="width:' + width + '%"></span></span>' +
+            '<span class="tag-count">' + tag.learned + '/' + tag.total + '</span>' +
+          '</div>';
+        }).join("")
+      : '<p class="empty" style="padding:16px 0">开始学词块后，这里会出现表达类型分布。</p>';
+  }
+
+  function renderForecast(stats) {
+    document.getElementById("forecastList").innerHTML = stats.forecast.map(function (item) {
+      return '<div class="forecast-row"><span>' + item.label + '</span><b>' + item.count + ' 个</b></div>';
+    }).join("");
+  }
+
+  function renderGaps(stats) {
+    const gaps = Core.getProductionGaps(scope === "all" ? null : exam, 4);
+    document.getElementById("gapList").innerHTML = gaps.length
+      ? gaps.map(function (chunk) {
+          return '<div class="gap-item">' +
+            '<b>' + UI.escape(chunk.text) + '</b>' +
+            UI.statusBadge(chunk) +
+            '<a class="btn btn-sm btn-soft" href="write.html?exam=' + chunk.exam + '">去写</a>' +
+          '</div>';
+        }).join("")
+      : '<p class="empty" style="padding:16px 0">学过的词块都已经在写作里用过了，或者还没有词块。</p>';
+  }
+
+  function render() {
+    const stats = Core.getStats(scope === "all" ? null : exam);
+    document.getElementById("statMastered").textContent = stats.counts.mastered;
+    document.getElementById("statNew").textContent = stats.todayNew;
+    document.getElementById("statReview").textContent = stats.todayReview;
+    document.getElementById("statDue").textContent = stats.due;
+    document.getElementById("scopeNote").textContent = scope === "all"
+      ? "全部考试 · " + stats.totalChunks + " 个词块"
+      : Core.examLabel(exam) + " · " + stats.totalChunks + " 个词块";
+    renderWeek(stats);
+    renderMastery(stats);
+    renderPractice(stats);
+    renderTags(stats);
+    renderForecast(stats);
+    renderGaps(stats);
+  }
+
+  document.querySelectorAll("[data-scope]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      scope = button.dataset.scope;
+      document.querySelectorAll("[data-scope]").forEach(function (item) {
+        item.classList.toggle("active", item === button);
+      });
+      render();
+    });
+  });
+
+  document.getElementById("settingsBar").addEventListener("click", UI.openSettings);
+  window.addEventListener("cizhuhui:settings", render);
+  window.addEventListener("cizhuhui:reset", render);
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# 临时文件
+tmp_*
+*.log
+
+# SQLite 运行时副产物
+*.db-wal
+*.db-shm
+
+# ECDICT 原始数据（体积大，按《词库导入指南》重新下载）
+data/_ecdict/
+
+# 工具生成的分享包与截图
+.trae-html-share-packages/
+.screenshots/
+
+# 编辑器本地配置
+.vscode/

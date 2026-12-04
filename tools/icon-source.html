@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  html, body { margin: 0; padding: 0; background: #255c52; }
+  .icon {
+    position: relative;
+    width: 512px;
+    height: 512px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 120% at 20% 10%, #35786b 0%, #255c52 55%, #1c463f 100%);
+    overflow: hidden;
+  }
+  .icon::after {
+    content: "";
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 21%;
+    height: 10px;
+    border-radius: 6px;
+    background: #e9c46a;
+    opacity: 0.95;
+  }
+  .glyph {
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-weight: 700;
+    font-size: 292px;
+    line-height: 1;
+    color: #fdfaf3;
+    margin-top: -26px;
+    letter-spacing: 0;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+</style>
+</head>
+<body>
+  <div class="icon"><span class="glyph">词</span></div>
+</body>
+</html>

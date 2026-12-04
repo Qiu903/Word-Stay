@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 检测</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page quiz-page">
+    <section class="page-head">
+      <p class="eyebrow">RETRIEVAL CHECK</p>
+      <h1 class="page-title">你真的记住了吗？</h1>
+      <p class="lede">从已经学过的词块里抽 5 题。答错会自动回到今日复习，不再考你没见过的东西。</p>
+    </section>
+
+    <section class="panel" id="startPanel">
+      <div class="quiz-top">
+        <span class="quiz-kicker">DETECT</span>
+        <span>5 题 · 约 1 分钟</span>
+      </div>
+      <div class="segmented" id="examSwitch" style="margin-top:16px" aria-label="选择题库"></div>
+      <h2 class="page-title" style="font-size:1.25rem;margin-top:18px" id="poolTitle">从已学词块里出题</h2>
+      <p class="lede" id="poolInfo"></p>
+      <div class="plan-actions" style="margin-top:18px">
+        <button class="btn btn-primary" type="button" id="startBtn">开始检测</button>
+        <button class="btn btn-soft" type="button" id="probeBtn">摸底检测</button>
+      </div>
+      <p class="plan-foot" id="poolNote"></p>
+    </section>
+
+    <section class="quiz-card" id="quizPanel" hidden>
+      <div class="quiz-top">
+        <span class="quiz-kicker" id="quizKicker">选中文意思</span>
+        <span id="quizCount">1 / 5</span>
+      </div>
+      <div class="quiz-dots" id="quizDots" style="margin-top:10px"></div>
+      <div id="questionBox"></div>
+      <div id="feedbackBox"></div>
+      <div class="quiz-actions sticky-mobile">
+        <button class="btn btn-primary" type="button" id="nextBtn" hidden>下一题</button>
+      </div>
+    </section>
+
+    <section class="panel quiz-result" id="resultPanel" hidden></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "train", back: "train.html" });
+
+  const TOTAL = 5;
+  const settings = Core.getSettings();
+  let exam = settings.exam;
+  let questions = [];
+  let index = 0;
+  let score = 0;
+  let answered = false;
+  let selected = -1;
+  let wrongChunks = [];
+  let activePool = "learned";
+
+  const startPanel = document.getElementById("startPanel");
+  const quizPanel = document.getElementById("quizPanel");
+  const resultPanel = document.getElementById("resultPanel");
+  const questionBox = document.getElementById("questionBox");
+  const feedbackBox = document.getElementById("feedbackBox");
+  const nextBtn = document.getElementById("nextBtn");
+  const examSwitch = document.getElementById("examSwitch");
+
+  function shuffle(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function renderExamSwitch() {
+    examSwitch.innerHTML = Core.getExams().map(function (item) {
+      return '<button type="button" data-exam="' + item.key + '"' + (item.key === exam ? ' class="active"' : '') + '>' +
+        UI.escape(item.label) + '</button>';
+    }).join("");
+    examSwitch.querySelectorAll("[data-exam]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        exam = button.dataset.exam;
+        Core.saveSettings({ exam: exam });
+        renderStart();
+        UI.toast("已切换到「" + Core.examLabel(exam) + "」");
+      });
+    });
+  }
+
+  function renderStart() {
+    startPanel.hidden = false;
+    quizPanel.hidden = true;
+    resultPanel.hidden = true;
+    const learned = Core.getLearnedChunks(exam);
+    const all = Core.getChunks(exam);
+    document.getElementById("poolTitle").textContent = learned.length
+      ? "从已学的 " + learned.length + " 个词块里出题"
+      : "先学一组，再来检测";
+    document.getElementById("poolInfo").textContent = learned.length
+      ? "检测池只包含你学过的词块。答错会自动放回今日复习，10 分钟后再见。"
+      : "你还没有在这个考试里学词块。可以直接学一组，也可以先做一次摸底检测。";
+    document.getElementById("startBtn").disabled = learned.length < 4;
+    document.getElementById("startBtn").textContent = learned.length < 4 ? "已学词块不足 4 个" : "开始检测";
+    document.getElementById("probeBtn").hidden = false;
+    document.getElementById("poolNote").textContent = "摸底检测会包含未学词块，只用于了解当前水平，不计入“记住了吗”。";
+    if (!learned.length) {
+      document.getElementById("poolNote").textContent = "学完一组后，检测会自动只考学过的词块。现在也可以先摸底。";
+    }
+    renderExamSwitch();
+  }
+
+  function buildPool(scope) {
+    const learned = Core.getLearnedChunks(exam);
+    const all = Core.getChunks(exam);
+    return scope === "probe" ? all : learned;
+  }
+
+  function blankOut(sentence, surface) {
+    if (!sentence || !surface) return "";
+    const at = sentence.toLowerCase().indexOf(surface.toLowerCase());
+    if (at < 0) return "";
+    return sentence.slice(0, at) + "______" + sentence.slice(at + surface.length);
+  }
+
+  function uniqueOptions(correct, pool, key, count) {
+    const seen = {};
+    seen[String(correct)] = true;
+    const options = [correct];
+    shuffle(pool).forEach(function (chunk) {
+      if (options.length >= count) return;
+      const value = key === "cn" ? chunk.cn : chunk.text;
+      if (seen[value]) return;
+      seen[value] = true;
+      options.push(value);
+    });
+    return options;
+  }
+
+  function buildQuestions(pool) {
+    const usable = shuffle(pool).slice(0, TOTAL);
+    const all = Core.getChunks(exam);
+    const currentSettings = Core.getSettings();
+    return usable.map(function (chunk) {
+      const example = Core.getExample(chunk, currentSettings.difficulty) || Core.getExample(chunk, "normal");
+      const useBlank = example && Math.random() < 0.45;
+      if (useBlank) {
+        const prompt = blankOut(example.sentence, example.chunkSurface || chunk.text);
+        if (prompt) {
+          const options = uniqueOptions(chunk.text, all, "text", 4);
+          return {
+            type: "blank",
+            chunk: chunk,
+            prompt: prompt,
+            translation: example.translation,
+            options: shuffle(options),
+            correct: chunk.text
+          };
+        }
+      }
+      return {
+        type: "meaning",
+        chunk: chunk,
+        prompt: chunk.text,
+        translation: "",
+        options: shuffle(uniqueOptions(chunk.cn, all, "cn", 4)),
+        correct: chunk.cn
+      };
+    });
+  }
+
+  function startQuiz(scope) {
+    activePool = scope;
+    const pool = buildPool(scope);
+    if (pool.length < 4) {
+      UI.toast("词块太少，至少需要 4 个");
+      return;
+    }
+    questions = buildQuestions(pool);
+    index = 0;
+    score = 0;
+    answered = false;
+    selected = -1;
+    wrongChunks = [];
+    startPanel.hidden = true;
+    resultPanel.hidden = true;
+    quizPanel.hidden = false;
+    renderQuestion();
+  }
+
+  function renderDots() {
+    document.getElementById("quizDots").innerHTML = questions.map(function (item, i) {
+      return '<span class="quiz-dot' + (i < index ? " done" : i === index ? " current" : "") + '"></span>';
+    }).join("");
+  }
+
+  function renderQuestion() {
+    const question = questions[index];
+    if (!question) { renderResult(); return; }
+    answered = false;
+    selected = -1;
+    nextBtn.hidden = true;
+    feedbackBox.innerHTML = "";
+    document.getElementById("quizKicker").textContent = question.type === "blank" ? "选词块填空" : "选中文意思";
+    document.getElementById("quizCount").textContent = (index + 1) + " / " + questions.length;
+    renderDots();
+
+    const sentence = question.type === "blank"
+      ? '<p class="quiz-prompt">这句话里应该填哪个词块？</p><p class="quiz-sentence">' + UI.escape(question.prompt) + '</p>'
+      : '<p class="quiz-prompt">这个词块是什么意思？</p><p class="quiz-word">' + UI.escape(question.prompt) + '</p>';
+
+    questionBox.innerHTML = sentence +
+      '<div class="options" id="optionList">' +
+        question.options.map(function (option, i) {
+          return '<button class="option" type="button" data-index="' + i + '">' +
+            '<span class="opt-index">' + (i + 1) + '</span>' + UI.escape(option) +
+          '</button>';
+        }).join("") +
+      '</div>';
+
+    questionBox.querySelectorAll("[data-index]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        choose(Number(button.dataset.index));
+      });
+    });
+    questionBox.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function choose(optionIndex) {
+    if (answered) return;
+    const question = questions[index];
+    const option = question.options[optionIndex];
+    if (option == null) return;
+    answered = true;
+    selected = optionIndex;
+    const correct = option === question.correct;
+    if (correct) {
+      score += 1;
+    } else {
+      wrongChunks.push(question.chunk);
+      Core.rateChunk(question.chunk, 1, "detect", "detect");
+      Core.markDue(question.chunk, "detect");
+    }
+
+    questionBox.querySelectorAll("[data-index]").forEach(function (button) {
+      const i = Number(button.dataset.index);
+      button.disabled = true;
+      if (question.options[i] === question.correct) button.classList.add("correct");
+      else if (i === optionIndex) button.classList.add("wrong");
+    });
+
+    const example = Core.getExample(question.chunk, Core.getSettings().difficulty);
+    feedbackBox.innerHTML =
+      '<div class="feedback ' + (correct ? "ok" : "bad") + '">' +
+        '<div class="feedback-title">' + (correct ? "答对了" : "正确答案：" + UI.escape(question.correct)) + '</div>' +
+        (question.type === "blank" && example
+          ? '<p class="example-en" style="margin-top:8px">' + UI.highlight(example.sentence, example.chunkSurface || question.chunk.text) + '</p>' +
+            '<p>' + UI.escape(example.translation) + '</p>'
+          : '<p>' + UI.escape(question.chunk.text) + ' = ' + UI.escape(question.chunk.cn) + '</p>') +
+        (correct ? "" : '<p>这个词块已经放回今日复习，等会儿会再出现。</p>') +
+      '</div>';
+    nextBtn.hidden = false;
+    nextBtn.textContent = index + 1 >= questions.length ? "看结果" : "下一题";
+    feedbackBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function nextQuestion() {
+    if (!answered) return;
+    index += 1;
+    if (index >= questions.length) renderResult();
+    else renderQuestion();
+  }
+
+  function renderResult() {
+    quizPanel.hidden = true;
+    startPanel.hidden = true;
+    resultPanel.hidden = false;
+    Core.saveDetectResult({
+      score: score,
+      total: questions.length,
+      wrong: wrongChunks.map(function (chunk) { return chunk.id; }),
+      exam: exam
+    });
+    const wrongMarkup = wrongChunks.length
+      ? '<div class="result-list">' + wrongChunks.map(function (chunk) {
+          return '<div class="result-item"><b>' + UI.escape(chunk.text) + '</b><small>' + UI.escape(chunk.cn) + '</small></div>';
+        }).join("") + '</div>'
+      : '<p class="result-copy">全对。可以换一组，或者去写作把这几个词块用出来。</p>';
+
+    resultPanel.innerHTML =
+      '<p class="eyebrow">DETECT RESULT</p>' +
+      '<div class="result-score">' + score + '<small> / ' + questions.length + '</small></div>' +
+      '<div class="result-title">' + (score === questions.length ? "这一组全对" : "有几处没对上") + '</div>' +
+      '<p class="result-copy">' + (wrongChunks.length
+        ? "错题已经放回今日复习。回去时它们会优先出现。"
+        : "检测只考了已学词块，这个结果比随机抽题更可信。") + '</p>' +
+      wrongMarkup +
+      '<div class="result-actions">' +
+        '<button class="btn btn-primary" type="button" id="againBtn">再测一组</button>' +
+        (wrongChunks.length ? '<a class="btn btn-soft" href="card.html?mode=review&exam=' + exam + '">去复习错题</a>' : '') +
+        '<a class="btn btn-soft" href="train.html">回训练</a>' +
+      '</div>';
+
+    document.getElementById("againBtn").addEventListener("click", function () {
+      startQuiz(activePool);
+    });
+  }
+
+  document.getElementById("startBtn").addEventListener("click", function () {
+    startQuiz("learned");
+  });
+  document.getElementById("probeBtn").addEventListener("click", function () {
+    if (!window.confirm("摸底检测会包含未学词块，只用于了解水平。继续吗？")) return;
+    startQuiz("probe");
+  });
+  nextBtn.addEventListener("click", nextQuestion);
+
+  document.addEventListener("keydown", function (event) {
+    if (quizPanel.hidden) return;
+    if (!answered && /^[1-4]$/.test(event.key)) {
+      const button = document.querySelector('[data-index="' + (Number(event.key) - 1) + '"]');
+      if (button) button.click();
+    }
+    if (answered && event.key === "Enter") nextQuestion();
+  });
+
+  window.addEventListener("cizhuhui:settings", function (event) {
+    const next = event.detail || Core.getSettings();
+    if (next.exam && next.exam !== exam) {
+      exam = next.exam;
+      renderStart();
+    }
+  });
+
+  renderStart();
+</script>
+</body>
+</html>

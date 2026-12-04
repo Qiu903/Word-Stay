@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>词住会 · 词块库</title>
+<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="app.css?v=8">
+</head>
+<body data-theme="paper">
+
+<div class="app">
+  <header class="topbar" id="topbar"></header>
+
+  <main class="page">
+    <section class="page-head">
+      <p class="eyebrow">CHUNK LIBRARY</p>
+      <h1 class="page-title">所有词块，都在这里。</h1>
+      <p class="lede">按词块查看，而不是按单词。每个词块有自己的状态、下次复习时间和表达类型。</p>
+    </section>
+
+    <div class="lib-toolbar">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索词块、中文意思或单词" autocomplete="off">
+      </label>
+      <div class="segmented" id="viewSwitch" aria-label="切换视图">
+        <button type="button" data-view="chunks" class="active">词块</button>
+        <button type="button" data-view="words">单词</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <select class="select" id="examFilter" aria-label="按考试筛选"></select>
+      <select class="select" id="statusFilter" aria-label="按状态筛选">
+        <option value="all">全部状态</option>
+        <option value="new">未学</option>
+        <option value="learning">学习中</option>
+        <option value="review">复习中</option>
+        <option value="mastered">稳定</option>
+        <option value="due">今天到期</option>
+      </select>
+      <select class="select" id="tagFilter" aria-label="按表达类型筛选">
+        <option value="all">全部类型</option>
+      </select>
+    </div>
+
+    <div class="lib-meta">
+      <span id="libCount">共 0 个词块</span>
+      <span id="libLearned">已学 0 个</span>
+    </div>
+
+    <section class="panel lib-list" id="libList"></section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="主导航"></nav>
+</div>
+
+<div id="settingsRoot"></div>
+
+<script src="theme.js?v=8"></script>
+<script src="data.js?v=8"></script>
+<script src="core.js?v=8"></script>
+<script src="ui.js?v=8"></script>
+<script>
+  UI.init({ active: "chunks" });
+
+  const settings = Core.getSettings();
+  const state = {
+    view: "chunks",
+    search: "",
+    exam: settings.exam,
+    status: "all",
+    tag: "all"
+  };
+
+  const examFilter = document.getElementById("examFilter");
+  const statusFilter = document.getElementById("statusFilter");
+  const tagFilter = document.getElementById("tagFilter");
+  const listEl = document.getElementById("libList");
+
+  examFilter.innerHTML = '<option value="all">全部考试</option>' +
+    Core.getExams().map(function (exam) {
+      return '<option value="' + exam.key + '">' + UI.escape(exam.label) + '</option>';
+    }).join("");
+  examFilter.value = state.exam;
+
+  function chunkMatches(chunk) {
+    const status = Core.getStatus(chunk);
+    if (state.status === "due") {
+      const item = Core.getProgressFor(chunk);
+      if (!item || !item.dueAt || new Date(item.dueAt).getTime() > Date.now()) return false;
+    } else if (state.status !== "all" && status !== state.status) {
+      return false;
+    }
+    if (state.tag !== "all" && chunk.tags.indexOf(state.tag) === -1) return false;
+    if (!state.search) return true;
+    const needle = state.search.toLowerCase();
+    return [chunk.text, chunk.cn, chunk.headword, chunk.tags.join(" ")].join(" ").toLowerCase().indexOf(needle) >= 0;
+  }
+
+  function currentChunks() {
+    const all = Core.getChunks(state.exam === "all" ? null : state.exam);
+    return all.filter(chunkMatches);
+  }
+
+  function chunkRow(chunk) {
+    const item = Core.getProgressFor(chunk);
+    const next = item ? Core.dueLabel(item.dueAt) : "未学";
+    return '<a class="chunk-row" href="card.html?mode=preview&chunk=' + encodeURIComponent(chunk.id) + '&exam=' + chunk.exam + '">' +
+      '<span class="chunk-row-main">' +
+        '<span class="chunk-row-title">' + UI.escape(chunk.text) + '</span>' +
+        '<span class="chunk-row-sub">' +
+          '<span>' + UI.escape(chunk.cn) + '</span>' +
+          '<span>· ' + UI.escape(chunk.headword) + '</span>' +
+          UI.tagPills(chunk.tags, 1) +
+        '</span>' +
+      '</span>' +
+      '<span class="chunk-row-side">' + UI.statusBadge(chunk) + '<br>' + (item ? "下次 " + next : chunk.examLabel) + '</span>' +
+    '</a>';
+  }
+
+  function renderChunks(chunks) {
+    if (!chunks.length) {
+      listEl.innerHTML = '<div class="empty"><b>没有符合条件的词块</b>换个关键词、考试或状态试试。</div>';
+      return;
+    }
+    listEl.innerHTML = chunks.map(chunkRow).join("");
+  }
+
+  function renderWords(chunks) {
+    if (!chunks.length) {
+      listEl.innerHTML = '<div class="empty"><b>没有符合条件的词块</b>换个关键词、考试或状态试试。</div>';
+      return;
+    }
+    const groups = {};
+    chunks.forEach(function (chunk) {
+      if (!groups[chunk.headword]) groups[chunk.headword] = [];
+      groups[chunk.headword].push(chunk);
+    });
+    listEl.innerHTML = Object.keys(groups).map(function (headword) {
+      const list = groups[headword];
+      const chunk = list[0];
+      const learned = list.filter(function (item) { return Core.getStatus(item) !== "new"; }).length;
+      return '<details class="word-group"' + (state.search ? " open" : "") + '>' +
+        '<summary>' +
+          '<span class="word-summary-main">' +
+            '<span class="word-summary-title">' + UI.escape(headword) + '<span>' + UI.escape(chunk.phonetic.uk || "") + '</span></span>' +
+            '<span class="word-summary-sub">' + list.length + ' 个词块 · 已学 ' + learned + ' 个</span>' +
+          '</span>' +
+        '</summary>' +
+        '<div class="word-chunks">' + list.map(chunkRow).join("") + '</div>' +
+      '</details>';
+    }).join("");
+  }
+
+  function render() {
+    const chunks = currentChunks();
+    const learned = chunks.filter(function (chunk) { return Core.getStatus(chunk) !== "new"; }).length;
+    if (state.view === "words") {
+      const words = {};
+      chunks.forEach(function (chunk) { words[chunk.headword] = true; });
+      document.getElementById("libCount").textContent = "共 " + Object.keys(words).length + " 个单词";
+      document.getElementById("libLearned").textContent = chunks.length + " 个词块 · 已学 " + learned + " 个";
+      renderWords(chunks);
+    } else {
+      document.getElementById("libCount").textContent = "共 " + chunks.length + " 个词块";
+      document.getElementById("libLearned").textContent = "已学 " + learned + " 个";
+      renderChunks(chunks);
+    }
+  }
+
+  function refreshTags() {
+    const chunks = Core.getChunks(state.exam === "all" ? null : state.exam);
+    const tags = {};
+    chunks.forEach(function (chunk) {
+      chunk.tags.forEach(function (tag) { tags[tag] = true; });
+    });
+    tagFilter.innerHTML = '<option value="all">全部类型</option>' +
+      Object.keys(tags).sort().map(function (tag) {
+        return '<option value="' + UI.escape(tag) + '">' + UI.escape(tag) + '</option>';
+      }).join("");
+    if (state.tag !== "all" && !tags[state.tag]) state.tag = "all";
+    tagFilter.value = state.tag;
+  }
+
+  document.getElementById("searchInput").addEventListener("input", function (event) {
+    state.search = event.target.value.trim();
+    render();
+  });
+
+  document.querySelectorAll("[data-view]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.view = button.dataset.view;
+      document.querySelectorAll("[data-view]").forEach(function (item) {
+        item.classList.toggle("active", item === button);
+      });
+      render();
+    });
+  });
+
+  examFilter.addEventListener("change", function () {
+    state.exam = examFilter.value;
+    refreshTags();
+    render();
+  });
+  statusFilter.addEventListener("change", function () {
+    state.status = statusFilter.value;
+    render();
+  });
+  tagFilter.addEventListener("change", function () {
+    state.tag = tagFilter.value;
+    render();
+  });
+
+  window.addEventListener("cizhuhui:settings", function (event) {
+    const next = event.detail || Core.getSettings();
+    if (next.exam !== state.exam && state.exam !== "all") {
+      state.exam = next.exam;
+      examFilter.value = state.exam;
+      refreshTags();
+    }
+    render();
+  });
+  window.addEventListener("cizhuhui:reset", render);
+
+  refreshTags();
+  render();
+</script>
+</body>
+</html>

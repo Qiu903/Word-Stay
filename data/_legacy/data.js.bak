@@ -1,0 +1,541 @@
+window.CIZHUHUI_DATA = {
+    cet4: [
+      {
+        word: "abandon",
+        phonetic: { uk: "/əˈbændən/", us: "/əˈbændən/" },
+        senses: [
+          { pos: "vt.", cn: "放弃；抛弃" },
+          { pos: "n.", cn: "放任；狂热" }
+        ],
+        chunks: [
+          {
+            chunk: "abandon oneself to",
+            cn: "沉溺于；陷入",
+            core: true,
+            examples: {
+              simple: {
+                sentence: "He abandoned himself to despair.",
+                translation: "他陷入了绝望。",
+                chunkSurface: "abandoned himself to",
+                headSurface: "abandoned"
+              },
+              normal: {
+                sentence: "After losing his job, he abandoned himself to drinking.",
+                translation: "失业后，他沉溺于饮酒。",
+                chunkSurface: "abandoned himself to",
+                headSurface: "abandoned"
+              },
+              advanced: {
+                sentence: "It is easy to abandon oneself to despair when every effort seems to end in failure.",
+                translation: "当每一次努力似乎都以失败告终时，人很容易陷入绝望。",
+                chunkSurface: "abandon oneself to",
+                headSurface: "abandon"
+              }
+            }
+          },
+          {
+            chunk: "with abandon",
+            cn: "放纵地；尽情地",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "The children danced with abandon.",
+                translation: "孩子们尽情地跳舞。",
+                chunkSurface: "with abandon",
+                headSurface: "abandon"
+              },
+              normal: {
+                sentence: "She threw herself into the project with abandon.",
+                translation: "她全身心地投入这个项目。",
+                chunkSurface: "with abandon",
+                headSurface: "abandon"
+              },
+              advanced: {
+                sentence: "For a few hours, they sang and danced with abandon, as if the pressures of adult life had never existed.",
+                translation: "有几个小时，他们尽情唱歌跳舞，仿佛成年生活的压力从未存在过。",
+                chunkSurface: "with abandon",
+                headSurface: "abandon"
+              }
+            }
+          },
+          {
+            chunk: "abandon sb to sth",
+            cn: "使某人陷入；听任某人遭受",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "They abandoned him to his fate.",
+                translation: "他们任他听天由命。",
+                chunkSurface: "abandoned him to",
+                headSurface: "abandoned"
+              },
+              normal: {
+                sentence: "The government should not abandon these people to poverty.",
+                translation: "政府不应让这些人陷入贫困。",
+                chunkSurface: "abandon these people to",
+                headSurface: "abandon"
+              },
+              advanced: {
+                sentence: "To leave rural schools underfunded is to abandon a generation of children to limited opportunities.",
+                translation: "让农村学校资金不足，就等于让一代孩子失去机会。",
+                chunkSurface: "abandon a generation of children to",
+                headSurface: "abandon"
+              }
+            }
+          }
+        ]
+      },
+      {
+        word: "account",
+        phonetic: { uk: "/əˈkaʊnt/", us: "/əˈkaʊnt/" },
+        senses: [
+          { pos: "n.", cn: "账户；描述" },
+          { pos: "vi.", cn: "解释；占比" }
+        ],
+        chunks: [
+          {
+            chunk: "account for",
+            cn: "占（比例）；解释",
+            core: true,
+            examples: {
+              simple: {
+                sentence: "Women account for 60% of the workforce.",
+                translation: "女性占劳动力的60%。",
+                chunkSurface: "account for",
+                headSurface: "account"
+              },
+              normal: {
+                sentence: "How do you account for the sudden drop in sales?",
+                translation: "你如何解释销售额的突然下降？",
+                chunkSurface: "account for",
+                headSurface: "account"
+              },
+              advanced: {
+                sentence: "The report attempts to account for the widening gap between urban and rural incomes.",
+                translation: "该报告试图解释城乡收入差距扩大的原因。",
+                chunkSurface: "account for",
+                headSurface: "account"
+              }
+            }
+          },
+          {
+            chunk: "take account of",
+            cn: "考虑到",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "We must take account of the cost.",
+                translation: "我们必须考虑到成本。",
+                chunkSurface: "take account of",
+                headSurface: "account"
+              },
+              normal: {
+                sentence: "Any new policy should take account of the needs of older people.",
+                translation: "任何新政策都应考虑到老年人的需求。",
+                chunkSurface: "take account of",
+                headSurface: "account"
+              },
+              advanced: {
+                sentence: "A realistic plan must take account of the fact that resources are limited and opinions are divided.",
+                translation: "一个现实的计划必须考虑到资源有限、意见分歧这一事实。",
+                chunkSurface: "take account of",
+                headSurface: "account"
+              }
+            }
+          },
+          {
+            chunk: "on account of",
+            cn: "由于",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "The match was cancelled on account of rain.",
+                translation: "比赛因雨取消。",
+                chunkSurface: "on account of",
+                headSurface: "account"
+              },
+              normal: {
+                sentence: "He was excused from the meeting on account of illness.",
+                translation: "他因生病而获准不参加会议。",
+                chunkSurface: "on account of",
+                headSurface: "account"
+              },
+              advanced: {
+                sentence: "The flight was delayed for hours on account of the heavy fog, which left hundreds of passengers stranded at the airport.",
+                translation: "由于大雾，航班延误了数小时，数百名乘客滞留机场。",
+                chunkSurface: "on account of",
+                headSurface: "account"
+              }
+            }
+          }
+        ]
+      }
+    ],
+
+    cet6: [
+      {
+        word: "address",
+        phonetic: { uk: "/əˈdres/", us: "/əˈdres/" },
+        senses: [
+          { pos: "n.", cn: "地址；演讲" },
+          { pos: "vt.", cn: "处理；称呼" }
+        ],
+        chunks: [
+          {
+            chunk: "address the issue",
+            cn: "处理/解决问题",
+            core: true,
+            examples: {
+              simple: {
+                sentence: "The government must address the issue of housing.",
+                translation: "政府必须解决住房问题。",
+                chunkSurface: "address the issue",
+                headSurface: "address"
+              },
+              normal: {
+                sentence: "The company has promised to address the issue of low pay.",
+                translation: "公司已承诺解决低薪问题。",
+                chunkSurface: "address the issue",
+                headSurface: "address"
+              },
+              advanced: {
+                sentence: "Unless the report addresses the issue of inequality, its recommendations will remain largely symbolic.",
+                translation: "除非报告解决不平等问题，否则其建议在很大程度上仍将是象征性的。",
+                chunkSurface: "addresses the issue",
+                headSurface: "addresses"
+              }
+            }
+          },
+          {
+            chunk: "address sb as",
+            cn: "称呼某人为",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "He addressed her as Professor Li.",
+                translation: "他称呼她为李教授。",
+                chunkSurface: "addressed her as",
+                headSurface: "addressed"
+              },
+              normal: {
+                sentence: "In formal letters, you should address the recipient as 'Dear Sir or Madam'.",
+                translation: "在正式信件中，你应称呼收件人为“尊敬的先生或女士”。",
+                chunkSurface: "address the recipient as",
+                headSurface: "address"
+              },
+              advanced: {
+                sentence: "Although she had been promoted to director, some colleagues still addressed her as if she were an assistant.",
+                translation: "尽管她已被提升为主任，一些同事仍把她当作助理来称呼。",
+                chunkSurface: "addressed her as",
+                headSurface: "addressed"
+              }
+            }
+          },
+          {
+            chunk: "address oneself to",
+            cn: "致力于；着手处理",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "We must address ourselves to the problem.",
+                translation: "我们必须着手处理这个问题。",
+                chunkSurface: "address ourselves to",
+                headSurface: "address"
+              },
+              normal: {
+                sentence: "The committee finally addressed itself to the question of funding.",
+                translation: "委员会终于着手处理资金问题。",
+                chunkSurface: "addressed itself to",
+                headSurface: "addressed"
+              },
+              advanced: {
+                sentence: "Rather than blaming one another, the two sides should address themselves to the underlying causes of the conflict.",
+                translation: "双方不应互相指责，而应着手处理冲突的根本原因。",
+                chunkSurface: "address themselves to",
+                headSurface: "address"
+              }
+            }
+          }
+        ]
+      },
+      {
+        word: "subject",
+        phonetic: { uk: "/ˈsʌbdʒɪkt/", us: "/ˈsʌbdʒɪkt/" },
+        senses: [
+          { pos: "n.", cn: "主题；科目；主语" },
+          { pos: "adj.", cn: "易受…影响；取决于" },
+          { pos: "vt.", cn: "使遭受" }
+        ],
+        chunks: [
+          {
+            chunk: "be subject to",
+            cn: "遭受；服从",
+            core: true,
+            examples: {
+              simple: {
+                sentence: "All flights are subject to delay.",
+                translation: "所有航班都可能延误。",
+                chunkSurface: "are subject to",
+                headSurface: "subject"
+              },
+              normal: {
+                sentence: "The proposal is subject to approval by the board.",
+                translation: "该提案需经董事会批准。",
+                chunkSurface: "is subject to",
+                headSurface: "subject"
+              },
+              advanced: {
+                sentence: "Any research involving human participants is subject to strict ethical review, regardless of how small the sample may be.",
+                translation: "任何涉及人类参与者的研究都必须接受严格的伦理审查，无论样本多小。",
+                chunkSurface: "is subject to",
+                headSurface: "subject"
+              }
+            }
+          },
+          {
+            chunk: "subject sb to sth",
+            cn: "使某人遭受",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "They subjected him to harsh criticism.",
+                translation: "他们对他进行了严厉批评。",
+                chunkSurface: "subjected him to",
+                headSurface: "subjected"
+              },
+              normal: {
+                sentence: "The prisoners were subjected to long hours of questioning.",
+                translation: "囚犯们遭到长时间审讯。",
+                chunkSurface: "subjected to",
+                headSurface: "subjected"
+              },
+              advanced: {
+                sentence: "Children who are repeatedly subjected to bullying may lose confidence in their ability to make friends.",
+                translation: "反复遭受欺凌的孩子可能会对自己交友的能力失去信心。",
+                chunkSurface: "subjected to",
+                headSurface: "subjected"
+              }
+            }
+          },
+          {
+            chunk: "subject matter",
+            cn: "主题内容",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "The subject matter of the course is quite difficult.",
+                translation: "这门课的主题内容相当难。",
+                chunkSurface: "subject matter",
+                headSurface: "subject"
+              },
+              normal: {
+                sentence: "The book's subject matter is serious, but it is written in a lively style.",
+                translation: "这本书的主题严肃，但文笔生动。",
+                chunkSurface: "subject matter",
+                headSurface: "subject"
+              },
+              advanced: {
+                sentence: "What makes the lecture memorable is not its subject matter but the questions it raises about how we learn.",
+                translation: "让这场讲座令人难忘的不是它的主题内容，而是它提出的关于我们如何学习的问题。",
+                chunkSurface: "subject matter",
+                headSurface: "subject"
+              }
+            }
+          }
+        ]
+      }
+    ],
+
+    kaoyan: [
+      {
+        word: "appreciate",
+        phonetic: { uk: "/əˈpriːʃieɪt/", us: "/əˈpriːʃieɪt/" },
+        senses: [
+          { pos: "vt.", cn: "感激；理解；赏识" },
+          { pos: "vi.", cn: "增值" }
+        ],
+        chunks: [
+          {
+            chunk: "I would appreciate it if",
+            cn: "如果…我将感激",
+            core: true,
+            examples: {
+              simple: {
+                sentence: "I would appreciate it if you could help me.",
+                translation: "如果你能帮我，我将不胜感激。",
+                chunkSurface: "I would appreciate it if",
+                headSurface: "appreciate"
+              },
+              normal: {
+                sentence: "I would appreciate it if you could reply before Friday.",
+                translation: "如果你能在周五前回复，我将不胜感激。",
+                chunkSurface: "I would appreciate it if",
+                headSurface: "appreciate"
+              },
+              advanced: {
+                sentence: "I would appreciate it if you could clarify how the new policy will affect students who are already enrolled.",
+                translation: "如果您能说明新政策将如何影响已在读学生，我将不胜感激。",
+                chunkSurface: "I would appreciate it if",
+                headSurface: "appreciate"
+              }
+            }
+          },
+          {
+            chunk: "appreciate in value",
+            cn: "升值",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "The house has appreciated in value.",
+                translation: "这栋房子已经升值了。",
+                chunkSurface: "appreciated in value",
+                headSurface: "appreciated"
+              },
+              normal: {
+                sentence: "The painting appreciated in value after the artist's death.",
+                translation: "这位艺术家去世后，这幅画升值了。",
+                chunkSurface: "appreciated in value",
+                headSurface: "appreciated"
+              },
+              advanced: {
+                sentence: "Assets that appreciate in value over time may still be risky if they are difficult to sell quickly.",
+                translation: "随着时间推移而升值的资产，如果难以快速出售，仍然可能有风险。",
+                chunkSurface: "appreciate in value",
+                headSurface: "appreciate"
+              }
+            }
+          },
+          {
+            chunk: "appreciate the significance of",
+            cn: "理解…的重要性",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "We should appreciate the significance of this decision.",
+                translation: "我们应该理解这一决定的重要性。",
+                chunkSurface: "appreciate the significance of",
+                headSurface: "appreciate"
+              },
+              normal: {
+                sentence: "Only later did she appreciate the significance of his advice.",
+                translation: "她后来才理解他的建议的重要性。",
+                chunkSurface: "appreciate the significance of",
+                headSurface: "appreciate"
+              },
+              advanced: {
+                sentence: "It takes years of study to appreciate the significance of these seemingly minor discoveries.",
+                translation: "需要多年研究才能理解这些看似微小的发现的重要性。",
+                chunkSurface: "appreciate the significance of",
+                headSurface: "appreciate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        word: "capital",
+        phonetic: { uk: "/ˈkæpɪtl/", us: "/ˈkæpɪtl/" },
+        senses: [
+          { pos: "n.", cn: "资本；首都；大写字母" },
+          { pos: "adj.", cn: "主要的；死刑的" }
+        ],
+        chunks: [
+          {
+            chunk: "raise capital",
+            cn: "筹集资本",
+            core: true,
+            examples: {
+              simple: {
+                sentence: "The company raised capital from investors.",
+                translation: "公司从投资者那里筹集了资本。",
+                chunkSurface: "raised capital",
+                headSurface: "capital"
+              },
+              normal: {
+                sentence: "The startup is trying to raise capital to expand its business.",
+                translation: "这家初创公司正试图筹集资本以扩展业务。",
+                chunkSurface: "raise capital",
+                headSurface: "capital"
+              },
+              advanced: {
+                sentence: "In a tight market, even promising companies may struggle to raise capital on favorable terms.",
+                translation: "在市场紧缩时，即使是有前景的公司也可能难以以有利条件筹集资本。",
+                chunkSurface: "raise capital",
+                headSurface: "capital"
+              }
+            }
+          },
+          {
+            chunk: "venture capital",
+            cn: "风险投资",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "He works for a venture capital firm.",
+                translation: "他在一家风险投资公司工作。",
+                chunkSurface: "venture capital",
+                headSurface: "capital"
+              },
+              normal: {
+                sentence: "Venture capital often supports young companies with high growth potential.",
+                translation: "风险投资通常支持具有高增长潜力的年轻公司。",
+                chunkSurface: "Venture capital",
+                headSurface: "capital"
+              },
+              advanced: {
+                sentence: "Without venture capital, many technology startups would never have moved from a good idea to a viable product.",
+                translation: "如果没有风险投资，许多科技初创公司永远无法从好点子变成可行产品。",
+                chunkSurface: "venture capital",
+                headSurface: "capital"
+              }
+            }
+          },
+          {
+            chunk: "human capital",
+            cn: "人力资本",
+            core: false,
+            examples: {
+              simple: {
+                sentence: "Education builds human capital.",
+                translation: "教育积累人力资本。",
+                chunkSurface: "human capital",
+                headSurface: "capital"
+              },
+              normal: {
+                sentence: "Companies invest in human capital through training and development.",
+                translation: "公司通过培训和发展投资人力资本。",
+                chunkSurface: "human capital",
+                headSurface: "capital"
+              },
+              advanced: {
+                sentence: "Economists argue that human capital, rather than natural resources, is the main driver of long-term growth.",
+                translation: "经济学家认为，人力资本而非自然资源才是长期增长的主要驱动力。",
+                chunkSurface: "human capital",
+                headSurface: "capital"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  };
+
+window.CIZHUHUI_EXAMS = [
+  { key: "cet4", label: "四级" },
+  { key: "cet6", label: "六级" },
+  { key: "kaoyan", label: "考研" }
+];
+
+window.CIZHUHUI_WORDS = (function () {
+  const words = [];
+  window.CIZHUHUI_EXAMS.forEach(function (exam) {
+    (window.CIZHUHUI_DATA[exam.key] || []).forEach(function (word) {
+      words.push(Object.assign({
+        exam: exam.key,
+        examLabel: exam.label,
+        key: exam.key + ":" + word.word
+      }, word));
+    });
+  });
+  return words;
+})();
