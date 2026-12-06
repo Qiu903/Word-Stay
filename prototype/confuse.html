@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 混淆快判</title>
-<link rel="stylesheet" href="theme.css?v=8">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="theme.css?v=17">
+<link rel="stylesheet" href="app.css?v=17">
 </head>
 <body data-theme="paper">
 
@@ -25,7 +25,6 @@
         <span class="quiz-kicker">SHARP</span>
         <span>一组 6 题 · 约 2 分钟</span>
       </div>
-      <div class="segmented" id="examSwitch" style="margin-top:16px" aria-label="选择题库"></div>
       <h2 class="page-title" style="font-size:1.25rem;margin-top:18px" id="pairTitle">从当前词块里生成词对</h2>
       <p class="lede" id="pairInfo"></p>
       <div class="plan-actions" style="margin-top:18px">
@@ -56,10 +55,10 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=8"></script>
-<script src="data.js?v=8"></script>
-<script src="core.js?v=8"></script>
-<script src="ui.js?v=8"></script>
+<script src="theme.js?v=17"></script>
+<script src="data.js?v=17"></script>
+<script src="core.js?v=17"></script>
+<script src="ui.js?v=17"></script>
 <script>
   UI.init({ active: "train", back: "train.html" });
 
@@ -78,7 +77,6 @@
   const questionBox = document.getElementById("questionBox");
   const feedbackBox = document.getElementById("feedbackBox");
   const nextBtn = document.getElementById("nextBtn");
-  const examSwitch = document.getElementById("examSwitch");
 
   function shuffle(list) {
     const copy = list.slice();
@@ -89,21 +87,6 @@
       copy[j] = tmp;
     }
     return copy;
-  }
-
-  function renderExamSwitch() {
-    examSwitch.innerHTML = Core.getExams().map(function (item) {
-      return '<button type="button" data-exam="' + item.key + '"' + (item.key === exam ? ' class="active"' : '') + '>' +
-        UI.escape(item.label) + '</button>';
-    }).join("");
-    examSwitch.querySelectorAll("[data-exam]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        exam = button.dataset.exam;
-        Core.saveSettings({ exam: exam });
-        renderStart();
-        UI.toast("已切换到「" + Core.examLabel(exam) + "」");
-      });
-    });
   }
 
   function renderStart() {
@@ -121,7 +104,6 @@
     document.getElementById("pairNote").textContent = allPairs.length
       ? "一轮 6 题；不足 6 组时会按现有词对出题。答错会回到今日复习。"
       : "至少需要 2 组词对才能开始。";
-    renderExamSwitch();
   }
 
   function startRound() {

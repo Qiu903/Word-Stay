@@ -13,6 +13,7 @@ SQLite 是 Python 标准库自带、单文件、零安装，正好匹配这个�
     python tools/words_db.py import-json data/words.json
     python tools/words_db.py status
     python tools/words_db.py export-json data/words.json
+    python tools/words_db.py check-json data/words.json
     python tools/words_db.py validate
 """
 
@@ -131,19 +132,25 @@ def import_payload(conn: sqlite3.Connection, payload: dict, source: str = "json"
         for exam in exams:
             for entry in (payload.get("words") or {}).get(exam["key"], []):
                 head = entry["word"]
+                existing = conn.execute(
+                    "SELECT freq, source FROM words WHERE exam = ? AND word_norm = ?",
+                    (exam["key"], head.lower()),
+                ).fetchone()
+                freq = existing["freq"] if existing else None
+                word_source = existing["source"] if existing and existing["source"] else source
                 conn.execute(
                     "DELETE FROM words WHERE exam = ? AND word_norm = ?",
                     (exam["key"], head.lower()),
                 )
                 phonetic = entry.get("phonetic") or {}
                 cursor = conn.execute(
-                    "INSERT INTO words(exam, word, word_norm, phonetic_uk, phonetic_us, senses, status, source) "
-                    "VALUES(?, ?, ?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO words(exam, word, word_norm, phonetic_uk, phonetic_us, senses, status, source, freq) "
+                    "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (
                         exam["key"], head, head.lower(),
                         phonetic.get("uk"), phonetic.get("us"),
                         json.dumps(entry.get("senses") or [], ensure_ascii=False),
-                        status, source,
+                        status, word_source, freq,
                     ),
                 )
                 word_id = cursor.lastrowid
@@ -268,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("status", help="看各考试/状态条数")
     sub.add_parser("validate", help="校验导出结果")
+    checker = sub.add_parser("check-json", help="核对工作库导出与 words.json 是否一致")
+    checker.add_argument("path", help="words.json 路径")
 
     args = parser.parse_args(argv)
     db_path = Path(args.db)
@@ -305,6 +314,22 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "status":
             print_status(conn, db_path)
             return 0
+
+        if args.command == "check-json":
+            payload, skipped = export_payload(conn)
+            try:
+                other = chunklib.load_json(args.path)
+            except ValueError as exc:
+                print("读取 %s 失败：%s" % (args.path, exc))
+                return 1
+            if payload == other:
+                stats = chunklib.validate(payload).stats or {}
+                print("一致：工作库与 %s 相同（词条 %d / 词组 %d / 例句 %d，未完成 %d）"
+                      % (args.path, stats.get("words", 0), stats.get("chunks", 0),
+                         stats.get("examples", 0), skipped))
+                return 0
+            print("不一致：工作库导出与 %s 有差异。先确认是否需要 import-json 或 export-json。" % args.path)
+            return 1
 
         if args.command == "validate":
             payload, skipped = export_payload(conn)

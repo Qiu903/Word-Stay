@@ -5,8 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 今日</title>
-<link rel="stylesheet" href="theme.css?v=8">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="theme.css?v=17">
+<link rel="stylesheet" href="app.css?v=17">
+<script>
+(function () {
+  if (new URLSearchParams(location.search).get("reset") !== "1") return;
+  var finish = function () { location.replace("index.html?build=17"); };
+  if (!("serviceWorker" in navigator)) { finish(); return; }
+  navigator.serviceWorker.getRegistrations().then(function (list) {
+    return Promise.all(list.map(function (item) { return item.unregister(); }));
+  }).then(function () {
+    if (!window.caches) return null;
+    return caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+    });
+  }).then(finish).catch(finish);
+})();
+</script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  if (params.get("reset") === "1" || params.has("build")) return;
+  params.set("build", "16");
+  location.replace(location.pathname + "?" + params.toString());
+})();
+</script>
 </head>
 <body data-theme="paper">
 
@@ -21,11 +44,9 @@
         <p class="hero-sub">不背孤立的单词，背能直接用的词块。今天先做一小步。</p>
       </section>
 
-      <section class="exam-switch" id="examSwitch" aria-label="选择考试词库"></section>
-
       <section class="plan-card" aria-label="今日计划">
         <div class="plan-top">
-          <span class="plan-kicker">今天 · 约 25 分钟</span>
+          <span class="plan-kicker">今天 · <span id="planExam">四级</span></span>
           <span class="tag" id="planTag">今日计划</span>
         </div>
 
@@ -51,42 +72,6 @@
         <div class="plan-actions" id="planActions"></div>
         <p class="plan-foot" id="planFoot"></p>
       </section>
-
-      <section class="section">
-        <div class="section-head">
-          <span class="section-title">继续练</span>
-          <a class="section-note" href="train.html">全部训练 →</a>
-        </div>
-        <div class="quick-grid">
-          <a class="quick-card" id="quickDetect" href="detect.html">
-            <span class="quick-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
-            </span>
-            <div>
-              <b>检测</b>
-              <small id="detectNote">5 题一组，看看哪些只是眼熟</small>
-            </div>
-          </a>
-          <a class="quick-card" id="quickWrite" href="write.html">
-            <span class="quick-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>
-            </span>
-            <div>
-              <b>写作输出</b>
-              <small id="writeNote">用今天的词块写 3 句</small>
-            </div>
-          </a>
-          <a class="quick-card" id="quickConfuse" href="confuse.html">
-            <span class="quick-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M17 12l4 4-4 4"/><path d="M3 8h12a4 4 0 0 1 4 4"/><path d="M21 16H9a4 4 0 0 1-4-4"/></svg>
-            </span>
-            <div>
-              <b>混淆快判</b>
-              <small id="confuseNote">同一个词的不同词块，分得清吗</small>
-            </div>
-          </a>
-        </div>
-      </section>
     </div>
 
     <aside class="page-aside" id="aside"></aside>
@@ -97,42 +82,18 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=8"></script>
-<script src="data.js?v=8"></script>
-<script src="core.js?v=8"></script>
-<script src="ui.js?v=8"></script>
+<script src="theme.js?v=17"></script>
+<script src="data.js?v=17"></script>
+<script src="core.js?v=17"></script>
+<script src="ui.js?v=17"></script>
 <script>
-  UI.init({ active: "today" });
+  UI.init({ active: "today", settings: "system" });
 
   let exam = Core.getSettings().exam;
-  const examSwitch = document.getElementById("examSwitch");
   const planActions = document.getElementById("planActions");
 
-  function examChunkCount(key) {
-    return Core.getChunks(key).length;
-  }
-
-  function renderExams() {
-    examSwitch.innerHTML = Core.getExams().map(function (item) {
-      const active = item.key === exam ? " active" : "";
-      return '<button type="button" class="exam-option' + active + '" data-exam="' + item.key + '">' +
-        '<b>' + UI.escape(item.label) + '</b>' +
-        '<small>' + examChunkCount(item.key) + ' 个词块</small>' +
-      '</button>';
-    }).join("");
-
-    examSwitch.querySelectorAll("[data-exam]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        if (button.dataset.exam === exam) return;
-        exam = button.dataset.exam;
-        Core.saveSettings({ exam: exam });
-        render();
-        UI.toast("已切换到「" + Core.examLabel(exam) + "」");
-      });
-    });
-  }
-
   function renderPlan(plan, stats) {
+    document.getElementById("planExam").textContent = Core.examLabel(exam);
     document.getElementById("dueCount").textContent = plan.dueCount;
     document.getElementById("newDone").textContent = plan.todayNew;
     document.getElementById("newTarget").textContent = plan.newTarget;
@@ -182,22 +143,7 @@
     document.getElementById("planFoot").textContent = foot;
   }
 
-  function renderQuick(stats) {
-    document.getElementById("detectNote").textContent = stats.learned
-      ? "从已学的 " + stats.learned + " 个词块里出题"
-      : "先学一组，再来检测";
-    const writing = stats.writing;
-    document.getElementById("writeNote").textContent = writing.today
-      ? "今天已写 " + writing.today + " 句 · 平均完成度 " + writing.avgScore
-      : "用今天的词块写 3 句";
-    const confuse = stats.confuse;
-    document.getElementById("confuseNote").textContent = confuse.today
-      ? "今天 " + confuse.today + " 题 · 正确率 " + confuse.accuracy + "%"
-      : "同一个词的不同词块，分得清吗";
-  }
-
   function renderAside(stats) {
-    const tags = stats.tags.slice(0, 5);
     document.getElementById("aside").innerHTML =
       '<section class="panel aside-card">' +
         '<p class="aside-title">学习积累</p>' +
@@ -205,35 +151,20 @@
         '<div class="aside-row"><span>稳定掌握</span><b>' + stats.counts.mastered + '</b></div>' +
         '<div class="aside-row"><span>写作句子</span><b>' + stats.writing.total + '</b></div>' +
         '<div class="aside-row"><span>连续学习</span><b>' + stats.streak + ' 天</b></div>' +
-      '</section>' +
-      '<section class="panel aside-card">' +
-        '<p class="aside-title">表达类型</p>' +
-        '<div class="aside-tags">' +
-          (tags.length ? tags.map(function (item) {
-            return '<span class="tag">' + UI.escape(item.tag) + ' · ' + item.learned + '/' + item.total + '</span>';
-          }).join("") : '<span class="tag">开始学习后出现</span>') +
-        '</div>' +
-        '<div class="aside-row" style="margin-top:12px"><span>复习预测</span><b>明天 ' + stats.forecast[1].count + ' 个</b></div>' +
-      '</section>' +
-      '<button class="settings-bar" type="button" data-settings>' +
-        '<span class="settings-bar-icon" aria-hidden="true">' + UI.icon("gear") + '</span>' +
-        '<span class="settings-bar-text"><b>设置</b><small>学习节奏 · 发音 · 备份</small></span>' +
-        '<span class="settings-bar-arrow">›</span>' +
-      '</button>';
-    document.querySelectorAll("#aside [data-settings]").forEach(function (button) {
-      button.addEventListener("click", UI.openSettings);
-    });
+      '</section>';
   }
 
   function render() {
-    renderExams();
     const plan = Core.getTodayPlan(exam);
     const stats = Core.getStats(exam);
     renderPlan(plan, stats);
-    renderQuick(stats);
     renderAside(stats);
   }
 
+  window.addEventListener("pageshow", function (event) {
+    // 从学习页返回时浏览器可能直接恢复旧页面快照，强制重新加载
+    if (event.persisted) window.location.reload();
+  });
   window.addEventListener("cizhuhui:settings", function (event) {
     const settings = event.detail || Core.getSettings();
     if (settings.exam !== exam) exam = settings.exam;

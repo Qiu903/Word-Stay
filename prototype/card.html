@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 学习</title>
-<link rel="stylesheet" href="theme.css?v=8">
-<link rel="stylesheet" href="app.css?v=8">
+<link rel="stylesheet" href="theme.css?v=17">
+<link rel="stylesheet" href="app.css?v=17">
 </head>
 <body data-theme="paper">
 
@@ -23,12 +23,13 @@
 
       <article class="chunk-card" id="chunkCard"></article>
       <div class="rating-dock sticky-mobile" id="ratingDock" aria-label="评分">
+        <button class="btn btn-primary dock-reveal" type="button" id="revealDockBtn">查看答案</button>
         <button class="rating-btn" type="button" data-rating="1"><b>忘记</b><small>没印象</small></button>
         <button class="rating-btn" type="button" data-rating="2"><b>模糊</b><small>有点卡</small></button>
         <button class="rating-btn" type="button" data-rating="3"><b>熟悉</b><small>记住了</small></button>
       </div>
       <div class="study-foot">
-        <span class="key-hint">键盘 1 / 2 / 3 评分，空格显示答案</span>
+        <span class="key-hint">键盘 1 / 2 / 3 评分，空格查看答案</span>
         <button class="btn btn-sm btn-soft" type="button" id="prevBtn">上一个</button>
       </div>
     </section>
@@ -42,12 +43,12 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=8"></script>
-<script src="data.js?v=8"></script>
-<script src="core.js?v=8"></script>
-<script src="ui.js?v=8"></script>
+<script src="theme.js?v=17"></script>
+<script src="data.js?v=17"></script>
+<script src="core.js?v=17"></script>
+<script src="ui.js?v=17"></script>
 <script>
-  UI.init({ active: "today", back: "index.html" });
+  UI.init({ active: "today", back: "index.html?build=17", settings: "study" });
 
   const params = new URLSearchParams(location.search);
   const mode = params.get("mode") === "review" ? "review" : params.get("mode") === "preview" ? "preview" : "learn";
@@ -55,7 +56,7 @@
   const ahead = params.get("ahead") === "1";
   const examParam = params.get("exam");
   const exam = ["cet4", "cet6", "kaoyan"].indexOf(examParam) >= 0 ? examParam : Core.getSettings().exam;
-  const settings = Core.getSettings();
+  let settings = Core.getSettings();
 
   let session = null;
   let revealed = mode !== "review";
@@ -66,6 +67,7 @@
   const emptyView = document.getElementById("emptyView");
   const chunkCard = document.getElementById("chunkCard");
   const ratingDock = document.getElementById("ratingDock");
+  const revealDockBtn = document.getElementById("revealDockBtn");
   const prevBtn = document.getElementById("prevBtn");
 
   function setModeLabel() {
@@ -161,7 +163,7 @@
         '<a class="btn btn-soft" href="library.html">回词块库</a>' +
       '</div>';
     document.getElementById("speakBtn").addEventListener("click", function () {
-      UI.speak(chunk.text, settings.accent);
+      UI.speak(chunk.text);
     });
   }
 
@@ -189,7 +191,6 @@
     const reviewPrompt = mode === "review" && !revealed
       ? '<div class="review-prompt" id="reviewPrompt">' +
           '<p>先想 3 秒：这个词块是什么意思？<br>想不起来也没关系，回忆本身就在形成记忆。</p>' +
-          '<button class="btn btn-primary" type="button" id="revealBtn">显示答案</button>' +
         '</div>'
       : "";
 
@@ -207,15 +208,13 @@
       familyMarkup(chunk);
 
     document.getElementById("speakBtn").addEventListener("click", function () {
-      UI.speak(chunk.text, settings.accent);
+      UI.speak(chunk.text);
     });
-    const revealBtn = document.getElementById("revealBtn");
-    if (revealBtn) revealBtn.addEventListener("click", reveal);
 
     updateDock();
     if (settings.autoSpeak && lastSpoken !== chunk.id) {
       lastSpoken = chunk.id;
-      UI.speak(chunk.text, settings.accent);
+      UI.speak(chunk.text);
     }
   }
 
@@ -229,11 +228,13 @@
   }
 
   function updateDock() {
-    const blocked = mode === "preview" || (mode === "review" && !revealed);
-    ratingDock.setAttribute("aria-disabled", blocked ? "true" : "false");
-    ratingDock.querySelectorAll("button").forEach(function (button) {
-      button.disabled = blocked;
+    const needsReveal = mode === "review" && !revealed;
+    revealDockBtn.hidden = !needsReveal;
+    ratingDock.querySelectorAll("[data-rating]").forEach(function (button) {
+      button.hidden = needsReveal;
+      button.disabled = needsReveal;
     });
+    ratingDock.setAttribute("aria-disabled", needsReveal ? "true" : "false");
   }
 
   function renderSummary() {
@@ -255,7 +256,7 @@
       '<div class="summary-actions">' +
         '<button class="btn btn-primary" type="button" id="againBtn">再来一组</button>' +
         '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写 3 句</a>' +
-        '<a class="btn btn-soft" href="index.html">回今日</a>' +
+        '<a class="btn btn-soft" href="index.html?build=17">回今日</a>' +
       '</div>';
     document.getElementById("againBtn").addEventListener("click", function () {
       Core.clearSession();
@@ -279,7 +280,7 @@
         '<div class="summary-actions">' +
           '<a class="btn btn-primary" href="card.html?mode=review&exam=' + exam + '">去复习</a>' +
           '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写作</a>' +
-          '<a class="btn btn-soft" href="index.html">回今日</a>' +
+          '<a class="btn btn-soft" href="index.html?build=17">回今日</a>' +
         '</div>';
     } else {
       emptyView.innerHTML = '<b>今天没有到期的词块</b>' +
@@ -288,7 +289,7 @@
           (plan.learnedCount
             ? '<a class="btn btn-primary" href="card.html?mode=review&ahead=1&exam=' + exam + '">提前复习 ' + Math.min(plan.learnedCount, settings.reviewCap) + ' 个</a>'
             : '<a class="btn btn-primary" href="card.html?mode=learn&exam=' + exam + '">先学一组</a>') +
-          '<a class="btn btn-soft" href="index.html">回今日</a>' +
+          '<a class="btn btn-soft" href="index.html?build=17">回今日</a>' +
         '</div>';
     }
   }
@@ -317,6 +318,8 @@
     }
     renderCard(chunk);
   }
+
+  revealDockBtn.addEventListener("click", reveal);
 
   ratingDock.querySelectorAll("[data-rating]").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -351,6 +354,11 @@
       const button = ratingDock.querySelector('[data-rating="' + event.key + '"]');
       if (button && !button.disabled) button.click();
     }
+  });
+
+  window.addEventListener("cizhuhui:settings", function () {
+    settings = Core.getSettings();
+    render();
   });
 
   render();

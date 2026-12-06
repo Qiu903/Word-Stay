@@ -22,7 +22,6 @@
     dailyNewChunks: 8,
     reviewCap: 20,
     difficulty: "normal",
-    accent: "uk",
     autoSpeak: true,
     theme: "paper",
     exam: "cet6"
@@ -137,13 +136,26 @@
   });
 
   function getExams() { return EXAMS.slice(); }
+
+  // 考试层级：四级 ⊂ 六级 ⊂ 考研。低层级的内容自动包含在高层级里。
+  const EXAM_RANK = { cet4: 0, cet6: 1, kaoyan: 2 };
+
+  function withinExam(itemExam, exam) {
+    if (!exam) return true;
+    if (!Object.prototype.hasOwnProperty.call(EXAM_RANK, itemExam) ||
+        !Object.prototype.hasOwnProperty.call(EXAM_RANK, exam)) {
+      return itemExam === exam;
+    }
+    return EXAM_RANK[itemExam] <= EXAM_RANK[exam];
+  }
+
   function getWords(exam) {
     if (!exam) return WORDS.slice();
-    return (WORDS_BY_EXAM[exam] || []).slice();
+    return WORDS.filter(function (word) { return withinExam(word.exam, exam); });
   }
   function getChunks(exam) {
     if (!exam) return CHUNKS.slice();
-    return CHUNKS.filter(function (chunk) { return chunk.exam === exam; });
+    return CHUNKS.filter(function (chunk) { return withinExam(chunk.exam, exam); });
   }
   function getChunk(id) { return CHUNK_MAP[id] || null; }
   function getChunkForWord(exam, headword) {
@@ -152,7 +164,7 @@
     });
   }
   function getWord(exam, headword) {
-    return (WORDS_BY_EXAM[exam] || []).filter(function (word) {
+    return getWords(exam).filter(function (word) {
       return word.word === headword;
     })[0] || null;
   }
@@ -172,6 +184,8 @@
     ensureReady();
     const stored = read(SETTINGS_KEY, {}) || {};
     const settings = Object.assign({}, DEFAULT_SETTINGS, stored);
+    settings.dailyNewChunks = Math.max(1, Math.min(999, Math.round(Number(settings.dailyNewChunks) || DEFAULT_SETTINGS.dailyNewChunks)));
+    settings.reviewCap = Math.max(1, Math.min(999, Math.round(Number(settings.reviewCap) || DEFAULT_SETTINGS.reviewCap)));
     if (EXAM_KEYS.length && EXAM_KEYS.indexOf(settings.exam) === -1) {
       settings.exam = EXAM_KEYS[0];
     }
@@ -210,7 +224,6 @@
     write(SETTINGS_KEY, Object.assign({}, DEFAULT_SETTINGS, {
       dailyNewChunks: dailyNewChunks,
       difficulty: legacy.difficulty || DEFAULT_SETTINGS.difficulty,
-      accent: legacy.accent || DEFAULT_SETTINGS.accent,
       autoSpeak: legacy.autoSpeak !== false,
       exam: EXAM_KEYS.indexOf(legacy.exam) >= 0 ? legacy.exam : DEFAULT_SETTINGS.exam
     }));
