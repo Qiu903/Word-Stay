@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 混淆快判</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body data-theme="paper">
 
@@ -55,10 +55,10 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
   UI.init({ active: "train", back: "train.html" });
 
@@ -93,7 +93,7 @@
     startPanel.hidden = false;
     quizPanel.hidden = true;
     resultPanel.hidden = true;
-    allPairs = Core.getConfusionPairs(exam, Core.getSettings().difficulty);
+    allPairs = Core.getConfusionPairs(exam);
     document.getElementById("pairTitle").textContent = allPairs.length
       ? "为你准备了 " + allPairs.length + " 组词对"
       : "这个考试暂时没有可练的词对";
@@ -107,7 +107,7 @@
   }
 
   function startRound() {
-    allPairs = Core.getConfusionPairs(exam, Core.getSettings().difficulty);
+    allPairs = Core.getConfusionPairs(exam);
     questions = shuffle(allPairs).slice(0, Math.min(6, allPairs.length)).map(function (pair) {
       return {
         pair: pair,
@@ -242,7 +242,7 @@
   nextBtn.addEventListener("click", nextQuestion);
 
   document.addEventListener("keydown", function (event) {
-    if (quizPanel.hidden) return;
+    if (quizPanel.hidden || UI.isSettingsOpen()) return;
     if (!answered && /^[1-2]$/.test(event.key)) {
       const button = document.querySelector('[data-index="' + (Number(event.key) - 1) + '"]');
       if (button) button.click();

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 学习</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body data-theme="paper">
 
@@ -43,20 +43,23 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
-  UI.init({ active: "today", back: "index.html?build=17", settings: "study" });
+  UI.init({ active: "today", back: "index.html?build=20", settings: "study" });
 
   const params = new URLSearchParams(location.search);
   const mode = params.get("mode") === "review" ? "review" : params.get("mode") === "preview" ? "preview" : "learn";
   const chunkParam = params.get("chunk");
   const ahead = params.get("ahead") === "1";
   const examParam = params.get("exam");
-  const exam = ["cet4", "cet6", "kaoyan"].indexOf(examParam) >= 0 ? examParam : Core.getSettings().exam;
+  const exam = Core.getExams().some(function (item) { return item.key === examParam; })
+    ? examParam
+    : Core.getSettings().exam;
   let settings = Core.getSettings();
+  let sessionSize = settings.sessionSize;
 
   let session = null;
   let revealed = mode !== "review";
@@ -123,16 +126,27 @@
     return '<p class="quiz-hint">sb = somebody（某人） · sth = something（某物）</p>';
   }
 
+  function headwordMarkup(chunk) {
+    if (!chunk.headword) return "";
+    return '<p class="chunk-headword"><b>' + UI.escape(chunk.headword) + '</b>' +
+      (chunk.phonetic && chunk.phonetic.uk ? ' <span class="muted">' + UI.escape(chunk.phonetic.uk) + '</span>' : '') +
+      '</p>';
+  }
+
+  const EXAMPLE_LABELS = { simple: "简单", normal: "正常", advanced: "高级" };
+
   function exampleMarkup(chunk, showTranslation) {
-    const example = Core.getExample(chunk, settings.difficulty);
-    if (!example) return "";
-    return '<div class="example">' +
-      '<p class="example-en">' + UI.highlight(example.sentence, example.chunkSurface || chunk.text) + '</p>' +
-      (showTranslation
-        ? '<p class="example-cn">' + UI.escape(example.translation) + '</p>'
-        : '<p class="example-cn">翻译先不看，先回忆它的意思。</p>') +
-      '<p class="example-source">例句 · ' + (settings.difficulty === "simple" ? "简单" : settings.difficulty === "advanced" ? "高级" : "正常") + '</p>' +
-    '</div>';
+    const examples = Core.getExamples(chunk, settings.exampleCount);
+    if (!examples.length) return "";
+    return examples.map(function (item) {
+      return '<div class="example">' +
+        '<p class="example-en">' + UI.highlight(item.example.sentence, item.example.chunkSurface || chunk.text) + '</p>' +
+        (showTranslation
+          ? '<p class="example-cn">' + UI.escape(item.example.translation) + '</p>'
+          : '<p class="example-cn">翻译先不看，先回忆它的意思。</p>') +
+        '<p class="example-source">例句 · ' + EXAMPLE_LABELS[item.level] + '</p>' +
+      '</div>';
+    }).join("");
   }
 
   function renderPreview(chunk) {
@@ -152,7 +166,8 @@
         '<h1 class="chunk-title">' + UI.escape(chunk.text) + '</h1>' +
         '<button class="icon-btn chunk-speak" type="button" id="speakBtn" aria-label="朗读词块">' + UI.icon("speaker") + '</button>' +
       '</div>' +
-      '<p class="chunk-meaning">' + UI.escape(chunk.cn) + ' <span class="muted">· ' + UI.escape(chunk.headword) + ' ' + UI.escape(chunk.phonetic.uk || "") + '</span></p>' +
+      headwordMarkup(chunk) +
+      '<p class="chunk-meaning">' + UI.escape(chunk.cn) + '</p>' +
       placeholderHint(chunk) +
       exampleMarkup(chunk, true) +
       familyMarkup(chunk) +
@@ -173,6 +188,7 @@
     emptyView.hidden = true;
     ratingDock.hidden = false;
     prevBtn.hidden = false;
+    prevBtn.disabled = session.index <= 0;
     setModeLabel();
 
     const total = session.items.length;
@@ -184,9 +200,7 @@
     if (lastRating) revealed = true;
     if (mode !== "review") revealed = true;
 
-    const meaningBlock = '<p class="chunk-meaning" id="meaningBlock">' +
-      UI.escape(chunk.cn) + ' <span class="muted">· ' + UI.escape(chunk.headword) + ' ' + UI.escape(chunk.phonetic.uk || "") + '</span>' +
-    '</p>' + placeholderHint(chunk);
+    const meaningBlock = '<p class="chunk-meaning" id="meaningBlock">' + UI.escape(chunk.cn) + '</p>' + placeholderHint(chunk);
 
     const reviewPrompt = mode === "review" && !revealed
       ? '<div class="review-prompt" id="reviewPrompt">' +
@@ -200,6 +214,7 @@
         '<h1 class="chunk-title">' + UI.escape(chunk.text) + '</h1>' +
         '<button class="icon-btn chunk-speak" type="button" id="speakBtn" aria-label="朗读词块">' + UI.icon("speaker") + '</button>' +
       '</div>' +
+      headwordMarkup(chunk) +
       (revealed ? meaningBlock : reviewPrompt) +
       exampleMarkup(chunk, revealed) +
       (lastRating ? '<p class="study-foot" style="margin-top:10px"><span>上次评分：' +
@@ -256,7 +271,7 @@
       '<div class="summary-actions">' +
         '<button class="btn btn-primary" type="button" id="againBtn">再来一组</button>' +
         '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写 3 句</a>' +
-        '<a class="btn btn-soft" href="index.html?build=17">回今日</a>' +
+        '<a class="btn btn-soft" href="index.html?build=20">回今日</a>' +
       '</div>';
     document.getElementById("againBtn").addEventListener("click", function () {
       Core.clearSession();
@@ -280,16 +295,16 @@
         '<div class="summary-actions">' +
           '<a class="btn btn-primary" href="card.html?mode=review&exam=' + exam + '">去复习</a>' +
           '<a class="btn btn-soft" href="write.html?exam=' + exam + '">去写作</a>' +
-          '<a class="btn btn-soft" href="index.html?build=17">回今日</a>' +
+          '<a class="btn btn-soft" href="index.html?build=20">回今日</a>' +
         '</div>';
     } else {
       emptyView.innerHTML = '<b>今天没有到期的词块</b>' +
         '<p>这不是 bug。复习入口只复习真正到期的词块；想提前练，也可以主动开始。</p>' +
         '<div class="summary-actions">' +
           (plan.learnedCount
-            ? '<a class="btn btn-primary" href="card.html?mode=review&ahead=1&exam=' + exam + '">提前复习 ' + Math.min(plan.learnedCount, settings.reviewCap) + ' 个</a>'
+            ? '<a class="btn btn-primary" href="card.html?mode=review&ahead=1&exam=' + exam + '">提前复习 ' + Math.min(plan.learnedCount, plan.reviewLimit) + ' 个</a>'
             : '<a class="btn btn-primary" href="card.html?mode=learn&exam=' + exam + '">先学一组</a>') +
-          '<a class="btn btn-soft" href="index.html?build=17">回今日</a>' +
+          '<a class="btn btn-soft" href="index.html?build=20">回今日</a>' +
         '</div>';
     }
   }
@@ -344,6 +359,7 @@
   });
 
   document.addEventListener("keydown", function (event) {
+    if (UI.isSettingsOpen()) return;
     if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
     if (mode === "review" && !revealed && (event.key === " " || event.key === "Enter")) {
       event.preventDefault();
@@ -357,7 +373,17 @@
   });
 
   window.addEventListener("cizhuhui:settings", function () {
-    settings = Core.getSettings();
+    const next = Core.getSettings();
+    const sizeChanged = next.sessionSize !== sessionSize;
+    settings = next;
+    sessionSize = next.sessionSize;
+    // 还没开始评分的这一组可以按新数量即时重组；已开始的一组不打断
+    if (sizeChanged && mode !== "preview" && !chunkParam && session && session.index === 0) {
+      Core.clearSession();
+      session = Core.getOrCreateSession(exam, mode, { ahead: ahead });
+      revealed = mode !== "review";
+      lastSpoken = "";
+    }
     render();
   });
 

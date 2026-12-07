@@ -2,7 +2,7 @@
 /* 改词库 → 改 data/words.json → 重跑 build_data.py。 */
 
 window.CIZHUHUI_DATA = {
-    "cet4": [
+    "kaoyan": [
       {
         "word": "abandon",
         "phonetic": {
@@ -20286,9 +20286,7 @@ window.CIZHUHUI_DATA = {
             }
           }
         ]
-      }
-    ],
-    "cet6": [
+      },
       {
         "word": "address",
         "phonetic": {
@@ -21694,9 +21692,7 @@ window.CIZHUHUI_DATA = {
             }
           }
         ]
-      }
-    ],
-    "kaoyan": [
+      },
       {
         "word": "appreciate",
         "phonetic": {
@@ -23028,19 +23024,22804 @@ window.CIZHUHUI_DATA = {
             }
           }
         ]
+      },
+      {
+        "word": "assume",
+        "phonetic": {
+          "uk": "/əˈsjuːm/",
+          "us": "/əˈsuːm/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "假定；承担；呈现"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "assume responsibility for",
+            "cn": "承担…的责任",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She assumed responsibility for the error.",
+                "translation": "她为这个错误承担了责任。",
+                "chunkSurface": "assumed responsibility for",
+                "headSurface": "assumed"
+              },
+              "normal": {
+                "sentence": "After the manager suddenly resigned, the young engineer assumed responsibility for the entire project.",
+                "translation": "经理突然辞职后，这位年轻工程师承担了整个项目的责任。",
+                "chunkSurface": "assumed responsibility for",
+                "headSurface": "assumed"
+              },
+              "advanced": {
+                "sentence": "When the financial crisis broke out, she assumed responsibility for decisions that had always been made by the board, and she never once complained.",
+                "translation": "金融危机爆发时，她承担起那些一向由董事会做出的决策，而且从未抱怨过一次。",
+                "chunkSurface": "assumed responsibility for",
+                "headSurface": "assumed"
+              }
+            }
+          },
+          {
+            "chunk": "be assumed to be",
+            "cn": "被认为是；被假定为",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The theory is assumed to be correct.",
+                "translation": "这一理论被认为是正确的。",
+                "chunkSurface": "is assumed to be",
+                "headSurface": "assumed"
+              },
+              "normal": {
+                "sentence": "In most textbooks, this principle is assumed to be true without any proof.",
+                "translation": "在多数教科书里，这条原理被认为是正确的，却没有任何证明。",
+                "chunkSurface": "is assumed to be",
+                "headSurface": "assumed"
+              },
+              "advanced": {
+                "sentence": "Although the model is assumed to be stable, recent experiments suggest that it may fail under extreme conditions, which few researchers have tested.",
+                "translation": "尽管该模型被假定为稳定的，但最近的实验表明，它在极端条件下可能失效，而很少有研究者检验过这些条件。",
+                "chunkSurface": "is assumed to be",
+                "headSurface": "assumed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "emerge",
+        "phonetic": {
+          "uk": "/ɪˈmɜːdʒ/",
+          "us": "/ɪˈmɜːrdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "出现；浮现；(事实)显露"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "emerge from",
+            "cn": "从…中走出来；从…中出现",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The country emerged from the war slowly.",
+                "translation": "这个国家缓慢地从战争中走了出来。",
+                "chunkSurface": "emerged from",
+                "headSurface": "emerged"
+              },
+              "normal": {
+                "sentence": "After years of struggle, the company finally emerged from the crisis stronger than before.",
+                "translation": "经过多年挣扎，这家公司终于走出危机，比以前更强大。",
+                "chunkSurface": "emerged from",
+                "headSurface": "emerged"
+              },
+              "advanced": {
+                "sentence": "It took nearly a decade for the region to emerge from the shadow of the earthquake, and even now many families live in temporary housing.",
+                "translation": "该地区用了近十年才走出地震的阴影，直到现在许多家庭仍住在临时住房里。",
+                "chunkSurface": "emerge from",
+                "headSurface": "emerge"
+              }
+            }
+          },
+          {
+            "chunk": "emerge as",
+            "cn": "成为；崭露头角",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She emerged as the best candidate.",
+                "translation": "她脱颖而出，成为最佳人选。",
+                "chunkSurface": "emerged as",
+                "headSurface": "emerged"
+              },
+              "normal": {
+                "sentence": "By the end of the debate, he had emerged as the most convincing speaker.",
+                "translation": "到辩论结束时，他已成为最有说服力的发言人。",
+                "chunkSurface": "emerged as",
+                "headSurface": "emerged"
+              },
+              "advanced": {
+                "sentence": "Over the following decade, the small town emerged as a centre of research, attracting scholars from every corner of the world.",
+                "translation": "在接下来的十年里，这个小镇发展成为研究中心，吸引着世界各地的学者。",
+                "chunkSurface": "emerged as",
+                "headSurface": "emerged"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reflect",
+        "phonetic": {
+          "uk": "/rɪˈflekt/",
+          "us": "/rɪˈflekt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "反映；反射"
+          },
+          {
+            "pos": "vi.",
+            "cn": "深思；反思"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reflect on",
+            "cn": "反思；仔细考虑",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He sat quietly and reflected on his mistakes.",
+                "translation": "他静静地坐着，反思自己的错误。",
+                "chunkSurface": "reflected on",
+                "headSurface": "reflected"
+              },
+              "normal": {
+                "sentence": "Before making a decision, she took a few days to reflect on what really mattered.",
+                "translation": "在做决定之前，她花了几天时间思考真正重要的事情。",
+                "chunkSurface": "reflect on",
+                "headSurface": "reflect"
+              },
+              "advanced": {
+                "sentence": "Looking back at his career, the professor reflected on the choices that had shaped his research and on the students who had challenged him most.",
+                "translation": "回顾自己的职业生涯，这位教授反思了那些塑造其研究的选择，也反思了那些对他质疑最多的学生。",
+                "chunkSurface": "reflected on",
+                "headSurface": "reflected"
+              }
+            }
+          },
+          {
+            "chunk": "be reflected in",
+            "cn": "反映在…中；体现在…上",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The change is reflected in the data.",
+                "translation": "这一变化反映在数据中。",
+                "chunkSurface": "is reflected in",
+                "headSurface": "reflected"
+              },
+              "normal": {
+                "sentence": "The growing pressure on young workers is reflected in the rising number of people seeking help.",
+                "translation": "年轻劳动者日益增大的压力，反映在越来越多寻求帮助的人身上。",
+                "chunkSurface": "is reflected in",
+                "headSurface": "reflected"
+              },
+              "advanced": {
+                "sentence": "The gap between rich and poor is clearly reflected in the housing market, where even a small flat now costs more than a family can save in a lifetime.",
+                "translation": "贫富差距在住房市场上体现得清清楚楚：如今连一套小公寓的价格，也超过一个家庭一辈子的积蓄。",
+                "chunkSurface": "is clearly reflected in",
+                "headSurface": "reflected"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "tend",
+        "phonetic": {
+          "uk": "/tend/",
+          "us": "/tend/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "倾向；易于"
+          },
+          {
+            "pos": "vt.",
+            "cn": "照料"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "tend to do sth",
+            "cn": "往往；倾向于做某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Young children tend to imitate their parents.",
+                "translation": "幼儿往往会模仿父母。",
+                "chunkSurface": "tend to",
+                "headSurface": "tend"
+              },
+              "normal": {
+                "sentence": "People who sleep badly tend to make more mistakes at work than those who rest well.",
+                "translation": "睡眠不好的人在工作中犯的错误往往比休息好的人更多。",
+                "chunkSurface": "tend to",
+                "headSurface": "tend"
+              },
+              "advanced": {
+                "sentence": "Researchers have found that students who study in short bursts tend to remember more than those who sit at a desk for hours, a result that has surprised many teachers.",
+                "translation": "研究者发现，分段短时学习的学生往往比在书桌前坐几个小时的学生记得更多，这一结果让许多教师感到意外。",
+                "chunkSurface": "tend to",
+                "headSurface": "tend"
+              }
+            }
+          },
+          {
+            "chunk": "tend towards",
+            "cn": "趋向于；有…的倾向",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "His political views tend towards conservatism.",
+                "translation": "他的政治观点趋于保守。",
+                "chunkSurface": "tend towards",
+                "headSurface": "tend"
+              },
+              "normal": {
+                "sentence": "In recent years, public opinion has tended towards stricter rules on data privacy.",
+                "translation": "近年来，公众舆论趋向于对数据隐私实行更严格的规定。",
+                "chunkSurface": "tended towards",
+                "headSurface": "tended"
+              },
+              "advanced": {
+                "sentence": "Although the debate is often presented as a clash of extremes, most ordinary voters tend towards practical solutions rather than grand theories.",
+                "translation": "尽管这场争论常被描述为两种极端的冲突，但多数普通选民倾向于务实的方案，而不是宏大的理论。",
+                "chunkSurface": "tend towards",
+                "headSurface": "tend"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "convince",
+        "phonetic": {
+          "uk": "/kənˈvɪns/",
+          "us": "/kənˈvɪns/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使确信；说服"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "convince sb of sth",
+            "cn": "使某人相信某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He convinced me of his honesty.",
+                "translation": "他使我相信了他的诚实。",
+                "chunkSurface": "convinced me of",
+                "headSurface": "convinced"
+              },
+              "normal": {
+                "sentence": "Her detailed report finally convinced the committee of the need for change.",
+                "translation": "她详尽的报告最终使委员会相信变革是必要的。",
+                "chunkSurface": "convinced the committee of",
+                "headSurface": "convinced"
+              },
+              "advanced": {
+                "sentence": "It took months of patient explanation to convince the villagers of the benefits of the new method, yet the harvest that followed did more than any argument could.",
+                "translation": "花了几个月的耐心解释，才使村民们相信新方法的好处，但随后的收成比任何论证都更有说服力。",
+                "chunkSurface": "convince the villagers of",
+                "headSurface": "convince"
+              }
+            }
+          },
+          {
+            "chunk": "be convinced that",
+            "cn": "确信；坚信",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I am convinced that he is right.",
+                "translation": "我确信他是对的。",
+                "chunkSurface": "am convinced that",
+                "headSurface": "convinced"
+              },
+              "normal": {
+                "sentence": "She is convinced that hard work will eventually bring the recognition she deserves.",
+                "translation": "她确信努力终将带来她应得的认可。",
+                "chunkSurface": "is convinced that",
+                "headSurface": "convinced"
+              },
+              "advanced": {
+                "sentence": "Many economists are convinced that the shift to remote work will permanently change the shape of cities, though the evidence remains far from conclusive.",
+                "translation": "许多经济学家确信，向远程办公的转变将永久改变城市的形态，尽管证据远未定论。",
+                "chunkSurface": "are convinced that",
+                "headSurface": "convinced"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "perceive",
+        "phonetic": {
+          "uk": "/pəˈsiːv/",
+          "us": "/pərˈsiːv/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "察觉；认为；理解"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "perceive sth as",
+            "cn": "把…看作；认为…是",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They perceived the change as a threat.",
+                "translation": "他们把这一变化看作威胁。",
+                "chunkSurface": "perceived the change as",
+                "headSurface": "perceived"
+              },
+              "normal": {
+                "sentence": "Many parents perceive online games as a waste of time rather than a form of learning.",
+                "translation": "许多家长把网络游戏视为浪费时间，而不是一种学习方式。",
+                "chunkSurface": "perceive online games as",
+                "headSurface": "perceive"
+              },
+              "advanced": {
+                "sentence": "Even when the evidence is weak, people tend to perceive a familiar face as more trustworthy than a stranger's, a bias that shapes everything from hiring to voting.",
+                "translation": "即使在证据薄弱时，人们也往往觉得熟悉的面孔比陌生人更可信，这种偏见影响着从招聘到投票的一切。",
+                "chunkSurface": "perceive a familiar face as",
+                "headSurface": "perceive"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "transform",
+        "phonetic": {
+          "uk": "/trænsˈfɔːm/",
+          "us": "/trænsˈfɔːrm/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "改变；使转化"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "transform sth into",
+            "cn": "把…变成；使转化为",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The city transformed the old factory into a museum.",
+                "translation": "这座城市把旧工厂改造成了博物馆。",
+                "chunkSurface": "transformed the old factory into",
+                "headSurface": "transformed"
+              },
+              "normal": {
+                "sentence": "The company transformed a small workshop into one of the largest factories in the region.",
+                "translation": "这家公司把一个小作坊变成了本地区最大的工厂之一。",
+                "chunkSurface": "transformed a small workshop into",
+                "headSurface": "transformed"
+              },
+              "advanced": {
+                "sentence": "Digital tools have transformed the classroom into a space where students in different countries can work on the same project at the same time.",
+                "translation": "数字工具已把课堂变成这样一个空间：不同国家的学生可以同时做同一个项目。",
+                "chunkSurface": "transformed the classroom into",
+                "headSurface": "transformed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "yield",
+        "phonetic": {
+          "uk": "/jiːld/",
+          "us": "/jiːld/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "产生；让出"
+          },
+          {
+            "pos": "vi.",
+            "cn": "屈服；让步"
+          },
+          {
+            "pos": "n.",
+            "cn": "产量"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "yield to",
+            "cn": "屈服于；向…让步",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He refused to yield to pressure.",
+                "translation": "他拒绝向压力屈服。",
+                "chunkSurface": "yield to",
+                "headSurface": "yield"
+              },
+              "normal": {
+                "sentence": "The government finally yielded to public pressure and changed the unpopular policy.",
+                "translation": "政府最终屈服于公众压力，修改了那项不得人心的政策。",
+                "chunkSurface": "yielded to",
+                "headSurface": "yielded"
+              },
+              "advanced": {
+                "sentence": "For years the small farmers refused to yield to the power of the supermarket chains, and their stubbornness eventually won them a fairer price.",
+                "translation": "多年来，这些小农户拒绝向连锁超市的力量低头，而他们的坚持最终为他们赢得了更公平的价格。",
+                "chunkSurface": "yield to",
+                "headSurface": "yield"
+              }
+            }
+          },
+          {
+            "chunk": "yield results",
+            "cn": "产生结果；见效",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The experiment yielded results beyond our expectations.",
+                "translation": "这个实验产生了超出我们预期的结果。",
+                "chunkSurface": "yielded results",
+                "headSurface": "yielded"
+              },
+              "normal": {
+                "sentence": "The campaign yielded results only after the team had spent months building trust in the community.",
+                "translation": "这场活动直到团队花了几个月在社区建立信任之后才见成效。",
+                "chunkSurface": "yielded results",
+                "headSurface": "yielded"
+              },
+              "advanced": {
+                "sentence": "Investment in basic research rarely yields results within a single budget cycle, which is why governments that think only in short terms tend to neglect it.",
+                "translation": "对基础研究的投入很少能在单个预算周期内产出成果，这正是只看短期的政府往往忽视它的原因。",
+                "chunkSurface": "yields results",
+                "headSurface": "yields"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "incorporate",
+        "phonetic": {
+          "uk": "/ɪnˈkɔːpəreɪt/",
+          "us": "/ɪnˈkɔːrpəreɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "包含；把…并入"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "incorporate sth into",
+            "cn": "把…纳入；把…融入",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The school incorporated art into its daily lessons.",
+                "translation": "这所学校把艺术纳入日常课程。",
+                "chunkSurface": "incorporated art into",
+                "headSurface": "incorporated"
+              },
+              "normal": {
+                "sentence": "The designers incorporated feedback from users into the final version of the app.",
+                "translation": "设计师把用户的反馈纳入了应用的最终版本。",
+                "chunkSurface": "incorporated feedback from users into",
+                "headSurface": "incorporated"
+              },
+              "advanced": {
+                "sentence": "Good teachers incorporate what they learn from their students into the way they explain difficult ideas, so that the lesson keeps improving from one year to the next.",
+                "translation": "好的教师会把从学生那里学到的东西融入自己讲解难点的方式，使课程年复一年地不断改进。",
+                "chunkSurface": "incorporate what they learn from their students into",
+                "headSurface": "incorporate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "constitute",
+        "phonetic": {
+          "uk": "/ˈkɒnstɪtjuːt/",
+          "us": "/ˈkɑːnstɪtuːt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "构成；组成"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "constitute a threat to",
+            "cn": "对…构成威胁",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The waste constitutes a threat to wildlife.",
+                "translation": "这些废弃物对野生动物构成威胁。",
+                "chunkSurface": "constitutes a threat to",
+                "headSurface": "constitutes"
+              },
+              "normal": {
+                "sentence": "Rising sea levels constitute a serious threat to cities along the coast.",
+                "translation": "海平面上升对沿海城市构成严重威胁。",
+                "chunkSurface": "constitute a serious threat to",
+                "headSurface": "constitute"
+              },
+              "advanced": {
+                "sentence": "Although the new rules were designed to protect consumers, critics argue that they constitute a threat to small businesses that cannot afford the paperwork.",
+                "translation": "尽管新规本意是保护消费者，但批评者认为，它们对那些无力承担文书成本的小企业构成了威胁。",
+                "chunkSurface": "constitute a threat to",
+                "headSurface": "constitute"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "vital",
+        "phonetic": {
+          "uk": "/ˈvaɪtl/",
+          "us": "/ˈvaɪtl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "至关重要的；生命的；充满活力的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be vital to",
+            "cn": "对…至关重要",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Clean water is vital to health.",
+                "translation": "清洁的水对健康至关重要。",
+                "chunkSurface": "is vital to",
+                "headSurface": "vital"
+              },
+              "normal": {
+                "sentence": "Regular exercise is vital to both physical health and mental well-being, especially as we age.",
+                "translation": "规律运动对身体健康和心理健康都至关重要，随着年龄增长尤其如此。",
+                "chunkSurface": "is vital to",
+                "headSurface": "vital"
+              },
+              "advanced": {
+                "sentence": "Trust is vital to any team that hopes to survive a crisis, because people who doubt one another will hide problems until they become impossible to solve.",
+                "translation": "信任对任何希望度过危机的团队都至关重要，因为彼此怀疑的人会把问题藏起来，直到问题无法解决。",
+                "chunkSurface": "is vital to",
+                "headSurface": "vital"
+              }
+            }
+          },
+          {
+            "chunk": "play a vital role in",
+            "cn": "在…中起关键作用",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Parents play a vital role in a child's education.",
+                "translation": "父母在孩子的教育中起着关键作用。",
+                "chunkSurface": "play a vital role in",
+                "headSurface": "vital"
+              },
+              "normal": {
+                "sentence": "Small businesses play a vital role in creating jobs and keeping local communities alive.",
+                "translation": "小企业在创造就业、维持社区活力方面起着关键作用。",
+                "chunkSurface": "play a vital role in",
+                "headSurface": "vital"
+              },
+              "advanced": {
+                "sentence": "Libraries play a vital role in a democracy, because they give every citizen, rich or poor, access to the same knowledge.",
+                "translation": "图书馆在民主制度中起着关键作用，因为它们让每一位公民，无论贫富，都能获得同样的知识。",
+                "chunkSurface": "play a vital role in",
+                "headSurface": "vital"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "vulnerable",
+        "phonetic": {
+          "uk": "/ˈvʌlnərəbl/",
+          "us": "/ˈvʌlnərəbl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "脆弱的；易受伤害的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be vulnerable to",
+            "cn": "易受…伤害；易受…影响",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Young trees are vulnerable to frost.",
+                "translation": "幼树容易受霜冻伤害。",
+                "chunkSurface": "are vulnerable to",
+                "headSurface": "vulnerable"
+              },
+              "normal": {
+                "sentence": "Older people living alone are especially vulnerable to the effects of a heat wave.",
+                "translation": "独居老人尤其容易受到热浪影响。",
+                "chunkSurface": "are especially vulnerable to",
+                "headSurface": "vulnerable"
+              },
+              "advanced": {
+                "sentence": "An economy that depends on a single export is vulnerable to changes in the world market, however strong it may look during good years.",
+                "translation": "依赖单一出口的经济体容易受世界市场变化的影响，无论它在好年景里看起来多么强劲。",
+                "chunkSurface": "is vulnerable to",
+                "headSurface": "vulnerable"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "derive",
+        "phonetic": {
+          "uk": "/dɪˈraɪv/",
+          "us": "/dɪˈraɪv/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "获得；取得"
+          },
+          {
+            "pos": "vi.",
+            "cn": "源自；起源于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "derive from",
+            "cn": "源自；由…衍生",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "This word derives from an old Latin root.",
+                "translation": "这个词源自一个古老的拉丁词根。",
+                "chunkSurface": "derives from",
+                "headSurface": "derives"
+              },
+              "normal": {
+                "sentence": "Much of the city's wealth derives from trade rather than from industry.",
+                "translation": "这座城市的财富主要来自贸易，而不是工业。",
+                "chunkSurface": "derives from",
+                "headSurface": "derives"
+              },
+              "advanced": {
+                "sentence": "The idea that talent derives from practice rather than birth has shaped modern education, though few schools have fully put it into practice.",
+                "translation": "才能源于练习而非天赋这一观念塑造了现代教育，尽管很少有学校真正把它付诸实践。",
+                "chunkSurface": "derives from",
+                "headSurface": "derives"
+              }
+            }
+          },
+          {
+            "chunk": "derive benefit from",
+            "cn": "从…中获益",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Both sides derived benefit from the agreement.",
+                "translation": "双方都从这项协议中获益。",
+                "chunkSurface": "derived benefit from",
+                "headSurface": "derived"
+              },
+              "normal": {
+                "sentence": "Students who read widely derive more benefit from lectures than those who simply memorise notes.",
+                "translation": "广泛阅读的学生从讲座中获得的收益，比只背笔记的学生更多。",
+                "chunkSurface": "derive more benefit from",
+                "headSurface": "derive"
+              },
+              "advanced": {
+                "sentence": "Communities that take part in the project from the beginning derive far greater benefit from it than those that are asked to join at the last moment.",
+                "translation": "从一开始就参与该项目的社区，从中获得的收益远大于那些在最后一刻才被邀请加入的社区。",
+                "chunkSurface": "derive far greater benefit from",
+                "headSurface": "derive"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "proportion",
+        "phonetic": {
+          "uk": "/prəˈpɔːʃn/",
+          "us": "/prəˈpɔːrʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "比例；部分；均衡"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in proportion to",
+            "cn": "与…成比例；与…相称",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The rent rises in proportion to income.",
+                "translation": "租金随收入按比例上涨。",
+                "chunkSurface": "in proportion to",
+                "headSurface": "proportion"
+              },
+              "normal": {
+                "sentence": "In a fair system, the help a family receives should be in proportion to its needs.",
+                "translation": "在一个公平的制度中，一个家庭得到的帮助应与其需求成比例。",
+                "chunkSurface": "in proportion to",
+                "headSurface": "proportion"
+              },
+              "advanced": {
+                "sentence": "Critics point out that the money spent on public transport is not in proportion to the number of people who depend on it every day.",
+                "translation": "批评者指出，花在公共交通上的钱与每天依赖它的人数并不成比例。",
+                "chunkSurface": "in proportion to",
+                "headSurface": "proportion"
+              }
+            }
+          },
+          {
+            "chunk": "a large proportion of",
+            "cn": "很大一部分",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "A large proportion of students live on campus.",
+                "translation": "很大一部分学生住在校内。",
+                "chunkSurface": "a large proportion of",
+                "headSurface": "proportion"
+              },
+              "normal": {
+                "sentence": "A large proportion of the population now works in services rather than in farming.",
+                "translation": "现在很大一部分人口从事服务业，而不是农业。",
+                "chunkSurface": "a large proportion of",
+                "headSurface": "proportion"
+              },
+              "advanced": {
+                "sentence": "A large proportion of the food produced in the region is thrown away before it reaches a plate, a waste that few consumers ever see.",
+                "translation": "该地区生产的很大一部分食物在端上餐桌之前就被丢掉了，这种浪费很少有消费者看到。",
+                "chunkSurface": "a large proportion of",
+                "headSurface": "proportion"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "prompt",
+        "phonetic": {
+          "uk": "/prɒmpt/",
+          "us": "/prɑːmpt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "促使；引起"
+          },
+          {
+            "pos": "a.",
+            "cn": "迅速的；及时的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "prompt sb to do sth",
+            "cn": "促使某人做某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The news prompted her to act.",
+                "translation": "这个消息促使她采取行动。",
+                "chunkSurface": "prompted her to",
+                "headSurface": "prompted"
+              },
+              "normal": {
+                "sentence": "The report prompted the government to review its policy on food safety.",
+                "translation": "这份报告促使政府重新审视其食品安全政策。",
+                "chunkSurface": "prompted the government to",
+                "headSurface": "prompted"
+              },
+              "advanced": {
+                "sentence": "A single photograph of a child working in a factory prompted readers to demand new laws, and within two years the practice had been banned.",
+                "translation": "一张童工在工厂做工的照片促使读者要求制定新法律，两年之内这种做法就被禁止了。",
+                "chunkSurface": "prompted readers to demand",
+                "headSurface": "prompted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "distinguish",
+        "phonetic": {
+          "uk": "/dɪˈstɪŋɡwɪʃ/",
+          "us": "/dɪˈstɪŋɡwɪʃ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "区分；辨别；使有别于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "distinguish between",
+            "cn": "区分；辨别",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Children must learn to distinguish between fact and opinion.",
+                "translation": "孩子必须学会区分事实与观点。",
+                "chunkSurface": "distinguish between",
+                "headSurface": "distinguish"
+              },
+              "normal": {
+                "sentence": "It is often hard to distinguish between genuine concern and polite curiosity.",
+                "translation": "真正的关心与礼貌性的好奇往往难以区分。",
+                "chunkSurface": "distinguish between",
+                "headSurface": "distinguish"
+              },
+              "advanced": {
+                "sentence": "Readers who cannot distinguish between evidence and opinion are easy to mislead, no matter how much information they have at their fingertips.",
+                "translation": "无法区分证据与观点的读者很容易被误导，无论他们手边有多少信息。",
+                "chunkSurface": "distinguish between",
+                "headSurface": "distinguish"
+              }
+            }
+          },
+          {
+            "chunk": "distinguish A from B",
+            "cn": "把A与B区别开",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Can you distinguish this species from that one?",
+                "translation": "你能把这个物种与那个物种区分开吗？",
+                "chunkSurface": "distinguish this species from",
+                "headSurface": "distinguish"
+              },
+              "normal": {
+                "sentence": "Good journalists distinguish reliable sources from rumours that spread quickly online.",
+                "translation": "优秀的记者能把可靠的来源与网上迅速传播的谣言区分开。",
+                "chunkSurface": "distinguish reliable sources from",
+                "headSurface": "distinguish"
+              },
+              "advanced": {
+                "sentence": "What distinguishes a great teacher from a merely competent one is the ability to notice when a student is lost but too proud to ask.",
+                "translation": "优秀教师与仅仅合格的教师之别，在于能否察觉一个学生已经听不懂却又不肯开口问。",
+                "chunkSurface": "distinguishes a great teacher from",
+                "headSurface": "distinguishes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "exceed",
+        "phonetic": {
+          "uk": "/ɪkˈsiːd/",
+          "us": "/ɪkˈsiːd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "超过；超出"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "exceed expectations",
+            "cn": "超出预期",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The final results greatly exceeded expectations.",
+                "translation": "最终结果大大超出预期。",
+                "chunkSurface": "exceeded expectations",
+                "headSurface": "exceeded"
+              },
+              "normal": {
+                "sentence": "The charity's small campaign exceeded expectations and raised twice the money it had asked for.",
+                "translation": "这家慈善机构的小型活动超出预期，筹到的钱是原计划的两倍。",
+                "chunkSurface": "exceeded expectations",
+                "headSurface": "exceeded"
+              },
+              "advanced": {
+                "sentence": "When a product exceeds expectations, customers rarely ask why; they simply expect the next version to do the same, which puts constant pressure on designers.",
+                "translation": "当产品超出预期时，顾客很少追问原因，他们只是期待下一代产品同样出色，这给设计师带来持续的压力。",
+                "chunkSurface": "exceeds expectations",
+                "headSurface": "exceeds"
+              }
+            }
+          },
+          {
+            "chunk": "exceed the limit",
+            "cn": "超过限度；超限",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The noise exceeded the legal limit.",
+                "translation": "噪音超过了法定限度。",
+                "chunkSurface": "exceeded the legal limit",
+                "headSurface": "exceeded"
+              },
+              "normal": {
+                "sentence": "Drivers who exceed the speed limit are fined automatically by the new cameras.",
+                "translation": "超速的司机会被新摄像头自动罚款。",
+                "chunkSurface": "exceed the speed limit",
+                "headSurface": "exceed"
+              },
+              "advanced": {
+                "sentence": "Once the cost of a project exceeds the limit agreed with the government, the extra money usually comes from schools and hospitals.",
+                "translation": "一旦项目成本超过与政府约定的限额，额外的钱通常来自学校和医院。",
+                "chunkSurface": "exceeds the limit",
+                "headSurface": "exceeds"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "integrate",
+        "phonetic": {
+          "uk": "/ˈɪntɪɡreɪt/",
+          "us": "/ˈɪntɪɡreɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使合并；使融入"
+          },
+          {
+            "pos": "vi.",
+            "cn": "成为一体"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "integrate into",
+            "cn": "融入；并入",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The newcomers integrated into the community quickly.",
+                "translation": "新来的人很快融入了社区。",
+                "chunkSurface": "integrated into",
+                "headSurface": "integrated"
+              },
+              "normal": {
+                "sentence": "It takes years for immigrants to integrate fully into the society that receives them.",
+                "translation": "移民要完全融入接纳他们的社会需要很多年。",
+                "chunkSurface": "integrate fully into",
+                "headSurface": "integrate"
+              },
+              "advanced": {
+                "sentence": "Children who arrive in a new country at an early age usually integrate into local schools faster than their parents integrate into the workplace.",
+                "translation": "年幼时来到一个新国家的孩子，通常比他们的父母更快融入当地学校，而父母则要融入职场。",
+                "chunkSurface": "integrate into",
+                "headSurface": "integrate"
+              }
+            }
+          },
+          {
+            "chunk": "be integrated with",
+            "cn": "与…结合；与…整合",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The new system is integrated with the old one.",
+                "translation": "新系统与旧系统整合在一起。",
+                "chunkSurface": "is integrated with",
+                "headSurface": "integrated"
+              },
+              "normal": {
+                "sentence": "In the best schools, digital tools are integrated with traditional teaching rather than replacing it.",
+                "translation": "在最好的学校里，数字工具是与传统教学相结合的，而不是取代它。",
+                "chunkSurface": "are integrated with",
+                "headSurface": "integrated"
+              },
+              "advanced": {
+                "sentence": "Only when research is integrated with teaching does a university become more than a place where information is passed from one generation to the next.",
+                "translation": "只有当研究与教学结合起来，大学才不只是信息代代相传的地方。",
+                "chunkSurface": "is integrated with",
+                "headSurface": "integrated"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "entitle",
+        "phonetic": {
+          "uk": "/ɪnˈtaɪtl/",
+          "us": "/ɪnˈtaɪtl/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使享有权利；给…命名"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be entitled to",
+            "cn": "有权享有；有资格获得",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Every worker is entitled to a rest break.",
+                "translation": "每位劳动者都有权享有休息时间。",
+                "chunkSurface": "is entitled to",
+                "headSurface": "entitled"
+              },
+              "normal": {
+                "sentence": "Under the new law, part-time employees are entitled to the same protection as full-time staff.",
+                "translation": "根据新法，兼职员工享有与全职员工同等的保护。",
+                "chunkSurface": "are entitled to",
+                "headSurface": "entitled"
+              },
+              "advanced": {
+                "sentence": "Anyone who has paid into the system for ten years is entitled to a pension, even if they later move abroad.",
+                "translation": "任何缴纳该系统十年的人都有权领取养老金，即使他们后来移居国外。",
+                "chunkSurface": "is entitled to",
+                "headSurface": "entitled"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "undermine",
+        "phonetic": {
+          "uk": "/ˌʌndəˈmaɪn/",
+          "us": "/ˌʌndərˈmaɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "削弱；逐渐破坏"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "undermine confidence in",
+            "cn": "削弱对…的信心",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The scandal undermined confidence in the bank.",
+                "translation": "这起丑闻削弱了人们对这家银行的信心。",
+                "chunkSurface": "undermined confidence in",
+                "headSurface": "undermined"
+              },
+              "normal": {
+                "sentence": "A series of delays has undermined confidence in the city's transport system.",
+                "translation": "一连串的延误削弱了人们对城市交通系统的信心。",
+                "chunkSurface": "undermined confidence in",
+                "headSurface": "undermined"
+              },
+              "advanced": {
+                "sentence": "When officials deny problems that everyone can see, they undermine confidence in the very institutions they are trying to protect.",
+                "translation": "当官员否认人人都看得见的问题时，他们恰恰在削弱自己想要保护的那些机构的公信力。",
+                "chunkSurface": "undermine confidence in",
+                "headSurface": "undermine"
+              }
+            }
+          },
+          {
+            "chunk": "undermine the authority of",
+            "cn": "削弱…的权威",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Constant criticism undermined the authority of the head teacher.",
+                "translation": "不断的批评削弱了校长的权威。",
+                "chunkSurface": "undermined the authority of",
+                "headSurface": "undermined"
+              },
+              "normal": {
+                "sentence": "Public arguments among senior judges can undermine the authority of the court.",
+                "translation": "高级法官之间的公开争论会削弱法院的权威。",
+                "chunkSurface": "undermine the authority of",
+                "headSurface": "undermine"
+              },
+              "advanced": {
+                "sentence": "Every time a parent makes a promise and breaks it, they quietly undermine the authority of every rule they later try to enforce.",
+                "translation": "每当父母许下承诺又食言，他们就在悄悄削弱自己日后想要执行的每一条规矩的权威。",
+                "chunkSurface": "undermine the authority of",
+                "headSurface": "undermine"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "obtain",
+        "phonetic": {
+          "uk": "/əbˈteɪn/",
+          "us": "/əbˈteɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "获得；得到"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "obtain access to",
+            "cn": "获得接触…的机会；获准使用",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Students can obtain access to the archive online.",
+                "translation": "学生可以在线获得查阅档案的权限。",
+                "chunkSurface": "obtain access to",
+                "headSurface": "obtain"
+              },
+              "normal": {
+                "sentence": "Only members of the library can obtain access to the full collection of journals.",
+                "translation": "只有图书馆会员才能查阅完整的期刊收藏。",
+                "chunkSurface": "obtain access to",
+                "headSurface": "obtain"
+              },
+              "advanced": {
+                "sentence": "Researchers who cannot afford expensive equipment often obtain access to it through shared laboratories, an arrangement that has quietly changed how science is done.",
+                "translation": "买不起昂贵设备的研究者常常通过共享实验室获得使用权，这种安排悄然改变了科学研究的运作方式。",
+                "chunkSurface": "obtain access to",
+                "headSurface": "obtain"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "revenue",
+        "phonetic": {
+          "uk": "/ˈrevənjuː/",
+          "us": "/ˈrevənuː/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "收入；税收"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "tax revenue",
+            "cn": "税收",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Tax revenue fell sharply last year.",
+                "translation": "去年税收大幅下降。",
+                "chunkSurface": "tax revenue",
+                "headSurface": "revenue"
+              },
+              "normal": {
+                "sentence": "The government plans to spend the extra tax revenue on rural schools.",
+                "translation": "政府计划把这笔额外税收用于农村学校。",
+                "chunkSurface": "tax revenue",
+                "headSurface": "revenue"
+              },
+              "advanced": {
+                "sentence": "When tax revenue falls sharply during a recession, governments face a difficult choice between cutting public services and borrowing more money than they can repay.",
+                "translation": "经济衰退时税收大幅下降，政府便面临两难：要么削减公共服务，要么借入超过偿还能力的钱。",
+                "chunkSurface": "tax revenue",
+                "headSurface": "revenue"
+              }
+            }
+          },
+          {
+            "chunk": "a source of revenue",
+            "cn": "收入来源",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Tourism is a major source of revenue.",
+                "translation": "旅游业是主要的收入来源。",
+                "chunkSurface": "source of revenue",
+                "headSurface": "revenue"
+              },
+              "normal": {
+                "sentence": "For many small towns, tourism has become the main source of revenue.",
+                "translation": "对许多小镇来说，旅游业已成为主要收入来源。",
+                "chunkSurface": "source of revenue",
+                "headSurface": "revenue"
+              },
+              "advanced": {
+                "sentence": "Universities that rely on overseas students as a source of revenue become vulnerable when visa rules suddenly change at short notice.",
+                "translation": "把留学生当作收入来源的大学，一旦签证规定突然变更，就会变得十分脆弱。",
+                "chunkSurface": "source of revenue",
+                "headSurface": "revenue"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "notion",
+        "phonetic": {
+          "uk": "/ˈnəʊʃn/",
+          "us": "/ˈnoʊʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "概念；观念；想法"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "the notion that",
+            "cn": "…这一观念；认为…的看法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She rejected the notion that money brings happiness.",
+                "translation": "她不认同金钱带来幸福这一观念。",
+                "chunkSurface": "the notion that",
+                "headSurface": "notion"
+              },
+              "normal": {
+                "sentence": "The study challenges the notion that older workers learn new skills more slowly.",
+                "translation": "这项研究挑战了年长员工学习新技能更慢这一看法。",
+                "chunkSurface": "the notion that",
+                "headSurface": "notion"
+              },
+              "advanced": {
+                "sentence": "For centuries the notion that the earth stood at the centre of the universe shaped not only science but also the way people saw their own place in the world.",
+                "translation": "几个世纪以来，地球位于宇宙中心这一观念不仅塑造了科学，也塑造了人们看待自身位置的方式。",
+                "chunkSurface": "the notion that",
+                "headSurface": "notion"
+              }
+            }
+          },
+          {
+            "chunk": "have no notion of",
+            "cn": "对…毫无概念；完全不知道",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He has no notion of the danger.",
+                "translation": "他对危险毫无概念。",
+                "chunkSurface": "has no notion of",
+                "headSurface": "notion"
+              },
+              "normal": {
+                "sentence": "Many drivers have no notion of how much fuel their cars actually use.",
+                "translation": "许多司机根本不知道自己车的实际油耗。",
+                "chunkSurface": "have no notion of",
+                "headSurface": "notion"
+              },
+              "advanced": {
+                "sentence": "City dwellers often have no notion of the hours of work that stand behind a single loaf of bread on the table.",
+                "translation": "城市居民往往不知道，桌上一只面包背后是多少小时的劳作。",
+                "chunkSurface": "have no notion of",
+                "headSurface": "notion"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "pursue",
+        "phonetic": {
+          "uk": "/pəˈsjuː/",
+          "us": "/pərˈsuː/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "追求；从事；追赶"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "pursue a career in",
+            "cn": "从事…职业",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She decided to pursue a career in medicine.",
+                "translation": "她决定从医。",
+                "chunkSurface": "pursue a career in",
+                "headSurface": "pursue"
+              },
+              "normal": {
+                "sentence": "After graduation, he moved abroad to pursue a career in software design.",
+                "translation": "毕业后，他出国从事软件设计工作。",
+                "chunkSurface": "pursue a career in",
+                "headSurface": "pursue"
+              },
+              "advanced": {
+                "sentence": "Many young researchers leave the country to pursue a career in science, and only a few return once their families have settled elsewhere.",
+                "translation": "许多年轻研究者出国从事科研，等到家人在异国安顿下来，回国的只是少数。",
+                "chunkSurface": "pursue a career in",
+                "headSurface": "pursue"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "emphasize",
+        "phonetic": {
+          "uk": "/ˈemfəsaɪz/",
+          "us": "/ˈemfəsaɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "强调；着重"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "emphasize the importance of",
+            "cn": "强调…的重要性",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The teacher emphasized the importance of daily practice.",
+                "translation": "老师强调了每日练习的重要性。",
+                "chunkSurface": "emphasized the importance of",
+                "headSurface": "emphasized"
+              },
+              "normal": {
+                "sentence": "The report emphasizes the importance of early diagnosis in treating the disease.",
+                "translation": "报告强调了早期诊断在治疗该病中的重要性。",
+                "chunkSurface": "emphasizes the importance of",
+                "headSurface": "emphasizes"
+              },
+              "advanced": {
+                "sentence": "Although the guidelines emphasize the importance of consent, many patients still sign forms they have not fully read or understood.",
+                "translation": "尽管指南强调知情同意的重要性，许多病人仍然签下自己并未读懂的表格。",
+                "chunkSurface": "emphasize the importance of",
+                "headSurface": "emphasize"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reject",
+        "phonetic": {
+          "uk": "/rɪˈdʒekt/",
+          "us": "/rɪˈdʒekt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "拒绝；否决；排斥"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reject the idea that",
+            "cn": "不认同…的想法；否定…的说法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The committee rejected the idea that fees should rise.",
+                "translation": "委员会否决了提高收费的想法。",
+                "chunkSurface": "rejected the idea that",
+                "headSurface": "rejected"
+              },
+              "normal": {
+                "sentence": "Most economists now reject the idea that markets always correct themselves quickly.",
+                "translation": "如今多数经济学家都不认同市场总能迅速自我修正这一说法。",
+                "chunkSurface": "reject the idea that",
+                "headSurface": "reject"
+              },
+              "advanced": {
+                "sentence": "It would be wrong to reject the idea that technology can improve education simply because some past reforms failed so badly.",
+                "translation": "仅仅因为过去一些改革失败得如此彻底，就否定技术能改善教育，这是不对的。",
+                "chunkSurface": "reject the idea that",
+                "headSurface": "reject"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "preserve",
+        "phonetic": {
+          "uk": "/prɪˈzɜːv/",
+          "us": "/prɪˈzɜːrv/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "保护；保存；保留"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "preserve the right to",
+            "cn": "保留…的权利",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The treaty preserves the right to fish in these waters.",
+                "translation": "该条约保留了在这些水域捕鱼的权利。",
+                "chunkSurface": "preserves the right to",
+                "headSurface": "preserves"
+              },
+              "normal": {
+                "sentence": "Local residents want to preserve the right to decide how their land is used.",
+                "translation": "当地居民希望保留决定土地用途的权利。",
+                "chunkSurface": "preserve the right to",
+                "headSurface": "preserve"
+              },
+              "advanced": {
+                "sentence": "Any reform that claims to preserve the right to privacy must explain how it will stop companies from collecting data in new ways.",
+                "translation": "任何声称保障隐私权的改革，都必须说明它将如何阻止企业以新的方式收集数据。",
+                "chunkSurface": "preserve the right to",
+                "headSurface": "preserve"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "resolve",
+        "phonetic": {
+          "uk": "/rɪˈzɒlv/",
+          "us": "/rɪˈzɑːlv/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "解决；决心"
+          },
+          {
+            "pos": "n.",
+            "cn": "决心"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "resolve a dispute",
+            "cn": "解决争端",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The two sides finally resolved the dispute peacefully.",
+                "translation": "双方最终和平解决了争端。",
+                "chunkSurface": "resolved the dispute",
+                "headSurface": "resolved"
+              },
+              "normal": {
+                "sentence": "A neutral judge was invited to resolve the dispute between the two companies.",
+                "translation": "一位中立的法官受邀解决两家公司之间的争端。",
+                "chunkSurface": "resolve the dispute",
+                "headSurface": "resolve"
+              },
+              "advanced": {
+                "sentence": "What made the agreement unusual was that the parties chose to resolve the dispute in private rather than in court.",
+                "translation": "这份协议的特别之处在于，双方选择私下而不是在法庭上解决争端。",
+                "chunkSurface": "resolve the dispute",
+                "headSurface": "resolve"
+              }
+            }
+          },
+          {
+            "chunk": "resolve to do sth",
+            "cn": "决心做某事",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He resolved to study harder next term.",
+                "translation": "他决心下学期更用功。",
+                "chunkSurface": "resolved to",
+                "headSurface": "resolved"
+              },
+              "normal": {
+                "sentence": "After the meeting, she resolved to speak up at every future discussion.",
+                "translation": "会议之后，她决心在今后每次讨论中都开口。",
+                "chunkSurface": "resolved to",
+                "headSurface": "resolved"
+              },
+              "advanced": {
+                "sentence": "Having failed twice, he resolved to approach the problem from a completely different direction, even if it meant starting again.",
+                "translation": "失败了两次之后，他决心从一个完全不同的方向入手，即使这意味着从头再来。",
+                "chunkSurface": "resolved to",
+                "headSurface": "resolved"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "dominate",
+        "phonetic": {
+          "uk": "/ˈdɒmɪneɪt/",
+          "us": "/ˈdɑːmɪneɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "支配；占优势"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be dominated by",
+            "cn": "被…主导；由…占支配地位",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The debate was dominated by a few loud voices.",
+                "translation": "这场辩论被几个响亮的声音主导。",
+                "chunkSurface": "was dominated by",
+                "headSurface": "dominated"
+              },
+              "normal": {
+                "sentence": "For decades the industry was dominated by a single family-owned company in the north.",
+                "translation": "几十年来，这个行业一直被北方一家家族企业主导。",
+                "chunkSurface": "was dominated by",
+                "headSurface": "dominated"
+              },
+              "advanced": {
+                "sentence": "Public discussion of the crisis was dominated by images rather than arguments, and the pictures that spread fastest were often the least accurate.",
+                "translation": "关于这场危机的公共讨论由图像而非论证主导，而传播最快的图片往往最不准确。",
+                "chunkSurface": "was dominated by",
+                "headSurface": "dominated"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "illustrate",
+        "phonetic": {
+          "uk": "/ˈɪləstreɪt/",
+          "us": "/ˈɪləstreɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "说明；举例说明"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "illustrate the point that",
+            "cn": "说明…这一点",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The story illustrates the point that patience pays.",
+                "translation": "这个故事说明了耐心有回报这一点。",
+                "chunkSurface": "illustrates the point that",
+                "headSurface": "illustrates"
+              },
+              "normal": {
+                "sentence": "Her case illustrates the point that early treatment can prevent lasting damage.",
+                "translation": "她的病例说明，早期治疗可以防止长期损伤。",
+                "chunkSurface": "illustrates the point that",
+                "headSurface": "illustrates"
+              },
+              "advanced": {
+                "sentence": "The history of the bridge illustrates the point that good engineering is as much about maintenance as about design from the start.",
+                "translation": "这座桥的历史说明，好的工程从一开始就既关乎设计，也关乎维护。",
+                "chunkSurface": "illustrates the point that",
+                "headSurface": "illustrates"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "phenomenon",
+        "phonetic": {
+          "uk": "/fəˈnɒmɪnən/",
+          "us": "/fəˈnɑːmɪnən/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "现象"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "the phenomenon of",
+            "cn": "…现象",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Scientists are studying the phenomenon of memory loss.",
+                "translation": "科学家正在研究记忆丧失这一现象。",
+                "chunkSurface": "the phenomenon of",
+                "headSurface": "phenomenon"
+              },
+              "normal": {
+                "sentence": "The phenomenon of online shopping has changed the way small towns do business.",
+                "translation": "网购现象改变了小城镇做生意的方式。",
+                "chunkSurface": "the phenomenon of",
+                "headSurface": "phenomenon"
+              },
+              "advanced": {
+                "sentence": "The phenomenon of people working long hours without producing more has puzzled economists for decades, and no single explanation has won general support.",
+                "translation": "人们长时间工作却并未产出更多，这一现象困扰经济学家数十年，至今没有一种解释获得普遍认可。",
+                "chunkSurface": "the phenomenon of",
+                "headSurface": "phenomenon"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "dispute",
+        "phonetic": {
+          "uk": "/dɪˈspjuːt/",
+          "us": "/dɪˈspjuːt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "争论；纠纷"
+          },
+          {
+            "pos": "v.",
+            "cn": "争论"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in dispute",
+            "cn": "处于争议中；有争议",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The land has been in dispute for years.",
+                "translation": "这块土地多年来一直存在争议。",
+                "chunkSurface": "in dispute",
+                "headSurface": "dispute"
+              },
+              "normal": {
+                "sentence": "The exact cause of the fire remains in dispute among the engineers involved.",
+                "translation": "火灾的确切原因在参与调查的工程师之间仍有争议。",
+                "chunkSurface": "in dispute",
+                "headSurface": "dispute"
+              },
+              "advanced": {
+                "sentence": "Whether the new tax will help ordinary families or only large firms is still in dispute, and both sides claim the same figures support them.",
+                "translation": "新税是帮助普通家庭还是只帮到大企业，仍存争议，而双方都声称同样的数据支持自己。",
+                "chunkSurface": "in dispute",
+                "headSurface": "dispute"
+              }
+            }
+          },
+          {
+            "chunk": "beyond dispute",
+            "cn": "无可争辩；毫无疑问",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Her talent as a writer is beyond dispute.",
+                "translation": "她作为作家的才华无可争辩。",
+                "chunkSurface": "beyond dispute",
+                "headSurface": "dispute"
+              },
+              "normal": {
+                "sentence": "That the climate is changing is now beyond dispute among serious researchers.",
+                "translation": "气候正在变化，这在严谨的研究者中已无争议。",
+                "chunkSurface": "beyond dispute",
+                "headSurface": "dispute"
+              },
+              "advanced": {
+                "sentence": "It is beyond dispute that the bridge saved thousands of lives, yet the cost of building it ruined the city for a generation.",
+                "translation": "这座桥拯救了数千生命，这一点无可争辩，但修建它的代价让这座城市整整一代人背负沉重负担。",
+                "chunkSurface": "beyond dispute",
+                "headSurface": "dispute"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "retain",
+        "phonetic": {
+          "uk": "/rɪˈteɪn/",
+          "us": "/rɪˈteɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "保持；保留；留住"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "retain control over",
+            "cn": "保持对…的控制",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The family still retains control over the business.",
+                "translation": "这个家族仍然掌控着这家企业。",
+                "chunkSurface": "retains control over",
+                "headSurface": "retains"
+              },
+              "normal": {
+                "sentence": "Even after the merger, the founders retained control over the company's research.",
+                "translation": "即使合并之后，创始人仍掌控着公司的研究工作。",
+                "chunkSurface": "retained control over",
+                "headSurface": "retained"
+              },
+              "advanced": {
+                "sentence": "Firms that retain control over their supply chains can respond faster when shipping costs rise, while those that outsource everything are left waiting.",
+                "translation": "掌控供应链的企业在运费上涨时能更快应对，而把一切外包出去的企业只能干等。",
+                "chunkSurface": "retain control over",
+                "headSurface": "retain"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "interpret",
+        "phonetic": {
+          "uk": "/ɪnˈtɜːprɪt/",
+          "us": "/ɪnˈtɜːrprɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "解释；理解；口译"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "interpret sth as",
+            "cn": "把…理解为；把…看作",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She interpreted his silence as agreement.",
+                "translation": "她把他的沉默理解为同意。",
+                "chunkSurface": "interpreted his silence as",
+                "headSurface": "interpreted"
+              },
+              "normal": {
+                "sentence": "Investors interpreted the statement as a clear sign that interest rates would rise.",
+                "translation": "投资者把这份声明理解为利率即将上升的明确信号。",
+                "chunkSurface": "interpreted the statement as",
+                "headSurface": "interpreted"
+              },
+              "advanced": {
+                "sentence": "A remark that one culture interprets as polite may strike another as cold, which is why translation is never a purely technical task.",
+                "translation": "一种文化理解为礼貌的话，在另一种文化里可能显得冷淡，这正是翻译从来不只是技术工作的原因。",
+                "chunkSurface": "interprets as",
+                "headSurface": "interprets"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "imply",
+        "phonetic": {
+          "uk": "/ɪmˈplaɪ/",
+          "us": "/ɪmˈplaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "暗示；意味着"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "imply that",
+            "cn": "暗示；意味着",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "His answer implied that he had already decided.",
+                "translation": "他的回答暗示他已经做了决定。",
+                "chunkSurface": "implied that",
+                "headSurface": "implied"
+              },
+              "normal": {
+                "sentence": "The report implies that the problem is far more serious than officials admit.",
+                "translation": "这份报告暗示，问题远比官员承认的严重。",
+                "chunkSurface": "implies that",
+                "headSurface": "implies"
+              },
+              "advanced": {
+                "sentence": "To say that the policy failed is not to imply that it was a mistake from the beginning, only that its results fell short of the promises made.",
+                "translation": "说这项政策失败了，并不意味着它从一开始就是错的，只是说其结果没有达到当初的承诺。",
+                "chunkSurface": "imply that",
+                "headSurface": "imply"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "evolve",
+        "phonetic": {
+          "uk": "/ɪˈvɒlv/",
+          "us": "/ɪˈvɑːlv/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "演变；进化"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "evolve into",
+            "cn": "演变成；发展成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The small workshop evolved into a large factory.",
+                "translation": "这个小作坊发展成了一家大工厂。",
+                "chunkSurface": "evolved into",
+                "headSurface": "evolved"
+              },
+              "normal": {
+                "sentence": "Over twenty years, the annual meeting evolved into the region's most important trade fair.",
+                "translation": "二十年间，这个年度会议演变为本地区最重要的贸易博览会。",
+                "chunkSurface": "evolved into",
+                "headSurface": "evolved"
+              },
+              "advanced": {
+                "sentence": "What began as a temporary shelter evolved into a permanent settlement, complete with schools, markets and a postal service of its own.",
+                "translation": "最初只是临时避难所，后来演变为永久定居点，学校、市场和自己的邮政服务一应俱全。",
+                "chunkSurface": "evolved into",
+                "headSurface": "evolved"
+              }
+            }
+          },
+          {
+            "chunk": "evolve from",
+            "cn": "由…演变而来；从…进化而来",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Modern birds evolved from a group of small dinosaurs.",
+                "translation": "现代鸟类由一群小型恐龙进化而来。",
+                "chunkSurface": "evolved from",
+                "headSurface": "evolved"
+              },
+              "normal": {
+                "sentence": "The modern keyboard evolved from the mechanical design of early typewriters in the 1870s.",
+                "translation": "现代键盘源自 1870 年代早期打字机的机械设计。",
+                "chunkSurface": "evolved from",
+                "headSurface": "evolved"
+              },
+              "advanced": {
+                "sentence": "Many of the rules that govern international trade evolved from informal agreements between merchants long before any government wrote them down.",
+                "translation": "许多规范国际贸易的规则，早在任何政府将其写下之前，就已从商人之间的非正式约定中演变而来。",
+                "chunkSurface": "evolved from",
+                "headSurface": "evolved"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "justify",
+        "phonetic": {
+          "uk": "/ˈdʒʌstɪfaɪ/",
+          "us": "/ˈdʒʌstɪfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "证明…正当；为…辩护"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be justified in doing",
+            "cn": "有理由做…；做…是正当的",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She felt justified in asking for help.",
+                "translation": "她觉得自己有理由寻求帮助。",
+                "chunkSurface": "justified in asking",
+                "headSurface": "justified"
+              },
+              "normal": {
+                "sentence": "The council was justified in refusing the plan, given the traffic it would create.",
+                "translation": "考虑到该方案会带来的交通压力，委员会拒绝它是正当的。",
+                "chunkSurface": "justified in refusing",
+                "headSurface": "justified"
+              },
+              "advanced": {
+                "sentence": "A doctor may be justified in withholding a diagnosis from a patient who is too ill to understand it, though the decision is never easy.",
+                "translation": "对于病重到无法理解的病人，医生隐瞒诊断或许是有理由的，尽管这样的决定从来都不轻松。",
+                "chunkSurface": "justified in withholding",
+                "headSurface": "justified"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "alter",
+        "phonetic": {
+          "uk": "/ˈɔːltə/",
+          "us": "/ˈɔːltər/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "改变；更改"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "alter the course of",
+            "cn": "改变…的进程",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "One decision altered the course of her life.",
+                "translation": "一个决定改变了她的人生轨迹。",
+                "chunkSurface": "altered the course of",
+                "headSurface": "altered"
+              },
+              "normal": {
+                "sentence": "A single storm altered the course of the expedition and forced the team home.",
+                "translation": "一场风暴改变了探险的进程，迫使队伍撤回。",
+                "chunkSurface": "altered the course of",
+                "headSurface": "altered"
+              },
+              "advanced": {
+                "sentence": "Historians still argue about whether the invention of printing altered the course of European history or merely accelerated changes already under way.",
+                "translation": "历史学家至今仍在争论：印刷术的发明究竟改变了欧洲历史的进程，还是仅仅加速了已在发生的变革。",
+                "chunkSurface": "altered the course of",
+                "headSurface": "altered"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "convert",
+        "phonetic": {
+          "uk": "/kənˈvɜːt/",
+          "us": "/kənˈvɜːrt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使转变；改装；兑换"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "convert sth into",
+            "cn": "把…改造成；把…转化为",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They converted the barn into a small library.",
+                "translation": "他们把谷仓改造成一个小图书馆。",
+                "chunkSurface": "converted the barn into",
+                "headSurface": "converted"
+              },
+              "normal": {
+                "sentence": "The city plans to convert the old station into a centre for the arts.",
+                "translation": "市政府计划把老车站改建成艺术中心。",
+                "chunkSurface": "convert the old station into",
+                "headSurface": "convert"
+              },
+              "advanced": {
+                "sentence": "Some farmers have converted their fields into solar farms, arguing that selling electricity is more reliable than selling grain in a bad year.",
+                "translation": "一些农民把田地改成了光伏电站，理由是卖电比在歉收年卖粮更可靠。",
+                "chunkSurface": "converted their fields into",
+                "headSurface": "converted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "radical",
+        "phonetic": {
+          "uk": "/ˈrædɪkl/",
+          "us": "/ˈrædɪkl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "根本的；激进的"
+          },
+          {
+            "pos": "n.",
+            "cn": "激进分子"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "a radical change in",
+            "cn": "…方面的根本变化",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The report calls for a radical change in policy.",
+                "translation": "报告呼吁政策上作出根本性改变。",
+                "chunkSurface": "a radical change in",
+                "headSurface": "radical"
+              },
+              "normal": {
+                "sentence": "A radical change in the way schools are funded would affect every family in the country.",
+                "translation": "学校拨款方式的根本改变将影响全国每个家庭。",
+                "chunkSurface": "a radical change in",
+                "headSurface": "radical"
+              },
+              "advanced": {
+                "sentence": "What looks like a radical change in one generation often turns out to be the completion of a process that began decades earlier.",
+                "translation": "在一代人看来是根本性的改变，往往只是几十年前就已开始的进程终于完成。",
+                "chunkSurface": "a radical change in",
+                "headSurface": "radical"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sustain",
+        "phonetic": {
+          "uk": "/səˈsteɪn/",
+          "us": "/səˈsteɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "维持；遭受；支撑"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "sustain damage",
+            "cn": "遭受损害；受损",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The roof sustained serious damage in the storm.",
+                "translation": "屋顶在风暴中严重受损。",
+                "chunkSurface": "sustained serious damage",
+                "headSurface": "sustained"
+              },
+              "normal": {
+                "sentence": "Few buildings in the old town sustained serious damage during the earthquake.",
+                "translation": "地震中老城区很少有建筑严重受损。",
+                "chunkSurface": "sustained serious damage",
+                "headSurface": "sustained"
+              },
+              "advanced": {
+                "sentence": "Although the bridge sustained little damage, engineers closed it for a month to check for cracks that the eye could not see.",
+                "translation": "尽管大桥受损轻微，工程师仍封闭了一个月，检查肉眼看不见的裂缝。",
+                "chunkSurface": "sustained little damage",
+                "headSurface": "sustained"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "satisfy",
+        "phonetic": {
+          "uk": "/ˈsætɪsfaɪ/",
+          "us": "/ˈsætɪsfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "满足；使满意"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be satisfied with",
+            "cn": "对…满意",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The customers were satisfied with the service.",
+                "translation": "顾客对服务感到满意。",
+                "chunkSurface": "were satisfied with",
+                "headSurface": "satisfied"
+              },
+              "normal": {
+                "sentence": "Few researchers are satisfied with the quality of the data currently available.",
+                "translation": "很少有研究者对现有数据的质量感到满意。",
+                "chunkSurface": "are satisfied with",
+                "headSurface": "satisfied"
+              },
+              "advanced": {
+                "sentence": "Politicians who are satisfied with the number of new jobs rarely ask how many of them pay enough to live on.",
+                "translation": "满足于新增就业数字的政客，很少追问其中有多少岗位的工资足以维生。",
+                "chunkSurface": "are satisfied with",
+                "headSurface": "satisfied"
+              }
+            }
+          },
+          {
+            "chunk": "satisfy the need for",
+            "cn": "满足对…的需求",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The new library satisfies the need for study space.",
+                "translation": "新图书馆满足了学习空间的需求。",
+                "chunkSurface": "satisfies the need for",
+                "headSurface": "satisfies"
+              },
+              "normal": {
+                "sentence": "No single policy can satisfy the need for both cheaper energy and cleaner air.",
+                "translation": "没有哪项单一政策能同时满足廉价能源和清洁空气的需求。",
+                "chunkSurface": "satisfy the need for",
+                "headSurface": "satisfy"
+              },
+              "advanced": {
+                "sentence": "Companies that try to satisfy the need for speed by cutting safety checks usually discover, sooner or later, that the saving was an illusion.",
+                "translation": "那些试图靠削减安全检查来满足速度需求的公司，迟早会发现省下的成本只是幻觉。",
+                "chunkSurface": "satisfy the need for",
+                "headSurface": "satisfy"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sufficient",
+        "phonetic": {
+          "uk": "/səˈfɪʃnt/",
+          "us": "/səˈfɪʃnt/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "足够的；充分的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "sufficient evidence",
+            "cn": "充分的证据",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is not sufficient evidence to charge him.",
+                "translation": "没有足够证据起诉他。",
+                "chunkSurface": "sufficient evidence",
+                "headSurface": "sufficient"
+              },
+              "normal": {
+                "sentence": "The court found that there was not sufficient evidence to support the claim.",
+                "translation": "法院认定没有充分证据支持这一主张。",
+                "chunkSurface": "sufficient evidence",
+                "headSurface": "sufficient"
+              },
+              "advanced": {
+                "sentence": "Without sufficient evidence, even a reasonable suspicion can do lasting harm to a person's reputation once it is made public.",
+                "translation": "没有充分证据，即使是合理的怀疑，一旦公开也可能对一个人的名誉造成持久伤害。",
+                "chunkSurface": "sufficient evidence",
+                "headSurface": "sufficient"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "overlook",
+        "phonetic": {
+          "uk": "/ˌəʊvəˈlʊk/",
+          "us": "/ˌoʊvərˈlʊk/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "忽视；俯瞰"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "overlook the fact that",
+            "cn": "忽视…这一事实",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We often overlook the fact that water is limited.",
+                "translation": "我们常忽视水是有限资源这一事实。",
+                "chunkSurface": "overlook the fact that",
+                "headSurface": "overlook"
+              },
+              "normal": {
+                "sentence": "Critics overlook the fact that the scheme was designed for a much smaller city.",
+                "translation": "批评者忽视了该方案是为规模小得多的城市设计的这一事实。",
+                "chunkSurface": "overlook the fact that",
+                "headSurface": "overlook"
+              },
+              "advanced": {
+                "sentence": "It is easy to overlook the fact that every cheap product depends on someone, somewhere, working for very little money.",
+                "translation": "人们很容易忽视：每一件廉价商品的背后，都有某人在某处为极少的报酬工作。",
+                "chunkSurface": "overlook the fact that",
+                "headSurface": "overlook"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "undergo",
+        "phonetic": {
+          "uk": "/ˌʌndəˈɡəʊ/",
+          "us": "/ˌʌndərˈɡoʊ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "经历；遭受"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "undergo a transformation",
+            "cn": "经历转变",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The industry will undergo a rapid transformation.",
+                "translation": "这个行业将经历迅速转变。",
+                "chunkSurface": "undergo a rapid transformation",
+                "headSurface": "undergo"
+              },
+              "normal": {
+                "sentence": "The small town must undergo a complete transformation if it hopes to attract new residents.",
+                "translation": "这个小镇若想吸引新居民，就必须经历彻底的转变。",
+                "chunkSurface": "undergo a complete transformation",
+                "headSurface": "undergo"
+              },
+              "advanced": {
+                "sentence": "By the time the report was published, the system it described was about to undergo a transformation that would make half its recommendations out of date.",
+                "translation": "报告出版时，它所描述的系统即将经历一场转变，这会使其中一半的建议过时。",
+                "chunkSurface": "undergo a transformation",
+                "headSurface": "undergo"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "submit",
+        "phonetic": {
+          "uk": "/səbˈmɪt/",
+          "us": "/səbˈmɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "提交"
+          },
+          {
+            "pos": "vi.",
+            "cn": "屈服；服从"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "submit to",
+            "cn": "屈服于；服从",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He refused to submit to their demands.",
+                "translation": "他拒绝屈服于他们的要求。",
+                "chunkSurface": "submit to",
+                "headSurface": "submit"
+              },
+              "normal": {
+                "sentence": "The smaller nations had little choice but to submit to the new rules.",
+                "translation": "较小的国家别无选择，只能服从新规则。",
+                "chunkSurface": "submit to",
+                "headSurface": "submit"
+              },
+              "advanced": {
+                "sentence": "A people that submits to fear may lose the very freedoms its parents fought to protect within a single generation.",
+                "translation": "一个向恐惧屈服的民族，可能在一代人之内就失去父辈曾为之奋斗的自由。",
+                "chunkSurface": "submits to",
+                "headSurface": "submits"
+              }
+            }
+          },
+          {
+            "chunk": "submit an application",
+            "cn": "提交申请",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Candidates must submit an application before Friday.",
+                "translation": "申请人必须在周五前提交申请。",
+                "chunkSurface": "submit an application",
+                "headSurface": "submit"
+              },
+              "normal": {
+                "sentence": "Students who wish to join the programme must submit an application by the end of March.",
+                "translation": "希望加入该项目的学生必须在三月底前提交申请。",
+                "chunkSurface": "submit an application",
+                "headSurface": "submit"
+              },
+              "advanced": {
+                "sentence": "Anyone who submits an application after the deadline will have to wait a full year before being considered again for a place.",
+                "translation": "逾期提交申请的人，必须等整整一年才会被重新考虑录取。",
+                "chunkSurface": "submits an application",
+                "headSurface": "submits"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "legitimate",
+        "phonetic": {
+          "uk": "/lɪˈdʒɪtɪmət/",
+          "us": "/lɪˈdʒɪtɪmət/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "合法的；正当的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "legitimate grounds for",
+            "cn": "…的正当理由",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There are legitimate grounds for concern.",
+                "translation": "担忧是有正当理由的。",
+                "chunkSurface": "legitimate grounds for",
+                "headSurface": "legitimate"
+              },
+              "normal": {
+                "sentence": "Parents have legitimate grounds for asking how the school's money is spent.",
+                "translation": "家长有正当理由询问学校的钱是怎么花的。",
+                "chunkSurface": "legitimate grounds for",
+                "headSurface": "legitimate"
+              },
+              "advanced": {
+                "sentence": "Concern about privacy is legitimate, but it does not by itself provide legitimate grounds for blocking every new technology without debate.",
+                "translation": "对隐私的担忧是正当的，但这本身并不构成不经讨论就封杀一切新技术的正当理由。",
+                "chunkSurface": "legitimate grounds for",
+                "headSurface": "legitimate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "seize",
+        "phonetic": {
+          "uk": "/siːz/",
+          "us": "/siːz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "抓住；夺取；查获"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "seize the opportunity",
+            "cn": "抓住机会",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She seized the opportunity to speak.",
+                "translation": "她抓住机会发言。",
+                "chunkSurface": "seized the opportunity",
+                "headSurface": "seized"
+              },
+              "normal": {
+                "sentence": "The company seized the opportunity to enter the Asian market before its rivals.",
+                "translation": "这家公司抢在对手之前抓住机会进入亚洲市场。",
+                "chunkSurface": "seized the opportunity",
+                "headSurface": "seized"
+              },
+              "advanced": {
+                "sentence": "When the old manager retired, the youngest engineer seized the opportunity to redesign the whole production line at very little cost.",
+                "translation": "老经理退休时，最年轻的工程师抓住机会，以极低的成本重新设计了整条生产线。",
+                "chunkSurface": "seized the opportunity",
+                "headSurface": "seized"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reinforce",
+        "phonetic": {
+          "uk": "/ˌriːɪnˈfɔːs/",
+          "us": "/ˌriːɪnˈfɔːrs/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "加强；强化；增援"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reinforce the view that",
+            "cn": "强化…这一看法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The results reinforced the view that practice matters most.",
+                "translation": "结果强化了练习最重要这一看法。",
+                "chunkSurface": "reinforced the view that",
+                "headSurface": "reinforced"
+              },
+              "normal": {
+                "sentence": "Recent studies reinforce the view that sleep is essential for lasting learning.",
+                "translation": "近期研究强化了睡眠对持久学习至关重要这一看法。",
+                "chunkSurface": "reinforce the view that",
+                "headSurface": "reinforce"
+              },
+              "advanced": {
+                "sentence": "Stories of successful dropouts reinforce the view that school is unnecessary, though for every one of them thousands fail without a degree.",
+                "translation": "成功辍学者的故事强化了学校无用这一看法，然而每一个成功者背后，是成千上万没有学位而失败的人。",
+                "chunkSurface": "reinforce the view that",
+                "headSurface": "reinforce"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "regulate",
+        "phonetic": {
+          "uk": "/ˈreɡjuleɪt/",
+          "us": "/ˈreɡjuleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "管理；调节；控制"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "regulate the use of",
+            "cn": "规范…的使用；管理…的运用",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The law regulates the use of personal data.",
+                "translation": "法律规范个人数据的使用。",
+                "chunkSurface": "regulates the use of",
+                "headSurface": "regulates"
+              },
+              "normal": {
+                "sentence": "Governments are struggling to regulate the use of artificial intelligence in schools.",
+                "translation": "各国政府正努力规范人工智能在学校中的使用。",
+                "chunkSurface": "regulate the use of",
+                "headSurface": "regulate"
+              },
+              "advanced": {
+                "sentence": "No country has yet found a fair way to regulate the use of genetic information by insurers and employers alike.",
+                "translation": "至今没有一个国家找到公平的办法，来规范保险公司和雇主对基因信息的使用。",
+                "chunkSurface": "regulate the use of",
+                "headSurface": "regulate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "subtle",
+        "phonetic": {
+          "uk": "/ˈsʌtl/",
+          "us": "/ˈsʌtl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "微妙的；细微的；巧妙的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "a subtle difference between",
+            "cn": "…之间的细微差别",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is a subtle difference between the two words.",
+                "translation": "这两个词之间有细微差别。",
+                "chunkSurface": "a subtle difference between",
+                "headSurface": "subtle"
+              },
+              "normal": {
+                "sentence": "Few readers ever notice the subtle difference between the two translations.",
+                "translation": "很少有读者会注意到这两个译本之间的细微差别。",
+                "chunkSurface": "the subtle difference between",
+                "headSurface": "subtle"
+              },
+              "advanced": {
+                "sentence": "There is a subtle difference between being confident and being certain, and those who confuse the two rarely listen to anyone.",
+                "translation": "自信与确信之间有细微差别，把两者混为一谈的人很少听取他人意见。",
+                "chunkSurface": "a subtle difference between",
+                "headSurface": "subtle"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reverse",
+        "phonetic": {
+          "uk": "/rɪˈvɜːs/",
+          "us": "/rɪˈvɜːrs/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "扭转；颠倒"
+          },
+          {
+            "pos": "n.",
+            "cn": "相反；背面"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reverse the trend",
+            "cn": "扭转趋势",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The new policy aims to reverse the trend.",
+                "translation": "新政策旨在扭转这一趋势。",
+                "chunkSurface": "reverse the trend",
+                "headSurface": "reverse"
+              },
+              "normal": {
+                "sentence": "It will take more than one law to reverse the trend of falling birth rates.",
+                "translation": "要扭转出生率下降的趋势，仅靠一部法律远远不够。",
+                "chunkSurface": "reverse the trend",
+                "headSurface": "reverse"
+              },
+              "advanced": {
+                "sentence": "Unless investment rises soon, no amount of advertising will reverse the trend that has seen young families leave the region.",
+                "translation": "除非投资很快增加，否则再多的宣传也无法扭转年轻家庭离开该地区的趋势。",
+                "chunkSurface": "reverse the trend",
+                "headSurface": "reverse"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "render",
+        "phonetic": {
+          "uk": "/ˈrendə/",
+          "us": "/ˈrendər/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使成为；使变得；提供"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "render sth useless",
+            "cn": "使…变得无用",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The flood rendered the bridge useless.",
+                "translation": "洪水使这座桥无法使用。",
+                "chunkSurface": "rendered the bridge useless",
+                "headSurface": "rendered"
+              },
+              "normal": {
+                "sentence": "A single missing page can render an otherwise carefully written report useless.",
+                "translation": "只缺一页，就能让一份本来写得十分用心的报告变得毫无用处。",
+                "chunkSurface": "render an otherwise carefully written report useless",
+                "headSurface": "render"
+              },
+              "advanced": {
+                "sentence": "When the power failed, the hospital's new equipment was rendered useless within minutes, and the staff returned to methods their teachers had used.",
+                "translation": "停电后，医院的新设备几分钟内便无法使用，医护人员只好退回到他们老师那一代用过的方法。",
+                "chunkSurface": "was rendered useless",
+                "headSurface": "rendered"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "restrict",
+        "phonetic": {
+          "uk": "/rɪˈstrɪkt/",
+          "us": "/rɪˈstrɪkt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "限制；约束"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "restrict access to",
+            "cn": "限制对…的接触；限制使用",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The school restricts access to the laboratory.",
+                "translation": "学校限制实验室的使用。",
+                "chunkSurface": "restricts access to",
+                "headSurface": "restricts"
+              },
+              "normal": {
+                "sentence": "The new rule restricts access to the archive to researchers with permission.",
+                "translation": "新规定把档案查阅权限定在有许可的研究者范围内。",
+                "chunkSurface": "restricts access to",
+                "headSurface": "restricts"
+              },
+              "advanced": {
+                "sentence": "Libraries that restrict access to certain books often find that the restriction itself attracts far more attention than the books would have.",
+                "translation": "限制某些书籍借阅的图书馆常常发现，限制本身引起的关注远超那些书原本会得到的关注。",
+                "chunkSurface": "restrict access to",
+                "headSurface": "restrict"
+              }
+            }
+          },
+          {
+            "chunk": "be restricted to",
+            "cn": "仅限于；被限制在",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The offer is restricted to local residents.",
+                "translation": "该优惠仅限本地居民。",
+                "chunkSurface": "is restricted to",
+                "headSurface": "restricted"
+              },
+              "normal": {
+                "sentence": "In the past, education was restricted to the children of wealthy families.",
+                "translation": "过去，教育仅限于富裕家庭的子女。",
+                "chunkSurface": "was restricted to",
+                "headSurface": "restricted"
+              },
+              "advanced": {
+                "sentence": "If knowledge is restricted to those who can pay for it, a society slowly loses the very talents it needs most.",
+                "translation": "如果知识只向付得起钱的人开放，社会就会慢慢失去它最需要的人才。",
+                "chunkSurface": "is restricted to",
+                "headSurface": "restricted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "enforce",
+        "phonetic": {
+          "uk": "/ɪnˈfɔːs/",
+          "us": "/ɪnˈfɔːrs/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "执行；强制实施"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "enforce the law",
+            "cn": "执法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The police are there to enforce the law.",
+                "translation": "警察的职责是执法。",
+                "chunkSurface": "enforce the law",
+                "headSurface": "enforce"
+              },
+              "normal": {
+                "sentence": "Local officials say they lack the staff to enforce the law properly.",
+                "translation": "地方官员表示，他们缺少人手来妥善执法。",
+                "chunkSurface": "enforce the law",
+                "headSurface": "enforce"
+              },
+              "advanced": {
+                "sentence": "A law that the authorities cannot enforce is worse than no law at all, because it teaches people to ignore every rule.",
+                "translation": "当局无法执行的法律比没有法律更糟，因为它教人轻视一切规则。",
+                "chunkSurface": "enforce",
+                "headSurface": "enforce"
+              }
+            }
+          },
+          {
+            "chunk": "enforce a ban on",
+            "cn": "执行对…的禁令",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The city enforced a ban on smoking indoors.",
+                "translation": "该市执行了室内禁烟令。",
+                "chunkSurface": "enforced a ban on",
+                "headSurface": "enforced"
+              },
+              "normal": {
+                "sentence": "It is difficult to enforce a ban on something that most people quietly accept.",
+                "translation": "对多数人默许的事情执行禁令并不容易。",
+                "chunkSurface": "enforce a ban on",
+                "headSurface": "enforce"
+              },
+              "advanced": {
+                "sentence": "Governments that enforce a ban on street trading often discover that they have destroyed the only income of the people they meant to help.",
+                "translation": "执行街头摊贩禁令的政府往往发现，自己毁掉了本想帮助的人的唯一收入。",
+                "chunkSurface": "enforce a ban on",
+                "headSurface": "enforce"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "inevitable",
+        "phonetic": {
+          "uk": "/ɪnˈevɪtəbl/",
+          "us": "/ɪnˈevɪtəbl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "不可避免的；必然的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "it is inevitable that",
+            "cn": "…是不可避免的",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "It is inevitable that some students will fall behind.",
+                "translation": "总会有一些学生落后，这是不可避免的。",
+                "chunkSurface": "is inevitable that",
+                "headSurface": "inevitable"
+              },
+              "normal": {
+                "sentence": "It is inevitable that a growing city will face pressure on its transport system.",
+                "translation": "不断扩张的城市必然面临交通系统的压力。",
+                "chunkSurface": "is inevitable that",
+                "headSurface": "inevitable"
+              },
+              "advanced": {
+                "sentence": "It is inevitable that mistakes will be made, but a good institution is judged by how quickly it admits and corrects them.",
+                "translation": "出错是不可避免的，但一个机构是否优秀，要看它承认并纠正错误的速度。",
+                "chunkSurface": "is inevitable that",
+                "headSurface": "inevitable"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "facilitate",
+        "phonetic": {
+          "uk": "/fəˈsɪlɪteɪt/",
+          "us": "/fəˈsɪlɪteɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "促进；使便利"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "facilitate the development of",
+            "cn": "促进…的发展",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The fund facilitates the development of local businesses.",
+                "translation": "该基金促进本地企业的发展。",
+                "chunkSurface": "facilitates the development of",
+                "headSurface": "facilitates"
+              },
+              "normal": {
+                "sentence": "Better roads would facilitate the development of trade between the two regions.",
+                "translation": "更好的道路会促进两地贸易的发展。",
+                "chunkSurface": "facilitate the development of",
+                "headSurface": "facilitate"
+              },
+              "advanced": {
+                "sentence": "A shared language does more to facilitate the development of trust than any number of formal agreements signed by ministers.",
+                "translation": "比起部长们签署的任何数量的正式协议，共同语言更能促进信任的形成。",
+                "chunkSurface": "facilitate the development of",
+                "headSurface": "facilitate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "convey",
+        "phonetic": {
+          "uk": "/kənˈveɪ/",
+          "us": "/kənˈveɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "传达；表达；运送"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "convey a sense of",
+            "cn": "传达出一种…的感觉",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The letter conveyed a sense of urgency.",
+                "translation": "这封信传达出一种紧迫感。",
+                "chunkSurface": "conveyed a sense of",
+                "headSurface": "conveyed"
+              },
+              "normal": {
+                "sentence": "Her photographs convey a sense of quiet that words struggle to describe.",
+                "translation": "她的照片传达出一种言语难以描述的宁静。",
+                "chunkSurface": "convey a sense of",
+                "headSurface": "convey"
+              },
+              "advanced": {
+                "sentence": "A good map conveys a sense of distance that no list of figures printed in a report can ever match.",
+                "translation": "一张好地图所传达的距离感，是报告里任何一串数字都无法比拟的。",
+                "chunkSurface": "conveys a sense of",
+                "headSurface": "conveys"
+              }
+            }
+          },
+          {
+            "chunk": "convey sth to sb",
+            "cn": "把…传达给某人",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She conveyed the news to her parents.",
+                "translation": "她把这个消息告诉了父母。",
+                "chunkSurface": "conveyed the news to",
+                "headSurface": "conveyed"
+              },
+              "normal": {
+                "sentence": "It is not easy to convey complex ideas to readers who have no background in science.",
+                "translation": "向没有科学背景的读者传达复杂概念并不容易。",
+                "chunkSurface": "convey complex ideas to",
+                "headSurface": "convey"
+              },
+              "advanced": {
+                "sentence": "Whatever is conveyed to patients in the first five minutes of a consultation tends to shape everything they hear afterwards.",
+                "translation": "在问诊最初五分钟里传达给病人的内容，往往会影响他们之后听到的一切。",
+                "chunkSurface": "is conveyed to",
+                "headSurface": "conveyed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "suspend",
+        "phonetic": {
+          "uk": "/səˈspend/",
+          "us": "/səˈspend/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "暂停；使停职；悬挂"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be suspended from",
+            "cn": "被停职；被暂停参加",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The player was suspended from the team.",
+                "translation": "这名球员被球队停赛。",
+                "chunkSurface": "was suspended from",
+                "headSurface": "suspended"
+              },
+              "normal": {
+                "sentence": "Two senior officers were suspended from duty while the investigation continued.",
+                "translation": "调查进行期间，两名高级官员被停职。",
+                "chunkSurface": "were suspended from",
+                "headSurface": "suspended"
+              },
+              "advanced": {
+                "sentence": "A student who is suspended from school for a month often returns further behind than before, which is hardly the point of the punishment.",
+                "translation": "被停学一个月的学生返校时往往比之前落得更远，而这恰恰不是惩罚的本意。",
+                "chunkSurface": "is suspended from",
+                "headSurface": "suspended"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "minimize",
+        "phonetic": {
+          "uk": "/ˈmɪnɪmaɪz/",
+          "us": "/ˈmɪnɪmaɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使降到最低；最小化"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "minimize the risk of",
+            "cn": "把…的风险降到最低",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Wash your hands to minimize the risk of infection.",
+                "translation": "洗手可以把感染的风险降到最低。",
+                "chunkSurface": "minimize the risk of",
+                "headSurface": "minimize"
+              },
+              "normal": {
+                "sentence": "The design was changed to minimize the risk of fire in the engine room.",
+                "translation": "设计经过修改，以把机舱起火的风险降到最低。",
+                "chunkSurface": "minimize the risk of",
+                "headSurface": "minimize"
+              },
+              "advanced": {
+                "sentence": "No amount of testing can minimize the risk of failure to zero, and pretending otherwise is a form of dishonesty.",
+                "translation": "再多的测试也无法把失败风险降到零，假装可以做到是一种不诚实。",
+                "chunkSurface": "minimize the risk of",
+                "headSurface": "minimize"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "diminish",
+        "phonetic": {
+          "uk": "/dɪˈmɪnɪʃ/",
+          "us": "/dɪˈmɪnɪʃ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "减少；削弱"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "diminish the importance of",
+            "cn": "削弱…的重要性",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He tried to diminish the importance of the mistake.",
+                "translation": "他试图淡化这个错误的重要性。",
+                "chunkSurface": "diminish the importance of",
+                "headSurface": "diminish"
+              },
+              "normal": {
+                "sentence": "Praising one group should not diminish the importance of what others have achieved.",
+                "translation": "表扬一个群体不应削弱其他人成就的重要性。",
+                "chunkSurface": "diminish the importance of",
+                "headSurface": "diminish"
+              },
+              "advanced": {
+                "sentence": "The fact that the discovery was made by accident does not diminish the importance of the years of work that made it possible.",
+                "translation": "这项发现出于偶然，但这并不削弱此前多年工作的重要性。",
+                "chunkSurface": "diminish the importance of",
+                "headSurface": "diminish"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "isolate",
+        "phonetic": {
+          "uk": "/ˈaɪsəleɪt/",
+          "us": "/ˈaɪsəleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使隔离；使孤立"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be isolated from",
+            "cn": "与…隔离；与…隔绝",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The village was isolated from the main road by snow.",
+                "translation": "大雪使这个村庄与主干道隔绝。",
+                "chunkSurface": "was isolated from",
+                "headSurface": "isolated"
+              },
+              "normal": {
+                "sentence": "Children who are isolated from their classmates often hide their loneliness behind good marks.",
+                "translation": "被同学孤立的孩子常把孤独藏在好成绩背后。",
+                "chunkSurface": "are isolated from",
+                "headSurface": "isolated"
+              },
+              "advanced": {
+                "sentence": "A researcher who is isolated from criticism may produce work that looks original simply because nobody has pointed out its flaws.",
+                "translation": "一个隔绝于批评之外的研究者，可能做出看似原创的成果，只因没人指出其缺陷。",
+                "chunkSurface": "is isolated from",
+                "headSurface": "isolated"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "magnitude",
+        "phonetic": {
+          "uk": "/ˈmæɡnɪtjuːd/",
+          "us": "/ˈmæɡnɪtuːd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "巨大；重要性；量级"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "the magnitude of",
+            "cn": "…的严重程度；…的规模",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Few people understand the magnitude of the problem.",
+                "translation": "很少有人理解这个问题的严重程度。",
+                "chunkSurface": "the magnitude of",
+                "headSurface": "magnitude"
+              },
+              "normal": {
+                "sentence": "The report was the first to measure the magnitude of the loss.",
+                "translation": "这份报告首次衡量了损失的程度。",
+                "chunkSurface": "the magnitude of",
+                "headSurface": "magnitude"
+              },
+              "advanced": {
+                "sentence": "Only when the water reached the second floor did residents grasp the magnitude of what had happened during the night.",
+                "translation": "直到水漫到二楼，居民才意识到夜里发生的事有多么严重。",
+                "chunkSurface": "the magnitude of",
+                "headSurface": "magnitude"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "prohibit",
+        "phonetic": {
+          "uk": "/prəˈhɪbɪt/",
+          "us": "/proʊˈhɪbɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "禁止"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "prohibit sb from doing",
+            "cn": "禁止某人做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The rules prohibit visitors from taking photographs.",
+                "translation": "规定禁止参观者拍照。",
+                "chunkSurface": "prohibit visitors from taking",
+                "headSurface": "prohibit"
+              },
+              "normal": {
+                "sentence": "The treaty prohibits member states from testing such weapons in outer space.",
+                "translation": "该条约禁止成员国在外层空间试验此类武器。",
+                "chunkSurface": "prohibits member states from testing",
+                "headSurface": "prohibits"
+              },
+              "advanced": {
+                "sentence": "Laws that prohibit young people from working long hours are often praised in public and ignored in private by the same officials.",
+                "translation": "禁止年轻人长时间工作的法律，常常被同一批官员在公开场合称赞、在私下里无视。",
+                "chunkSurface": "prohibit young people from working",
+                "headSurface": "prohibit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sacrifice",
+        "phonetic": {
+          "uk": "/ˈsækrɪfaɪs/",
+          "us": "/ˈsækrɪfaɪs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "牺牲"
+          },
+          {
+            "pos": "vt.",
+            "cn": "牺牲；舍弃"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "sacrifice sth for sth",
+            "cn": "为了…而牺牲…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She sacrificed her career for the family.",
+                "translation": "她为了家庭牺牲了自己的事业。",
+                "chunkSurface": "sacrificed her career for",
+                "headSurface": "sacrificed"
+              },
+              "normal": {
+                "sentence": "Many parents sacrifice their own comfort for the education of their children.",
+                "translation": "许多父母为了孩子的教育牺牲自己的舒适。",
+                "chunkSurface": "sacrifice their own comfort for",
+                "headSurface": "sacrifice"
+              },
+              "advanced": {
+                "sentence": "It is one thing to sacrifice a few years for a goal you believe in, quite another to give up everything for a promise made by someone else.",
+                "translation": "为一个自己相信的目标牺牲几年是一回事，为别人许下的承诺放弃一切则是另一回事。",
+                "chunkSurface": "sacrifice a few years for",
+                "headSurface": "sacrifice"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "tackle",
+        "phonetic": {
+          "uk": "/ˈtækl/",
+          "us": "/ˈtækl/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "处理；应对"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "tackle the problem of",
+            "cn": "解决…问题；应对…问题",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The city must tackle the problem of waste.",
+                "translation": "这座城市必须解决垃圾问题。",
+                "chunkSurface": "tackle the problem of",
+                "headSurface": "tackle"
+              },
+              "normal": {
+                "sentence": "No single government department can tackle the problem of youth unemployment alone.",
+                "translation": "没有哪个政府部门能独自解决青年失业问题。",
+                "chunkSurface": "tackle the problem of",
+                "headSurface": "tackle"
+              },
+              "advanced": {
+                "sentence": "Before any money is spent, the new mayor wants to know who will actually tackle the problem of empty houses in the centre.",
+                "translation": "在花任何钱之前，新市长想知道究竟由谁来真正解决市中心的空置房屋问题。",
+                "chunkSurface": "tackle the problem of",
+                "headSurface": "tackle"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "conceive",
+        "phonetic": {
+          "uk": "/kənˈsiːv/",
+          "us": "/kənˈsiːv/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "构想；认为"
+          },
+          {
+            "pos": "vi.",
+            "cn": "怀孕"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "conceive of",
+            "cn": "想象；设想",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "It is hard to conceive of a world without books.",
+                "translation": "很难想象一个没有书的世界。",
+                "chunkSurface": "conceive of",
+                "headSurface": "conceive"
+              },
+              "normal": {
+                "sentence": "Most people find it difficult to conceive of a life without a phone.",
+                "translation": "多数人觉得难以想象没有手机的生活。",
+                "chunkSurface": "conceive of",
+                "headSurface": "conceive"
+              },
+              "advanced": {
+                "sentence": "The engineers who built the first railway could not have conceived of a train that would one day carry a thousand people at once.",
+                "translation": "修建第一条铁路的工程师们，无法想象有一天列车能一次载上千人。",
+                "chunkSurface": "conceived of",
+                "headSurface": "conceived"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "manipulate",
+        "phonetic": {
+          "uk": "/məˈnɪpjuleɪt/",
+          "us": "/məˈnɪpjuleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "操纵；操作；巧妙地处理"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "manipulate sb into doing",
+            "cn": "操纵某人做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They manipulated him into signing the contract.",
+                "translation": "他们操纵他签下了合同。",
+                "chunkSurface": "manipulated him into signing",
+                "headSurface": "manipulated"
+              },
+              "normal": {
+                "sentence": "Advertisers sometimes manipulate children into wanting things that their parents cannot afford.",
+                "translation": "广告商有时会操纵孩子，让他们想要父母买不起的东西。",
+                "chunkSurface": "manipulate children into wanting",
+                "headSurface": "manipulate"
+              },
+              "advanced": {
+                "sentence": "A system that manipulates people into buying what they do not need is not made harmless by calling it choice.",
+                "translation": "一个操纵人们购买非必需品的体系，不会因为被称为“选择”就变得无害。",
+                "chunkSurface": "manipulates people into buying",
+                "headSurface": "manipulates"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "tolerate",
+        "phonetic": {
+          "uk": "/ˈtɒləreɪt/",
+          "us": "/ˈtɑːləreɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "容忍；耐受"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "refuse to tolerate",
+            "cn": "拒绝容忍",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The school refuses to tolerate bullying.",
+                "translation": "学校拒绝容忍欺凌。",
+                "chunkSurface": "refuses to tolerate",
+                "headSurface": "tolerate"
+              },
+              "normal": {
+                "sentence": "A society that refuses to tolerate difference soon finds itself unable to change.",
+                "translation": "一个拒绝容忍差异的社会，很快会发现自己无法改变。",
+                "chunkSurface": "refuses to tolerate",
+                "headSurface": "tolerate"
+              },
+              "advanced": {
+                "sentence": "It is easy to say that we refuse to tolerate injustice; it is far harder to say what we will do when we see it.",
+                "translation": "说我们拒绝容忍不公很容易，难的是说清看到不公时我们会做什么。",
+                "chunkSurface": "refuse to tolerate",
+                "headSurface": "tolerate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "withstand",
+        "phonetic": {
+          "uk": "/wɪðˈstænd/",
+          "us": "/wɪðˈstænd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "经受住；抵挡"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "withstand the pressure of",
+            "cn": "承受…的压力",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The bridge can withstand the pressure of heavy trucks.",
+                "translation": "这座桥能承受重型卡车的压力。",
+                "chunkSurface": "withstand the pressure of",
+                "headSurface": "withstand"
+              },
+              "normal": {
+                "sentence": "Few small shops can withstand the pressure of a supermarket opening next door.",
+                "translation": "很少有小店能承受隔壁开一家超市的压力。",
+                "chunkSurface": "withstand the pressure of",
+                "headSurface": "withstand"
+              },
+              "advanced": {
+                "sentence": "A currency that cannot withstand the pressure of a single bad report will never attract the long-term investment a country needs.",
+                "translation": "一种经不起一份糟糕报告冲击的货币，永远吸引不来国家所需的长期投资。",
+                "chunkSurface": "withstand the pressure of",
+                "headSurface": "withstand"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "persist",
+        "phonetic": {
+          "uk": "/pəˈsɪst/",
+          "us": "/pərˈsɪst/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "坚持；持续"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "persist in",
+            "cn": "坚持；执意",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She persisted in asking difficult questions.",
+                "translation": "她坚持追问难题。",
+                "chunkSurface": "persisted in",
+                "headSurface": "persisted"
+              },
+              "normal": {
+                "sentence": "The government persisted in its policy despite growing criticism from teachers.",
+                "translation": "尽管教师的批评日益增多，政府仍坚持其政策。",
+                "chunkSurface": "persisted in",
+                "headSurface": "persisted"
+              },
+              "advanced": {
+                "sentence": "He persisted in his belief that the experiment could be saved long after his colleagues had moved on to other work.",
+                "translation": "同事们早已转去做别的研究，他仍坚持认为这个实验还有救。",
+                "chunkSurface": "persisted in",
+                "headSurface": "persisted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "foster",
+        "phonetic": {
+          "uk": "/ˈfɒstə/",
+          "us": "/ˈfɔːstər/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "培养；促进；收养"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "foster a sense of",
+            "cn": "培养…意识；营造…感",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The programme fosters a sense of responsibility.",
+                "translation": "这个项目培养责任感。",
+                "chunkSurface": "fosters a sense of",
+                "headSurface": "fosters"
+              },
+              "normal": {
+                "sentence": "Team sports can foster a sense of belonging among children who feel alone.",
+                "translation": "团队运动能为感到孤单的孩子营造归属感。",
+                "chunkSurface": "foster a sense of",
+                "headSurface": "foster"
+              },
+              "advanced": {
+                "sentence": "Schools that foster a sense of curiosity do more for their students than those that simply prepare them for examinations.",
+                "translation": "培养好奇心的学校，比只让学生备考的学校给予学生更多。",
+                "chunkSurface": "foster a sense of",
+                "headSurface": "foster"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "exploit",
+        "phonetic": {
+          "uk": "/ɪkˈsplɔɪt/",
+          "us": "/ɪkˈsplɔɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "剥削；利用；开发"
+          },
+          {
+            "pos": "n.",
+            "cn": "功绩"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "exploit cheap labour",
+            "cn": "剥削廉价劳动力",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Some factories exploit cheap labour in poorer countries.",
+                "translation": "一些工厂在较贫穷的国家剥削廉价劳动力。",
+                "chunkSurface": "exploit cheap labour",
+                "headSurface": "exploit"
+              },
+              "normal": {
+                "sentence": "Companies that exploit cheap labour abroad often find that the savings disappear when quality falls.",
+                "translation": "在国外剥削廉价劳动力的公司常常发现，质量一下滑，省下的钱就没了。",
+                "chunkSurface": "exploit cheap labour",
+                "headSurface": "exploit"
+              },
+              "advanced": {
+                "sentence": "A brand that exploits cheap labour in one country can lose its reputation in another within a single week of bad publicity.",
+                "translation": "在一个国家剥削廉价劳动力的品牌，可能在另一国因一周的负面报道就名誉扫地。",
+                "chunkSurface": "exploits cheap labour",
+                "headSurface": "exploits"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "comprise",
+        "phonetic": {
+          "uk": "/kəmˈpraɪz/",
+          "us": "/kəmˈpraɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "包含；由…组成"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be comprised of",
+            "cn": "由…组成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The team is comprised of six students.",
+                "translation": "这个团队由六名学生组成。",
+                "chunkSurface": "is comprised of",
+                "headSurface": "comprised"
+              },
+              "normal": {
+                "sentence": "The committee is comprised of teachers, parents and one local business owner.",
+                "translation": "委员会由教师、家长和一位本地企业主组成。",
+                "chunkSurface": "is comprised of",
+                "headSurface": "comprised"
+              },
+              "advanced": {
+                "sentence": "What looks like a single market is actually comprised of dozens of small ones, each with its own rules and habits.",
+                "translation": "看似统一的市场，实际上由几十个小市场组成，各有自己的规则和习惯。",
+                "chunkSurface": "is actually comprised of",
+                "headSurface": "comprised"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "disclose",
+        "phonetic": {
+          "uk": "/dɪsˈkləʊz/",
+          "us": "/dɪsˈkloʊz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "透露；揭露；公开"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "disclose details of",
+            "cn": "披露…的细节",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The company refused to disclose details of the deal.",
+                "translation": "公司拒绝披露交易的细节。",
+                "chunkSurface": "disclose details of",
+                "headSurface": "disclose"
+              },
+              "normal": {
+                "sentence": "Doctors may disclose details of a patient's illness only with the patient's permission.",
+                "translation": "医生只有在病人同意的情况下才能披露其病情细节。",
+                "chunkSurface": "disclose details of",
+                "headSurface": "disclose"
+              },
+              "advanced": {
+                "sentence": "Candidates for public office are required to disclose details of any financial interest that might affect their judgement while in office.",
+                "translation": "公职候选人必须披露任何可能影响其任职期间判断的经济利益的细节。",
+                "chunkSurface": "disclose details of",
+                "headSurface": "disclose"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "stimulate",
+        "phonetic": {
+          "uk": "/ˈstɪmjuleɪt/",
+          "us": "/ˈstɪmjuleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "刺激；促进；激发"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "stimulate demand for",
+            "cn": "刺激对…的需求",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Lower prices stimulate demand for housing.",
+                "translation": "降低价格会刺激住房需求。",
+                "chunkSurface": "stimulate demand for",
+                "headSurface": "stimulate"
+              },
+              "normal": {
+                "sentence": "Tax cuts were introduced in the hope of stimulating demand for new cars.",
+                "translation": "推出减税措施，是希望刺激对新车的需求。",
+                "chunkSurface": "stimulating demand for",
+                "headSurface": "stimulating"
+              },
+              "advanced": {
+                "sentence": "Advertising can stimulate demand for a product, but it cannot keep that demand alive once customers discover what they have bought.",
+                "translation": "广告可以刺激对某产品的需求，但一旦顾客发现买到的是什么，需求便难以维持。",
+                "chunkSurface": "stimulate demand for",
+                "headSurface": "stimulate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "cease",
+        "phonetic": {
+          "uk": "/siːs/",
+          "us": "/siːs/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "停止；终止"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "cease to exist",
+            "cn": "不复存在；消亡",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The old factory has ceased to exist.",
+                "translation": "那座老工厂已不复存在。",
+                "chunkSurface": "ceased to exist",
+                "headSurface": "ceased"
+              },
+              "normal": {
+                "sentence": "Many local dialects will cease to exist within a generation unless children learn them.",
+                "translation": "除非孩子们去学，许多方言将在一代人之内消失。",
+                "chunkSurface": "cease to exist",
+                "headSurface": "cease"
+              },
+              "advanced": {
+                "sentence": "A language does not cease to exist when its last speaker dies; it dies when parents stop using it at home.",
+                "translation": "一种语言并非在最后一位使用者去世时才消失，而是在父母不再于家中使用时就已经消亡。",
+                "chunkSurface": "cease to exist",
+                "headSurface": "cease"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "thrive",
+        "phonetic": {
+          "uk": "/θraɪv/",
+          "us": "/θraɪv/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "繁荣；兴旺；茁壮成长"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "thrive on",
+            "cn": "靠…而兴旺；在…中茁壮成长",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Some plants thrive on poor soil.",
+                "translation": "有些植物在贫瘠的土壤里也能茁壮生长。",
+                "chunkSurface": "thrive on",
+                "headSurface": "thrive"
+              },
+              "normal": {
+                "sentence": "Small bookshops thrive on the loyalty of readers who live nearby.",
+                "translation": "小书店靠附近读者的忠诚而兴旺。",
+                "chunkSurface": "thrive on",
+                "headSurface": "thrive"
+              },
+              "advanced": {
+                "sentence": "Businesses that thrive on uncertainty are rarely the ones that create stable jobs for ordinary people in a small town.",
+                "translation": "靠不确定性发财的企业，很少会为小镇上的普通人创造稳定的工作岗位。",
+                "chunkSurface": "thrive on",
+                "headSurface": "thrive"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "prevail",
+        "phonetic": {
+          "uk": "/prɪˈveɪl/",
+          "us": "/prɪˈveɪl/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "流行；盛行；占优势"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "prevail over",
+            "cn": "胜过；压倒",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In the end, common sense prevailed over panic.",
+                "translation": "最终，常识战胜了恐慌。",
+                "chunkSurface": "prevailed over",
+                "headSurface": "prevailed"
+              },
+              "normal": {
+                "sentence": "For years the belief that hard work alone brings success prevailed over every warning.",
+                "translation": "多年来，只要努力就能成功这一信念压过了所有警告。",
+                "chunkSurface": "prevailed over",
+                "headSurface": "prevailed"
+              },
+              "advanced": {
+                "sentence": "It is not always the best argument that prevails over the loudest one, which is why institutions matter more than individuals.",
+                "translation": "胜过最大声的往往不是最好的论证，这正是制度比个人更重要的原因。",
+                "chunkSurface": "prevails over",
+                "headSurface": "prevails"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "provoke",
+        "phonetic": {
+          "uk": "/prəˈvəʊk/",
+          "us": "/prəˈvoʊk/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "激起；引发；激怒"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "provoke criticism",
+            "cn": "引发批评",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The decision provoked sharp criticism from parents.",
+                "translation": "这一决定引发了家长的尖锐批评。",
+                "chunkSurface": "provoked sharp criticism",
+                "headSurface": "provoked"
+              },
+              "normal": {
+                "sentence": "Plans to close the village school provoked criticism from families across the region.",
+                "translation": "关闭村校的计划引发了全区家庭的批评。",
+                "chunkSurface": "provoked criticism",
+                "headSurface": "provoked"
+              },
+              "advanced": {
+                "sentence": "A remark that provokes criticism is not necessarily wrong, but a speaker who never expects any should not be trusted.",
+                "translation": "引发批评的话未必就是错的，但一个从不预料到批评的发言者不值得信任。",
+                "chunkSurface": "provokes criticism",
+                "headSurface": "provokes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "transmit",
+        "phonetic": {
+          "uk": "/trænzˈmɪt/",
+          "us": "/trænzˈmɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "传送；传播；传染"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "transmit sth to sb",
+            "cn": "把…传给某人；把…传染给某人",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The disease is transmitted to humans by insects.",
+                "translation": "这种病由昆虫传染给人类。",
+                "chunkSurface": "transmitted to",
+                "headSurface": "transmitted"
+              },
+              "normal": {
+                "sentence": "The virus can be transmitted to other people before any symptoms appear.",
+                "translation": "病毒在症状出现之前就能传染给他人。",
+                "chunkSurface": "transmitted to",
+                "headSurface": "transmitted"
+              },
+              "advanced": {
+                "sentence": "What is transmitted to the next generation is not only money but also the habits that decide how money is used.",
+                "translation": "传给下一代的不仅是钱财，还有决定钱财如何使用的习惯。",
+                "chunkSurface": "is transmitted to",
+                "headSurface": "transmitted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "specify",
+        "phonetic": {
+          "uk": "/ˈspesɪfaɪ/",
+          "us": "/ˈspesɪfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "明确规定；具体说明"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "specify the terms of",
+            "cn": "明确规定…的条款",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The contract specifies the terms of payment.",
+                "translation": "合同明确规定了付款条款。",
+                "chunkSurface": "specifies the terms of",
+                "headSurface": "specifies"
+              },
+              "normal": {
+                "sentence": "The agreement specifies the terms of the partnership in unusually precise detail for both sides.",
+                "translation": "协议以异常精确的细节为双方规定了合作条款。",
+                "chunkSurface": "specifies the terms of",
+                "headSurface": "specifies"
+              },
+              "advanced": {
+                "sentence": "Unless the law specifies the terms of compensation, families affected by the spill will spend years arguing in court over money.",
+                "translation": "除非法律明确规定赔偿条款，受泄漏影响的家庭将在法庭上为钱争论多年。",
+                "chunkSurface": "specifies the terms of",
+                "headSurface": "specifies"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "devise",
+        "phonetic": {
+          "uk": "/dɪˈvaɪz/",
+          "us": "/dɪˈvaɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "设计；想出；发明"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "devise a way to",
+            "cn": "想出一个…的办法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Engineers devised a way to store the energy.",
+                "translation": "工程师们想出了储存这种能量的办法。",
+                "chunkSurface": "devised a way to",
+                "headSurface": "devised"
+              },
+              "normal": {
+                "sentence": "The team devised a way to test the water without disturbing the fish.",
+                "translation": "团队想出了在不惊扰鱼的情况下检测水质的办法。",
+                "chunkSurface": "devised a way to",
+                "headSurface": "devised"
+              },
+              "advanced": {
+                "sentence": "Farmers in the region have devised a way to grow rice with half the water, and the method is now spreading.",
+                "translation": "该地区的农民想出了用一半水量种稻的办法，这一方法正在推广。",
+                "chunkSurface": "devised a way to",
+                "headSurface": "devised"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "suppress",
+        "phonetic": {
+          "uk": "/səˈpres/",
+          "us": "/səˈpres/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "抑制；镇压；压制"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "suppress the urge to",
+            "cn": "抑制做…的冲动",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He struggled to suppress the urge to laugh.",
+                "translation": "他努力抑制住笑的冲动。",
+                "chunkSurface": "suppress the urge to",
+                "headSurface": "suppress"
+              },
+              "normal": {
+                "sentence": "She suppressed the urge to correct him in front of his colleagues.",
+                "translation": "她忍住了当着他同事的面纠正他的冲动。",
+                "chunkSurface": "suppressed the urge to",
+                "headSurface": "suppressed"
+              },
+              "advanced": {
+                "sentence": "Doctors learn to suppress the urge to promise more than medicine can deliver, however much a frightened patient wants to hear it.",
+                "translation": "医生要学会抑制住许诺超出医学所能的冲动，无论恐惧的病人多么想听到这样的话。",
+                "chunkSurface": "suppress the urge to",
+                "headSurface": "suppress"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "strive",
+        "phonetic": {
+          "uk": "/straɪv/",
+          "us": "/straɪv/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "努力；奋斗"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "strive for",
+            "cn": "为…而努力；力求",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The school strives for excellence in every subject.",
+                "translation": "学校力求在每个学科上做到卓越。",
+                "chunkSurface": "strives for",
+                "headSurface": "strives"
+              },
+              "normal": {
+                "sentence": "Most parents strive for a balance between giving freedom and setting limits.",
+                "translation": "多数父母力求在给予自由和设定界限之间取得平衡。",
+                "chunkSurface": "strive for",
+                "headSurface": "strive"
+              },
+              "advanced": {
+                "sentence": "A society that strives for equality of opportunity must accept that some of its members will end up richer than others.",
+                "translation": "追求机会平等的社会必须接受：其中一些人最终会比另一些人更富有。",
+                "chunkSurface": "strives for",
+                "headSurface": "strives"
+              }
+            }
+          },
+          {
+            "chunk": "strive to do sth",
+            "cn": "努力做某事",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "We strive to answer every letter.",
+                "translation": "我们努力回复每一封信。",
+                "chunkSurface": "strive to",
+                "headSurface": "strive"
+              },
+              "normal": {
+                "sentence": "The hospital strives to treat every patient with the same care and respect.",
+                "translation": "医院努力以同样的关怀和尊重对待每位病人。",
+                "chunkSurface": "strives to",
+                "headSurface": "strives"
+              },
+              "advanced": {
+                "sentence": "Good teachers strive to make themselves unnecessary before the course ends, so that their students can continue on their own.",
+                "translation": "好的教师努力在课程结束前让自己变得不再被需要，好让学生能独立前行。",
+                "chunkSurface": "strive to",
+                "headSurface": "strive"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "neglect",
+        "phonetic": {
+          "uk": "/nɪˈɡlekt/",
+          "us": "/nɪˈɡlekt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "忽视；疏忽"
+          },
+          {
+            "pos": "n.",
+            "cn": "疏忽"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "neglect to do sth",
+            "cn": "疏于做某事；忘记做某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He neglected to lock the door.",
+                "translation": "他忘了锁门。",
+                "chunkSurface": "neglected to",
+                "headSurface": "neglected"
+              },
+              "normal": {
+                "sentence": "The report neglected to mention the cost that ordinary families would bear.",
+                "translation": "报告没有提到普通家庭将承担的成本。",
+                "chunkSurface": "neglected to",
+                "headSurface": "neglected"
+              },
+              "advanced": {
+                "sentence": "Politicians who neglect to explain difficult choices soon find that somebody else explains them in a far less friendly way.",
+                "translation": "疏于解释艰难选择的政客很快会发现，有人会用远不友好的方式替他们解释。",
+                "chunkSurface": "neglect to",
+                "headSurface": "neglect"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "intervene",
+        "phonetic": {
+          "uk": "/ˌɪntəˈviːn/",
+          "us": "/ˌɪntərˈviːn/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "干预；介入；调停"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "intervene in",
+            "cn": "干预；介入",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The teacher intervened in the argument immediately.",
+                "translation": "老师立即介入了争吵。",
+                "chunkSurface": "intervened in",
+                "headSurface": "intervened"
+              },
+              "normal": {
+                "sentence": "The court refused to intervene in a dispute between two private companies.",
+                "translation": "法院拒绝介入两家私营公司之间的争端。",
+                "chunkSurface": "intervene in",
+                "headSurface": "intervene"
+              },
+              "advanced": {
+                "sentence": "Governments that intervene in the market only when prices rise are blamed when prices fall and nothing is done to help.",
+                "translation": "只在物价上涨时才干预市场的政府，在物价下跌却无所作为时会受到指责。",
+                "chunkSurface": "intervene in",
+                "headSurface": "intervene"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "conceal",
+        "phonetic": {
+          "uk": "/kənˈsiːl/",
+          "us": "/kənˈsiːl/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "隐藏；隐瞒"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "conceal sth from sb",
+            "cn": "对某人隐瞒…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She concealed the truth from her family.",
+                "translation": "她对家人隐瞒了真相。",
+                "chunkSurface": "concealed the truth from",
+                "headSurface": "concealed"
+              },
+              "normal": {
+                "sentence": "For years the company concealed the real risks from its own employees.",
+                "translation": "多年来，公司一直对自己员工隐瞒真实风险。",
+                "chunkSurface": "concealed the real risks from",
+                "headSurface": "concealed"
+              },
+              "advanced": {
+                "sentence": "What is concealed from patients by their doctors is often more frightening than the truth they are not told in plain words.",
+                "translation": "医生对病人隐瞒的东西，往往比没有直说的真相更令人恐惧。",
+                "chunkSurface": "is concealed from",
+                "headSurface": "concealed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "supplement",
+        "phonetic": {
+          "uk": "/ˈsʌplɪmənt/",
+          "us": "/ˈsʌpləmənt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "补充物；增刊"
+          },
+          {
+            "pos": "vt.",
+            "cn": "补充"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "a supplement to",
+            "cn": "…的补充；…的增刊",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The paper publishes a supplement to the Sunday edition.",
+                "translation": "该报出版周日版的增刊。",
+                "chunkSurface": "a supplement to",
+                "headSurface": "supplement"
+              },
+              "normal": {
+                "sentence": "For many families, part-time work is a necessary supplement to a small salary.",
+                "translation": "对许多家庭来说，兼职是微薄薪水必不可少的补充。",
+                "chunkSurface": "a necessary supplement to",
+                "headSurface": "supplement"
+              },
+              "advanced": {
+                "sentence": "Online courses are useful as a supplement to classroom teaching, but they cannot replace the argument that happens between teacher and student.",
+                "translation": "网课作为课堂教学的补充很有用，但无法取代师生之间的争辩。",
+                "chunkSurface": "a supplement to",
+                "headSurface": "supplement"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "induce",
+        "phonetic": {
+          "uk": "/ɪnˈdjuːs/",
+          "us": "/ɪnˈduːs/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "诱使；引起；导致"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "induce sb to do sth",
+            "cn": "诱使某人做某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Nothing could induce him to change his mind.",
+                "translation": "什么也不能让他改变主意。",
+                "chunkSurface": "induce him to",
+                "headSurface": "induce"
+              },
+              "normal": {
+                "sentence": "Higher wages may induce more young people to stay in the countryside.",
+                "translation": "更高的工资或许能吸引更多年轻人留在农村。",
+                "chunkSurface": "induce more young people to",
+                "headSurface": "induce"
+              },
+              "advanced": {
+                "sentence": "What induces a nation to go to war is rarely a single event, though history books often prefer simple stories.",
+                "translation": "促使一个国家走向战争的很少是单一事件，尽管历史书往往偏爱简单的叙述。",
+                "chunkSurface": "induces a nation to",
+                "headSurface": "induces"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reside",
+        "phonetic": {
+          "uk": "/rɪˈzaɪd/",
+          "us": "/rɪˈzaɪd/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "居住；存在于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reside in",
+            "cn": "存在于；在于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The family resides in a small village.",
+                "translation": "这家人住在一个小村庄里。",
+                "chunkSurface": "resides in",
+                "headSurface": "resides"
+              },
+              "normal": {
+                "sentence": "The real power to change the system resides in the hands of local officials.",
+                "translation": "真正能改变这个体系的权力，掌握在地方官员手中。",
+                "chunkSurface": "resides in",
+                "headSurface": "resides"
+              },
+              "advanced": {
+                "sentence": "The value of a university resides not in its buildings but in the questions its teachers are brave enough to ask.",
+                "translation": "大学的价值不在其建筑，而在其教师敢于提出的问题。",
+                "chunkSurface": "resides",
+                "headSurface": "resides"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "confine",
+        "phonetic": {
+          "uk": "/kənˈfaɪn/",
+          "us": "/kənˈfaɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "限制；禁闭"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be confined to",
+            "cn": "局限于；被限制在",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The damage was confined to one room.",
+                "translation": "损坏只限于一个房间。",
+                "chunkSurface": "was confined to",
+                "headSurface": "confined"
+              },
+              "normal": {
+                "sentence": "In the past, such discussions were confined to a small group of experts.",
+                "translation": "过去，这类讨论只限于一小群专家。",
+                "chunkSurface": "were confined to",
+                "headSurface": "confined"
+              },
+              "advanced": {
+                "sentence": "Knowledge that is confined to a journal read by fifty people cannot change a society, however brilliant it may be.",
+                "translation": "只发表在被五十个人阅读的期刊上的知识，无论多么出色，都无法改变社会。",
+                "chunkSurface": "is confined to",
+                "headSurface": "confined"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "prescribe",
+        "phonetic": {
+          "uk": "/prɪˈskraɪb/",
+          "us": "/prɪˈskraɪb/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "开处方；规定"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "prescribe sth for",
+            "cn": "为…开…（药）；针对…规定…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The doctor prescribed medicine for the cough.",
+                "translation": "医生为咳嗽开了药。",
+                "chunkSurface": "prescribed medicine for",
+                "headSurface": "prescribed"
+              },
+              "normal": {
+                "sentence": "Family doctors are now discouraged from prescribing antibiotics for a simple cold.",
+                "translation": "如今不鼓励家庭医生为普通感冒开抗生素。",
+                "chunkSurface": "prescribing antibiotics for",
+                "headSurface": "prescribing"
+              },
+              "advanced": {
+                "sentence": "What a doctor prescribes for one patient may be exactly what harms another, which is why the same advice cannot simply be copied.",
+                "translation": "医生给一个病人开的药，恰恰可能伤害另一个病人，这正是同样的建议不能简单照搬的原因。",
+                "chunkSurface": "prescribes for",
+                "headSurface": "prescribes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "discard",
+        "phonetic": {
+          "uk": "/dɪsˈkɑːd/",
+          "us": "/dɪsˈkɑːrd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "丢弃；抛弃"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "discard the idea that",
+            "cn": "抛弃…的想法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The team discarded the idea that the plan was too costly.",
+                "translation": "团队放弃了该计划成本过高的想法。",
+                "chunkSurface": "discarded the idea that",
+                "headSurface": "discarded"
+              },
+              "normal": {
+                "sentence": "Researchers gradually discarded the idea that the brain stops changing in childhood.",
+                "translation": "研究者逐渐抛弃了大脑在童年之后便停止变化的想法。",
+                "chunkSurface": "discarded the idea that",
+                "headSurface": "discarded"
+              },
+              "advanced": {
+                "sentence": "It took decades for doctors to discard the idea that rest was the best treatment for every injury of the back.",
+                "translation": "医生们花了几十年才抛弃休息是治疗一切背部损伤最佳办法的想法。",
+                "chunkSurface": "discard the idea that",
+                "headSurface": "discard"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "fulfill",
+        "phonetic": {
+          "uk": "/fʊlˈfɪl/",
+          "us": "/fʊlˈfɪl/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "履行；实现；满足"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "fulfill a promise",
+            "cn": "履行承诺",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The government failed to fulfill its promise.",
+                "translation": "政府未能履行承诺。",
+                "chunkSurface": "fulfill its promise",
+                "headSurface": "fulfill"
+              },
+              "normal": {
+                "sentence": "A politician who cannot fulfill a promise should explain why instead of making another one.",
+                "translation": "无法兑现承诺的政客应当解释原因，而不是再许一个新承诺。",
+                "chunkSurface": "fulfill a promise",
+                "headSurface": "fulfill"
+              },
+              "advanced": {
+                "sentence": "Few companies fulfill every promise they make, but the ones that keep most of them tend to outlive the ones that keep none.",
+                "translation": "很少有公司能兑现每一个承诺，但兑现大多数承诺的公司，往往比一个都不兑现的公司活得更久。",
+                "chunkSurface": "fulfill every promise",
+                "headSurface": "fulfill"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "vivid",
+        "phonetic": {
+          "uk": "/ˈvɪvɪd/",
+          "us": "/ˈvɪvɪd/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "生动的；鲜明的；清晰的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "a vivid description of",
+            "cn": "对…的生动描述",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The book opens with a vivid description of the storm.",
+                "translation": "这本书以一场风暴的生动描写开篇。",
+                "chunkSurface": "a vivid description of",
+                "headSurface": "vivid"
+              },
+              "normal": {
+                "sentence": "Her letter contains a vivid description of everyday life in the trenches during winter.",
+                "translation": "她的信生动描述了冬季战壕里的日常生活。",
+                "chunkSurface": "a vivid description of",
+                "headSurface": "vivid"
+              },
+              "advanced": {
+                "sentence": "What makes the diary valuable is not its arguments but its vivid description of ordinary fear in a quiet town.",
+                "translation": "这本日记的价值不在其论证，而在它对小镇上普通恐惧的生动描写。",
+                "chunkSurface": "its vivid description of",
+                "headSurface": "vivid"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "cultivate",
+        "phonetic": {
+          "uk": "/ˈkʌltɪveɪt/",
+          "us": "/ˈkʌltɪveɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "培养；耕作"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "cultivate a habit of",
+            "cn": "培养…的习惯",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She cultivated a habit of reading before bed.",
+                "translation": "她养成了睡前阅读的习惯。",
+                "chunkSurface": "cultivated a habit of",
+                "headSurface": "cultivated"
+              },
+              "normal": {
+                "sentence": "Children who cultivate a habit of saving early are far less likely to fall into debt.",
+                "translation": "从小养成储蓄习惯的孩子，长大后陷入债务的可能性小得多。",
+                "chunkSurface": "cultivate a habit of",
+                "headSurface": "cultivate"
+              },
+              "advanced": {
+                "sentence": "It is easier to cultivate a habit of patience in a garden than in a traffic jam, which is one reason gardens are worth keeping.",
+                "translation": "在花园里培养耐心的习惯，比在堵车时容易得多，这也是花园值得保留的一个理由。",
+                "chunkSurface": "cultivate a habit of",
+                "headSurface": "cultivate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "defy",
+        "phonetic": {
+          "uk": "/dɪˈfaɪ/",
+          "us": "/dɪˈfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "违抗；使…无法（形容）"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "defy description",
+            "cn": "难以形容",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The beauty of the valley defies description.",
+                "translation": "山谷之美难以形容。",
+                "chunkSurface": "defies description",
+                "headSurface": "defies"
+              },
+              "normal": {
+                "sentence": "The scale of the damage defies description, even for those who saw it.",
+                "translation": "损失之大难以形容，即使亲眼见过的人也无法描述。",
+                "chunkSurface": "defies description",
+                "headSurface": "defies"
+              },
+              "advanced": {
+                "sentence": "The confusion that followed the announcement defies description, and no official account has yet explained who gave the order in the first place.",
+                "translation": "公告之后的混乱难以形容，至今没有官方说法解释到底是谁先下的命令。",
+                "chunkSurface": "defies description",
+                "headSurface": "defies"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "substitute",
+        "phonetic": {
+          "uk": "/ˈsʌbstɪtjuːt/",
+          "us": "/ˈsʌbstɪtuːt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "用…代替"
+          },
+          {
+            "pos": "n.",
+            "cn": "替代品"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "substitute A for B",
+            "cn": "用A代替B",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "You can substitute honey for sugar.",
+                "translation": "你可以用蜂蜜代替糖。",
+                "chunkSurface": "substitute honey for",
+                "headSurface": "substitute"
+              },
+              "normal": {
+                "sentence": "The coach substituted a younger player for the injured captain at half time.",
+                "translation": "中场休息时，教练用一名年轻球员换下了受伤的队长。",
+                "chunkSurface": "substituted a younger player for",
+                "headSurface": "substituted"
+              },
+              "advanced": {
+                "sentence": "It is a mistake to substitute speed for accuracy, since a wrong answer delivered quickly helps nobody at all in the end.",
+                "translation": "用速度代替准确是错误的，因为快速给出的错误答案最终对谁都没有帮助。",
+                "chunkSurface": "substitute speed for",
+                "headSurface": "substitute"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "verify",
+        "phonetic": {
+          "uk": "/ˈverɪfaɪ/",
+          "us": "/ˈverɪfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "核实；证实"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "verify the accuracy of",
+            "cn": "核实…的准确性",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Please verify the accuracy of these figures.",
+                "translation": "请核实这些数字的准确性。",
+                "chunkSurface": "verify the accuracy of",
+                "headSurface": "verify"
+              },
+              "normal": {
+                "sentence": "Nobody had time to verify the accuracy of the numbers before publication.",
+                "translation": "出版前没有人有时间核实这些数字的准确性。",
+                "chunkSurface": "verify the accuracy of",
+                "headSurface": "verify"
+              },
+              "advanced": {
+                "sentence": "Journalists who verify the accuracy of every claim rarely publish as fast as those who do not, which is precisely why readers should trust them more.",
+                "translation": "核实每一条说法的记者，发表速度往往不如不核实的人，而这恰恰是读者更应信任他们的原因。",
+                "chunkSurface": "verify the accuracy of",
+                "headSurface": "verify"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "divert",
+        "phonetic": {
+          "uk": "/daɪˈvɜːt/",
+          "us": "/daɪˈvɜːrt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "转移；使转向；使娱乐"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "divert attention from",
+            "cn": "把注意力从…上转移开",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The scandal diverted attention from the real problem.",
+                "translation": "这起丑闻转移了人们对真正问题的注意力。",
+                "chunkSurface": "diverted attention from",
+                "headSurface": "diverted"
+              },
+              "normal": {
+                "sentence": "Announcing a new committee can divert attention from the fact that nothing has been done.",
+                "translation": "宣布成立一个新委员会，可以把人们的注意力从“什么也没做”这一事实上引开。",
+                "chunkSurface": "divert attention from",
+                "headSurface": "divert"
+              },
+              "advanced": {
+                "sentence": "Every hour spent arguing about names is an hour diverted from the work that would actually help the patients who are waiting.",
+                "translation": "每小时花在争论名称上的时间，都是从真正能帮助等待中的病人的工作中挪走的。",
+                "chunkSurface": "diverted from",
+                "headSurface": "diverted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "presume",
+        "phonetic": {
+          "uk": "/prɪˈzjuːm/",
+          "us": "/prɪˈzuːm/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "假定；推测"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be presumed innocent",
+            "cn": "被推定无罪",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Every defendant is presumed innocent until proved guilty.",
+                "translation": "每个被告在被证明有罪之前都被推定无罪。",
+                "chunkSurface": "is presumed innocent",
+                "headSurface": "presumed"
+              },
+              "normal": {
+                "sentence": "In a fair system, a person is presumed innocent even when the evidence looks strong.",
+                "translation": "在公正的制度中，即使证据看起来有力，一个人仍被推定无罪。",
+                "chunkSurface": "is presumed innocent",
+                "headSurface": "presumed"
+              },
+              "advanced": {
+                "sentence": "A suspect is presumed innocent not because the law is soft but because history shows how often crowds are certain and wrong.",
+                "translation": "嫌疑人被推定无罪，不是因为法律软弱，而是因为历史一再表明，人群笃定的判断常常是错的。",
+                "chunkSurface": "is presumed innocent",
+                "headSurface": "presumed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "revise",
+        "phonetic": {
+          "uk": "/rɪˈvaɪz/",
+          "us": "/rɪˈvaɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "修改；修订"
+          },
+          {
+            "pos": "vi.",
+            "cn": "复习"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "revise for an exam",
+            "cn": "为考试复习",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is revising for an exam tonight.",
+                "translation": "她今晚在为考试复习。",
+                "chunkSurface": "revising for an exam",
+                "headSurface": "revising"
+              },
+              "normal": {
+                "sentence": "Students who revise for an exam in short sessions remember more than those who read all night.",
+                "translation": "分段复习备考的学生，比通宵看书的学生记得更多。",
+                "chunkSurface": "revise for an exam",
+                "headSurface": "revise"
+              },
+              "advanced": {
+                "sentence": "Learning to revise for an exam is less about memorising facts than about discovering which facts one has never really understood.",
+                "translation": "学会为考试复习，与其说是背事实，不如说是发现哪些事实自己从未真正理解。",
+                "chunkSurface": "revise for an exam",
+                "headSurface": "revise"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "formulate",
+        "phonetic": {
+          "uk": "/ˈfɔːmjuleɪt/",
+          "us": "/ˈfɔːrmjuleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "制定；构想；明确表达"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "formulate a theory",
+            "cn": "提出一套理论",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Scientists formulate a theory and then test it.",
+                "translation": "科学家提出理论，然后加以检验。",
+                "chunkSurface": "formulate a theory",
+                "headSurface": "formulate"
+              },
+              "normal": {
+                "sentence": "It took him ten years to formulate a theory that could explain the results.",
+                "translation": "他花了十年才提出一套能解释这些结果的理论。",
+                "chunkSurface": "formulate a theory",
+                "headSurface": "formulate"
+              },
+              "advanced": {
+                "sentence": "Anyone can formulate a theory in an afternoon; the hard part is designing an experiment that could prove it wrong.",
+                "translation": "任何人都能在一个下午提出一套理论，难的是设计出能证明它错误的实验。",
+                "chunkSurface": "formulate a theory",
+                "headSurface": "formulate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "obscure",
+        "phonetic": {
+          "uk": "/əbˈskjʊə/",
+          "us": "/əbˈskjʊr/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使模糊；遮掩"
+          },
+          {
+            "pos": "a.",
+            "cn": "模糊的；无名的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "obscure the truth",
+            "cn": "掩盖真相",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The report seemed designed to obscure the truth.",
+                "translation": "这份报告似乎有意掩盖真相。",
+                "chunkSurface": "obscure the truth",
+                "headSurface": "obscure"
+              },
+              "normal": {
+                "sentence": "Long sentences sometimes obscure the truth that a single short sentence would reveal.",
+                "translation": "长句有时会掩盖一个短句就能揭示的真相。",
+                "chunkSurface": "obscure the truth",
+                "headSurface": "obscure"
+              },
+              "advanced": {
+                "sentence": "Statistics can obscure the truth as easily as reveal it, especially when the person presenting them chooses the year to begin with.",
+                "translation": "统计数据既能揭示真相，也能同样轻易地掩盖真相，尤其是当呈现者自行挑选起始年份时。",
+                "chunkSurface": "obscure the truth",
+                "headSurface": "obscure"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "intensify",
+        "phonetic": {
+          "uk": "/ɪnˈtensɪfaɪ/",
+          "us": "/ɪnˈtensɪfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "加强；加剧"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "intensify efforts to",
+            "cn": "加大…的力度",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The government intensified efforts to control the fire.",
+                "translation": "政府加大了控制火势的力度。",
+                "chunkSurface": "intensified efforts to",
+                "headSurface": "intensified"
+              },
+              "normal": {
+                "sentence": "The company intensified efforts to reduce waste after the new rules took effect.",
+                "translation": "新规生效后，公司加大了减少浪费的力度。",
+                "chunkSurface": "intensified efforts to",
+                "headSurface": "intensified"
+              },
+              "advanced": {
+                "sentence": "As the drought continued, farmers intensified efforts to save water, but the wells had already begun to run dry in the valley.",
+                "translation": "旱情持续，农民加大了节水力度，但山谷里的水井已经开始干涸。",
+                "chunkSurface": "intensified efforts to",
+                "headSurface": "intensified"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "warrant",
+        "phonetic": {
+          "uk": "/ˈwɒrənt/",
+          "us": "/ˈwɔːrənt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使有必要；证明…正当"
+          },
+          {
+            "pos": "n.",
+            "cn": "令状"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "warrant further study",
+            "cn": "值得进一步研究",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "These early results warrant further study.",
+                "translation": "这些初步结果值得进一步研究。",
+                "chunkSurface": "warrant further study",
+                "headSurface": "warrant"
+              },
+              "normal": {
+                "sentence": "The findings are unusual enough to warrant further study by a larger team.",
+                "translation": "这些发现足够特殊，值得由更大的团队进一步研究。",
+                "chunkSurface": "warrant further study",
+                "headSurface": "warrant"
+              },
+              "advanced": {
+                "sentence": "A single case may warrant further study, but it cannot by itself justify a change in national policy affecting millions.",
+                "translation": "单个案例或许值得进一步研究，但它本身不足以成为改变影响数百万人的国家政策的理由。",
+                "chunkSurface": "warrant further study",
+                "headSurface": "warrant"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "imitate",
+        "phonetic": {
+          "uk": "/ˈɪmɪteɪt/",
+          "us": "/ˈɪmɪteɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "模仿；仿效"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "imitate the way",
+            "cn": "模仿…的方式",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Children imitate the way their parents speak.",
+                "translation": "孩子会模仿父母说话的方式。",
+                "chunkSurface": "imitate the way",
+                "headSurface": "imitate"
+              },
+              "normal": {
+                "sentence": "Some birds imitate the way other species call in order to steal food.",
+                "translation": "有些鸟会模仿其他物种的叫声，以便偷取食物。",
+                "chunkSurface": "imitate the way",
+                "headSurface": "imitate"
+              },
+              "advanced": {
+                "sentence": "Machines that imitate the way humans write are impressive until you notice how rarely a human writes the same sentence twice.",
+                "translation": "模仿人类写作方式的机器令人惊叹，直到你注意到人很少把同一句话写两遍。",
+                "chunkSurface": "imitate the way",
+                "headSurface": "imitate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "offset",
+        "phonetic": {
+          "uk": "/ˈɒfset/",
+          "us": "/ˈɔːfset/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "抵消；弥补"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "offset the effects of",
+            "cn": "抵消…的影响",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Tree planting can offset the effects of city heat.",
+                "translation": "植树可以抵消城市高温的影响。",
+                "chunkSurface": "offset the effects of",
+                "headSurface": "offset"
+              },
+              "normal": {
+                "sentence": "Higher wages were introduced to offset the effects of rising food prices.",
+                "translation": "提高工资是为了抵消食品价格上涨的影响。",
+                "chunkSurface": "offset the effects of",
+                "headSurface": "offset"
+              },
+              "advanced": {
+                "sentence": "Planting trees may offset the effects of heat in a small square, but it cannot make up for the loss of a forest.",
+                "translation": "植树或许能抵消一个小广场上的高温影响，却无法弥补一片森林的消失。",
+                "chunkSurface": "offset the effects of",
+                "headSurface": "offset"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "postpone",
+        "phonetic": {
+          "uk": "/pəʊstˈpəʊn/",
+          "us": "/poʊstˈpoʊn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "推迟；延期"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "postpone doing sth",
+            "cn": "推迟做某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They postponed making a decision until Monday.",
+                "translation": "他们把决定推迟到周一。",
+                "chunkSurface": "postponed making",
+                "headSurface": "postponed"
+              },
+              "normal": {
+                "sentence": "The committee postponed deciding the issue until the new members had arrived.",
+                "translation": "委员会把该问题的决定推迟到新成员到齐之后。",
+                "chunkSurface": "postponed deciding",
+                "headSurface": "postponed"
+              },
+              "advanced": {
+                "sentence": "Postponing a difficult choice rarely makes it easier; it simply gives other people time to make it for you instead.",
+                "translation": "推迟艰难的选择很少能让它变容易，只是给了别人替你决定的时间。",
+                "chunkSurface": "postponing a difficult choice",
+                "headSurface": "postponing"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reconcile",
+        "phonetic": {
+          "uk": "/ˈrekənsaɪl/",
+          "us": "/ˈrekənsaɪl/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使和解；使一致"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reconcile A with B",
+            "cn": "使A与B协调一致",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "It is hard to reconcile these two accounts.",
+                "translation": "很难让这两种说法彼此吻合。",
+                "chunkSurface": "reconcile these two accounts",
+                "headSurface": "reconcile"
+              },
+              "normal": {
+                "sentence": "The report tries to reconcile economic growth with the need to cut emissions.",
+                "translation": "报告试图使经济增长与减排需求相协调。",
+                "chunkSurface": "reconcile economic growth with",
+                "headSurface": "reconcile"
+              },
+              "advanced": {
+                "sentence": "Every government eventually has to reconcile what its citizens want with what the world can afford to give them in the long run.",
+                "translation": "每个政府最终都必须让公民的愿望与世界长期所能提供的东西相协调。",
+                "chunkSurface": "reconcile what its citizens want with",
+                "headSurface": "reconcile"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "distort",
+        "phonetic": {
+          "uk": "/dɪˈstɔːt/",
+          "us": "/dɪˈstɔːrt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "歪曲；扭曲"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "distort the facts",
+            "cn": "歪曲事实",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The article distorts the facts to support its argument.",
+                "translation": "这篇文章歪曲事实以支持自己的论点。",
+                "chunkSurface": "distorts the facts",
+                "headSurface": "distorts"
+              },
+              "normal": {
+                "sentence": "A camera angle can distort the facts as effectively as a false sentence.",
+                "translation": "一个拍摄角度可以像一句假话一样有效地歪曲事实。",
+                "chunkSurface": "distort the facts",
+                "headSurface": "distort"
+              },
+              "advanced": {
+                "sentence": "When a chart distorts the facts, readers rarely notice, because numbers appear to speak for themselves without any help at all.",
+                "translation": "当图表歪曲事实时，读者很少察觉，因为数字看起来完全能自己说话。",
+                "chunkSurface": "distorts the facts",
+                "headSurface": "distorts"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "scarce",
+        "phonetic": {
+          "uk": "/skeəs/",
+          "us": "/skers/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "稀缺的；缺乏的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "scarce resources",
+            "cn": "稀缺资源",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Clean water is a scarce resource in the region.",
+                "translation": "在该地区，清洁的水是稀缺资源。",
+                "chunkSurface": "scarce resource",
+                "headSurface": "scarce"
+              },
+              "normal": {
+                "sentence": "Decisions about scarce resources are always painful, whatever system is used to make them.",
+                "translation": "无论用什么制度来决定，涉及稀缺资源的决策总是令人痛苦。",
+                "chunkSurface": "scarce resources",
+                "headSurface": "scarce"
+              },
+              "advanced": {
+                "sentence": "In a world of scarce resources, the question is not whether to choose but who should do the choosing on our behalf.",
+                "translation": "在资源稀缺的世界里，问题不是要不要选择，而是谁该替我们做选择。",
+                "chunkSurface": "scarce resources",
+                "headSurface": "scarce"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "restrain",
+        "phonetic": {
+          "uk": "/rɪˈstreɪn/",
+          "us": "/rɪˈstreɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "抑制；约束；阻止"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "restrain oneself from",
+            "cn": "克制自己不做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He could hardly restrain himself from laughing.",
+                "translation": "他几乎忍不住要笑。",
+                "chunkSurface": "restrain himself from",
+                "headSurface": "restrain"
+              },
+              "normal": {
+                "sentence": "She restrained herself from answering, knowing that silence would serve her better.",
+                "translation": "她忍住没有回答，知道沉默对自己更有利。",
+                "chunkSurface": "restrained herself from",
+                "headSurface": "restrained"
+              },
+              "advanced": {
+                "sentence": "A judge must restrain himself from commenting on any evidence that the jury has not yet heard in open court.",
+                "translation": "法官必须克制自己，不去评论陪审团尚未在公开庭审中听到的任何证据。",
+                "chunkSurface": "restrain himself from",
+                "headSurface": "restrain"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "surpass",
+        "phonetic": {
+          "uk": "/səˈpɑːs/",
+          "us": "/sərˈpæs/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "超过；胜过"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "surpass expectations",
+            "cn": "超出预期",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The young pianist surpassed all expectations.",
+                "translation": "这位年轻钢琴家的表现超出了所有人的预期。",
+                "chunkSurface": "surpassed all expectations",
+                "headSurface": "surpassed"
+              },
+              "normal": {
+                "sentence": "Demand for the new service far surpassed expectations in its first month.",
+                "translation": "新服务推出首月的需求远超预期。",
+                "chunkSurface": "surpassed expectations",
+                "headSurface": "surpassed"
+              },
+              "advanced": {
+                "sentence": "A student who surpasses expectations once is praised; one who does it every year is simply expected to do so again.",
+                "translation": "超出预期一次的学生会得到表扬；年年如此的学生，人们只会期待他再次做到。",
+                "chunkSurface": "surpasses expectations",
+                "headSurface": "surpasses"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "conform",
+        "phonetic": {
+          "uk": "/kənˈfɔːm/",
+          "us": "/kənˈfɔːrm/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "遵守；符合；顺从"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "conform to",
+            "cn": "遵守；符合",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "All buildings must conform to the new safety rules.",
+                "translation": "所有建筑都必须符合新的安全规定。",
+                "chunkSurface": "conform to",
+                "headSurface": "conform"
+              },
+              "normal": {
+                "sentence": "Products that fail to conform to the standard cannot be sold in the European Union.",
+                "translation": "不符合标准的产品不能在欧盟销售。",
+                "chunkSurface": "conform to",
+                "headSurface": "conform"
+              },
+              "advanced": {
+                "sentence": "People often conform to a group's habits without noticing, and only a change of company reveals how strong the pressure was.",
+                "translation": "人们常常不知不觉地顺从群体的习惯，只有换了圈子才看得出那种压力有多强。",
+                "chunkSurface": "conform to",
+                "headSurface": "conform"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "terminate",
+        "phonetic": {
+          "uk": "/ˈtɜːmɪneɪt/",
+          "us": "/ˈtɜːrmɪneɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "终止；结束"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "terminate a contract",
+            "cn": "终止合同",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The company terminated the contract without warning.",
+                "translation": "公司未经通知就终止了合同。",
+                "chunkSurface": "terminated the contract",
+                "headSurface": "terminated"
+              },
+              "normal": {
+                "sentence": "Either side may terminate the contract with thirty days' written notice in advance.",
+                "translation": "任何一方均可提前三十天书面通知终止合同。",
+                "chunkSurface": "terminate the contract",
+                "headSurface": "terminate"
+              },
+              "advanced": {
+                "sentence": "A firm that terminates a contract too easily soon finds that nobody is willing to sign the next one on fair terms.",
+                "translation": "轻易终止合同的公司很快会发现，没人愿意按公平条件签下一份合同。",
+                "chunkSurface": "terminates a contract",
+                "headSurface": "terminates"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "intricate",
+        "phonetic": {
+          "uk": "/ˈɪntrɪkət/",
+          "us": "/ˈɪntrɪkət/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "复杂的；错综的；精细的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "an intricate network of",
+            "cn": "错综复杂的…网络",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The forest is an intricate network of roots and streams.",
+                "translation": "这片森林是树根与溪流交织成的复杂网络。",
+                "chunkSurface": "an intricate network of",
+                "headSurface": "intricate"
+              },
+              "normal": {
+                "sentence": "The city depends on an intricate network of pipes that few residents ever see.",
+                "translation": "这座城市依赖着一张很少有居民见过的复杂管网。",
+                "chunkSurface": "an intricate network of",
+                "headSurface": "intricate"
+              },
+              "advanced": {
+                "sentence": "What appears to be an intricate network of rules is often just a simple fear of deciding anything at all.",
+                "translation": "看似错综复杂的规则网络，往往只是不敢做任何决定的简单恐惧。",
+                "chunkSurface": "an intricate network of",
+                "headSurface": "intricate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "inhibit",
+        "phonetic": {
+          "uk": "/ɪnˈhɪbɪt/",
+          "us": "/ɪnˈhɪbɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "抑制；阻碍"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "inhibit the growth of",
+            "cn": "抑制…的增长",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Cold weather inhibits the growth of these plants.",
+                "translation": "寒冷的天气抑制这些植物的生长。",
+                "chunkSurface": "inhibits the growth of",
+                "headSurface": "inhibits"
+              },
+              "normal": {
+                "sentence": "High rents inhibit the growth of small businesses in the city centre.",
+                "translation": "高房租抑制了市中心小企业的发展。",
+                "chunkSurface": "inhibit the growth of",
+                "headSurface": "inhibit"
+              },
+              "advanced": {
+                "sentence": "A fear of being laughed at can inhibit the growth of a child's curiosity more effectively than any formal rule.",
+                "translation": "害怕被嘲笑，比任何正式规定都更能抑制孩子好奇心的成长。",
+                "chunkSurface": "inhibit the growth of",
+                "headSurface": "inhibit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "infer",
+        "phonetic": {
+          "uk": "/ɪnˈfɜː/",
+          "us": "/ɪnˈfɜːr/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "推断；推论"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "infer from",
+            "cn": "从…推断出",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We can infer from the data that demand is falling.",
+                "translation": "我们可以从数据推断出需求正在下降。",
+                "chunkSurface": "infer from",
+                "headSurface": "infer"
+              },
+              "normal": {
+                "sentence": "Readers may infer from the opening chapter that the story ends badly.",
+                "translation": "读者可以从开篇一章推断出故事的结局不妙。",
+                "chunkSurface": "infer from",
+                "headSurface": "infer"
+              },
+              "advanced": {
+                "sentence": "What can be inferred from a single case is limited, yet most of our beliefs rest on no more than that.",
+                "translation": "从单个案例能推断出的东西很有限，然而我们大多数信念恰恰只建立在这点东西上。",
+                "chunkSurface": "be inferred from",
+                "headSurface": "inferred"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "memory",
+        "phonetic": {
+          "uk": "/ˈmeməri/",
+          "us": "/ˈmeməri/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "记忆；记忆力；回忆"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "from memory",
+            "cn": "凭记忆；不看材料地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He recited the poem from memory.",
+                "translation": "他凭记忆背出了那首诗。",
+                "chunkSurface": "from memory",
+                "headSurface": "memory"
+              },
+              "normal": {
+                "sentence": "She can still list the names of every student in her class from memory.",
+                "translation": "她仍能凭记忆说出班里每个学生的名字。",
+                "chunkSurface": "from memory",
+                "headSurface": "memory"
+              },
+              "advanced": {
+                "sentence": "What separates a good historian from a search engine is the ability to argue from memory rather than from a screen.",
+                "translation": "优秀史学家与搜索引擎的区别，在于能凭记忆而不是靠屏幕来论证。",
+                "chunkSurface": "from memory",
+                "headSurface": "memory"
+              }
+            }
+          },
+          {
+            "chunk": "in memory of",
+            "cn": "为纪念…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They planted a tree in memory of the teacher.",
+                "translation": "他们种下一棵树来纪念这位老师。",
+                "chunkSurface": "in memory of",
+                "headSurface": "memory"
+              },
+              "normal": {
+                "sentence": "A small museum was opened in memory of the workers who died there.",
+                "translation": "一座小型博物馆落成，以纪念在那里丧生的工人。",
+                "chunkSurface": "in memory of",
+                "headSurface": "memory"
+              },
+              "advanced": {
+                "sentence": "The scholarship was founded in memory of a doctor whose name few students now recognise, though her notes still shape the curriculum.",
+                "translation": "这项奖学金为纪念一位医生而设，如今很少有学生知道她的名字，但她的笔记仍在影响课程设置。",
+                "chunkSurface": "in memory of",
+                "headSurface": "memory"
+              }
+            }
+          },
+          {
+            "chunk": "have a memory for",
+            "cn": "对…记性好",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She has a good memory for names.",
+                "translation": "她记名字很在行。",
+                "chunkSurface": "has a good memory for",
+                "headSurface": "memory"
+              },
+              "normal": {
+                "sentence": "Airline pilots need a reliable memory for procedures they rarely use in practice.",
+                "translation": "民航飞行员需要对那些平时很少用到的程序有可靠的记忆。",
+                "chunkSurface": "a reliable memory for",
+                "headSurface": "memory"
+              },
+              "advanced": {
+                "sentence": "A novelist needs a memory for the small details that most people forget, because those details are what make a character feel real.",
+                "translation": "小说家要记得住大多数人会忘掉的小细节，正是这些细节让人物显得真实。",
+                "chunkSurface": "a memory for",
+                "headSurface": "memory"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "theory",
+        "phonetic": {
+          "uk": "/ˈθɪəri/",
+          "us": "/ˈθiːəri/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "理论；学说；原理"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in theory",
+            "cn": "理论上",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In theory, the system is fair.",
+                "translation": "理论上，这个制度是公平的。",
+                "chunkSurface": "in theory",
+                "headSurface": "theory"
+              },
+              "normal": {
+                "sentence": "In theory, every citizen has equal access to the courts, whatever their income.",
+                "translation": "理论上，无论收入高低，每个公民都能平等地诉诸法院。",
+                "chunkSurface": "in theory",
+                "headSurface": "theory"
+              },
+              "advanced": {
+                "sentence": "In theory, a free market rewards effort and invention; in practice, it often rewards whoever happened to start with more.",
+                "translation": "理论上，自由市场奖励努力与创造；实际上，它常常奖励那些碰巧起点更高的人。",
+                "chunkSurface": "in theory",
+                "headSurface": "theory"
+              }
+            }
+          },
+          {
+            "chunk": "put forward a theory",
+            "cn": "提出一种理论",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He put forward a theory about the disappearances.",
+                "translation": "他就这些失踪事件提出了一种理论。",
+                "chunkSurface": "put forward a theory",
+                "headSurface": "theory"
+              },
+              "normal": {
+                "sentence": "The scientist put forward a theory that few colleagues were willing to accept.",
+                "translation": "这位科学家提出了一种少有同行愿意接受的理论。",
+                "chunkSurface": "put forward a theory",
+                "headSurface": "theory"
+              },
+              "advanced": {
+                "sentence": "Anyone can put forward a theory about why empires fall, but only those who test it against evidence earn the right to be heard.",
+                "translation": "谁都能提出帝国为何衰亡的理论，但只有用证据检验过的人才有资格被认真倾听。",
+                "chunkSurface": "put forward a theory",
+                "headSurface": "theory"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "charge",
+        "phonetic": {
+          "uk": "/tʃɑːdʒ/",
+          "us": "/tʃɑːrdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "费用；指控；掌管"
+          },
+          {
+            "pos": "vt.",
+            "cn": "收费；指控；充电"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in charge of",
+            "cn": "负责；掌管",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is in charge of the laboratory.",
+                "translation": "她负责这个实验室。",
+                "chunkSurface": "in charge of",
+                "headSurface": "charge"
+              },
+              "normal": {
+                "sentence": "The engineer in charge of the bridge had warned that the cracks were serious.",
+                "translation": "负责这座桥的工程师曾警告说裂缝很严重。",
+                "chunkSurface": "in charge of",
+                "headSurface": "charge"
+              },
+              "advanced": {
+                "sentence": "The person in charge of a hospital's budget rarely meets the patients whose treatment depends on the choices made in that office.",
+                "translation": "掌管医院预算的人，很少见到那些治疗取决于该办公室决策的病人。",
+                "chunkSurface": "in charge of",
+                "headSurface": "charge"
+              }
+            }
+          },
+          {
+            "chunk": "be charged with",
+            "cn": "被指控…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He was charged with stealing the money.",
+                "translation": "他被指控偷了那笔钱。",
+                "chunkSurface": "was charged with",
+                "headSurface": "charged"
+              },
+              "normal": {
+                "sentence": "Two managers were charged with hiding the true cost of the project.",
+                "translation": "两名经理被指控隐瞒项目的真实成本。",
+                "chunkSurface": "were charged with",
+                "headSurface": "charged"
+              },
+              "advanced": {
+                "sentence": "A company may be charged with fraud even when no single employee knew exactly what was happening in the accounts.",
+                "translation": "即使没有任何一名员工清楚账目上发生了什么，公司也可能被控欺诈。",
+                "chunkSurface": "be charged with",
+                "headSurface": "charged"
+              }
+            }
+          },
+          {
+            "chunk": "free of charge",
+            "cn": "免费",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The repair was done free of charge.",
+                "translation": "这次维修是免费做的。",
+                "chunkSurface": "free of charge",
+                "headSurface": "charge"
+              },
+              "normal": {
+                "sentence": "Children under twelve can enter the city museum free of charge all year.",
+                "translation": "十二岁以下儿童全年可免费进入市博物馆。",
+                "chunkSurface": "free of charge",
+                "headSurface": "charge"
+              },
+              "advanced": {
+                "sentence": "The newspaper made the report available free of charge, arguing that public interest outweighed the lost sales on the day of publication.",
+                "translation": "该报免费公开了这篇报道，理由是公众利益大于出版当天的销售损失。",
+                "chunkSurface": "free of charge",
+                "headSurface": "charge"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "particular",
+        "phonetic": {
+          "uk": "/pəˈtɪkjələ/",
+          "us": "/pərˈtɪkjələr/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "特定的；特别的；挑剔的"
+          },
+          {
+            "pos": "n.",
+            "cn": "细节"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in particular",
+            "cn": "尤其；特别是",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He loves music, jazz in particular.",
+                "translation": "他热爱音乐，尤其是爵士乐。",
+                "chunkSurface": "in particular",
+                "headSurface": "particular"
+              },
+              "normal": {
+                "sentence": "The report warns about several risks, in particular the shortage of nurses.",
+                "translation": "报告警告了多项风险，尤其是护士短缺。",
+                "chunkSurface": "in particular",
+                "headSurface": "particular"
+              },
+              "advanced": {
+                "sentence": "What worries engineers in particular is not the age of the bridge but the traffic it was never designed to carry.",
+                "translation": "工程师尤其担心的不是桥的年龄，而是它从来不是为承受这样的车流而设计的。",
+                "chunkSurface": "in particular",
+                "headSurface": "particular"
+              }
+            }
+          },
+          {
+            "chunk": "particular about",
+            "cn": "对…很讲究；对…挑剔",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She is particular about her coffee.",
+                "translation": "她对咖啡很讲究。",
+                "chunkSurface": "particular about",
+                "headSurface": "particular"
+              },
+              "normal": {
+                "sentence": "The chef is very particular about the freshness of the fish he serves.",
+                "translation": "这位厨师对所用鱼的新鲜程度非常讲究。",
+                "chunkSurface": "particular about",
+                "headSurface": "particular"
+              },
+              "advanced": {
+                "sentence": "Being particular about small details is not the same as being difficult, though colleagues often confuse the two in everyday work.",
+                "translation": "对细枝末节讲究并不等于难相处，尽管同事在日常工作中常把两者混为一谈。",
+                "chunkSurface": "particular about",
+                "headSurface": "particular"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "purpose",
+        "phonetic": {
+          "uk": "/ˈpɜːpəs/",
+          "us": "/ˈpɜːrpəs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "目的；意图；用途"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on purpose",
+            "cn": "故意地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She broke the rule on purpose.",
+                "translation": "她故意违反了规定。",
+                "chunkSurface": "on purpose",
+                "headSurface": "purpose"
+              },
+              "normal": {
+                "sentence": "He arrived late on purpose, hoping the meeting would end without him.",
+                "translation": "他故意迟到，希望会议在他不在的情况下结束。",
+                "chunkSurface": "on purpose",
+                "headSurface": "purpose"
+              },
+              "advanced": {
+                "sentence": "It is hard to tell whether a silence is meant kindly or chosen on purpose to make the other person speak first.",
+                "translation": "很难判断一段沉默是出于善意，还是故意用来逼对方先开口。",
+                "chunkSurface": "on purpose",
+                "headSurface": "purpose"
+              }
+            }
+          },
+          {
+            "chunk": "for the purpose of",
+            "cn": "为了…的目的",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The room is used for the purpose of storage.",
+                "translation": "这个房间用于存放物品。",
+                "chunkSurface": "for the purpose of",
+                "headSurface": "purpose"
+              },
+              "normal": {
+                "sentence": "The land was bought for the purpose of building a village school.",
+                "translation": "这块地是为建一所村校而买的。",
+                "chunkSurface": "for the purpose of",
+                "headSurface": "purpose"
+              },
+              "advanced": {
+                "sentence": "Data collected for the purpose of improving a service should not quietly become a way of tracking the people who use it.",
+                "translation": "为改进服务而收集的数据，不应悄然变成追踪使用者的手段。",
+                "chunkSurface": "for the purpose of",
+                "headSurface": "purpose"
+              }
+            }
+          },
+          {
+            "chunk": "serve a purpose",
+            "cn": "有用处；起作用",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The old bridge still serves a purpose.",
+                "translation": "这座老桥仍然有用。",
+                "chunkSurface": "serves a purpose",
+                "headSurface": "purpose"
+              },
+              "normal": {
+                "sentence": "Some traditions serve a purpose long after the reasons for them are forgotten.",
+                "translation": "有些传统在人们早已忘记其由来之后，依然在发挥作用。",
+                "chunkSurface": "serve a purpose",
+                "headSurface": "purpose"
+              },
+              "advanced": {
+                "sentence": "A rule that serves no purpose except to protect the person who wrote it is not a rule but a habit.",
+                "translation": "一条除了保护制定者之外毫无用处的规定，不是规定，只是习惯。",
+                "chunkSurface": "serves no purpose",
+                "headSurface": "purpose"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "touch",
+        "phonetic": {
+          "uk": "/tʌtʃ/",
+          "us": "/tʌtʃ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "触觉；接触；一点点"
+          },
+          {
+            "pos": "vt.",
+            "cn": "触摸；触动"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "touch on",
+            "cn": "简要谈及；涉及",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The lecture touched on several recent discoveries.",
+                "translation": "讲座简要谈及了几项新发现。",
+                "chunkSurface": "touched on",
+                "headSurface": "touched"
+              },
+              "normal": {
+                "sentence": "Her new book touches on questions that most historians prefer to avoid.",
+                "translation": "她的新书涉及了多数历史学家宁愿回避的问题。",
+                "chunkSurface": "touches on",
+                "headSurface": "touches"
+              },
+              "advanced": {
+                "sentence": "The report touches on climate only briefly, which critics say is itself a political choice rather than an accident of space.",
+                "translation": "报告只简要提及气候问题，批评者说这本身就是一种政治选择，而不是篇幅所迫。",
+                "chunkSurface": "touches on",
+                "headSurface": "touches"
+              }
+            }
+          },
+          {
+            "chunk": "get in touch with",
+            "cn": "与…取得联系",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Please get in touch with the office.",
+                "translation": "请与办公室联系。",
+                "chunkSurface": "get in touch with",
+                "headSurface": "touch"
+              },
+              "normal": {
+                "sentence": "It took him three days to get in touch with someone who could answer.",
+                "translation": "他花了三天才联系上一个能给出答复的人。",
+                "chunkSurface": "get in touch with",
+                "headSurface": "touch"
+              },
+              "advanced": {
+                "sentence": "Patients who cannot get in touch with their doctor often turn to the internet, where the answers are quick and often wrong.",
+                "translation": "联系不上医生的病人常转向网络，那里答复很快，却常常是错的。",
+                "chunkSurface": "get in touch with",
+                "headSurface": "touch"
+              }
+            }
+          },
+          {
+            "chunk": "a touch of",
+            "cn": "一点点；一丝",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The soup needs a touch of salt.",
+                "translation": "这汤需要放一点盐。",
+                "chunkSurface": "a touch of",
+                "headSurface": "touch"
+              },
+              "normal": {
+                "sentence": "Her speech had a touch of humour that made the serious subject easier to hear.",
+                "translation": "她的演讲带一点幽默，让严肃的话题更容易听进去。",
+                "chunkSurface": "a touch of",
+                "headSurface": "touch"
+              },
+              "advanced": {
+                "sentence": "A touch of doubt is useful in science, but a touch of contempt for evidence is fatal to any inquiry.",
+                "translation": "一点怀疑对科学有益，但对证据的一丝轻蔑足以毁掉任何探究。",
+                "chunkSurface": "a touch of",
+                "headSurface": "touch"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "stick",
+        "phonetic": {
+          "uk": "/stɪk/",
+          "us": "/stɪk/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "坚持；粘住"
+          },
+          {
+            "pos": "vt.",
+            "cn": "粘贴"
+          },
+          {
+            "pos": "n.",
+            "cn": "棍；枝条"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "stick to",
+            "cn": "坚持；遵守",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Stick to the plan and don't panic.",
+                "translation": "坚持计划，别慌。",
+                "chunkSurface": "Stick to",
+                "headSurface": "Stick"
+              },
+              "normal": {
+                "sentence": "The committee sticks to its original decision despite protests from local residents.",
+                "translation": "尽管当地居民抗议，委员会仍坚持原决定。",
+                "chunkSurface": "sticks to",
+                "headSurface": "sticks"
+              },
+              "advanced": {
+                "sentence": "A government that sticks to a failing policy simply because it announced it once will do more damage than one that admits error.",
+                "translation": "一个仅因曾经宣布过就死守失败政策的政府，造成的损害会大于一个敢于认错的政府。",
+                "chunkSurface": "sticks to",
+                "headSurface": "sticks"
+              }
+            }
+          },
+          {
+            "chunk": "stick out",
+            "cn": "显眼；突出",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Her red coat sticks out in the crowd.",
+                "translation": "她的红外套在人群中很显眼。",
+                "chunkSurface": "sticks out",
+                "headSurface": "sticks"
+              },
+              "normal": {
+                "sentence": "One sentence in the report sticks out because it contradicts everything around it.",
+                "translation": "报告里有一句话格外显眼，因为它与周围的一切相矛盾。",
+                "chunkSurface": "sticks out",
+                "headSurface": "sticks"
+              },
+              "advanced": {
+                "sentence": "What sticks out in his account is not the danger he faced but how little he thought about it at the time.",
+                "translation": "他的叙述中引人注目的不是他面临的危险，而是他当时几乎没把危险放在心上。",
+                "chunkSurface": "sticks out",
+                "headSurface": "sticks"
+              }
+            }
+          },
+          {
+            "chunk": "stick with",
+            "cn": "坚持使用；不放弃",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I will stick with the old method for now.",
+                "translation": "我暂时还是用老办法。",
+                "chunkSurface": "stick with",
+                "headSurface": "stick"
+              },
+              "normal": {
+                "sentence": "Readers tend to stick with a newspaper that has been in the family for years.",
+                "translation": "读者往往会一直订家里订了多年的那份报纸。",
+                "chunkSurface": "stick with",
+                "headSurface": "stick"
+              },
+              "advanced": {
+                "sentence": "It is easy to stick with a method that once worked and hard to notice when the world has quietly made it useless.",
+                "translation": "沿用曾经有效的办法很容易，难的是察觉世界已悄然让它失效。",
+                "chunkSurface": "stick with",
+                "headSurface": "stick"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "scale",
+        "phonetic": {
+          "uk": "/skeɪl/",
+          "us": "/skeɪl/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "规模；比例；等级；刻度"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on a large scale",
+            "cn": "大规模地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The factory produces paper on a large scale.",
+                "translation": "这家工厂大规模生产纸张。",
+                "chunkSurface": "on a large scale",
+                "headSurface": "scale"
+              },
+              "normal": {
+                "sentence": "If the method works, it could be used on a large scale within five years.",
+                "translation": "如果这一方法有效，五年内就可能大规模应用。",
+                "chunkSurface": "on a large scale",
+                "headSurface": "scale"
+              },
+              "advanced": {
+                "sentence": "Producing medicine on a large scale is a different problem from discovering it, and the second problem is often the harder one.",
+                "translation": "大规模生产药物与研发药物是两回事，而后者往往更难。",
+                "chunkSurface": "on a large scale",
+                "headSurface": "scale"
+              }
+            }
+          },
+          {
+            "chunk": "scale up",
+            "cn": "扩大规模",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company plans to scale up production next year.",
+                "translation": "公司计划明年扩大生产。",
+                "chunkSurface": "scale up",
+                "headSurface": "scale"
+              },
+              "normal": {
+                "sentence": "It is easy to scale up a laboratory test and much harder to keep it accurate.",
+                "translation": "把实验室试验放大规模很容易，难的是保持其准确性。",
+                "chunkSurface": "scale up",
+                "headSurface": "scale"
+              },
+              "advanced": {
+                "sentence": "When a pilot project is scaled up, the people who ran it often lose control of the details that made it work.",
+                "translation": "试点项目扩大规模后，当初负责的人往往失去对关键细节的掌控，而正是这些细节让它奏效。",
+                "chunkSurface": "is scaled up",
+                "headSurface": "scaled"
+              }
+            }
+          },
+          {
+            "chunk": "economies of scale",
+            "cn": "规模经济",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Large firms often enjoy economies of scale.",
+                "translation": "大企业往往享有规模经济。",
+                "chunkSurface": "economies of scale",
+                "headSurface": "scale"
+              },
+              "normal": {
+                "sentence": "Economies of scale explain why small farms struggle to compete with large ones.",
+                "translation": "规模经济解释了小农场为何难以与大农场竞争。",
+                "chunkSurface": "economies of scale",
+                "headSurface": "scale"
+              },
+              "advanced": {
+                "sentence": "Economies of scale can make a business more efficient and, at the same time, far more fragile when demand suddenly falls.",
+                "translation": "规模经济能让企业更高效，同时也在需求骤降时让它脆弱得多。",
+                "chunkSurface": "economies of scale",
+                "headSurface": "scale"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "spot",
+        "phonetic": {
+          "uk": "/spɒt/",
+          "us": "/spɑːt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "地点；斑点"
+          },
+          {
+            "pos": "vt.",
+            "cn": "发现；认出"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on the spot",
+            "cn": "当场；在现场",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The police were on the spot within minutes.",
+                "translation": "警察几分钟内就赶到了现场。",
+                "chunkSurface": "on the spot",
+                "headSurface": "spot"
+              },
+              "normal": {
+                "sentence": "A doctor was on the spot when the accident happened, which saved the driver's life.",
+                "translation": "事故发生时正好有医生在场，救了司机一命。",
+                "chunkSurface": "on the spot",
+                "headSurface": "spot"
+              },
+              "advanced": {
+                "sentence": "Decisions made on the spot are not always worse than those made in meetings, but they are far harder to explain later.",
+                "translation": "当场做出的决定未必比会上的决定更差，但事后要解释清楚要难得多。",
+                "chunkSurface": "on the spot",
+                "headSurface": "spot"
+              }
+            }
+          },
+          {
+            "chunk": "spot sb doing sth",
+            "cn": "发现某人正在做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She spotted him leaving the building.",
+                "translation": "她发现他正离开大楼。",
+                "chunkSurface": "spotted him leaving",
+                "headSurface": "spotted"
+              },
+              "normal": {
+                "sentence": "A night guard spotted two men copying files in the office after midnight.",
+                "translation": "一名夜班保安发现两名男子午夜后在办公室复制文件。",
+                "chunkSurface": "spotted two men copying",
+                "headSurface": "spotted"
+              },
+              "advanced": {
+                "sentence": "Experienced editors learn to spot a sentence that is doing no work at all, however smoothly it reads on the page.",
+                "translation": "有经验的编辑善于发现那些毫无作用的句子，无论它在纸面上读起来多么顺畅。",
+                "chunkSurface": "spot a sentence",
+                "headSurface": "spot"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "average",
+        "phonetic": {
+          "uk": "/ˈævərɪdʒ/",
+          "us": "/ˈævərɪdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "平均数；一般水平"
+          },
+          {
+            "pos": "a.",
+            "cn": "平均的；普通的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on average",
+            "cn": "平均而言",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "On average, the journey takes two hours.",
+                "translation": "平均而言，这段路程要两小时。",
+                "chunkSurface": "On average",
+                "headSurface": "average"
+              },
+              "normal": {
+                "sentence": "On average, students in the programme read four books a month outside class.",
+                "translation": "平均而言，该项目学生每月课外读四本书。",
+                "chunkSurface": "On average",
+                "headSurface": "average"
+              },
+              "advanced": {
+                "sentence": "On average, a family in the region spends a third of its income on housing, though the figure hides enormous differences.",
+                "translation": "该地区家庭平均把三分之一收入花在住房上，但这个数字掩盖了巨大的差异。",
+                "chunkSurface": "On average",
+                "headSurface": "average"
+              }
+            }
+          },
+          {
+            "chunk": "above average",
+            "cn": "高于平均水平",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Her marks are well above average.",
+                "translation": "她的成绩远高于平均水平。",
+                "chunkSurface": "above average",
+                "headSurface": "average"
+              },
+              "normal": {
+                "sentence": "Children who read at home tend to perform above average at school.",
+                "translation": "在家阅读的孩子在学校往往表现高于平均水平。",
+                "chunkSurface": "above average",
+                "headSurface": "average"
+              },
+              "advanced": {
+                "sentence": "A school that looks above average may simply be admitting children who were already ahead in the first place.",
+                "translation": "一所看似高于平均水平的学校，可能只是招收了本来就领先的孩子。",
+                "chunkSurface": "above average",
+                "headSurface": "average"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "principle",
+        "phonetic": {
+          "uk": "/ˈprɪnsəpl/",
+          "us": "/ˈprɪnsəpl/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "原则；原理；准则"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in principle",
+            "cn": "原则上；理论上",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In principle, the offer is open to everyone.",
+                "translation": "原则上，这项提议对所有人开放。",
+                "chunkSurface": "In principle",
+                "headSurface": "principle"
+              },
+              "normal": {
+                "sentence": "In principle, the committee welcomes criticism, though in practice it rarely publishes any.",
+                "translation": "原则上委员会欢迎批评，尽管实际上很少公开。",
+                "chunkSurface": "In principle",
+                "headSurface": "principle"
+              },
+              "advanced": {
+                "sentence": "In principle, a judge should ignore public opinion; in practice, no judge works in a room without newspapers on the table.",
+                "translation": "原则上法官应无视舆论；实际上，没有哪位法官是在没有报纸的房间里工作的。",
+                "chunkSurface": "In principle",
+                "headSurface": "principle"
+              }
+            }
+          },
+          {
+            "chunk": "on principle",
+            "cn": "出于原则",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She refused the offer on principle.",
+                "translation": "她出于原则拒绝了这项提议。",
+                "chunkSurface": "on principle",
+                "headSurface": "principle"
+              },
+              "normal": {
+                "sentence": "He does not eat meat on principle, not because he dislikes the taste.",
+                "translation": "他不吃肉是出于原则，而不是不喜欢那个味道。",
+                "chunkSurface": "on principle",
+                "headSurface": "principle"
+              },
+              "advanced": {
+                "sentence": "Refusing to work for a company on principle is easy to admire and hard to explain to a family waiting for rent.",
+                "translation": "出于原则拒绝为某家公司工作，令人敬佩，却很难向等着交房租的家人解释。",
+                "chunkSurface": "on principle",
+                "headSurface": "principle"
+              }
+            }
+          },
+          {
+            "chunk": "a matter of principle",
+            "cn": "原则问题",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "For her, honesty is a matter of principle.",
+                "translation": "对她来说，诚实是原则问题。",
+                "chunkSurface": "a matter of principle",
+                "headSurface": "principle"
+              },
+              "normal": {
+                "sentence": "Paying a fair price for coffee is a matter of principle, not just of taste.",
+                "translation": "为咖啡支付公道价格是原则问题，不只是口味问题。",
+                "chunkSurface": "a matter of principle",
+                "headSurface": "principle"
+              },
+              "advanced": {
+                "sentence": "Whether to return a small overpayment is a matter of principle that reveals more about a person than any public statement.",
+                "translation": "是否退还一小笔多付的钱，是个原则问题，比任何公开声明都更能说明一个人的品性。",
+                "chunkSurface": "a matter of principle",
+                "headSurface": "principle"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "respect",
+        "phonetic": {
+          "uk": "/rɪˈspekt/",
+          "us": "/rɪˈspekt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "尊重；方面"
+          },
+          {
+            "pos": "vt.",
+            "cn": "尊重；遵守"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "with respect to",
+            "cn": "关于；就…而言",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "With respect to pay, nothing has been decided.",
+                "translation": "关于薪酬，什么都还没定。",
+                "chunkSurface": "With respect to",
+                "headSurface": "respect"
+              },
+              "normal": {
+                "sentence": "With respect to safety, the report finds the design broadly acceptable but poorly maintained.",
+                "translation": "在安全方面，报告认为设计大体可以接受，但维护很差。",
+                "chunkSurface": "With respect to",
+                "headSurface": "respect"
+              },
+              "advanced": {
+                "sentence": "With respect to the most difficult question, namely who should pay, the report is silent, and that silence is telling.",
+                "translation": "至于最难的问题——该由谁付钱——报告只字未提，而这种沉默很说明问题。",
+                "chunkSurface": "With respect to",
+                "headSurface": "respect"
+              }
+            }
+          },
+          {
+            "chunk": "in respect of",
+            "cn": "关于；在…方面",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The two plans differ in respect of cost.",
+                "translation": "这两套方案在成本上不同。",
+                "chunkSurface": "in respect of",
+                "headSurface": "respect"
+              },
+              "normal": {
+                "sentence": "The law treats all citizens equally in respect of access to public education.",
+                "translation": "在获得公共教育方面，法律平等对待所有公民。",
+                "chunkSurface": "in respect of",
+                "headSurface": "respect"
+              },
+              "advanced": {
+                "sentence": "In respect of housing, the city has done more than its neighbours, though the waiting list has grown anyway in the last decade.",
+                "translation": "在住房方面，这座城市比周边城市做得更多，尽管过去十年等待名单仍在变长。",
+                "chunkSurface": "In respect of",
+                "headSurface": "respect"
+              }
+            }
+          },
+          {
+            "chunk": "respect for",
+            "cn": "对…的尊重",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Children learn respect for rules at home.",
+                "translation": "孩子在家里学会尊重规则。",
+                "chunkSurface": "respect for",
+                "headSurface": "respect"
+              },
+              "normal": {
+                "sentence": "A doctor's authority depends on respect for evidence rather than on age.",
+                "translation": "医生的权威来自对证据的尊重，而不是年龄。",
+                "chunkSurface": "respect for",
+                "headSurface": "respect"
+              },
+              "advanced": {
+                "sentence": "Respect for a tradition is not the same as obedience to it, though the two are often confused by those who benefit from the confusion.",
+                "translation": "尊重一种传统不等于服从它，尽管从这种混淆中获益的人常把两者混为一谈。",
+                "chunkSurface": "Respect for",
+                "headSurface": "respect"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "extent",
+        "phonetic": {
+          "uk": "/ɪkˈstent/",
+          "us": "/ɪkˈstent/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "程度；范围"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "to some extent",
+            "cn": "在某种程度上",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "To some extent, the criticism is fair.",
+                "translation": "在某种程度上，这些批评是公允的。",
+                "chunkSurface": "To some extent",
+                "headSurface": "extent"
+              },
+              "normal": {
+                "sentence": "To some extent, every generation believes that the world is getting worse.",
+                "translation": "在某种程度上，每一代人都相信世界正在变糟。",
+                "chunkSurface": "To some extent",
+                "headSurface": "extent"
+              },
+              "advanced": {
+                "sentence": "To some extent, the success of the reform depended on luck, and its defenders would be wiser to admit as much.",
+                "translation": "这场改革的成功在某种程度上有赖运气，为其辩护的人若能承认这一点会更明智。",
+                "chunkSurface": "To some extent",
+                "headSurface": "extent"
+              }
+            }
+          },
+          {
+            "chunk": "to a large extent",
+            "cn": "在很大程度上",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The result was to a large extent decided by weather.",
+                "translation": "结果在很大程度上由天气决定。",
+                "chunkSurface": "to a large extent",
+                "headSurface": "extent"
+              },
+              "normal": {
+                "sentence": "To a large extent, the city's wealth still depends on a single industry.",
+                "translation": "在很大程度上，这座城市的财富仍依赖单一产业。",
+                "chunkSurface": "To a large extent",
+                "headSurface": "extent"
+              },
+              "advanced": {
+                "sentence": "To a large extent, what we call intelligence is simply the habit of paying attention for longer than other people.",
+                "translation": "我们所谓的聪明，在很大程度上只是比别人专注更久的习惯。",
+                "chunkSurface": "To a large extent",
+                "headSurface": "extent"
+              }
+            }
+          },
+          {
+            "chunk": "the extent to which",
+            "cn": "…的程度",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report measures the extent to which children read at home.",
+                "translation": "报告衡量了孩子在家阅读的程度。",
+                "chunkSurface": "the extent to which",
+                "headSurface": "extent"
+              },
+              "normal": {
+                "sentence": "Few voters understand the extent to which local budgets depend on national decisions.",
+                "translation": "很少有选民明白地方预算在多大程度上取决于中央决策。",
+                "chunkSurface": "the extent to which",
+                "headSurface": "extent"
+              },
+              "advanced": {
+                "sentence": "The extent to which a country can feed itself is a question of politics as much as of soil and weather.",
+                "translation": "一个国家能在多大程度上养活自己，既是土壤和天气的问题，也是政治问题。",
+                "chunkSurface": "The extent to which",
+                "headSurface": "extent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "contrast",
+        "phonetic": {
+          "uk": "/ˈkɒntrɑːst/",
+          "us": "/ˈkɑːntræst/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "对比；反差"
+          },
+          {
+            "pos": "v.",
+            "cn": "对照；形成对比"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in contrast to",
+            "cn": "与…相比；与…形成对照",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In contrast to her sister, she enjoys crowds.",
+                "translation": "与姐姐不同，她喜欢热闹。",
+                "chunkSurface": "In contrast to",
+                "headSurface": "contrast"
+              },
+              "normal": {
+                "sentence": "In contrast to the north, the south has invested heavily in public transport.",
+                "translation": "与北方不同，南方在公共交通上投入巨大。",
+                "chunkSurface": "In contrast to",
+                "headSurface": "contrast"
+              },
+              "advanced": {
+                "sentence": "In contrast to the promises made at the election, spending on rural clinics has fallen for three years running in real terms.",
+                "translation": "与竞选承诺相反，农村诊所支出按实际价值计算已连续三年下降。",
+                "chunkSurface": "In contrast to",
+                "headSurface": "contrast"
+              }
+            }
+          },
+          {
+            "chunk": "by contrast",
+            "cn": "相比之下",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "By contrast, the second study found no effect.",
+                "translation": "相比之下，第二项研究没有发现任何效果。",
+                "chunkSurface": "By contrast",
+                "headSurface": "contrast"
+              },
+              "normal": {
+                "sentence": "By contrast, families in the city pay almost twice as much for childcare.",
+                "translation": "相比之下，城市家庭在托育上的支出几乎翻倍。",
+                "chunkSurface": "By contrast",
+                "headSurface": "contrast"
+              },
+              "advanced": {
+                "sentence": "By contrast, the countries that invested early now spend far less on repairing the damage caused by seasonal floods.",
+                "translation": "相比之下，那些早早投资的国家如今在修复季节性洪灾损失上的花费要少得多。",
+                "chunkSurface": "By contrast",
+                "headSurface": "contrast"
+              }
+            }
+          },
+          {
+            "chunk": "contrast with",
+            "cn": "与…形成对比",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The quiet room contrasts with the noisy street.",
+                "translation": "安静的房间与喧闹的街道形成对比。",
+                "chunkSurface": "contrasts with",
+                "headSurface": "contrasts"
+              },
+              "normal": {
+                "sentence": "Her calm manner contrasts sharply with the panic of everyone around her.",
+                "translation": "她镇定的举止与周围人的慌乱形成鲜明对比。",
+                "chunkSurface": "contrasts sharply with",
+                "headSurface": "contrasts"
+              },
+              "advanced": {
+                "sentence": "The order of the archive contrasts with the chaos of the office that produced it over forty years of hurried work.",
+                "translation": "档案馆的井然有序，与制造它的那间办公室四十年匆忙工作留下的混乱形成对照。",
+                "chunkSurface": "contrasts with",
+                "headSurface": "contrasts"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "doubt",
+        "phonetic": {
+          "uk": "/daʊt/",
+          "us": "/daʊt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "怀疑；疑虑"
+          },
+          {
+            "pos": "v.",
+            "cn": "怀疑"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "no doubt",
+            "cn": "无疑；很可能",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "No doubt she will be late again.",
+                "translation": "她无疑又会迟到。",
+                "chunkSurface": "No doubt",
+                "headSurface": "doubt"
+              },
+              "normal": {
+                "sentence": "No doubt the decision was difficult, but that does not make it wise.",
+                "translation": "这个决定无疑很难，但难并不代表它明智。",
+                "chunkSurface": "No doubt",
+                "headSurface": "doubt"
+              },
+              "advanced": {
+                "sentence": "No doubt the new system will save money in the end, though nobody has explained who pays for it until then.",
+                "translation": "新系统最终无疑会省钱，只是没人说明在那之前由谁买单。",
+                "chunkSurface": "No doubt",
+                "headSurface": "doubt"
+              }
+            }
+          },
+          {
+            "chunk": "cast doubt on",
+            "cn": "使人怀疑；对…提出质疑",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The new evidence casts doubt on his story.",
+                "translation": "新证据让人怀疑他的说法。",
+                "chunkSurface": "casts doubt on",
+                "headSurface": "doubt"
+              },
+              "normal": {
+                "sentence": "A single faulty measurement can cast doubt on years of published work.",
+                "translation": "一次错误的测量就能让多年发表的研究受到质疑。",
+                "chunkSurface": "cast doubt on",
+                "headSurface": "doubt"
+              },
+              "advanced": {
+                "sentence": "The fact that the study was funded by the industry does not by itself cast doubt on its results, but it does invite questions.",
+                "translation": "研究由该行业资助，本身并不足以让人质疑结果，但确实会引来追问。",
+                "chunkSurface": "cast doubt on",
+                "headSurface": "doubt"
+              }
+            }
+          },
+          {
+            "chunk": "in doubt",
+            "cn": "不确定；存疑",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The outcome of the vote is still in doubt.",
+                "translation": "投票结果仍不确定。",
+                "chunkSurface": "in doubt",
+                "headSurface": "doubt"
+              },
+              "normal": {
+                "sentence": "When the evidence is in doubt, a fair system assumes innocence rather than guilt.",
+                "translation": "证据存疑时，公正的制度推定无罪而非有罪。",
+                "chunkSurface": "in doubt",
+                "headSurface": "doubt"
+              },
+              "advanced": {
+                "sentence": "What remains in doubt is not whether the medicine works but whether anyone can afford it in the poorer provinces.",
+                "translation": "仍然存疑的不是这种药是否有效，而是较贫困省份的人是否买得起。",
+                "chunkSurface": "in doubt",
+                "headSurface": "doubt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "addition",
+        "phonetic": {
+          "uk": "/əˈdɪʃn/",
+          "us": "/əˈdɪʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "增加；添加物；加法"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in addition to",
+            "cn": "除…之外（还）",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In addition to teaching, she runs a small farm.",
+                "translation": "除了教书，她还经营一个小农场。",
+                "chunkSurface": "In addition to",
+                "headSurface": "addition"
+              },
+              "normal": {
+                "sentence": "In addition to the usual fees, students must pay for their own equipment.",
+                "translation": "除常规费用外，学生还得自备设备。",
+                "chunkSurface": "In addition to",
+                "headSurface": "addition"
+              },
+              "advanced": {
+                "sentence": "In addition to reducing costs, the new process cuts the amount of water used in the factory by half each year.",
+                "translation": "除降低成本外，新工艺每年还把工厂用水量减少一半。",
+                "chunkSurface": "In addition to",
+                "headSurface": "addition"
+              }
+            }
+          },
+          {
+            "chunk": "a new addition to",
+            "cn": "…的新增部分",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The gallery is a new addition to the museum.",
+                "translation": "这个展厅是博物馆新增的部分。",
+                "chunkSurface": "a new addition to",
+                "headSurface": "addition"
+              },
+              "normal": {
+                "sentence": "A new addition to the team has already changed the way decisions are made.",
+                "translation": "团队新加入的成员已经改变了决策方式。",
+                "chunkSurface": "a new addition to",
+                "headSurface": "addition"
+              },
+              "advanced": {
+                "sentence": "The most useful new addition to the law is not a penalty but a duty to publish the reasons for a decision.",
+                "translation": "这部法律最有用的新增内容不是罚则，而是公布决策理由的义务。",
+                "chunkSurface": "new addition to",
+                "headSurface": "addition"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "regard",
+        "phonetic": {
+          "uk": "/rɪˈɡɑːd/",
+          "us": "/rɪˈɡɑːrd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "把…看作；注视"
+          },
+          {
+            "pos": "n.",
+            "cn": "关注；尊重；方面"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "with regard to",
+            "cn": "关于；至于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "With regard to cost, the plan is acceptable.",
+                "translation": "就成本而言，这个方案可以接受。",
+                "chunkSurface": "With regard to",
+                "headSurface": "regard"
+              },
+              "normal": {
+                "sentence": "With regard to foreign policy, the two parties agree on almost nothing.",
+                "translation": "在外交政策上，两党几乎没有任何共识。",
+                "chunkSurface": "With regard to",
+                "headSurface": "regard"
+              },
+              "advanced": {
+                "sentence": "With regard to the workers who lost their jobs, the report offers sympathy, no money and no timetable for the future.",
+                "translation": "对于失业的工人，报告只给了同情，既没有钱，也没有未来的时间表。",
+                "chunkSurface": "With regard to",
+                "headSurface": "regard"
+              }
+            }
+          },
+          {
+            "chunk": "regard as",
+            "cn": "把…看作",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Most doctors regard the method as safe.",
+                "translation": "多数医生认为这种方法安全。",
+                "chunkSurface": "regard the method as",
+                "headSurface": "regard"
+              },
+              "normal": {
+                "sentence": "The village is regarded as one of the last places where the dialect survives.",
+                "translation": "这个村庄被视为该方言最后的存续地之一。",
+                "chunkSurface": "is regarded as",
+                "headSurface": "regarded"
+              },
+              "advanced": {
+                "sentence": "What one generation regards as common sense the next may regard as prejudice, and neither is likely to notice the change.",
+                "translation": "一代人视为常识的东西，下一代可能视为偏见，而两代人都未必察觉这种变化。",
+                "chunkSurface": "regards as",
+                "headSurface": "regards"
+              }
+            }
+          },
+          {
+            "chunk": "in this regard",
+            "cn": "在这方面",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "In this regard, the two countries are alike.",
+                "translation": "在这方面，两国很相似。",
+                "chunkSurface": "In this regard",
+                "headSurface": "regard"
+              },
+              "normal": {
+                "sentence": "In this regard, the new law is considerably stricter than the old one.",
+                "translation": "在这方面，新法比旧法严格得多。",
+                "chunkSurface": "In this regard",
+                "headSurface": "regard"
+              },
+              "advanced": {
+                "sentence": "In this regard, technology has changed nothing: the person who explains a decision still has to be trusted by the people affected.",
+                "translation": "在这方面，技术没有改变什么：解释决策的人仍须获得受影响者的信任。",
+                "chunkSurface": "In this regard",
+                "headSurface": "regard"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "expense",
+        "phonetic": {
+          "uk": "/ɪkˈspens/",
+          "us": "/ɪkˈspens/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "费用；开支；代价"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at the expense of",
+            "cn": "以…为代价",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The road was built at the expense of the forest.",
+                "translation": "这条路是以牺牲森林为代价修建的。",
+                "chunkSurface": "at the expense of",
+                "headSurface": "expense"
+              },
+              "normal": {
+                "sentence": "Cheap food is often produced at the expense of the soil and the workers.",
+                "translation": "廉价食品往往是以牺牲土壤和工人为代价生产出来的。",
+                "chunkSurface": "at the expense of",
+                "headSurface": "expense"
+              },
+              "advanced": {
+                "sentence": "A city that grows at the expense of its poorest neighbourhoods eventually pays for that choice in hospitals and prisons.",
+                "translation": "一座以牺牲最贫困社区为代价扩张的城市，最终要在医院和监狱上为此付出代价。",
+                "chunkSurface": "at the expense of",
+                "headSurface": "expense"
+              }
+            }
+          },
+          {
+            "chunk": "at great expense",
+            "cn": "花费巨大地",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The palace was restored at great expense.",
+                "translation": "这座宫殿花了巨资修复。",
+                "chunkSurface": "at great expense",
+                "headSurface": "expense"
+              },
+              "normal": {
+                "sentence": "The tunnel was built at great expense and is now rarely used.",
+                "translation": "这条隧道耗巨资建成，如今却很少使用。",
+                "chunkSurface": "at great expense",
+                "headSurface": "expense"
+              },
+              "advanced": {
+                "sentence": "The manuscript was saved at great expense, though nobody has yet decided where it should be kept or who should pay.",
+                "translation": "这份手稿花巨资得以保存，但还没人决定它该存放在哪里、由谁出钱。",
+                "chunkSurface": "at great expense",
+                "headSurface": "expense"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "comparison",
+        "phonetic": {
+          "uk": "/kəmˈpærɪsn/",
+          "us": "/kəmˈpærɪsn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "比较；对比"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in comparison with",
+            "cn": "与…相比",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In comparison with last year, sales have doubled.",
+                "translation": "与去年相比，销售额翻了一番。",
+                "chunkSurface": "In comparison with",
+                "headSurface": "comparison"
+              },
+              "normal": {
+                "sentence": "In comparison with its neighbours, the country spends very little on research.",
+                "translation": "与邻国相比，该国在科研上的投入很少。",
+                "chunkSurface": "In comparison with",
+                "headSurface": "comparison"
+              },
+              "advanced": {
+                "sentence": "In comparison with the effort required to prevent a flood, the cost of repairing one is almost always larger by far.",
+                "translation": "与防洪所需的努力相比，灾后修复的代价几乎总是大得多。",
+                "chunkSurface": "In comparison with",
+                "headSurface": "comparison"
+              }
+            }
+          },
+          {
+            "chunk": "by comparison",
+            "cn": "相比之下",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "By comparison, the second method is cheap.",
+                "translation": "相比之下，第二种方法很便宜。",
+                "chunkSurface": "By comparison",
+                "headSurface": "comparison"
+              },
+              "normal": {
+                "sentence": "By comparison, the older workers learned the system faster than the young ones.",
+                "translation": "相比之下，年长的员工比年轻人更快学会了这个系统。",
+                "chunkSurface": "By comparison",
+                "headSurface": "comparison"
+              },
+              "advanced": {
+                "sentence": "By comparison, the cost of training a new doctor looks modest beside the cost of losing one to another country.",
+                "translation": "相比之下，培养一名新医生的成本，与失去一名医生去别国的代价相比显得微不足道。",
+                "chunkSurface": "By comparison",
+                "headSurface": "comparison"
+              }
+            }
+          },
+          {
+            "chunk": "bear comparison with",
+            "cn": "可与…相比",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The new hall bears comparison with the old one.",
+                "translation": "新礼堂可与旧礼堂媲美。",
+                "chunkSurface": "bears comparison with",
+                "headSurface": "comparison"
+              },
+              "normal": {
+                "sentence": "Few modern bridges bear comparison with those built by engineers a century ago.",
+                "translation": "现代桥梁很少能比得上一个世纪前工程师建造的那些。",
+                "chunkSurface": "bear comparison with",
+                "headSurface": "comparison"
+              },
+              "advanced": {
+                "sentence": "No summary can bear comparison with the original document, which is why the committee was asked to publish it in full.",
+                "translation": "任何摘要都无法与原件相比，这正是委员会被要求全文公布的原因。",
+                "chunkSurface": "bear comparison with",
+                "headSurface": "comparison"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "arise",
+        "phonetic": {
+          "uk": "/əˈraɪz/",
+          "us": "/əˈraɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "出现；产生；起因于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "arise from",
+            "cn": "由…引起；产生于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Most delays arise from poor planning.",
+                "translation": "多数延误源于计划不周。",
+                "chunkSurface": "arise from",
+                "headSurface": "arise"
+              },
+              "normal": {
+                "sentence": "Most misunderstandings arise from a simple failure to ask a question early.",
+                "translation": "多数误解源于没有及早问一句。",
+                "chunkSurface": "arise from",
+                "headSurface": "arise"
+              },
+              "advanced": {
+                "sentence": "The problems that arise from rapid growth are easier to foresee than to prevent, even with careful planning and generous budgets.",
+                "translation": "快速增长带来的问题，预见容易，防止难，即使有周密规划和充足预算也是如此。",
+                "chunkSurface": "arise from",
+                "headSurface": "arise"
+              }
+            }
+          },
+          {
+            "chunk": "should the need arise",
+            "cn": "如有需要",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Keep the number, should the need arise.",
+                "translation": "留着这个号码，以备需要。",
+                "chunkSurface": "should the need arise",
+                "headSurface": "arise"
+              },
+              "normal": {
+                "sentence": "The fund can release money within a day, should the need arise.",
+                "translation": "如有需要，该基金可在一天内拨出款项。",
+                "chunkSurface": "should the need arise",
+                "headSurface": "arise"
+              },
+              "advanced": {
+                "sentence": "The reserve exists so that the bank can act at once, should the need arise, without waiting for a vote.",
+                "translation": "这笔储备金的存在，是为了让银行在需要时能立即行动，不必等待投票。",
+                "chunkSurface": "should the need arise",
+                "headSurface": "arise"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sum",
+        "phonetic": {
+          "uk": "/sʌm/",
+          "us": "/sʌm/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "总数；金额"
+          },
+          {
+            "pos": "v.",
+            "cn": "总结；合计"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in sum",
+            "cn": "总之；概括地说",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In sum, the plan is too expensive.",
+                "translation": "总之，这个方案太贵了。",
+                "chunkSurface": "In sum",
+                "headSurface": "sum"
+              },
+              "normal": {
+                "sentence": "In sum, the report finds the evidence promising but far from conclusive.",
+                "translation": "总之，报告认为证据有前景，但远未定论。",
+                "chunkSurface": "In sum",
+                "headSurface": "sum"
+              },
+              "advanced": {
+                "sentence": "In sum, the case for reform rests less on new evidence than on the failure of the old system to deliver.",
+                "translation": "总之，支持改革的理由与其说来自新证据，不如说来自旧体系的失灵。",
+                "chunkSurface": "In sum",
+                "headSurface": "sum"
+              }
+            }
+          },
+          {
+            "chunk": "sum up",
+            "cn": "总结；概括",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She summed up the argument in one sentence.",
+                "translation": "她用一句话总结了这场论证。",
+                "chunkSurface": "summed up",
+                "headSurface": "summed"
+              },
+              "normal": {
+                "sentence": "The chairman summed up the discussion in a way that satisfied both sides.",
+                "translation": "主席以一种让双方都满意的方式总结了讨论。",
+                "chunkSurface": "summed up",
+                "headSurface": "summed"
+              },
+              "advanced": {
+                "sentence": "To sum up a decade of research in a paragraph is to risk losing exactly what made it worth doing.",
+                "translation": "用一段话概括十年的研究，恰恰有丢掉其价值的风险。",
+                "chunkSurface": "sum up",
+                "headSurface": "sum"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "behalf",
+        "phonetic": {
+          "uk": "/bɪˈhɑːf/",
+          "us": "/bɪˈhæf/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "利益；代表"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on behalf of",
+            "cn": "代表；为了…的利益",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She accepted the award on behalf of the team.",
+                "translation": "她代表团队领奖。",
+                "chunkSurface": "on behalf of",
+                "headSurface": "behalf"
+              },
+              "normal": {
+                "sentence": "The lawyer spoke on behalf of families who could not attend the hearing.",
+                "translation": "律师代表无法出席听证的家庭发言。",
+                "chunkSurface": "on behalf of",
+                "headSurface": "behalf"
+              },
+              "advanced": {
+                "sentence": "Speaking on behalf of people who have no vote is the hardest part of any official's job, and the least rewarded.",
+                "translation": "替没有投票权的人说话，是官员工作中最难、回报最少的部分。",
+                "chunkSurface": "on behalf of",
+                "headSurface": "behalf"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "accordance",
+        "phonetic": {
+          "uk": "/əˈkɔːdns/",
+          "us": "/əˈkɔːrdns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "一致；符合"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in accordance with",
+            "cn": "依照；与…一致",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The building was designed in accordance with the new rules.",
+                "translation": "这座建筑是依照新规设计的。",
+                "chunkSurface": "in accordance with",
+                "headSurface": "accordance"
+              },
+              "normal": {
+                "sentence": "All payments must be made in accordance with the terms of the contract.",
+                "translation": "所有付款都必须依照合同条款进行。",
+                "chunkSurface": "in accordance with",
+                "headSurface": "accordance"
+              },
+              "advanced": {
+                "sentence": "Acting in accordance with the law is not always the same as acting justly, though officials rarely admit the difference.",
+                "translation": "依法行事并不总等于公正行事，尽管官员很少承认这一差别。",
+                "chunkSurface": "in accordance with",
+                "headSurface": "accordance"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "vain",
+        "phonetic": {
+          "uk": "/veɪn/",
+          "us": "/veɪn/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "徒劳的；自负的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in vain",
+            "cn": "徒劳；白费力气",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They searched for the missing child in vain.",
+                "translation": "他们寻找失踪的孩子，却一无所获。",
+                "chunkSurface": "in vain",
+                "headSurface": "vain"
+              },
+              "normal": {
+                "sentence": "He tried in vain to persuade the council to keep the library open.",
+                "translation": "他试图说服委员会保留图书馆，但没有成功。",
+                "chunkSurface": "in vain",
+                "headSurface": "vain"
+              },
+              "advanced": {
+                "sentence": "For years doctors tried in vain to find the cause, and some began to doubt that there was one at all.",
+                "translation": "多年来医生们徒劳地寻找病因，有些人开始怀疑根本不存在这样一个原因。",
+                "chunkSurface": "in vain",
+                "headSurface": "vain"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "favour",
+        "phonetic": {
+          "uk": "/ˈfeɪvə/",
+          "us": "/ˈfeɪvər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "恩惠；赞同"
+          },
+          {
+            "pos": "vt.",
+            "cn": "支持；偏爱"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in favour of",
+            "cn": "支持；赞成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Most residents are in favour of the new park.",
+                "translation": "多数居民支持新建公园。",
+                "chunkSurface": "in favour of",
+                "headSurface": "favour"
+              },
+              "normal": {
+                "sentence": "The committee voted in favour of closing the road to traffic on Sundays.",
+                "translation": "委员会投票赞成周日禁止车辆通行。",
+                "chunkSurface": "in favour of",
+                "headSurface": "favour"
+              },
+              "advanced": {
+                "sentence": "The argument in favour of the tax is simple: things we want less of should cost more, and it is rarely made.",
+                "translation": "支持这项税的理由很简单：我们希望更少的东西就该更贵——只是很少有人这么说。",
+                "chunkSurface": "in favour of",
+                "headSurface": "favour"
+              }
+            }
+          },
+          {
+            "chunk": "do sb a favour",
+            "cn": "帮某人一个忙",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Could you do me a favour?",
+                "translation": "你能帮我个忙吗？",
+                "chunkSurface": "do me a favour",
+                "headSurface": "favour"
+              },
+              "normal": {
+                "sentence": "She did me a favour by reading the report before it went out.",
+                "translation": "她在报告发布前帮我读了一遍，帮了大忙。",
+                "chunkSurface": "did me a favour",
+                "headSurface": "favour"
+              },
+              "advanced": {
+                "sentence": "Doing a friend a favour is easy; telling that friend the truth about the favour is not always welcome at all.",
+                "translation": "帮朋友一个忙很容易；把关于这个忙的实情告诉他，却未必受欢迎。",
+                "chunkSurface": "Doing a friend a favour",
+                "headSurface": "favour"
+              }
+            }
+          },
+          {
+            "chunk": "find favour with",
+            "cn": "受到…欢迎；得到…认可",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The proposal found favour with the mayor.",
+                "translation": "这项提议得到了市长的认可。",
+                "chunkSurface": "found favour with",
+                "headSurface": "favour"
+              },
+              "normal": {
+                "sentence": "The idea found favour with younger voters but worried many older ones.",
+                "translation": "这个想法受到年轻选民欢迎，却让许多年长者担忧。",
+                "chunkSurface": "found favour with",
+                "headSurface": "favour"
+              },
+              "advanced": {
+                "sentence": "A policy that finds favour with everyone in the first week is usually one that has not been understood at all.",
+                "translation": "头一周就人人叫好的政策，通常是一项谁也没真正弄懂的政策。",
+                "chunkSurface": "finds favour with",
+                "headSurface": "favour"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "honour",
+        "phonetic": {
+          "uk": "/ˈɒnə/",
+          "us": "/ˈɑːnər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "荣誉；荣幸"
+          },
+          {
+            "pos": "vt.",
+            "cn": "尊敬；给予荣誉"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in honour of",
+            "cn": "为纪念；向…致敬",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The dinner was held in honour of the retiring teacher.",
+                "translation": "这场晚宴是为退休教师举办的。",
+                "chunkSurface": "in honour of",
+                "headSurface": "honour"
+              },
+              "normal": {
+                "sentence": "A statue was raised in honour of the nurses who stayed through the epidemic.",
+                "translation": "人们立起一座雕像，纪念疫情期间坚守的护士。",
+                "chunkSurface": "in honour of",
+                "headSurface": "honour"
+              },
+              "advanced": {
+                "sentence": "The award was created in honour of a journalist who spent his career reporting what others preferred to ignore entirely.",
+                "translation": "这个奖项为纪念一位记者而设，他毕生报道别人宁愿完全无视的事情。",
+                "chunkSurface": "in honour of",
+                "headSurface": "honour"
+              }
+            }
+          },
+          {
+            "chunk": "have the honour of",
+            "cn": "有幸…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She had the honour of opening the ceremony.",
+                "translation": "她有幸为典礼揭幕。",
+                "chunkSurface": "had the honour of",
+                "headSurface": "honour"
+              },
+              "normal": {
+                "sentence": "He had the honour of introducing the scientist whose work had inspired him.",
+                "translation": "他有幸介绍那位曾激励他的科学家。",
+                "chunkSurface": "had the honour of",
+                "headSurface": "honour"
+              },
+              "advanced": {
+                "sentence": "Few people have the honour of being proved wrong by their own students, and fewer still enjoy it in public.",
+                "translation": "很少有人有幸被自己的学生证明有错，能在公开场合为此高兴的人就更少。",
+                "chunkSurface": "have the honour of",
+                "headSurface": "honour"
+              }
+            }
+          },
+          {
+            "chunk": "be honoured to",
+            "cn": "很荣幸…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I am honoured to meet you.",
+                "translation": "很荣幸见到您。",
+                "chunkSurface": "am honoured to",
+                "headSurface": "honoured"
+              },
+              "normal": {
+                "sentence": "She was honoured to be asked to lead the research team at such short notice.",
+                "translation": "被临时邀请带领研究团队，她感到很荣幸。",
+                "chunkSurface": "was honoured to",
+                "headSurface": "honoured"
+              },
+              "advanced": {
+                "sentence": "Any writer would be honoured to be read a hundred years from now, though few would bet on it seriously.",
+                "translation": "任何作家都会为一百年后仍有人读自己而感到荣幸，尽管很少有人真敢打这个赌。",
+                "chunkSurface": "be honoured to",
+                "headSurface": "honoured"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "impact",
+        "phonetic": {
+          "uk": "/ˈɪmpækt/",
+          "us": "/ˈɪmpækt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "影响；冲击"
+          },
+          {
+            "pos": "v.",
+            "cn": "影响"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "have an impact on",
+            "cn": "对…产生影响",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The law will have an impact on small shops.",
+                "translation": "这项法律会对小店铺产生影响。",
+                "chunkSurface": "have an impact on",
+                "headSurface": "impact"
+              },
+              "normal": {
+                "sentence": "Rising sea levels will have a lasting impact on hundreds of coastal cities.",
+                "translation": "海平面上升将对数百座沿海城市产生持久影响。",
+                "chunkSurface": "have a lasting impact on",
+                "headSurface": "impact"
+              },
+              "advanced": {
+                "sentence": "A decision taken in a distant capital can have an impact on a village school within a single term, and nobody there is consulted.",
+                "translation": "遥远首都做出的决定，可能在一个学期内就影响一所村校，而当地没有人被征询过意见。",
+                "chunkSurface": "have an impact on",
+                "headSurface": "impact"
+              }
+            }
+          },
+          {
+            "chunk": "impact on",
+            "cn": "对…的影响",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report studies the impact on farmers.",
+                "translation": "报告研究了对农民的影响。",
+                "chunkSurface": "impact on",
+                "headSurface": "impact"
+              },
+              "normal": {
+                "sentence": "Economists still disagree about the impact on wages of a rapid rise in immigration.",
+                "translation": "经济学家对移民快速增加给工资带来的影响仍有分歧。",
+                "chunkSurface": "impact on",
+                "headSurface": "impact"
+              },
+              "advanced": {
+                "sentence": "The impact on children of growing up without books is easy to measure and hard to reverse later in life.",
+                "translation": "在没有书的环境中长大对孩子的影响，容易衡量，却难以在日后逆转。",
+                "chunkSurface": "impact on",
+                "headSurface": "impact"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "measure",
+        "phonetic": {
+          "uk": "/ˈmeʒə/",
+          "us": "/ˈmeʒər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "措施；程度；尺度"
+          },
+          {
+            "pos": "vt.",
+            "cn": "测量；衡量"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "take measures to",
+            "cn": "采取措施做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The city took measures to reduce traffic.",
+                "translation": "这座城市采取措施减少交通流量。",
+                "chunkSurface": "took measures to",
+                "headSurface": "measures"
+              },
+              "normal": {
+                "sentence": "The government has taken measures to protect the coast from further erosion.",
+                "translation": "政府已采取措施保护海岸免受进一步侵蚀。",
+                "chunkSurface": "taken measures to",
+                "headSurface": "measures"
+              },
+              "advanced": {
+                "sentence": "Unless the city takes measures to cool its streets, the old and the poor will die in increasing numbers each summer.",
+                "translation": "除非城市采取措施为街道降温，否则每年夏天死于高温的老人和穷人会越来越多。",
+                "chunkSurface": "takes measures to",
+                "headSurface": "measures"
+              }
+            }
+          },
+          {
+            "chunk": "in large measure",
+            "cn": "在很大程度上",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The success was in large measure a matter of luck.",
+                "translation": "这次成功在很大程度上是运气。",
+                "chunkSurface": "in large measure",
+                "headSurface": "measure"
+              },
+              "normal": {
+                "sentence": "The decline of the town was in large measure the result of a single factory closing.",
+                "translation": "这个小镇的衰落，很大程度上是一家工厂关闭的结果。",
+                "chunkSurface": "in large measure",
+                "headSurface": "measure"
+              },
+              "advanced": {
+                "sentence": "Whether a child learns to read for pleasure is in large measure decided by what happens at home, not at school.",
+                "translation": "孩子能否学会为乐趣而阅读，很大程度上取决于家里而非学校。",
+                "chunkSurface": "in large measure",
+                "headSurface": "measure"
+              }
+            }
+          },
+          {
+            "chunk": "measure up to",
+            "cn": "达到…的标准；符合",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The film did not measure up to the book.",
+                "translation": "这部电影没达到原著的水准。",
+                "chunkSurface": "measure up to",
+                "headSurface": "measure"
+              },
+              "normal": {
+                "sentence": "Few replacements measure up to the teacher who left after thirty years.",
+                "translation": "很少有接替者能达到那位任教三十年后离开的老师的水平。",
+                "chunkSurface": "measure up to",
+                "headSurface": "measure"
+              },
+              "advanced": {
+                "sentence": "It is one thing to promise a service and another to measure up to that promise when the money runs short.",
+                "translation": "承诺一项服务是一回事，在资金紧张时兑现承诺是另一回事。",
+                "chunkSurface": "measure up to",
+                "headSurface": "measure"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "range",
+        "phonetic": {
+          "uk": "/reɪndʒ/",
+          "us": "/reɪndʒ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "范围；系列"
+          },
+          {
+            "pos": "vi.",
+            "cn": "变动；包括"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "a wide range of",
+            "cn": "各种各样的；广泛的",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The course covers a wide range of topics.",
+                "translation": "这门课涵盖各种主题。",
+                "chunkSurface": "a wide range of",
+                "headSurface": "range"
+              },
+              "normal": {
+                "sentence": "The clinic offers a wide range of services, from vaccination to counselling.",
+                "translation": "这家诊所提供从接种到心理咨询的多种服务。",
+                "chunkSurface": "a wide range of",
+                "headSurface": "range"
+              },
+              "advanced": {
+                "sentence": "A wide range of evidence, from letters to tax records, suggests that the village was richer than its neighbours a century ago.",
+                "translation": "从书信到税务记录的各种证据表明，一个世纪前这个村庄比周边村庄更富裕。",
+                "chunkSurface": "A wide range of",
+                "headSurface": "range"
+              }
+            }
+          },
+          {
+            "chunk": "range from",
+            "cn": "从…到…不等",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Prices range from ten to fifty pounds.",
+                "translation": "价格从十英镑到五十英镑不等。",
+                "chunkSurface": "range from",
+                "headSurface": "range"
+              },
+              "normal": {
+                "sentence": "Responses to the plan ranged from quiet support to open anger in the hall.",
+                "translation": "对方案的反应从默默支持到当场公开愤怒，各不相同。",
+                "chunkSurface": "ranged from",
+                "headSurface": "ranged"
+              },
+              "advanced": {
+                "sentence": "The effects of the drought range from higher food prices in cities to empty classrooms in the countryside, where children work.",
+                "translation": "旱灾的影响从城市食品涨价，一直延伸到农村空荡的教室——那里的孩子去干活了。",
+                "chunkSurface": "range from",
+                "headSurface": "range"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "challenge",
+        "phonetic": {
+          "uk": "/ˈtʃælɪndʒ/",
+          "us": "/ˈtʃælɪndʒ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "挑战；质疑"
+          },
+          {
+            "pos": "vt.",
+            "cn": "向…挑战；质疑"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "pose a challenge to",
+            "cn": "对…构成挑战",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The new rules pose a challenge to small firms.",
+                "translation": "新规对小公司构成挑战。",
+                "chunkSurface": "pose a challenge to",
+                "headSurface": "challenge"
+              },
+              "normal": {
+                "sentence": "An ageing population poses a challenge to every system of public health.",
+                "translation": "人口老龄化对每一种公共卫生体系都构成挑战。",
+                "chunkSurface": "poses a challenge to",
+                "headSurface": "challenge"
+              },
+              "advanced": {
+                "sentence": "Artificial intelligence poses a challenge to universities that is less about cheating than about what teaching is for in the first place.",
+                "translation": "人工智能给大学带来的挑战，与其说是作弊，不如说是教学究竟为了什么。",
+                "chunkSurface": "poses a challenge to",
+                "headSurface": "challenge"
+              }
+            }
+          },
+          {
+            "chunk": "rise to the challenge",
+            "cn": "应对挑战；迎难而上",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The young team rose to the challenge.",
+                "translation": "这支年轻的队伍迎难而上。",
+                "chunkSurface": "rose to the challenge",
+                "headSurface": "challenge"
+              },
+              "normal": {
+                "sentence": "When the river flooded, local volunteers rose to the challenge within hours.",
+                "translation": "河水泛滥时，当地志愿者几小时内便挺身应对。",
+                "chunkSurface": "rose to the challenge",
+                "headSurface": "challenge"
+              },
+              "advanced": {
+                "sentence": "It is easy to praise people for rising to a challenge once; the harder question is who keeps turning up in the third year.",
+                "translation": "人们迎难而上一次，表扬起来很容易；更难的问题是，第三年还有谁在坚持。",
+                "chunkSurface": "rising to a challenge",
+                "headSurface": "challenge"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "fear",
+        "phonetic": {
+          "uk": "/fɪə/",
+          "us": "/fɪr/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "恐惧；担忧"
+          },
+          {
+            "pos": "v.",
+            "cn": "害怕；担心"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "for fear of",
+            "cn": "生怕；因怕…而",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She said nothing for fear of offending him.",
+                "translation": "她什么都没说，生怕冒犯他。",
+                "chunkSurface": "for fear of",
+                "headSurface": "fear"
+              },
+              "normal": {
+                "sentence": "Many patients delay treatment for fear of what the tests might show.",
+                "translation": "许多病人因为害怕检查结果而拖延治疗。",
+                "chunkSurface": "for fear of",
+                "headSurface": "fear"
+              },
+              "advanced": {
+                "sentence": "Officials kept the report secret for fear of alarming the public, which in the end alarmed them far more than the facts.",
+                "translation": "官员因怕惊动公众而压下报告，结果这比事实本身更让人惊慌。",
+                "chunkSurface": "for fear of",
+                "headSurface": "fear"
+              }
+            }
+          },
+          {
+            "chunk": "in fear of",
+            "cn": "担心；害怕",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They lived in fear of another flood.",
+                "translation": "他们生活在再次洪水的恐惧中。",
+                "chunkSurface": "in fear of",
+                "headSurface": "fear"
+              },
+              "normal": {
+                "sentence": "Whole villages lived in fear of the river for generations before the dam was built.",
+                "translation": "大坝建成前，整村整村的人世代害怕这条河。",
+                "chunkSurface": "in fear of",
+                "headSurface": "fear"
+              },
+              "advanced": {
+                "sentence": "A workforce in fear of losing its jobs will accept almost anything, which is precisely why the threat is made so often.",
+                "translation": "害怕失业的员工几乎什么都会接受，这正是这种威胁被反复使用的原因。",
+                "chunkSurface": "in fear of",
+                "headSurface": "fear"
+              }
+            }
+          },
+          {
+            "chunk": "fear for",
+            "cn": "为…担忧",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Parents fear for their children's safety.",
+                "translation": "父母为孩子的安全担忧。",
+                "chunkSurface": "fear for",
+                "headSurface": "fear"
+              },
+              "normal": {
+                "sentence": "Neighbours began to fear for the old man's health after the heating failed.",
+                "translation": "供暖中断后，邻居们开始担心老人的健康。",
+                "chunkSurface": "fear for",
+                "headSurface": "fear"
+              },
+              "advanced": {
+                "sentence": "Those who fear for the future of public services rarely say which tax they would raise to pay for them.",
+                "translation": "那些为公共服务前途担忧的人，很少说明愿意提高哪种税来支付。",
+                "chunkSurface": "fear for",
+                "headSurface": "fear"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "detail",
+        "phonetic": {
+          "uk": "/ˈdiːteɪl/",
+          "us": "/ˈdiːteɪl/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "细节；详情"
+          },
+          {
+            "pos": "vt.",
+            "cn": "详述"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in detail",
+            "cn": "详细地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The report describes the accident in detail.",
+                "translation": "报告详细描述了这起事故。",
+                "chunkSurface": "in detail",
+                "headSurface": "detail"
+              },
+              "normal": {
+                "sentence": "The book explains in detail how the bridge was designed and why it failed.",
+                "translation": "这本书详细解释了这座桥如何设计，以及为何失败。",
+                "chunkSurface": "in detail",
+                "headSurface": "detail"
+              },
+              "advanced": {
+                "sentence": "What the committee examined in detail was not the decision itself but the weeks of silence that followed it afterwards.",
+                "translation": "委员会详细审查的不是决定本身，而是决定之后长达数周的沉默。",
+                "chunkSurface": "in detail",
+                "headSurface": "detail"
+              }
+            }
+          },
+          {
+            "chunk": "go into detail",
+            "cn": "详述；细说",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He did not go into detail about the money.",
+                "translation": "他没有细说那笔钱的事。",
+                "chunkSurface": "go into detail",
+                "headSurface": "detail"
+              },
+              "normal": {
+                "sentence": "The minister refused to go into detail about who had approved the payment.",
+                "translation": "部长拒绝详述是谁批准了这笔付款。",
+                "chunkSurface": "go into detail",
+                "headSurface": "detail"
+              },
+              "advanced": {
+                "sentence": "Anyone who goes into detail about a plan before it is tested usually discovers that the detail was the easy part.",
+                "translation": "任何在方案尚未检验前就大谈细节的人，往往会发现细节才是最省事的部分。",
+                "chunkSurface": "goes into detail",
+                "headSurface": "detail"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "access",
+        "phonetic": {
+          "uk": "/ˈækses/",
+          "us": "/ˈækses/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "通道；使用权；接触机会"
+          },
+          {
+            "pos": "vt.",
+            "cn": "访问；使用"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "have access to",
+            "cn": "可以使用；能够接触到",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Every student has access to the library.",
+                "translation": "每个学生都能使用图书馆。",
+                "chunkSurface": "has access to",
+                "headSurface": "access"
+              },
+              "normal": {
+                "sentence": "Rural patients often have no access to specialist care within fifty miles.",
+                "translation": "农村病人常常在五十英里内都找不到专科医疗。",
+                "chunkSurface": "have no access to",
+                "headSurface": "access"
+              },
+              "advanced": {
+                "sentence": "A child who has access to books at home arrives at school with an advantage that no programme can fully replace.",
+                "translation": "家里有书可读的孩子入学时自带一种任何项目都无法完全弥补的优势。",
+                "chunkSurface": "has access to",
+                "headSurface": "access"
+              }
+            }
+          },
+          {
+            "chunk": "gain access to",
+            "cn": "获得…的机会；获准进入",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Journalists gained access to the closed meeting.",
+                "translation": "记者获准进入了那场闭门会议。",
+                "chunkSurface": "gained access to",
+                "headSurface": "access"
+              },
+              "normal": {
+                "sentence": "Researchers had to wait two years to gain access to the archive.",
+                "translation": "研究者等了两年才获准查阅那批档案。",
+                "chunkSurface": "gain access to",
+                "headSurface": "access"
+              },
+              "advanced": {
+                "sentence": "Once a company gains access to a person's search history, it knows more about them than most friends do in a decade.",
+                "translation": "一旦公司获得一个人的搜索记录，它对这人的了解会超过多数朋友十年的交情。",
+                "chunkSurface": "gains access to",
+                "headSurface": "access"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "attempt",
+        "phonetic": {
+          "uk": "/əˈtempt/",
+          "us": "/əˈtempt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "尝试；企图"
+          },
+          {
+            "pos": "vt.",
+            "cn": "尝试；试图"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in an attempt to",
+            "cn": "试图；为了",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They lowered prices in an attempt to attract buyers.",
+                "translation": "他们降价试图吸引买家。",
+                "chunkSurface": "in an attempt to",
+                "headSurface": "attempt"
+              },
+              "normal": {
+                "sentence": "The city built new roads in an attempt to reduce congestion in the centre.",
+                "translation": "这座城市修建新路，试图缓解市中心的拥堵。",
+                "chunkSurface": "in an attempt to",
+                "headSurface": "attempt"
+              },
+              "advanced": {
+                "sentence": "In an attempt to appear decisive, the minister announced a review that everyone knew would change nothing at all in the end.",
+                "translation": "为显得果断，部长宣布了一项审查，而人人都知道它最终什么也改变不了。",
+                "chunkSurface": "In an attempt to",
+                "headSurface": "attempt"
+              }
+            }
+          },
+          {
+            "chunk": "make an attempt to",
+            "cn": "做出尝试去…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She made an attempt to explain.",
+                "translation": "她试着解释。",
+                "chunkSurface": "made an attempt to",
+                "headSurface": "attempt"
+              },
+              "normal": {
+                "sentence": "The company made an attempt to repair its reputation after the spill.",
+                "translation": "泄漏事故后，公司试图修复自己的声誉。",
+                "chunkSurface": "made an attempt to",
+                "headSurface": "attempt"
+              },
+              "advanced": {
+                "sentence": "Every generation makes an attempt to simplify the language, and every attempt leaves it with a few more exceptions than before.",
+                "translation": "每一代人都试图简化语言，而每次尝试都给它留下比之前更多的例外。",
+                "chunkSurface": "makes an attempt to",
+                "headSurface": "attempt"
+              }
+            }
+          },
+          {
+            "chunk": "attempt to do sth",
+            "cn": "试图做某事",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He attempted to hide the evidence.",
+                "translation": "他试图藏起证据。",
+                "chunkSurface": "attempted to",
+                "headSurface": "attempted"
+              },
+              "normal": {
+                "sentence": "Some students attempt to memorise the whole textbook the night before the exam.",
+                "translation": "有些学生试图在考前一晚背下整本教材。",
+                "chunkSurface": "attempt to",
+                "headSurface": "attempt"
+              },
+              "advanced": {
+                "sentence": "To attempt to measure happiness is not foolish, but to pretend that the measure is exact is a serious mistake.",
+                "translation": "试图衡量幸福并不愚蠢，但假装这种衡量是精确的，则是严重错误。",
+                "chunkSurface": "attempt to",
+                "headSurface": "attempt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "demand",
+        "phonetic": {
+          "uk": "/dɪˈmɑːnd/",
+          "us": "/dɪˈmænd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "需求；要求"
+          },
+          {
+            "pos": "v.",
+            "cn": "要求；需要"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in demand",
+            "cn": "需求量大；抢手",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Skilled nurses are in demand everywhere.",
+                "translation": "熟练护士到哪里都抢手。",
+                "chunkSurface": "in demand",
+                "headSurface": "demand"
+              },
+              "normal": {
+                "sentence": "Engineers who understand both hardware and software are in great demand at the moment.",
+                "translation": "既懂硬件又懂软件的工程师目前非常抢手。",
+                "chunkSurface": "in great demand",
+                "headSurface": "demand"
+              },
+              "advanced": {
+                "sentence": "When a skill is in demand, training courses appear within months, and many of them teach it badly for a fee.",
+                "translation": "某项技能一旦抢手，几个月内就会出现培训课程，其中不少收费却教得很糟。",
+                "chunkSurface": "in demand",
+                "headSurface": "demand"
+              }
+            }
+          },
+          {
+            "chunk": "meet the demand for",
+            "cn": "满足对…的需求",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The factory cannot meet the demand for its bikes.",
+                "translation": "这家工厂无法满足对其自行车的需求。",
+                "chunkSurface": "meet the demand for",
+                "headSurface": "demand"
+              },
+              "normal": {
+                "sentence": "Local clinics struggle to meet the demand for mental health care among teenagers.",
+                "translation": "当地诊所难以满足青少年心理健康服务的需求。",
+                "chunkSurface": "meet the demand for",
+                "headSurface": "demand"
+              },
+              "advanced": {
+                "sentence": "No amount of importing can meet the demand for workers that a shrinking population creates in the long run at home.",
+                "translation": "从长远看，无论引进多少人都无法满足本国人口萎缩造成的劳动力需求。",
+                "chunkSurface": "meet the demand for",
+                "headSurface": "demand"
+              }
+            }
+          },
+          {
+            "chunk": "demand that",
+            "cn": "要求…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Residents demanded that the factory close.",
+                "translation": "居民要求这家工厂关闭。",
+                "chunkSurface": "demanded that",
+                "headSurface": "demanded"
+              },
+              "normal": {
+                "sentence": "The inspectors demanded that the school repair its heating before winter.",
+                "translation": "检查人员要求学校在入冬前修好供暖。",
+                "chunkSurface": "demanded that",
+                "headSurface": "demanded"
+              },
+              "advanced": {
+                "sentence": "Voters demand that hospitals be clean, staffed and close to home, and rarely accept that these wishes compete with one another.",
+                "translation": "选民要求医院干净、人手充足且离家近，却很少承认这些愿望彼此冲突。",
+                "chunkSurface": "demand that",
+                "headSurface": "demand"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "advantage",
+        "phonetic": {
+          "uk": "/ədˈvɑːntɪdʒ/",
+          "us": "/ədˈvæntɪdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "优势；有利条件；好处"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "take advantage of",
+            "cn": "利用；趁机",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He took advantage of the free training.",
+                "translation": "他利用了那次免费培训。",
+                "chunkSurface": "took advantage of",
+                "headSurface": "advantage"
+              },
+              "normal": {
+                "sentence": "Rivals took advantage of the delay to win the contract for themselves.",
+                "translation": "竞争对手利用这次延误为自己拿下了合同。",
+                "chunkSurface": "took advantage of",
+                "headSurface": "advantage"
+              },
+              "advanced": {
+                "sentence": "A company that takes advantage of a crisis to raise prices should not be surprised when customers remember for years.",
+                "translation": "趁危机涨价的公司，不该奇怪顾客会记很多年。",
+                "chunkSurface": "takes advantage of",
+                "headSurface": "advantage"
+              }
+            }
+          },
+          {
+            "chunk": "to one's advantage",
+            "cn": "对…有利",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She used her accent to her advantage.",
+                "translation": "她把自己的口音变成了优势。",
+                "chunkSurface": "to her advantage",
+                "headSurface": "advantage"
+              },
+              "normal": {
+                "sentence": "He turned the delay to his advantage by preparing a better offer.",
+                "translation": "他把延误变成优势，准备了一份更好的报价。",
+                "chunkSurface": "to his advantage",
+                "headSurface": "advantage"
+              },
+              "advanced": {
+                "sentence": "What looks like a weakness in one market can be turned to a company's advantage in another within a year.",
+                "translation": "在一国市场看似劣势的东西，一年之内就能在另一国市场变成公司的优势。",
+                "chunkSurface": "to a company's advantage",
+                "headSurface": "advantage"
+              }
+            }
+          },
+          {
+            "chunk": "at an advantage",
+            "cn": "处于有利地位",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Children who read early are at an advantage.",
+                "translation": "早早会阅读的孩子处于有利位置。",
+                "chunkSurface": "at an advantage",
+                "headSurface": "advantage"
+              },
+              "normal": {
+                "sentence": "Firms with their own delivery network are at an advantage when fuel costs rise.",
+                "translation": "燃油价格上涨时，拥有自有配送网络的公司处于有利地位。",
+                "chunkSurface": "at an advantage",
+                "headSurface": "advantage"
+              },
+              "advanced": {
+                "sentence": "Anyone who speaks the language of the meeting is at an advantage, however good the translation happens to be.",
+                "translation": "无论翻译多好，会说会议语言的人总占优势。",
+                "chunkSurface": "at an advantage",
+                "headSurface": "advantage"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "basis",
+        "phonetic": {
+          "uk": "/ˈbeɪsɪs/",
+          "us": "/ˈbeɪsɪs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "基础；依据；方式"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on the basis of",
+            "cn": "根据；以…为基础",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The decision was made on the basis of cost.",
+                "translation": "这个决定是依据成本做出的。",
+                "chunkSurface": "on the basis of",
+                "headSurface": "basis"
+              },
+              "normal": {
+                "sentence": "Candidates should be chosen on the basis of evidence, not of confidence.",
+                "translation": "选拔候选人应依据证据，而不是依据自信。",
+                "chunkSurface": "on the basis of",
+                "headSurface": "basis"
+              },
+              "advanced": {
+                "sentence": "Judging a school on the basis of a single year's results is like judging a marriage by one photograph from a distance.",
+                "translation": "凭一年的成绩评判一所学校，就像凭一张远处拍的照片评判一段婚姻。",
+                "chunkSurface": "on the basis of",
+                "headSurface": "basis"
+              }
+            }
+          },
+          {
+            "chunk": "on a regular basis",
+            "cn": "定期地；经常",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The machines are checked on a regular basis.",
+                "translation": "这些机器定期检查。",
+                "chunkSurface": "on a regular basis",
+                "headSurface": "basis"
+              },
+              "normal": {
+                "sentence": "Staff meet on a regular basis to discuss cases that went wrong.",
+                "translation": "员工定期开会讨论出错的案例。",
+                "chunkSurface": "on a regular basis",
+                "headSurface": "basis"
+              },
+              "advanced": {
+                "sentence": "Reading on a regular basis matters more than reading a great deal in a single week or so before an exam.",
+                "translation": "平时经常阅读，比考前一周左右猛读一阵更重要。",
+                "chunkSurface": "on a regular basis",
+                "headSurface": "basis"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "context",
+        "phonetic": {
+          "uk": "/ˈkɒntekst/",
+          "us": "/ˈkɑːntekst/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "背景；上下文；环境"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in the context of",
+            "cn": "在…背景下；结合…来看",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The remark makes sense in the context of the argument.",
+                "translation": "这句话放在整场论证的上下文中才讲得通。",
+                "chunkSurface": "in the context of",
+                "headSurface": "context"
+              },
+              "normal": {
+                "sentence": "The decision is easier to defend in the context of a growing economy.",
+                "translation": "在经济成长的背景下，这个决定更容易辩护。",
+                "chunkSurface": "in the context of",
+                "headSurface": "context"
+              },
+              "advanced": {
+                "sentence": "In the context of a shrinking workforce, raising the retirement age is less a choice than an arithmetic necessity for most countries.",
+                "translation": "在劳动力萎缩的背景下，推迟退休年龄对多数国家而言与其说是选择，不如说是算术上的必然。",
+                "chunkSurface": "In the context of",
+                "headSurface": "context"
+              }
+            }
+          },
+          {
+            "chunk": "out of context",
+            "cn": "脱离上下文；断章取义",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The quotation was taken out of context.",
+                "translation": "这句引语被断章取义了。",
+                "chunkSurface": "out of context",
+                "headSurface": "context"
+              },
+              "normal": {
+                "sentence": "A single sentence quoted out of context can destroy a reputation built over decades.",
+                "translation": "一句被断章取义的话，就能毁掉几十年建立的声誉。",
+                "chunkSurface": "out of context",
+                "headSurface": "context"
+              },
+              "advanced": {
+                "sentence": "Almost any remark can be made to sound foolish when it is repeated out of context, which is why recordings are now so dangerous.",
+                "translation": "几乎任何话被脱离语境重复时都会显得愚蠢，这正是录音如今如此危险的原因。",
+                "chunkSurface": "out of context",
+                "headSurface": "context"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "consequence",
+        "phonetic": {
+          "uk": "/ˈkɒnsɪkwəns/",
+          "us": "/ˈkɑːnsəkwens/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "后果；结果；重要性"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "as a consequence of",
+            "cn": "由于…的结果",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The road closed as a consequence of the flood.",
+                "translation": "由于洪水，这条路封闭了。",
+                "chunkSurface": "as a consequence of",
+                "headSurface": "consequence"
+              },
+              "normal": {
+                "sentence": "Thousands lost their homes as a consequence of a decision taken years earlier.",
+                "translation": "由于多年前的一个决定，数千人失去了家园。",
+                "chunkSurface": "as a consequence of",
+                "headSurface": "consequence"
+              },
+              "advanced": {
+                "sentence": "As a consequence of the shortage that followed the pandemic, hospitals are paying agencies three times what they paid before.",
+                "translation": "由于疫情后的短缺，医院付给中介的费用是原先的三倍。",
+                "chunkSurface": "As a consequence of",
+                "headSurface": "consequence"
+              }
+            }
+          },
+          {
+            "chunk": "in consequence",
+            "cn": "因此；结果",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He missed the train and in consequence lost the job.",
+                "translation": "他误了火车，因此失去了那份工作。",
+                "chunkSurface": "in consequence",
+                "headSurface": "consequence"
+              },
+              "normal": {
+                "sentence": "The rules were never explained, and in consequence nobody followed them.",
+                "translation": "这些规定从未被解释过，结果没人遵守。",
+                "chunkSurface": "in consequence",
+                "headSurface": "consequence"
+              },
+              "advanced": {
+                "sentence": "The warnings were ignored, and in consequence a generation grew up believing that the river could never flood again.",
+                "translation": "警告被忽视，结果一代人在成长中相信这条河再也不会泛滥。",
+                "chunkSurface": "in consequence",
+                "headSurface": "consequence"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sight",
+        "phonetic": {
+          "uk": "/saɪt/",
+          "us": "/saɪt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "视力；景象；看见"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at first sight",
+            "cn": "乍看之下",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "At first sight, the two pictures look identical.",
+                "translation": "乍看之下，这两张照片一模一样。",
+                "chunkSurface": "At first sight",
+                "headSurface": "sight"
+              },
+              "normal": {
+                "sentence": "At first sight the plan seems cheap, but the hidden costs are enormous.",
+                "translation": "乍看之下这个方案很便宜，但隐性成本巨大。",
+                "chunkSurface": "At first sight",
+                "headSurface": "sight"
+              },
+              "advanced": {
+                "sentence": "At first sight the numbers suggest a recovery; read together with the footnotes, they suggest something closer to luck than recovery.",
+                "translation": "乍看数字显示复苏；结合脚注细读，它们更像是运气而非复苏。",
+                "chunkSurface": "At first sight",
+                "headSurface": "sight"
+              }
+            }
+          },
+          {
+            "chunk": "lose sight of",
+            "cn": "忽视；看不到",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "We must not lose sight of the original aim.",
+                "translation": "我们不能忘记最初的目标。",
+                "chunkSurface": "lose sight of",
+                "headSurface": "sight"
+              },
+              "normal": {
+                "sentence": "In the rush to cut costs, the company lost sight of why customers came.",
+                "translation": "在急于削减成本的过程中，公司忘了顾客为何而来。",
+                "chunkSurface": "lost sight of",
+                "headSurface": "sight"
+              },
+              "advanced": {
+                "sentence": "A government that loses sight of the difference between a statistic and a person will govern badly, however good its numbers.",
+                "translation": "一个分不清统计数字与活人的政府，数字再漂亮也会治理得很糟。",
+                "chunkSurface": "loses sight of",
+                "headSurface": "sight"
+              }
+            }
+          },
+          {
+            "chunk": "out of sight",
+            "cn": "看不见；在视野之外",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The ship disappeared out of sight.",
+                "translation": "那艘船消失在视野之外。",
+                "chunkSurface": "out of sight",
+                "headSurface": "sight"
+              },
+              "normal": {
+                "sentence": "The worst of the damage was out of sight, beneath the floor.",
+                "translation": "最严重的损坏在看不见的地板下面。",
+                "chunkSurface": "out of sight",
+                "headSurface": "sight"
+              },
+              "advanced": {
+                "sentence": "What is out of sight in a supply chain is easy to ignore, which is why the conditions are so often dreadful.",
+                "translation": "供应链中看不见的环节容易被忽视，这正是那里的工作条件常常糟糕透顶的原因。",
+                "chunkSurface": "out of sight",
+                "headSurface": "sight"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "conclusion",
+        "phonetic": {
+          "uk": "/kənˈkluːʒn/",
+          "us": "/kənˈkluːʒn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "结论；结尾；缔结"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in conclusion",
+            "cn": "总之；最后",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In conclusion, the evidence does not support the claim.",
+                "translation": "总之，证据并不支持这一说法。",
+                "chunkSurface": "In conclusion",
+                "headSurface": "conclusion"
+              },
+              "normal": {
+                "sentence": "In conclusion, the report recommends that the scheme be tested in two cities first.",
+                "translation": "总之，报告建议先在两个城市试点该方案。",
+                "chunkSurface": "In conclusion",
+                "headSurface": "conclusion"
+              },
+              "advanced": {
+                "sentence": "In conclusion, the authors admit that their model explains the past far better than it predicts the future with any confidence.",
+                "translation": "总之，作者承认他们的模型解释过去远胜于有把握地预测未来。",
+                "chunkSurface": "In conclusion",
+                "headSurface": "conclusion"
+              }
+            }
+          },
+          {
+            "chunk": "draw a conclusion",
+            "cn": "得出结论",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "It is too early to draw a conclusion.",
+                "translation": "现在下结论为时过早。",
+                "chunkSurface": "draw a conclusion",
+                "headSurface": "conclusion"
+              },
+              "normal": {
+                "sentence": "From two cases you cannot draw a conclusion about the whole country.",
+                "translation": "仅凭两个案例，无法对全国下结论。",
+                "chunkSurface": "draw a conclusion",
+                "headSurface": "conclusion"
+              },
+              "advanced": {
+                "sentence": "What conclusion can be drawn from a trial that nobody has been allowed to repeat in public or even to see?",
+                "translation": "一项既不许公开重复、甚至不许旁观的试验，能得出什么结论？",
+                "chunkSurface": "conclusion can be drawn",
+                "headSurface": "conclusion"
+              }
+            }
+          },
+          {
+            "chunk": "bring sth to a conclusion",
+            "cn": "使…结束；收尾",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The chairman brought the meeting to a conclusion.",
+                "translation": "主席结束了会议。",
+                "chunkSurface": "brought the meeting to a conclusion",
+                "headSurface": "conclusion"
+              },
+              "normal": {
+                "sentence": "It took the negotiators three years to bring the talks to a conclusion.",
+                "translation": "谈判者花了三年才让谈判收尾。",
+                "chunkSurface": "bring the talks to a conclusion",
+                "headSurface": "conclusion"
+              },
+              "advanced": {
+                "sentence": "A war is easy to begin and hard to bring to a conclusion that anyone can honestly call a victory.",
+                "translation": "战争容易开始，却很难收尾到有人能诚实称之为胜利的地步。",
+                "chunkSurface": "bring to a conclusion",
+                "headSurface": "conclusion"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "capacity",
+        "phonetic": {
+          "uk": "/kəˈpæsəti/",
+          "us": "/kəˈpæsəti/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "容量；能力；职位"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "the capacity to do sth",
+            "cn": "做…的能力",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The system has the capacity to store ten years of records.",
+                "translation": "这个系统能存储十年的记录。",
+                "chunkSurface": "the capacity to",
+                "headSurface": "capacity"
+              },
+              "normal": {
+                "sentence": "A good manager needs the capacity to listen without planning a reply.",
+                "translation": "好的管理者需要一种能力：听人说话时不急着准备回答。",
+                "chunkSurface": "the capacity to",
+                "headSurface": "capacity"
+              },
+              "advanced": {
+                "sentence": "What separates a strong institution from a lucky one is the capacity to learn from mistakes it would rather forget.",
+                "translation": "强大的机构与幸运的机构之别，在于能否从自己宁愿忘掉的错误中学习。",
+                "chunkSurface": "the capacity to",
+                "headSurface": "capacity"
+              }
+            }
+          },
+          {
+            "chunk": "at full capacity",
+            "cn": "满负荷；全力运转",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The factory is running at full capacity.",
+                "translation": "工厂正满负荷运转。",
+                "chunkSurface": "at full capacity",
+                "headSurface": "capacity"
+              },
+              "normal": {
+                "sentence": "Hospitals in the region have been working at full capacity since December.",
+                "translation": "该地区医院自十二月以来一直满负荷运转。",
+                "chunkSurface": "at full capacity",
+                "headSurface": "capacity"
+              },
+              "advanced": {
+                "sentence": "An airport that operates at full capacity has no room for a single delayed flight, which is why one storm cancels hundreds.",
+                "translation": "满负荷运转的机场容不下一班延误的飞机，这就是一场风暴能取消数百航班的原因。",
+                "chunkSurface": "at full capacity",
+                "headSurface": "capacity"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "circumstance",
+        "phonetic": {
+          "uk": "/ˈsɜːkəmstəns/",
+          "us": "/ˈsɜːrkəmstæns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "环境；情况；境况"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "under no circumstances",
+            "cn": "决不；无论如何都不",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Under no circumstances should you open the door.",
+                "translation": "无论如何都不要开门。",
+                "chunkSurface": "Under no circumstances",
+                "headSurface": "circumstance"
+              },
+              "normal": {
+                "sentence": "Under no circumstances should a doctor discuss a patient in a public corridor.",
+                "translation": "医生决不应在公共走廊里谈论病人。",
+                "chunkSurface": "Under no circumstances",
+                "headSurface": "circumstance"
+              },
+              "advanced": {
+                "sentence": "Under no circumstances should a confession obtained by force be treated as reliable evidence in court, however convincing it sounds.",
+                "translation": "通过逼供得到的供词，无论听起来多么可信，都决不应在法庭上被视为可靠证据。",
+                "chunkSurface": "Under no circumstances",
+                "headSurface": "circumstance"
+              }
+            }
+          },
+          {
+            "chunk": "in the circumstances",
+            "cn": "在这种情况下",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "In the circumstances, postponing the match was sensible.",
+                "translation": "在这种情况下，推迟比赛是明智的。",
+                "chunkSurface": "In the circumstances",
+                "headSurface": "circumstance"
+              },
+              "normal": {
+                "sentence": "In the circumstances, the school had little choice but to close for a week.",
+                "translation": "在这种情况下，学校别无选择，只能停课一周。",
+                "chunkSurface": "In the circumstances",
+                "headSurface": "circumstance"
+              },
+              "advanced": {
+                "sentence": "In the circumstances that followed the flood, the most useful help was not money but a place to sleep for a week.",
+                "translation": "洪水之后的那种情况下，最有用的帮助不是钱，而是一个能睡一周的地方。",
+                "chunkSurface": "In the circumstances",
+                "headSurface": "circumstance"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "priority",
+        "phonetic": {
+          "uk": "/praɪˈɒrəti/",
+          "us": "/praɪˈɔːrəti/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "优先；优先事项"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "give priority to",
+            "cn": "优先考虑；优先处理",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The council gives priority to families with children.",
+                "translation": "委员会优先考虑有孩子的家庭。",
+                "chunkSurface": "gives priority to",
+                "headSurface": "priority"
+              },
+              "normal": {
+                "sentence": "A sensible budget gives priority to maintenance rather than to new buildings.",
+                "translation": "合理的预算会优先考虑维护，而不是新建筑。",
+                "chunkSurface": "gives priority to",
+                "headSurface": "priority"
+              },
+              "advanced": {
+                "sentence": "Governments that give priority to visible projects over invisible ones usually end up repairing nothing until it collapses in public.",
+                "translation": "把看得见的工程置于看不见的工程之上的政府，往往直到设施当众垮掉才开始修。",
+                "chunkSurface": "give priority to",
+                "headSurface": "priority"
+              }
+            }
+          },
+          {
+            "chunk": "take priority over",
+            "cn": "优先于；比…更重要",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Safety must take priority over speed.",
+                "translation": "安全必须优先于速度。",
+                "chunkSurface": "take priority over",
+                "headSurface": "priority"
+              },
+              "normal": {
+                "sentence": "In a good hospital, the patient's comfort takes priority over the staff's convenience.",
+                "translation": "在好的医院里，病人的舒适优先于员工的便利。",
+                "chunkSurface": "takes priority over",
+                "headSurface": "priority"
+              },
+              "advanced": {
+                "sentence": "Whether economic growth should take priority over the environment is a question no election can settle once and for all.",
+                "translation": "经济增长是否应优先于环境，是任何选举都无法一劳永逸解决的问题。",
+                "chunkSurface": "take priority over",
+                "headSurface": "priority"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "stake",
+        "phonetic": {
+          "uk": "/steɪk/",
+          "us": "/steɪk/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "利害关系；赌注；桩"
+          },
+          {
+            "pos": "vt.",
+            "cn": "以…打赌"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at stake",
+            "cn": "处于危险中；攸关",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Thousands of local jobs are at stake.",
+                "translation": "数千个本地工作岗位岌岌可危。",
+                "chunkSurface": "at stake",
+                "headSurface": "stake"
+              },
+              "normal": {
+                "sentence": "What is at stake is not the budget but the trust of patients.",
+                "translation": "攸关的不是预算，而是病人的信任。",
+                "chunkSurface": "at stake",
+                "headSurface": "stake"
+              },
+              "advanced": {
+                "sentence": "When a village's only school is at stake, arguments about efficiency carry very little weight with parents who have nowhere else to go.",
+                "translation": "当村里唯一的学校面临关闭时，关于效率的论证在无处可去的家长面前几乎没有分量。",
+                "chunkSurface": "at stake",
+                "headSurface": "stake"
+              }
+            }
+          },
+          {
+            "chunk": "have a stake in",
+            "cn": "与…有利害关系",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Every employee has a stake in the company's success.",
+                "translation": "每位员工都与公司的成败利害相关。",
+                "chunkSurface": "has a stake in",
+                "headSurface": "stake"
+              },
+              "normal": {
+                "sentence": "Countries that have a stake in the trade route will not let it close.",
+                "translation": "在这条贸易通道上有利益的国家不会让它关闭。",
+                "chunkSurface": "have a stake in",
+                "headSurface": "stake"
+              },
+              "advanced": {
+                "sentence": "People are far more careful about a decision when they have a stake in its outcome than when they merely comment on it.",
+                "translation": "当人们与结果有利害关系时，会比仅仅评论时谨慎得多。",
+                "chunkSurface": "have a stake in",
+                "headSurface": "stake"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "assumption",
+        "phonetic": {
+          "uk": "/əˈsʌmpʃn/",
+          "us": "/əˈsʌmpʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "假设；假定；承担"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on the assumption that",
+            "cn": "假定…；以…为假设",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The plan was built on the assumption that prices would fall.",
+                "translation": "这个计划建立在价格会下跌的假设上。",
+                "chunkSurface": "on the assumption that",
+                "headSurface": "assumption"
+              },
+              "normal": {
+                "sentence": "Budgets are drawn up on the assumption that nothing unexpected will happen that year.",
+                "translation": "预算的编制假定那一年不会发生意外。",
+                "chunkSurface": "on the assumption that",
+                "headSurface": "assumption"
+              },
+              "advanced": {
+                "sentence": "The whole policy rests on the assumption that people will behave today exactly as they behaved ten years ago in a crisis.",
+                "translation": "整个政策建立在这样一个假设上：人们今天的行为会和十年前危机中的行为一模一样。",
+                "chunkSurface": "on the assumption that",
+                "headSurface": "assumption"
+              }
+            }
+          },
+          {
+            "chunk": "challenge an assumption",
+            "cn": "质疑一种假设",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The study challenges a common assumption about diet.",
+                "translation": "这项研究质疑了一个关于饮食的常见假设。",
+                "chunkSurface": "challenges a common assumption",
+                "headSurface": "assumption"
+              },
+              "normal": {
+                "sentence": "Good research often begins by challenging an assumption that nobody thought to test.",
+                "translation": "好的研究常常始于质疑一个没人想过要检验的假设。",
+                "chunkSurface": "challenging an assumption",
+                "headSurface": "assumption"
+              },
+              "advanced": {
+                "sentence": "It takes a confident expert to challenge in public an assumption that has shaped the field for thirty years.",
+                "translation": "要在公开场合质疑一个塑造了该领域三十年的假设，需要相当自信的专家。",
+                "chunkSurface": "challenge in public an assumption",
+                "headSurface": "assumption"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "insight",
+        "phonetic": {
+          "uk": "/ˈɪnsaɪt/",
+          "us": "/ˈɪnsaɪt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "洞察力；深刻见解"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "gain insight into",
+            "cn": "深入了解",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The diaries give insight into ordinary life then.",
+                "translation": "这些日记让人了解当时的普通生活。",
+                "chunkSurface": "insight into",
+                "headSurface": "insight"
+              },
+              "normal": {
+                "sentence": "Interviews with nurses helped the team gain insight into why mistakes happen.",
+                "translation": "对护士的访谈帮助团队深入了解错误为何发生。",
+                "chunkSurface": "gain insight into",
+                "headSurface": "insight"
+              },
+              "advanced": {
+                "sentence": "It is only by reading the letters of ordinary soldiers that we gain insight into how the war was actually endured.",
+                "translation": "只有读普通士兵的书信，我们才能深入了解那场战争究竟是怎样被熬过去的。",
+                "chunkSurface": "gain insight into",
+                "headSurface": "insight"
+              }
+            }
+          },
+          {
+            "chunk": "provide insight into",
+            "cn": "为了解…提供线索",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The study provides insight into how children learn.",
+                "translation": "这项研究让人了解孩子如何学习。",
+                "chunkSurface": "provides insight into",
+                "headSurface": "insight"
+              },
+              "normal": {
+                "sentence": "Satellite images provide insight into changes that no one was able to measure before.",
+                "translation": "卫星图像让人看清以往无人能测量的变化。",
+                "chunkSurface": "provide insight into",
+                "headSurface": "insight"
+              },
+              "advanced": {
+                "sentence": "A single bankrupt shop can provide more insight into a town's economy than a year of official statistics ever could.",
+                "translation": "一家倒闭的店铺，比一年的官方统计更能说明一个镇的经济状况。",
+                "chunkSurface": "provide more insight into",
+                "headSurface": "insight"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "instance",
+        "phonetic": {
+          "uk": "/ˈɪnstəns/",
+          "us": "/ˈɪnstəns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "例子；实例；情况"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "for instance",
+            "cn": "例如",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Some birds, for instance, can learn hundreds of songs.",
+                "translation": "例如，有些鸟能学会数百首歌。",
+                "chunkSurface": "for instance",
+                "headSurface": "instance"
+              },
+              "normal": {
+                "sentence": "Take, for instance, the way a city decides where to put a bus stop.",
+                "translation": "以一座城市决定在哪里设公交站为例。",
+                "chunkSurface": "for instance",
+                "headSurface": "instance"
+              },
+              "advanced": {
+                "sentence": "Universities, for instance, are judged by research output that says very little about whether students learn anything useful at all.",
+                "translation": "以大学为例，评判它们的科研产出，却几乎说明不了学生是否学到了任何有用的东西。",
+                "chunkSurface": "for instance",
+                "headSurface": "instance"
+              }
+            }
+          },
+          {
+            "chunk": "in the first instance",
+            "cn": "首先；起初",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Apply to the local office in the first instance.",
+                "translation": "请先向当地办事处申请。",
+                "chunkSurface": "in the first instance",
+                "headSurface": "instance"
+              },
+              "normal": {
+                "sentence": "Complaints should be made to the school itself in the first instance before any appeal.",
+                "translation": "投诉应先向学校提出，然后再考虑申诉。",
+                "chunkSurface": "in the first instance",
+                "headSurface": "instance"
+              },
+              "advanced": {
+                "sentence": "The committee was asked, in the first instance, simply to establish what had happened, not to blame anyone in public.",
+                "translation": "委员会最初只是被要求查明发生了什么，而不是公开归咎于谁。",
+                "chunkSurface": "in the first instance",
+                "headSurface": "instance"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "preference",
+        "phonetic": {
+          "uk": "/ˈprefrəns/",
+          "us": "/ˈprefrəns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "偏爱；优先；偏好"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in preference to",
+            "cn": "而不是；优先于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She chose tea in preference to coffee.",
+                "translation": "她选了茶而不是咖啡。",
+                "chunkSurface": "in preference to",
+                "headSurface": "preference"
+              },
+              "normal": {
+                "sentence": "The city chose to repair the old line in preference to building a new one.",
+                "translation": "这座城市选择修旧线路，而不是建新线路。",
+                "chunkSurface": "in preference to",
+                "headSurface": "preference"
+              },
+              "advanced": {
+                "sentence": "Why so many patients choose a dangerous remedy in preference to a boring one is a question doctors rarely ask aloud.",
+                "translation": "为什么那么多病人宁愿选择危险的偏方而不要平淡的正规疗法，是医生很少公开追问的问题。",
+                "chunkSurface": "in preference to",
+                "headSurface": "preference"
+              }
+            }
+          },
+          {
+            "chunk": "have a preference for",
+            "cn": "偏爱…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Most readers have a preference for short chapters.",
+                "translation": "多数读者偏爱短章节。",
+                "chunkSurface": "have a preference for",
+                "headSurface": "preference"
+              },
+              "normal": {
+                "sentence": "Younger workers have a preference for jobs that allow them to work from home.",
+                "translation": "年轻员工偏爱允许居家办公的工作。",
+                "chunkSurface": "have a preference for",
+                "headSurface": "preference"
+              },
+              "advanced": {
+                "sentence": "A newspaper that has a preference for exciting stories will slowly convince its readers that the world is more violent than it is.",
+                "translation": "偏爱刺激故事的报纸，会慢慢让读者相信世界比实际更暴力。",
+                "chunkSurface": "has a preference for",
+                "headSurface": "preference"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "tendency",
+        "phonetic": {
+          "uk": "/ˈtendənsi/",
+          "us": "/ˈtendənsi/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "倾向；趋势"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "a tendency to",
+            "cn": "…的倾向",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The system has a tendency to fail in cold weather.",
+                "translation": "这个系统在寒冷天气里容易出故障。",
+                "chunkSurface": "a tendency to",
+                "headSurface": "tendency"
+              },
+              "normal": {
+                "sentence": "There is a tendency to blame teachers for problems that begin at home.",
+                "translation": "人们倾向于把始于家庭的问题归咎于教师。",
+                "chunkSurface": "a tendency to",
+                "headSurface": "tendency"
+              },
+              "advanced": {
+                "sentence": "The tendency to measure what is easy rather than what matters is the quiet disease of modern management in public services.",
+                "translation": "只衡量容易衡量的、而非真正重要的，这种倾向是公共服务领域现代管理的隐性病症。",
+                "chunkSurface": "The tendency to",
+                "headSurface": "tendency"
+              }
+            }
+          },
+          {
+            "chunk": "have a tendency to",
+            "cn": "倾向于…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Prices have a tendency to rise before holidays.",
+                "translation": "价格往往在节前上涨。",
+                "chunkSurface": "have a tendency to",
+                "headSurface": "tendency"
+              },
+              "normal": {
+                "sentence": "Experts have a tendency to overestimate how quickly the public will change its habits.",
+                "translation": "专家往往高估公众改变习惯的速度。",
+                "chunkSurface": "have a tendency to",
+                "headSurface": "tendency"
+              },
+              "advanced": {
+                "sentence": "People have a tendency to remember the advice that suits them and forget the rest, which is why good advice is repeated.",
+                "translation": "人往往记得合自己心意的建议，忘掉其余部分，所以好建议才需要反复讲。",
+                "chunkSurface": "have a tendency to",
+                "headSurface": "tendency"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "question",
+        "phonetic": {
+          "uk": "/ˈkwestʃən/",
+          "us": "/ˈkwestʃən/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "问题；疑问"
+          },
+          {
+            "pos": "vt.",
+            "cn": "质疑；询问"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "out of the question",
+            "cn": "不可能；不予考虑",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Buying a house this year is out of the question.",
+                "translation": "今年买房是不可能的。",
+                "chunkSurface": "out of the question",
+                "headSurface": "question"
+              },
+              "normal": {
+                "sentence": "Finishing the report before Friday is out of the question without more staff.",
+                "translation": "没有更多人手，周五前完成报告是不可能的。",
+                "chunkSurface": "out of the question",
+                "headSurface": "question"
+              },
+              "advanced": {
+                "sentence": "For most families in the town, moving closer to work is out of the question at current prices, even with help.",
+                "translation": "对镇上多数家庭来说，按目前的价格，即使有补贴，搬到离工作更近的地方也不现实。",
+                "chunkSurface": "out of the question",
+                "headSurface": "question"
+              }
+            }
+          },
+          {
+            "chunk": "in question",
+            "cn": "正被讨论的；有疑问的",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The man in question has denied everything.",
+                "translation": "所涉及的那名男子否认了一切。",
+                "chunkSurface": "in question",
+                "headSurface": "question"
+              },
+              "normal": {
+                "sentence": "The report in question was written twenty years ago and never revised.",
+                "translation": "所说的那份报告写于二十年前，从未修订。",
+                "chunkSurface": "in question",
+                "headSurface": "question"
+              },
+              "advanced": {
+                "sentence": "The data in question were collected by a company that stands to profit very handsomely from the conclusion it draws.",
+                "translation": "有疑问的那批数据，是由一家能从自己得出的结论中大大获利的企业收集的。",
+                "chunkSurface": "in question",
+                "headSurface": "question"
+              }
+            }
+          },
+          {
+            "chunk": "call into question",
+            "cn": "使人质疑",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The failure calls his judgement into question.",
+                "translation": "这次失败让人质疑他的判断力。",
+                "chunkSurface": "calls his judgement into question",
+                "headSurface": "question"
+              },
+              "normal": {
+                "sentence": "The missing files call into question the reliability of the whole investigation.",
+                "translation": "失踪的档案让整个调查的可靠性受到质疑。",
+                "chunkSurface": "call into question",
+                "headSurface": "question"
+              },
+              "advanced": {
+                "sentence": "A single forged reference can call into question a career's worth of published work, and often does, however distinguished.",
+                "translation": "一份伪造的推荐信就能让一生发表的成果受到质疑——而且常常如此，无论此人多有名望。",
+                "chunkSurface": "call into question",
+                "headSurface": "question"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "order",
+        "phonetic": {
+          "uk": "/ˈɔːdə/",
+          "us": "/ˈɔːrdər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "顺序；命令；订单"
+          },
+          {
+            "pos": "vt.",
+            "cn": "命令；订购"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in order to",
+            "cn": "为了；以便",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She left early in order to catch the train.",
+                "translation": "她提早离开是为了赶火车。",
+                "chunkSurface": "in order to",
+                "headSurface": "order"
+              },
+              "normal": {
+                "sentence": "The council lowered the speed limit in order to reduce accidents on the ring road.",
+                "translation": "委员会降低限速，是为了减少环路事故。",
+                "chunkSurface": "in order to",
+                "headSurface": "order"
+              },
+              "advanced": {
+                "sentence": "In order to be heard above the noise, everyone in the room had to shout, which made the meeting useless.",
+                "translation": "为了压过噪音让人听见，屋里每个人都得喊，会议因此毫无用处。",
+                "chunkSurface": "In order to",
+                "headSurface": "order"
+              }
+            }
+          },
+          {
+            "chunk": "of the order of",
+            "cn": "大约；数量级为",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The repairs will cost something of the order of ten thousand pounds.",
+                "translation": "维修费用大约在一万英镑左右。",
+                "chunkSurface": "of the order of",
+                "headSurface": "order"
+              },
+              "normal": {
+                "sentence": "The error is of the order of one part in a million, which is acceptable here.",
+                "translation": "误差约在百万分之一，在这里可以接受。",
+                "chunkSurface": "of the order of",
+                "headSurface": "order"
+              },
+              "advanced": {
+                "sentence": "An error of the order of a few metres is harmless in a park and fatal in a tunnel bored to the centimetre.",
+                "translation": "几米量级的误差在公园里无伤大雅，在精度至厘米的隧道里却是致命的。",
+                "chunkSurface": "of the order of",
+                "headSurface": "order"
+              }
+            }
+          },
+          {
+            "chunk": "put sth in order",
+            "cn": "整理；收拾",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He put his papers in order before the meeting.",
+                "translation": "开会前他把文件整理好。",
+                "chunkSurface": "put his papers in order",
+                "headSurface": "order"
+              },
+              "normal": {
+                "sentence": "She spent the weekend putting her financial affairs in order after the diagnosis.",
+                "translation": "确诊后，她用周末把财务理清。",
+                "chunkSurface": "putting her financial affairs in order",
+                "headSurface": "order"
+              },
+              "advanced": {
+                "sentence": "It is easier to put a filing system in order than to decide which of the files still matter at all.",
+                "translation": "把档案系统整理整齐，比判断哪些档案还有价值要容易得多。",
+                "chunkSurface": "put a filing system in order",
+                "headSurface": "order"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "time",
+        "phonetic": {
+          "uk": "/taɪm/",
+          "us": "/taɪm/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "时间；次数；时代"
+          },
+          {
+            "pos": "vt.",
+            "cn": "计时"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at a time",
+            "cn": "一次；每次",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Take two tablets at a time.",
+                "translation": "每次服两片。",
+                "chunkSurface": "at a time",
+                "headSurface": "time"
+              },
+              "normal": {
+                "sentence": "The clinic can see only one patient at a time, which is why the queue is so long.",
+                "translation": "诊所一次只能看一位病人，所以队伍才排得那么长。",
+                "chunkSurface": "at a time",
+                "headSurface": "time"
+              },
+              "advanced": {
+                "sentence": "A government can only fight one crisis at a time, and voters rarely grant it that courtesy for very long.",
+                "translation": "政府一次只能应对一场危机，而选民很少长期给它这份宽容。",
+                "chunkSurface": "at a time",
+                "headSurface": "time"
+              }
+            }
+          },
+          {
+            "chunk": "in time",
+            "cn": "及时；最终",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The doctor arrived just in time.",
+                "translation": "医生刚好及时赶到。",
+                "chunkSurface": "in time",
+                "headSurface": "time"
+              },
+              "normal": {
+                "sentence": "The warning came in time for farmers to move their animals to higher ground.",
+                "translation": "预警来得及时，农民得以把牲畜赶到高处。",
+                "chunkSurface": "in time",
+                "headSurface": "time"
+              },
+              "advanced": {
+                "sentence": "A reform that arrives in time to prevent a collapse is rarely remembered as the reason it did not happen.",
+                "translation": "及时阻止了崩溃的改革，很少被人记住为崩溃未发生的原因。",
+                "chunkSurface": "in time",
+                "headSurface": "time"
+              }
+            }
+          },
+          {
+            "chunk": "for the time being",
+            "cn": "暂时；目前",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The office is closed for the time being.",
+                "translation": "办公室暂时关闭。",
+                "chunkSurface": "for the time being",
+                "headSurface": "time"
+              },
+              "normal": {
+                "sentence": "For the time being, the old system will keep running alongside the new one.",
+                "translation": "目前，旧系统将与新系统并行运行。",
+                "chunkSurface": "for the time being",
+                "headSurface": "time"
+              },
+              "advanced": {
+                "sentence": "For the time being the ban is popular; whether it survives the first winter is another matter entirely for drivers.",
+                "translation": "目前这项禁令颇受欢迎；它能否熬过第一个冬天，对司机们而言则是另一回事。",
+                "chunkSurface": "For the time being",
+                "headSurface": "time"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "case",
+        "phonetic": {
+          "uk": "/keɪs/",
+          "us": "/keɪs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "情况；案例；病例；箱子"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in case",
+            "cn": "以防；万一",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Take an umbrella in case it rains.",
+                "translation": "带把伞，以防下雨。",
+                "chunkSurface": "in case",
+                "headSurface": "case"
+              },
+              "normal": {
+                "sentence": "Keep all the receipts in case the insurer asks for proof later.",
+                "translation": "把所有收据留好，以防保险公司日后索要证明。",
+                "chunkSurface": "in case",
+                "headSurface": "case"
+              },
+              "advanced": {
+                "sentence": "The hospital keeps two generators in case one fails during an operation, a precaution that once seemed excessive to administrators.",
+                "translation": "医院备着两台发电机，以防手术中一台故障——这层防范在管理者看来一度显得多余。",
+                "chunkSurface": "in case",
+                "headSurface": "case"
+              }
+            }
+          },
+          {
+            "chunk": "in any case",
+            "cn": "无论如何；反正",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "In any case, we should leave before dark.",
+                "translation": "无论如何，我们该在天黑前离开。",
+                "chunkSurface": "In any case",
+                "headSurface": "case"
+              },
+              "normal": {
+                "sentence": "In any case, the meeting will decide nothing that the courts cannot undo.",
+                "translation": "无论如何，这次会议决定的事，法院都能推翻。",
+                "chunkSurface": "In any case",
+                "headSurface": "case"
+              },
+              "advanced": {
+                "sentence": "In any case, the argument that the policy failed is hard to test, since nobody agrees on what success would have looked like.",
+                "translation": "无论如何，“政策失败”这一说法很难检验，因为没人就怎样才算成功达成一致。",
+                "chunkSurface": "In any case",
+                "headSurface": "case"
+              }
+            }
+          },
+          {
+            "chunk": "in the case of",
+            "cn": "就…而言",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "In the case of children, the dose is halved.",
+                "translation": "就儿童而言，剂量减半。",
+                "chunkSurface": "In the case of",
+                "headSurface": "case"
+              },
+              "normal": {
+                "sentence": "In the case of the library, the council ignored its own consultants.",
+                "translation": "就图书馆这件事而言，委员会无视了自己聘请的顾问。",
+                "chunkSurface": "In the case of",
+                "headSurface": "case"
+              },
+              "advanced": {
+                "sentence": "In the case of a disease that spreads silently, waiting for symptoms is a policy of doing nothing at all.",
+                "translation": "对于一种无声传播的疾病，等待症状出现等于什么也不做的政策。",
+                "chunkSurface": "In the case of",
+                "headSurface": "case"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "hand",
+        "phonetic": {
+          "uk": "/hænd/",
+          "us": "/hænd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "手；帮助；指针"
+          },
+          {
+            "pos": "vt.",
+            "cn": "递交"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on the other hand",
+            "cn": "另一方面",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "On the other hand, the cheaper plan takes longer.",
+                "translation": "另一方面，更便宜的方案耗时更长。",
+                "chunkSurface": "On the other hand",
+                "headSurface": "hand"
+              },
+              "normal": {
+                "sentence": "On the other hand, a rule that protects one group may quietly punish another.",
+                "translation": "另一方面，保护一部分人的规则，可能悄悄惩罚另一部分人。",
+                "chunkSurface": "On the other hand",
+                "headSurface": "hand"
+              },
+              "advanced": {
+                "sentence": "On the other hand, a country that never borrows may also never build anything it cannot pay for twice over.",
+                "translation": "另一方面，一个从不借债的国家，也许永远建不起任何无法一次付清两倍价钱的东西。",
+                "chunkSurface": "On the other hand",
+                "headSurface": "hand"
+              }
+            }
+          },
+          {
+            "chunk": "in hand",
+            "cn": "在掌握中；在进行中",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The repair work is well in hand.",
+                "translation": "维修工作进展顺利。",
+                "chunkSurface": "in hand",
+                "headSurface": "hand"
+              },
+              "normal": {
+                "sentence": "With the election in hand, the party began to argue about the budget.",
+                "translation": "选举胜券在握，该党开始为预算争吵。",
+                "chunkSurface": "in hand",
+                "headSurface": "hand"
+              },
+              "advanced": {
+                "sentence": "The crisis is in hand, officials say, though the water is still rising and nobody has explained where it comes from.",
+                "translation": "官员说危机已在掌控之中，尽管水位仍在上涨，也没人解释水从何来。",
+                "chunkSurface": "in hand",
+                "headSurface": "hand"
+              }
+            }
+          },
+          {
+            "chunk": "at hand",
+            "cn": "即将到来；在手边",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Help was at hand within minutes.",
+                "translation": "几分钟内救援就到了。",
+                "chunkSurface": "at hand",
+                "headSurface": "hand"
+              },
+              "normal": {
+                "sentence": "With winter at hand, the village still had no reliable supply of fuel.",
+                "translation": "冬天将至，村子仍没有可靠的燃料供应。",
+                "chunkSurface": "at hand",
+                "headSurface": "hand"
+              },
+              "advanced": {
+                "sentence": "The evidence at hand was enough to raise alarm and not enough to justify a ban, which is the usual position.",
+                "translation": "手头的证据足以引起警觉，却不足以支持禁令——这是常见的情形。",
+                "chunkSurface": "at hand",
+                "headSurface": "hand"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "turn",
+        "phonetic": {
+          "uk": "/tɜːn/",
+          "us": "/tɜːrn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "转动；变成"
+          },
+          {
+            "pos": "n.",
+            "cn": "轮次；转折"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in turn",
+            "cn": "依次；反过来",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Each student spoke in turn for a minute.",
+                "translation": "每个学生依次发言一分钟。",
+                "chunkSurface": "in turn",
+                "headSurface": "turn"
+              },
+              "normal": {
+                "sentence": "Cheaper travel led to more visitors, which in turn pushed up rents.",
+                "translation": "交通更便宜带来更多游客，这反过来推高了房租。",
+                "chunkSurface": "in turn",
+                "headSurface": "turn"
+              },
+              "advanced": {
+                "sentence": "A weak currency makes exports cheaper, which in turn raises the price of everything imported, including medicine and, of course, fuel.",
+                "translation": "货币疲软使出口更便宜，这反过来抬高所有进口商品的价格，包括药品，当然还有燃料。",
+                "chunkSurface": "in turn",
+                "headSurface": "turn"
+              }
+            }
+          },
+          {
+            "chunk": "turn out",
+            "cn": "结果是；证明是",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The rumour turned out to be false.",
+                "translation": "那个传言结果是假的。",
+                "chunkSurface": "turned out",
+                "headSurface": "turned"
+              },
+              "normal": {
+                "sentence": "The cheap fix turned out to cost far more than the original plan.",
+                "translation": "那个便宜的补救办法，结果比原方案贵得多。",
+                "chunkSurface": "turned out",
+                "headSurface": "turned"
+              },
+              "advanced": {
+                "sentence": "It turned out that the machine had been recording for years, and that nobody had ever listened to the tapes.",
+                "translation": "原来那台机器已经录了好几年，却从没有人听过那些磁带。",
+                "chunkSurface": "turned out",
+                "headSurface": "turned"
+              }
+            }
+          },
+          {
+            "chunk": "take turns",
+            "cn": "轮流",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The children take turns feeding the rabbit.",
+                "translation": "孩子们轮流喂兔子。",
+                "chunkSurface": "take turns",
+                "headSurface": "turns"
+              },
+              "normal": {
+                "sentence": "The two doctors take turns being on call at night during winter.",
+                "translation": "两位医生冬天轮流值夜班。",
+                "chunkSurface": "take turns",
+                "headSurface": "turns"
+              },
+              "advanced": {
+                "sentence": "When parents take turns staying home with a sick child, neither of them is promoted that year, and both know it.",
+                "translation": "当父母轮流在家照顾生病的孩子时，那一年两人都不会升职，而彼此心里都清楚。",
+                "chunkSurface": "take turns",
+                "headSurface": "turns"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "way",
+        "phonetic": {
+          "uk": "/weɪ/",
+          "us": "/weɪ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "方式；道路；方向"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in a way",
+            "cn": "在某种程度上；从某种意义上说",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In a way, the old teacher was right.",
+                "translation": "某种程度上，那位老教师是对的。",
+                "chunkSurface": "In a way",
+                "headSurface": "way"
+              },
+              "normal": {
+                "sentence": "In a way, the failure did the company more good than the success that followed.",
+                "translation": "从某种意义上说，那次失败给公司带来的好处超过后来的成功。",
+                "chunkSurface": "In a way",
+                "headSurface": "way"
+              },
+              "advanced": {
+                "sentence": "In a way that nobody intended, the app has become the place where the town does its arguing in public.",
+                "translation": "以一种谁都没预料到的方式，这款应用成了全镇公开争吵的地方。",
+                "chunkSurface": "In a way",
+                "headSurface": "way"
+              }
+            }
+          },
+          {
+            "chunk": "by way of",
+            "cn": "经由；作为",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They came by way of the back road.",
+                "translation": "他们是从后路过来的。",
+                "chunkSurface": "by way of",
+                "headSurface": "way"
+              },
+              "normal": {
+                "sentence": "He offered a few numbers by way of explanation, but nobody was convinced.",
+                "translation": "他给了几个数字作为解释，但没人被说服。",
+                "chunkSurface": "by way of",
+                "headSurface": "way"
+              },
+              "advanced": {
+                "sentence": "By way of apology, the airline sent vouchers that could only be used on weekdays in winter.",
+                "translation": "作为道歉，航空公司寄来了只能在冬季工作日使用的代金券。",
+                "chunkSurface": "By way of",
+                "headSurface": "way"
+              }
+            }
+          },
+          {
+            "chunk": "make way for",
+            "cn": "给…让路；为…腾出空间",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The old houses made way for a car park.",
+                "translation": "老房子被拆掉，让位给一个停车场。",
+                "chunkSurface": "made way for",
+                "headSurface": "way"
+              },
+              "normal": {
+                "sentence": "Several fishing villages made way for the reservoir in the early 1960s.",
+                "translation": "上世纪六十年代初，几个渔村为水库让出了地方。",
+                "chunkSurface": "made way for",
+                "headSurface": "way"
+              },
+              "advanced": {
+                "sentence": "Every generation makes way for the next with more regret than it admits even to itself.",
+                "translation": "每一代人为下一代让路时，心里的不舍都比它连对自己承认的还要多。",
+                "chunkSurface": "makes way for",
+                "headSurface": "way"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "end",
+        "phonetic": {
+          "uk": "/end/",
+          "us": "/end/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "末端；结束；目的"
+          },
+          {
+            "pos": "v.",
+            "cn": "结束"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in the end",
+            "cn": "最终；最后",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In the end, they chose the cheaper option.",
+                "translation": "最终，他们选了更便宜的方案。",
+                "chunkSurface": "In the end",
+                "headSurface": "end"
+              },
+              "normal": {
+                "sentence": "In the end, the committee approved the plan it had rejected twice.",
+                "translation": "最终，委员会批准了它两次否决过的方案。",
+                "chunkSurface": "In the end",
+                "headSurface": "end"
+              },
+              "advanced": {
+                "sentence": "In the end, what decides whether a policy survives is not its design but whether anyone defends it when it becomes inconvenient.",
+                "translation": "最终决定一项政策能否存活的，不是它的设计，而是当它变得麻烦时有没有人替它说话。",
+                "chunkSurface": "In the end",
+                "headSurface": "end"
+              }
+            }
+          },
+          {
+            "chunk": "to this end",
+            "cn": "为此；为了这个目的",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "To this end, the school hired two more teachers.",
+                "translation": "为此，学校又聘了两名教师。",
+                "chunkSurface": "To this end",
+                "headSurface": "end"
+              },
+              "normal": {
+                "sentence": "The city wants cleaner air; to this end it has banned old buses from the centre.",
+                "translation": "这座城市想要更清洁的空气，为此禁止老旧公交车进入市中心。",
+                "chunkSurface": "to this end",
+                "headSurface": "end"
+              },
+              "advanced": {
+                "sentence": "The foundation aims to train rural doctors, and to this end has built a school that no city hospital would be ashamed of.",
+                "translation": "这家基金会旨在培养乡村医生，为此建起了一所连城市医院都不会觉得丢脸的学校。",
+                "chunkSurface": "to this end",
+                "headSurface": "end"
+              }
+            }
+          },
+          {
+            "chunk": "end up",
+            "cn": "最终成为；结果是",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He ended up working in a bank.",
+                "translation": "他最后在银行工作。",
+                "chunkSurface": "ended up",
+                "headSurface": "ended"
+              },
+              "normal": {
+                "sentence": "Families who cannot afford the rent often end up far from their jobs.",
+                "translation": "付不起房租的家庭，往往最后住得离工作很远。",
+                "chunkSurface": "end up",
+                "headSurface": "end"
+              },
+              "advanced": {
+                "sentence": "A city that builds only for cars ends up with neither traffic that moves nor streets anyone wants to walk.",
+                "translation": "只为汽车建设的城市，最终既没有畅通的交通，也没有人愿意步行的街道。",
+                "chunkSurface": "ends up",
+                "headSurface": "ends"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "place",
+        "phonetic": {
+          "uk": "/pleɪs/",
+          "us": "/pleɪs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "地方；位置；名次"
+          },
+          {
+            "pos": "vt.",
+            "cn": "放置"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "take place",
+            "cn": "发生；举行",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The ceremony will take place on Friday.",
+                "translation": "典礼将于周五举行。",
+                "chunkSurface": "take place",
+                "headSurface": "place"
+              },
+              "normal": {
+                "sentence": "The changes taking place in the labour market are invisible in the official figures.",
+                "translation": "劳动力市场正在发生的变化，在官方数据里看不见。",
+                "chunkSurface": "taking place",
+                "headSurface": "place"
+              },
+              "advanced": {
+                "sentence": "Most of the learning that matters takes place in conversations that nobody thought to record or evaluate at the time.",
+                "translation": "真正重要的学习，大多发生在当时没人想到要记录或评估的对话里。",
+                "chunkSurface": "takes place",
+                "headSurface": "place"
+              }
+            }
+          },
+          {
+            "chunk": "in place of",
+            "cn": "代替；取代",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She used honey in place of sugar.",
+                "translation": "她用蜂蜜代替糖。",
+                "chunkSurface": "in place of",
+                "headSurface": "place"
+              },
+              "normal": {
+                "sentence": "The hospital hired two nurses in place of the doctor who left.",
+                "translation": "医院雇了两名护士来替代离开的医生。",
+                "chunkSurface": "in place of",
+                "headSurface": "place"
+              },
+              "advanced": {
+                "sentence": "What is offered in place of the old certainty is a freedom most people did not ask for and few know how to use.",
+                "translation": "用来取代旧日确定性的，是一种多数人未曾要求、也少有人懂得如何使用的自由。",
+                "chunkSurface": "in place of",
+                "headSurface": "place"
+              }
+            }
+          },
+          {
+            "chunk": "in the first place",
+            "cn": "首先；起初",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Why did you agree in the first place?",
+                "translation": "你当初为什么同意？",
+                "chunkSurface": "in the first place",
+                "headSurface": "place"
+              },
+              "normal": {
+                "sentence": "The building should never have been put there in the first place, engineers say.",
+                "translation": "工程师们说，这栋楼当初根本就不该建在那里。",
+                "chunkSurface": "in the first place",
+                "headSurface": "place"
+              },
+              "advanced": {
+                "sentence": "Many of the problems the reform is meant to solve were created by the reform's own assumptions in the first place.",
+                "translation": "改革所要解决的许多问题，最初正是由改革自身的假设造成的。",
+                "chunkSurface": "in the first place",
+                "headSurface": "place"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "terms",
+        "phonetic": {
+          "uk": "/tɜːmz/",
+          "us": "/tɜːrmz/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "术语；条款；关系；条件"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in terms of",
+            "cn": "就…而言；在…方面",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The job is better in terms of pay.",
+                "translation": "这份工作薪水更高。",
+                "chunkSurface": "in terms of",
+                "headSurface": "terms"
+              },
+              "normal": {
+                "sentence": "In terms of cost, the two options are almost identical over ten years.",
+                "translation": "就成本而言，两个方案在十年间几乎相同。",
+                "chunkSurface": "In terms of",
+                "headSurface": "terms"
+              },
+              "advanced": {
+                "sentence": "In terms of what patients actually experience, the difference between the two hospitals is smaller than their budgets suggest by far.",
+                "translation": "就病人的实际体验而言，两家医院的差距远小于其预算所暗示的程度。",
+                "chunkSurface": "In terms of",
+                "headSurface": "terms"
+              }
+            }
+          },
+          {
+            "chunk": "come to terms with",
+            "cn": "逐渐接受；与…妥协",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She has come to terms with the move.",
+                "translation": "她已经接受了这次搬迁。",
+                "chunkSurface": "come to terms with",
+                "headSurface": "terms"
+              },
+              "normal": {
+                "sentence": "It took the town years to come to terms with losing the factory.",
+                "translation": "这个镇花了好几年才接受失去工厂的事实。",
+                "chunkSurface": "come to terms with",
+                "headSurface": "terms"
+              },
+              "advanced": {
+                "sentence": "What a country finds hardest is not rebuilding but coming to terms with the fact that the old economy is gone.",
+                "translation": "一个国家最难的不是重建，而是接受旧经济已经消失这一事实。",
+                "chunkSurface": "coming to terms with",
+                "headSurface": "terms"
+              }
+            }
+          },
+          {
+            "chunk": "on good terms with",
+            "cn": "与…关系良好",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He is on good terms with his neighbours.",
+                "translation": "他和邻居关系很好。",
+                "chunkSurface": "on good terms with",
+                "headSurface": "terms"
+              },
+              "normal": {
+                "sentence": "The two departments are on good terms now, though they fought for years.",
+                "translation": "两个部门如今关系良好，尽管争斗了多年。",
+                "chunkSurface": "on good terms",
+                "headSurface": "terms"
+              },
+              "advanced": {
+                "sentence": "Being on good terms with a regulator is useful until the day you need to argue with one in public.",
+                "translation": "与监管机构关系良好很有用，直到有一天你需要在公开场合与它争辩。",
+                "chunkSurface": "on good terms with",
+                "headSurface": "terms"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "light",
+        "phonetic": {
+          "uk": "/laɪt/",
+          "us": "/laɪt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "光；灯"
+          },
+          {
+            "pos": "a.",
+            "cn": "轻的；浅的"
+          },
+          {
+            "pos": "vt.",
+            "cn": "点燃"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in the light of",
+            "cn": "根据；鉴于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The decision looks different in the light of the new figures.",
+                "translation": "根据新数据看，这个决定就不同了。",
+                "chunkSurface": "in the light of",
+                "headSurface": "light"
+              },
+              "normal": {
+                "sentence": "In the light of the report, the earlier warnings seem almost generous.",
+                "translation": "根据这份报告，先前的警告几乎显得相当宽厚。",
+                "chunkSurface": "In the light of",
+                "headSurface": "light"
+              },
+              "advanced": {
+                "sentence": "In the light of what is now known, the confidence of the original paper is hard to read without embarrassment.",
+                "translation": "依现在所知来看，当初那篇论文的自信读来令人难堪。",
+                "chunkSurface": "In the light of",
+                "headSurface": "light"
+              }
+            }
+          },
+          {
+            "chunk": "come to light",
+            "cn": "被发现；真相显露",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "New evidence came to light last month.",
+                "translation": "上个月发现了新证据。",
+                "chunkSurface": "came to light",
+                "headSurface": "light"
+              },
+              "normal": {
+                "sentence": "It was only after the trial that the payments came to light.",
+                "translation": "直到审判之后，那些付款才被发现。",
+                "chunkSurface": "came to light",
+                "headSurface": "light"
+              },
+              "advanced": {
+                "sentence": "What came to light in the inquiry was less a conspiracy than a habit of not asking any awkward questions.",
+                "translation": "调查揭露的与其说是阴谋，不如说是一种不问任何棘手问题的习惯。",
+                "chunkSurface": "came to light",
+                "headSurface": "light"
+              }
+            }
+          },
+          {
+            "chunk": "shed light on",
+            "cn": "阐明；使…变得清楚",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The letters shed light on his early life.",
+                "translation": "这些书信揭示了他的早年生活。",
+                "chunkSurface": "shed light on",
+                "headSurface": "light"
+              },
+              "normal": {
+                "sentence": "The study sheds light on why some patients recover faster than others.",
+                "translation": "这项研究揭示了为何有些病人恢复得更快。",
+                "chunkSurface": "sheds light on",
+                "headSurface": "light"
+              },
+              "advanced": {
+                "sentence": "A single well-documented case can shed light on a pattern that statistics, by design, hide completely from most ordinary readers.",
+                "translation": "一个记录详实的个案，能揭示统计数字按其本性对多数普通读者完全遮蔽的规律。",
+                "chunkSurface": "shed light on",
+                "headSurface": "light"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "mind",
+        "phonetic": {
+          "uk": "/maɪnd/",
+          "us": "/maɪnd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "头脑；想法；意见"
+          },
+          {
+            "pos": "v.",
+            "cn": "介意；照看"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "bear in mind",
+            "cn": "记住；考虑到",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Bear in mind that the office closes at four.",
+                "translation": "记住办公室四点关门。",
+                "chunkSurface": "Bear in mind",
+                "headSurface": "mind"
+              },
+              "normal": {
+                "sentence": "Bear in mind that these figures exclude the cost of staff training.",
+                "translation": "请注意，这些数字不含员工培训成本。",
+                "chunkSurface": "Bear in mind",
+                "headSurface": "mind"
+              },
+              "advanced": {
+                "sentence": "It is worth bearing in mind that the people who designed this system will not be the ones who have to live with it.",
+                "translation": "值得记住的是，设计这套系统的人，不会是那个必须与之共同生活的人。",
+                "chunkSurface": "bearing in mind",
+                "headSurface": "mind"
+              }
+            }
+          },
+          {
+            "chunk": "have sth in mind",
+            "cn": "心里想着；打算",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Do you have a particular date in mind?",
+                "translation": "你心里有具体日期吗？",
+                "chunkSurface": "have a particular date in mind",
+                "headSurface": "mind"
+              },
+              "normal": {
+                "sentence": "She had a different candidate in mind for the vacant post.",
+                "translation": "对那个空缺职位，她心里有另一个候选人。",
+                "chunkSurface": "had a different candidate in mind",
+                "headSurface": "mind"
+              },
+              "advanced": {
+                "sentence": "When officials say they have the public in mind, they usually mean the public as they imagine it from a desk.",
+                "translation": "当官员说他们心里装着公众时，通常指的是他们坐在办公桌后想象出来的那个公众。",
+                "chunkSurface": "have the public in mind",
+                "headSurface": "mind"
+              }
+            }
+          },
+          {
+            "chunk": "change one's mind",
+            "cn": "改变主意",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He changed his mind at the last minute.",
+                "translation": "他在最后一刻改变了主意。",
+                "chunkSurface": "changed his mind",
+                "headSurface": "mind"
+              },
+              "normal": {
+                "sentence": "The council changed its mind after three hundred residents wrote in.",
+                "translation": "三百名居民写信后，委员会改变了主意。",
+                "chunkSurface": "changed its mind",
+                "headSurface": "mind"
+              },
+              "advanced": {
+                "sentence": "What changed the minister's mind was not the argument but a photograph that appeared on every front page the next morning.",
+                "translation": "让部长改变主意的不是论证，而是第二天早上出现在各报头版的一张照片。",
+                "chunkSurface": "changed the minister's mind",
+                "headSurface": "mind"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "cost",
+        "phonetic": {
+          "uk": "/kɒst/",
+          "us": "/kɔːst/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "成本；代价"
+          },
+          {
+            "pos": "vt.",
+            "cn": "花费；使付出"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at the cost of",
+            "cn": "以…为代价",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He won, but at the cost of his reputation.",
+                "translation": "他赢了，但以声誉为代价。",
+                "chunkSurface": "at the cost of",
+                "headSurface": "cost"
+              },
+              "normal": {
+                "sentence": "The town grew quickly, at the cost of its old market and most of its trees.",
+                "translation": "这个镇发展得很快，代价是旧市场和大部分树木。",
+                "chunkSurface": "at the cost of",
+                "headSurface": "cost"
+              },
+              "advanced": {
+                "sentence": "Efficiency gained at the cost of trust is usually paid back with interest, though the bill arrives later and to someone else.",
+                "translation": "以信任换来的效率通常要连本带利偿还，只是账单来得更晚，且落在别人头上。",
+                "chunkSurface": "at the cost of",
+                "headSurface": "cost"
+              }
+            }
+          },
+          {
+            "chunk": "at all costs",
+            "cn": "不惜一切代价",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The bridge must be repaired at all costs.",
+                "translation": "这座桥必须不惜一切代价修好。",
+                "chunkSurface": "at all costs",
+                "headSurface": "cost"
+              },
+              "normal": {
+                "sentence": "The company wanted to avoid a strike at all costs, and it did.",
+                "translation": "公司想不惜一切代价避免罢工，而且做到了。",
+                "chunkSurface": "at all costs",
+                "headSurface": "cost"
+              },
+              "advanced": {
+                "sentence": "A government that promises to keep the lights on at all costs will eventually pay a price nobody voted for.",
+                "translation": "承诺不惜一切代价保证供电的政府，最终会付出没人投票支持的代价。",
+                "chunkSurface": "at all costs",
+                "headSurface": "cost"
+              }
+            }
+          },
+          {
+            "chunk": "cost sb sth",
+            "cn": "使某人付出…；使丧失",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The mistake cost the firm a fortune.",
+                "translation": "这个错误让公司损失了一大笔钱。",
+                "chunkSurface": "cost the firm a fortune",
+                "headSurface": "cost"
+              },
+              "normal": {
+                "sentence": "The delay cost the city its reputation as a place to do business.",
+                "translation": "这次拖延让这座城市失去了宜商之地的声誉。",
+                "chunkSurface": "cost the city its reputation",
+                "headSurface": "cost"
+              },
+              "advanced": {
+                "sentence": "A refusal to apologise early can cost an institution far more than the original mistake ever did in the end.",
+                "translation": "迟迟不肯道歉，最终给机构造成的损失可能远超最初的错误本身。",
+                "chunkSurface": "cost an institution far more",
+                "headSurface": "cost"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "ease",
+        "phonetic": {
+          "uk": "/iːz/",
+          "us": "/iːz/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "容易；舒适"
+          },
+          {
+            "pos": "v.",
+            "cn": "减轻；缓和"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "with ease",
+            "cn": "轻而易举地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She passed the exam with ease.",
+                "translation": "她轻松通过了考试。",
+                "chunkSurface": "with ease",
+                "headSurface": "ease"
+              },
+              "normal": {
+                "sentence": "A trained nurse can spot the signs with ease, which is why training matters.",
+                "translation": "受过训练的护士能轻易识别这些征兆，这正是培训重要的原因。",
+                "chunkSurface": "with ease",
+                "headSurface": "ease"
+              },
+              "advanced": {
+                "sentence": "The same argument that convinces a chemist with ease will leave a layman untouched, which is a problem of translation.",
+                "translation": "轻易说服化学家的论证，对外行却毫无作用，这是转译的问题。",
+                "chunkSurface": "with ease",
+                "headSurface": "ease"
+              }
+            }
+          },
+          {
+            "chunk": "at ease",
+            "cn": "自在；放松",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He never felt at ease in cities.",
+                "translation": "他在城市里从不感到自在。",
+                "chunkSurface": "at ease",
+                "headSurface": "ease"
+              },
+              "normal": {
+                "sentence": "Students learn more when they feel at ease enough to ask foolish questions.",
+                "translation": "学生感到自在、敢问蠢问题时，学得更多。",
+                "chunkSurface": "at ease",
+                "headSurface": "ease"
+              },
+              "advanced": {
+                "sentence": "A leader who is at ease with being contradicted gets better information than one who never is.",
+                "translation": "能坦然接受反驳的领导，得到的信息比从不容许反驳的领导更好。",
+                "chunkSurface": "at ease",
+                "headSurface": "ease"
+              }
+            }
+          },
+          {
+            "chunk": "put sb at ease",
+            "cn": "使某人放松",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Her joke put the children at ease.",
+                "translation": "她的玩笑让孩子们放松下来。",
+                "chunkSurface": "put the children at ease",
+                "headSurface": "ease"
+              },
+              "normal": {
+                "sentence": "The interviewer put him at ease by admitting her own mistake first.",
+                "translation": "面试官先承认自己的失误，让他放松下来。",
+                "chunkSurface": "put him at ease",
+                "headSurface": "ease"
+              },
+              "advanced": {
+                "sentence": "Nothing puts a witness at ease like being told, early on, that the truth will not be held against them.",
+                "translation": "没有什么比一开始就被告知说真话不会被追究，更能让证人放松。",
+                "chunkSurface": "puts a witness at ease",
+                "headSurface": "ease"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "large",
+        "phonetic": {
+          "uk": "/lɑːdʒ/",
+          "us": "/lɑːrdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "大的；大量的；广泛的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at large",
+            "cn": "逍遥法外；总体上",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The thief is still at large.",
+                "translation": "那个窃贼仍逍遥法外。",
+                "chunkSurface": "at large",
+                "headSurface": "large"
+              },
+              "normal": {
+                "sentence": "The report describes a problem that is, at large, invisible to the people it affects.",
+                "translation": "报告描述了一个总体上对其受害者也看不见的问题。",
+                "chunkSurface": "at large",
+                "headSurface": "large"
+              },
+              "advanced": {
+                "sentence": "A criminal at large is a nuisance; a rumour at large is a far bigger problem for everyone.",
+                "translation": "一个在逃的罪犯是麻烦；一个四处流传的谣言，对所有人来说都是大得多的问题。",
+                "chunkSurface": "at large",
+                "headSurface": "large"
+              }
+            }
+          },
+          {
+            "chunk": "by and large",
+            "cn": "大体上；总的来说",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "By and large, the staff were supportive.",
+                "translation": "总的来说，员工们是支持的。",
+                "chunkSurface": "By and large",
+                "headSurface": "large"
+              },
+              "normal": {
+                "sentence": "By and large, the new system has worked better than its critics predicted.",
+                "translation": "总的来说，新系统运行得比批评者预言的更好。",
+                "chunkSurface": "By and large",
+                "headSurface": "large"
+              },
+              "advanced": {
+                "sentence": "By and large, people do not change their habits because of evidence; they change them because of inconvenience or cost.",
+                "translation": "总的来说，人们不会因证据而改变习惯，而是因不便或成本才改变。",
+                "chunkSurface": "By and large",
+                "headSurface": "large"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "best",
+        "phonetic": {
+          "uk": "/best/",
+          "us": "/best/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "最好的"
+          },
+          {
+            "pos": "ad.",
+            "cn": "最好地"
+          },
+          {
+            "pos": "n.",
+            "cn": "最佳状态"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at best",
+            "cn": "充其量；最多",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The scheme is, at best, a temporary fix.",
+                "translation": "这个方案充其量是临时补救。",
+                "chunkSurface": "at best",
+                "headSurface": "best"
+              },
+              "normal": {
+                "sentence": "At best, the talks will produce a ceasefire that lasts a year.",
+                "translation": "谈判充其量能达成维持一年的停火。",
+                "chunkSurface": "At best",
+                "headSurface": "best"
+              },
+              "advanced": {
+                "sentence": "At best, the new rules will make the problem visible; at worst, they will make it somebody else's problem entirely.",
+                "translation": "最好的情况下，新规会让问题暴露出来；最坏的情况下，它们会把问题完全变成别人的问题。",
+                "chunkSurface": "At best",
+                "headSurface": "best"
+              }
+            }
+          },
+          {
+            "chunk": "make the best of",
+            "cn": "充分利用；尽量应付",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "We must make the best of a bad situation.",
+                "translation": "我们必须把糟糕的局面尽量处理好。",
+                "chunkSurface": "make the best of",
+                "headSurface": "best"
+              },
+              "normal": {
+                "sentence": "The villagers made the best of the flood by turning the school into a shelter.",
+                "translation": "村民们把学校改成避难所，尽量应对洪水。",
+                "chunkSurface": "made the best of",
+                "headSurface": "best"
+              },
+              "advanced": {
+                "sentence": "Making the best of a shortage is admirable, and dangerous when it persuades everyone that the shortage is normal now.",
+                "translation": "在短缺中尽力而为值得敬佩，但当它让所有人都相信短缺如今很正常时，就危险了。",
+                "chunkSurface": "Making the best of",
+                "headSurface": "best"
+              }
+            }
+          },
+          {
+            "chunk": "do one's best",
+            "cn": "尽力",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She did her best to help.",
+                "translation": "她尽力帮忙。",
+                "chunkSurface": "did her best",
+                "headSurface": "best"
+              },
+              "normal": {
+                "sentence": "The staff did their best, but the equipment was twenty years old.",
+                "translation": "员工们尽了力，但设备已经用了二十年。",
+                "chunkSurface": "did their best",
+                "headSurface": "best"
+              },
+              "advanced": {
+                "sentence": "Telling people to do their best is a poor substitute for giving them what they need to do the job.",
+                "translation": "叫人们尽力，远不能替代给他们完成工作所需的条件。",
+                "chunkSurface": "do their best",
+                "headSurface": "best"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "worst",
+        "phonetic": {
+          "uk": "/wɜːst/",
+          "us": "/wɜːrst/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "最坏的"
+          },
+          {
+            "pos": "ad.",
+            "cn": "最坏地"
+          },
+          {
+            "pos": "n.",
+            "cn": "最坏的情况"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at worst",
+            "cn": "在最坏的情况下；顶多",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The delay will cost us a week at worst.",
+                "translation": "延误顶多让我们损失一周。",
+                "chunkSurface": "at worst",
+                "headSurface": "worst"
+              },
+              "normal": {
+                "sentence": "At worst, the mistake will delay the opening by a month or two.",
+                "translation": "最坏的情况下，这个错误会让开业推迟一两个月。",
+                "chunkSurface": "At worst",
+                "headSurface": "worst"
+              },
+              "advanced": {
+                "sentence": "At worst, the policy will be remembered as the moment the public stopped believing anything the ministry said about anything.",
+                "translation": "最坏的情况下，这项政策会被记住为公众不再相信该部门任何说法的那个时刻。",
+                "chunkSurface": "At worst",
+                "headSurface": "worst"
+              }
+            }
+          },
+          {
+            "chunk": "if worst comes to worst",
+            "cn": "万一最坏的情况发生",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "If worst comes to worst, we can walk.",
+                "translation": "万一不行，我们可以走路去。",
+                "chunkSurface": "If worst comes to worst",
+                "headSurface": "worst"
+              },
+              "normal": {
+                "sentence": "If worst comes to worst, the hospital can use the school as a ward.",
+                "translation": "万一情况恶化，医院可以把学校用作病房。",
+                "chunkSurface": "If worst comes to worst",
+                "headSurface": "worst"
+              },
+              "advanced": {
+                "sentence": "If worst comes to worst, the city has a plan it has never tested and few officials have read in full.",
+                "translation": "万一最坏的情况发生，这座城市有一份从未演练、也少有官员完整读过的预案。",
+                "chunkSurface": "If worst comes to worst",
+                "headSurface": "worst"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "first",
+        "phonetic": {
+          "uk": "/fɜːst/",
+          "us": "/fɜːrst/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "第一的；最初的"
+          },
+          {
+            "pos": "ad.",
+            "cn": "首先"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at first",
+            "cn": "起初",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "At first, nobody believed the story.",
+                "translation": "起初没人相信这个说法。",
+                "chunkSurface": "At first",
+                "headSurface": "first"
+              },
+              "normal": {
+                "sentence": "At first the medicine seemed to help, and then it did not.",
+                "translation": "起初这药似乎有效，后来就不管用了。",
+                "chunkSurface": "At first",
+                "headSurface": "first"
+              },
+              "advanced": {
+                "sentence": "At first the numbers looked like a triumph; on closer reading they were the result of a change in how cases were counted.",
+                "translation": "起初这些数字像是胜利；细看才发现，它们只是病例统计方式改变的结果。",
+                "chunkSurface": "At first",
+                "headSurface": "first"
+              }
+            }
+          },
+          {
+            "chunk": "first of all",
+            "cn": "首先",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "First of all, read the instructions.",
+                "translation": "首先，读一下说明。",
+                "chunkSurface": "First of all",
+                "headSurface": "first"
+              },
+              "normal": {
+                "sentence": "First of all, the committee should establish what the old system actually cost.",
+                "translation": "首先，委员会应弄清旧系统究竟花了多少钱。",
+                "chunkSurface": "First of all",
+                "headSurface": "first"
+              },
+              "advanced": {
+                "sentence": "First of all, the question is not whether the technology works but whether anyone will use it in daily practice.",
+                "translation": "首先，问题不在于技术是否可行，而在于日常实践中是否有人会用。",
+                "chunkSurface": "First of all",
+                "headSurface": "first"
+              }
+            }
+          },
+          {
+            "chunk": "first and foremost",
+            "cn": "首要的是",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The job is, first and foremost, about listening.",
+                "translation": "这份工作首要的是倾听。",
+                "chunkSurface": "first and foremost",
+                "headSurface": "first"
+              },
+              "normal": {
+                "sentence": "A school is first and foremost a place where children are safe.",
+                "translation": "学校首要是一个让孩子安全的地方。",
+                "chunkSurface": "first and foremost",
+                "headSurface": "first"
+              },
+              "advanced": {
+                "sentence": "A university is first and foremost a place where disagreement is supposed to be harmless, which is why it is so slow.",
+                "translation": "大学首要是一个本应让分歧无害的地方，这也是它行动如此缓慢的原因。",
+                "chunkSurface": "first and foremost",
+                "headSurface": "first"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "last",
+        "phonetic": {
+          "uk": "/lɑːst/",
+          "us": "/læst/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "最后的；上一个的"
+          },
+          {
+            "pos": "v.",
+            "cn": "持续"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at last",
+            "cn": "终于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "At last, the rain stopped.",
+                "translation": "雨终于停了。",
+                "chunkSurface": "At last",
+                "headSurface": "last"
+              },
+              "normal": {
+                "sentence": "At last the report appeared, nearly four years after it was promised.",
+                "translation": "报告终于面世，距承诺已近四年。",
+                "chunkSurface": "At last",
+                "headSurface": "last"
+              },
+              "advanced": {
+                "sentence": "At last the committee published its findings, and the delay turned out to be the most interesting thing about them.",
+                "translation": "委员会终于公布了结论，而那份拖延反倒成了结论中最有意思的部分。",
+                "chunkSurface": "At last",
+                "headSurface": "last"
+              }
+            }
+          },
+          {
+            "chunk": "last for",
+            "cn": "持续（一段时间）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The battery lasts for two days.",
+                "translation": "这块电池能用两天。",
+                "chunkSurface": "lasts for",
+                "headSurface": "lasts"
+              },
+              "normal": {
+                "sentence": "The effects of the treatment last for about six months in most patients.",
+                "translation": "在多数病人身上，这种治疗的效果持续约六个月。",
+                "chunkSurface": "last for",
+                "headSurface": "last"
+              },
+              "advanced": {
+                "sentence": "A reputation built over decades can last for a century, and a single afternoon can end it entirely.",
+                "translation": "几十年建立的声誉可以延续百年，而一个下午就能将其彻底终结。",
+                "chunkSurface": "last for",
+                "headSurface": "last"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "present",
+        "phonetic": {
+          "uk": "/ˈpreznt/",
+          "us": "/ˈpreznt/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "出席的；现在的"
+          },
+          {
+            "pos": "n.",
+            "cn": "礼物；现在"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at present",
+            "cn": "目前；现在",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "At present, the clinic has no dentist.",
+                "translation": "目前这家诊所没有牙医。",
+                "chunkSurface": "At present",
+                "headSurface": "present"
+              },
+              "normal": {
+                "sentence": "At present, the scheme covers only two of the city's eleven districts.",
+                "translation": "目前该计划只覆盖全市十一个区中的两个。",
+                "chunkSurface": "At present",
+                "headSurface": "present"
+              },
+              "advanced": {
+                "sentence": "At present the law says nothing about the machines that will perhaps do most of the work in ten years.",
+                "translation": "目前，法律对十年后也许将承担大部分工作的机器只字未提。",
+                "chunkSurface": "At present",
+                "headSurface": "present"
+              }
+            }
+          },
+          {
+            "chunk": "be present at",
+            "cn": "出席；在场",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Few parents were present at the meeting.",
+                "translation": "出席会议的家长很少。",
+                "chunkSurface": "present at",
+                "headSurface": "present"
+              },
+              "normal": {
+                "sentence": "The doctor who was present at the birth later wrote about it.",
+                "translation": "分娩时在场的医生后来写了这件事。",
+                "chunkSurface": "present at",
+                "headSurface": "present"
+              },
+              "advanced": {
+                "sentence": "Being present at a disaster is not the same as understanding it, though the photographs suggest quite the opposite to readers.",
+                "translation": "身处灾难现场并不等于理解灾难，尽管照片向读者暗示的恰恰相反。",
+                "chunkSurface": "present at",
+                "headSurface": "present"
+              }
+            }
+          },
+          {
+            "chunk": "present sb with",
+            "cn": "给某人带来；向某人提出",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The letter presented him with a difficult choice.",
+                "translation": "这封信给他带来了一个艰难的选择。",
+                "chunkSurface": "presented him with",
+                "headSurface": "presented"
+              },
+              "normal": {
+                "sentence": "The flood presented the council with a problem it had no money to solve.",
+                "translation": "洪水给委员会出了一个它没钱解决的问题。",
+                "chunkSurface": "presented the council with",
+                "headSurface": "presented"
+              },
+              "advanced": {
+                "sentence": "Every generation is presented with a world it did not make, and is expected to be grateful for it nonetheless.",
+                "translation": "每一代人都被交给一个并非自己创造的世界，却仍被期待对它心怀感激。",
+                "chunkSurface": "presented with",
+                "headSurface": "presented"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "work",
+        "phonetic": {
+          "uk": "/wɜːk/",
+          "us": "/wɜːrk/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "工作；作品"
+          },
+          {
+            "pos": "v.",
+            "cn": "工作；运转；奏效"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "work out",
+            "cn": "解决；算出；结果良好",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The plan did not work out as expected.",
+                "translation": "计划没有按预期发展。",
+                "chunkSurface": "work out",
+                "headSurface": "work"
+              },
+              "normal": {
+                "sentence": "It took the engineers a month to work out why the pump kept stopping.",
+                "translation": "工程师花了一个月才弄清水泵为何反复停转。",
+                "chunkSurface": "work out",
+                "headSurface": "work"
+              },
+              "advanced": {
+                "sentence": "What looks like a failure to try can often be worked out as a rational response to a badly designed rule.",
+                "translation": "看起来像是不愿努力的行为，往往可以被解释为对设计糟糕的规则的理性反应。",
+                "chunkSurface": "worked out",
+                "headSurface": "worked"
+              }
+            }
+          },
+          {
+            "chunk": "work on",
+            "cn": "从事；对…产生影响",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He is working on a new design.",
+                "translation": "他正在做一项新设计。",
+                "chunkSurface": "working on",
+                "headSurface": "working"
+              },
+              "normal": {
+                "sentence": "The team has been working on the vaccine for nearly eleven years.",
+                "translation": "这个团队研究疫苗已近十一年。",
+                "chunkSurface": "working on",
+                "headSurface": "working"
+              },
+              "advanced": {
+                "sentence": "What convinces people is not evidence but repetition, which is why advertising still works on us all so effectively even now.",
+                "translation": "说服人的不是证据而是重复，这正是广告至今仍对我们所有人如此有效的原因。",
+                "chunkSurface": "works on",
+                "headSurface": "works"
+              }
+            }
+          },
+          {
+            "chunk": "at work",
+            "cn": "在工作；在起作用",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "There were three hundred people at work in the plant.",
+                "translation": "厂里有三百人在上班。",
+                "chunkSurface": "at work",
+                "headSurface": "work"
+              },
+              "normal": {
+                "sentence": "What is at work here is not corruption but a habit of loyalty.",
+                "translation": "这里起作用的不是腐败，而是一种忠诚的习惯。",
+                "chunkSurface": "at work",
+                "headSurface": "work"
+              },
+              "advanced": {
+                "sentence": "Behind the cheerful statistics are several forces at work that no ministry is willing to name publicly, on the record.",
+                "translation": "在喜人的统计数字背后，有几种力量在起作用，而没有哪个部门愿意公开、正式地指明它们。",
+                "chunkSurface": "at work",
+                "headSurface": "work"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "play",
+        "phonetic": {
+          "uk": "/pleɪ/",
+          "us": "/pleɪ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "玩；扮演；起作用"
+          },
+          {
+            "pos": "n.",
+            "cn": "戏剧"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "come into play",
+            "cn": "开始起作用",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Several factors came into play here.",
+                "translation": "这里有几个因素起了作用。",
+                "chunkSurface": "came into play",
+                "headSurface": "play"
+              },
+              "normal": {
+                "sentence": "Money came into play only after the scientific questions had been settled.",
+                "translation": "只有在科学问题解决之后，钱才成为考虑因素。",
+                "chunkSurface": "came into play",
+                "headSurface": "play"
+              },
+              "advanced": {
+                "sentence": "It is when a system is under strain that its real priorities come into play and become visible to everyone.",
+                "translation": "只有当系统承受压力时，它真正的优先次序才会起作用，并向所有人显现。",
+                "chunkSurface": "come into play",
+                "headSurface": "play"
+              }
+            }
+          },
+          {
+            "chunk": "play down",
+            "cn": "淡化；轻描淡写",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company played down the delay.",
+                "translation": "公司淡化了这次延误。",
+                "chunkSurface": "played down",
+                "headSurface": "played"
+              },
+              "normal": {
+                "sentence": "Officials played down the risk, then closed the beach two days later.",
+                "translation": "官员淡化了风险，两天后却关闭了海滩。",
+                "chunkSurface": "played down",
+                "headSurface": "played"
+              },
+              "advanced": {
+                "sentence": "What a report plays down is often more revealing than what it chooses to emphasise at considerable length.",
+                "translation": "报告刻意淡化的部分，往往比它选择长篇强调的部分更能说明问题。",
+                "chunkSurface": "plays down",
+                "headSurface": "plays"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "check",
+        "phonetic": {
+          "uk": "/tʃek/",
+          "us": "/tʃek/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "检查；抑制"
+          },
+          {
+            "pos": "n.",
+            "cn": "检查；制止"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "keep sth in check",
+            "cn": "控制住；抑制",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The medicine keeps the pain in check.",
+                "translation": "这种药能控制疼痛。",
+                "chunkSurface": "keeps the pain in check",
+                "headSurface": "check"
+              },
+              "normal": {
+                "sentence": "Regular inspection keeps the infection in check in most hospitals, but not all.",
+                "translation": "定期检查在多数医院能控制感染，但并非全部。",
+                "chunkSurface": "keeps the infection in check",
+                "headSurface": "check"
+              },
+              "advanced": {
+                "sentence": "What keeps a bureaucracy in check is not rules but the habit of answering letters promptly and honestly.",
+                "translation": "约束官僚体系的不是规章，而是及时而诚实地回信的习惯。",
+                "chunkSurface": "keeps a bureaucracy in check",
+                "headSurface": "check"
+              }
+            }
+          },
+          {
+            "chunk": "check out",
+            "cn": "查看；核实；结账离开",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Check out the new library when you have time.",
+                "translation": "有空去看看新图书馆。",
+                "chunkSurface": "Check out",
+                "headSurface": "Check"
+              },
+              "normal": {
+                "sentence": "The figures check out, but the assumptions behind them certainly do not.",
+                "translation": "这些数字核对无误，但背后的假设显然不是。",
+                "chunkSurface": "check out",
+                "headSurface": "check"
+              },
+              "advanced": {
+                "sentence": "Anyone who checks out the company's accounts will find that the profit comes from selling its own buildings one by one.",
+                "translation": "任何核查这家公司账目的人都会发现，利润来自把自家楼房一栋栋卖掉。",
+                "chunkSurface": "checks out",
+                "headSurface": "checks"
+              }
+            }
+          },
+          {
+            "chunk": "check on",
+            "cn": "查看；察看",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She checked on the baby twice.",
+                "translation": "她看了两次孩子。",
+                "chunkSurface": "checked on",
+                "headSurface": "checked"
+              },
+              "normal": {
+                "sentence": "A nurse checks on him every hour, though he never rings the bell.",
+                "translation": "护士每小时来看他一次，尽管他从不按铃。",
+                "chunkSurface": "checks on",
+                "headSurface": "checks"
+              },
+              "advanced": {
+                "sentence": "The inspector came to check on the school and spent the morning reading its brochures instead of its classrooms.",
+                "translation": "督学来检查学校，却花了一上午读宣传册，而不是看教室。",
+                "chunkSurface": "check on",
+                "headSurface": "check"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "practice",
+        "phonetic": {
+          "uk": "/ˈpræktɪs/",
+          "us": "/ˈpræktɪs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "实践；做法；练习"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in practice",
+            "cn": "实际上；在实践中",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The rule is easy in theory and hard in practice.",
+                "translation": "这条规则理论上容易，实践中很难。",
+                "chunkSurface": "in practice",
+                "headSurface": "practice"
+              },
+              "normal": {
+                "sentence": "In practice, the two systems cannot share the same database without losing data.",
+                "translation": "实际上，这两个系统无法在不丢数据的情况下共用同一数据库。",
+                "chunkSurface": "In practice",
+                "headSurface": "practice"
+              },
+              "advanced": {
+                "sentence": "A right that exists on paper but not in practice is a way of keeping the argument alive without settling it.",
+                "translation": "只存在于纸面而不存在于现实的权利，是一种让争论持续而不解决的办法。",
+                "chunkSurface": "in practice",
+                "headSurface": "practice"
+              }
+            }
+          },
+          {
+            "chunk": "put sth into practice",
+            "cn": "把…付诸实践",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They put the plan into practice last spring.",
+                "translation": "他们去年春天把计划付诸实施。",
+                "chunkSurface": "put the plan into practice",
+                "headSurface": "practice"
+              },
+              "normal": {
+                "sentence": "It is one thing to learn a method and another to put it into practice under pressure.",
+                "translation": "学会一种方法是一回事，在压力下把它付诸实践是另一回事。",
+                "chunkSurface": "put it into practice",
+                "headSurface": "practice"
+              },
+              "advanced": {
+                "sentence": "Ideas that look elegant on a whiteboard become expensive the moment they are put into practice in a real hospital.",
+                "translation": "在白板上看起来优雅的想法，一旦在真实医院里付诸实践就变得昂贵。",
+                "chunkSurface": "put into practice",
+                "headSurface": "practice"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "progress",
+        "phonetic": {
+          "uk": "/ˈprəʊɡres/",
+          "us": "/ˈprɑːɡres/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "进步；进展"
+          },
+          {
+            "pos": "vi.",
+            "cn": "前进；进展"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in progress",
+            "cn": "在进行中",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The building work is still in progress.",
+                "translation": "建筑工程仍在进行中。",
+                "chunkSurface": "in progress",
+                "headSurface": "progress"
+              },
+              "normal": {
+                "sentence": "A trial is in progress, so the doctors will not discuss the results.",
+                "translation": "试验正在进行，因此医生不会讨论结果。",
+                "chunkSurface": "in progress",
+                "headSurface": "progress"
+              },
+              "advanced": {
+                "sentence": "A reform in progress is always defended by the argument that it is too early to judge, and often buried by it.",
+                "translation": "进行中的改革总以“现在评判为时过早”来辩护，也常常因此被埋没。",
+                "chunkSurface": "in progress",
+                "headSurface": "progress"
+              }
+            }
+          },
+          {
+            "chunk": "make progress",
+            "cn": "取得进展",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The patient is making slow progress.",
+                "translation": "病人恢复得缓慢。",
+                "chunkSurface": "making slow progress",
+                "headSurface": "progress"
+              },
+              "normal": {
+                "sentence": "The talks made progress only after the two chairmen met alone.",
+                "translation": "直到两位主席单独会面，谈判才取得进展。",
+                "chunkSurface": "made progress",
+                "headSurface": "progress"
+              },
+              "advanced": {
+                "sentence": "Whether a country is making progress depends on what it chooses to measure, and who chose it in the first place.",
+                "translation": "一个国家是否在进步，取决于它选择衡量什么，以及最初是谁做的选择。",
+                "chunkSurface": "making progress",
+                "headSurface": "progress"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "return",
+        "phonetic": {
+          "uk": "/rɪˈtɜːn/",
+          "us": "/rɪˈtɜːrn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "返回；归还"
+          },
+          {
+            "pos": "n.",
+            "cn": "返回；回报"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in return for",
+            "cn": "作为…的回报",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He asked for nothing in return for his help.",
+                "translation": "他帮忙不求回报。",
+                "chunkSurface": "in return for",
+                "headSurface": "return"
+              },
+              "normal": {
+                "sentence": "The company was given the land in return for building a school.",
+                "translation": "公司获得这块地，条件是建一所学校。",
+                "chunkSurface": "in return for",
+                "headSurface": "return"
+              },
+              "advanced": {
+                "sentence": "What the town received in return for its water was a promise, renewed at every election and never kept fully.",
+                "translation": "这个镇用水换来的只是一个承诺，每次选举都重申，却从未完全兑现。",
+                "chunkSurface": "in return for",
+                "headSurface": "return"
+              }
+            }
+          },
+          {
+            "chunk": "return to",
+            "cn": "回到；重新回到",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She returned to work after a month.",
+                "translation": "一个月后她回到了工作岗位。",
+                "chunkSurface": "returned to",
+                "headSurface": "return"
+              },
+              "normal": {
+                "sentence": "The birds return to the same nest every spring, which nobody can explain.",
+                "translation": "这些鸟每年春天回到同一个巢，没人能解释原因。",
+                "chunkSurface": "return to",
+                "headSurface": "return"
+              },
+              "advanced": {
+                "sentence": "It is harder to return to a place you left than to leave it, because the place has moved on without you.",
+                "translation": "回到你离开的地方比离开它更难，因为那个地方已在没有你的情况下继续前行。",
+                "chunkSurface": "return to",
+                "headSurface": "return"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "search",
+        "phonetic": {
+          "uk": "/sɜːtʃ/",
+          "us": "/sɜːrtʃ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "搜寻；搜查"
+          },
+          {
+            "pos": "n.",
+            "cn": "搜寻"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in search of",
+            "cn": "寻找",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They went out in search of firewood.",
+                "translation": "他们出去找柴火。",
+                "chunkSurface": "in search of",
+                "headSurface": "search"
+              },
+              "normal": {
+                "sentence": "Thousands travel north each year in search of work that no longer exists.",
+                "translation": "每年有数千人北上去寻找已不复存在的工作。",
+                "chunkSurface": "in search of",
+                "headSurface": "search"
+              },
+              "advanced": {
+                "sentence": "A generation that goes abroad in search of opportunity sends home money and, more slowly, expectations that cannot be met.",
+                "translation": "出国寻找机会的一代人寄回家的是钱，更缓慢地，还有无法被满足的期待。",
+                "chunkSurface": "in search of",
+                "headSurface": "search"
+              }
+            }
+          },
+          {
+            "chunk": "search for",
+            "cn": "搜寻；寻找",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Police searched for the missing boy all night.",
+                "translation": "警察整夜搜寻失踪的男孩。",
+                "chunkSurface": "searched for",
+                "headSurface": "searched"
+              },
+              "normal": {
+                "sentence": "Researchers have been searching for a cheaper test for nearly twenty years.",
+                "translation": "研究人员寻找更便宜的检测方法已近二十年。",
+                "chunkSurface": "searching for",
+                "headSurface": "searching"
+              },
+              "advanced": {
+                "sentence": "We search for certainty in numbers, and almost always find instead a more precise kind of doubt in the end.",
+                "translation": "我们在数字中寻找确定性，最终却几乎总是找到一种更精确的怀疑。",
+                "chunkSurface": "search for",
+                "headSurface": "search"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "short",
+        "phonetic": {
+          "uk": "/ʃɔːt/",
+          "us": "/ʃɔːrt/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "短的；缺乏的；简短的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in short",
+            "cn": "简言之",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In short, the plan will not work.",
+                "translation": "简言之，这个方案行不通。",
+                "chunkSurface": "In short",
+                "headSurface": "short"
+              },
+              "normal": {
+                "sentence": "In short, the hospital needs money and has been asked to save it.",
+                "translation": "简言之，医院需要钱，却被要求省钱。",
+                "chunkSurface": "In short",
+                "headSurface": "short"
+              },
+              "advanced": {
+                "sentence": "In short, the evidence supports the policy's authors, who are also the people who paid for the evidence in question.",
+                "translation": "简言之，证据支持了政策的制定者，而他们也正是为这份证据出钱的人。",
+                "chunkSurface": "In short",
+                "headSurface": "short"
+              }
+            }
+          },
+          {
+            "chunk": "fall short of",
+            "cn": "未达到；低于",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The results fell short of expectations.",
+                "translation": "结果未达预期。",
+                "chunkSurface": "fell short of",
+                "headSurface": "short"
+              },
+              "normal": {
+                "sentence": "The new building falls short of the standards it was designed to meet.",
+                "translation": "这栋新楼未达到它本应达到的标准。",
+                "chunkSurface": "falls short of",
+                "headSurface": "short"
+              },
+              "advanced": {
+                "sentence": "A promise that falls short of what people expected is remembered far longer than one never made in the first place.",
+                "translation": "未能达到人们期望的承诺，比根本不作的承诺被记住得久得多。",
+                "chunkSurface": "falls short of",
+                "headSurface": "short"
+              }
+            }
+          },
+          {
+            "chunk": "be short of",
+            "cn": "缺少；不足",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The school is short of teachers.",
+                "translation": "这所学校缺教师。",
+                "chunkSurface": "short of",
+                "headSurface": "short"
+              },
+              "normal": {
+                "sentence": "The region is short of water even in years with normal rainfall.",
+                "translation": "该地区即使在降雨正常的年份也缺水。",
+                "chunkSurface": "short of",
+                "headSurface": "short"
+              },
+              "advanced": {
+                "sentence": "Being short of money is a problem; being short of ideas about how to spend it is far worse.",
+                "translation": "缺钱是个问题；缺花钱的想法则糟糕得多。",
+                "chunkSurface": "short of",
+                "headSurface": "short"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "spite",
+        "phonetic": {
+          "uk": "/spaɪt/",
+          "us": "/spaɪt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "恶意；怨恨"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in spite of",
+            "cn": "尽管；不顾",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In spite of the rain, the match went ahead.",
+                "translation": "尽管下雨，比赛照常进行。",
+                "chunkSurface": "In spite of",
+                "headSurface": "spite"
+              },
+              "normal": {
+                "sentence": "In spite of three warnings, the factory kept dumping waste into the river.",
+                "translation": "尽管收到三次警告，工厂仍继续向河里倾倒废料。",
+                "chunkSurface": "In spite of",
+                "headSurface": "spite"
+              },
+              "advanced": {
+                "sentence": "In spite of everything the reports said, the town went on building on the flood plain for another twenty years.",
+                "translation": "尽管报告中写了一切，这个镇又在洪泛区上盖了二十年房子。",
+                "chunkSurface": "In spite of",
+                "headSurface": "spite"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "trouble",
+        "phonetic": {
+          "uk": "/ˈtrʌbl/",
+          "us": "/ˈtrʌbl/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "麻烦；困难"
+          },
+          {
+            "pos": "vt.",
+            "cn": "麻烦；使烦恼"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in trouble",
+            "cn": "处于困境；有麻烦",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The company has been in trouble since the spring.",
+                "translation": "这家公司自春天以来就陷入困境。",
+                "chunkSurface": "in trouble",
+                "headSurface": "trouble"
+              },
+              "normal": {
+                "sentence": "The moment the river rose, the whole district knew it was in trouble.",
+                "translation": "河水一涨，整个地区就知道情况不妙。",
+                "chunkSurface": "in trouble",
+                "headSurface": "trouble"
+              },
+              "advanced": {
+                "sentence": "A hospital in trouble will deny it longest to the people most likely to be actually harmed by the denial in the end.",
+                "translation": "陷入困境的医院，最不愿向其承认的，恰恰是最终最可能因这种否认而受害的人。",
+                "chunkSurface": "in trouble",
+                "headSurface": "trouble"
+              }
+            }
+          },
+          {
+            "chunk": "take the trouble to",
+            "cn": "不辞辛劳地做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She took the trouble to write to each of them.",
+                "translation": "她不嫌麻烦地给他们每人写了信。",
+                "chunkSurface": "took the trouble to",
+                "headSurface": "trouble"
+              },
+              "normal": {
+                "sentence": "Few officials take the trouble to explain a decision they did not make.",
+                "translation": "很少有官员愿意费心解释一个并非自己做出的决定。",
+                "chunkSurface": "take the trouble to",
+                "headSurface": "trouble"
+              },
+              "advanced": {
+                "sentence": "Anyone who takes the trouble to read the footnotes will find that the data contradict the summary in places.",
+                "translation": "任何费心去读脚注的人都会发现，数据在若干处与摘要相矛盾。",
+                "chunkSurface": "takes the trouble to",
+                "headSurface": "trouble"
+              }
+            }
+          },
+          {
+            "chunk": "get into trouble",
+            "cn": "陷入麻烦",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He got into trouble for missing class.",
+                "translation": "他因缺课惹上麻烦。",
+                "chunkSurface": "got into trouble",
+                "headSurface": "trouble"
+              },
+              "normal": {
+                "sentence": "The company got into trouble by promising more than it could deliver.",
+                "translation": "这家公司因承诺超出能力而陷入麻烦。",
+                "chunkSurface": "got into trouble",
+                "headSurface": "trouble"
+              },
+              "advanced": {
+                "sentence": "Institutions get into trouble not by making one big mistake but by explaining many small ones away quietly, one by one.",
+                "translation": "机构陷入麻烦，不是因为犯了一个大错，而是因为悄悄把许多小错一一解释掉。",
+                "chunkSurface": "get into trouble",
+                "headSurface": "trouble"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "word",
+        "phonetic": {
+          "uk": "/wɜːd/",
+          "us": "/wɜːrd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "词；话语；消息；诺言"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in other words",
+            "cn": "换言之",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In other words, the plan has failed.",
+                "translation": "换言之，这个计划失败了。",
+                "chunkSurface": "In other words",
+                "headSurface": "word"
+              },
+              "normal": {
+                "sentence": "In other words, the money was spent before anyone agreed what it was for.",
+                "translation": "换言之，钱在任何人就用途达成一致之前就花掉了。",
+                "chunkSurface": "In other words",
+                "headSurface": "word"
+              },
+              "advanced": {
+                "sentence": "In other words, the committee was asked to approve a decision it had no power to influence in practice.",
+                "translation": "换言之，委员会被要求批准一个它在实践中无权影响的决定。",
+                "chunkSurface": "In other words",
+                "headSurface": "word"
+              }
+            }
+          },
+          {
+            "chunk": "word for word",
+            "cn": "逐字地",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She repeated the message word for word.",
+                "translation": "她把那条消息一字不差地复述了一遍。",
+                "chunkSurface": "word for word",
+                "headSurface": "word"
+              },
+              "normal": {
+                "sentence": "The translation follows the original word for word and reads like neither language.",
+                "translation": "这份译文逐字照搬原文，读起来两种语言都不像。",
+                "chunkSurface": "word for word",
+                "headSurface": "word"
+              },
+              "advanced": {
+                "sentence": "A promise repeated word for word for thirty years begins to sound like a threat to the people still waiting quietly.",
+                "translation": "一个被逐字重复了三十年的承诺，对仍在默默等待的人来说，开始听起来像威胁。",
+                "chunkSurface": "word for word",
+                "headSurface": "word"
+              }
+            }
+          },
+          {
+            "chunk": "keep one's word",
+            "cn": "守信",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He always kept his word to us.",
+                "translation": "他对我们总是守信。",
+                "chunkSurface": "kept his word",
+                "headSurface": "word"
+              },
+              "normal": {
+                "sentence": "The council kept its word and reopened the path that spring.",
+                "translation": "委员会信守承诺，那年春天重新开放了小径。",
+                "chunkSurface": "kept its word",
+                "headSurface": "word"
+              },
+              "advanced": {
+                "sentence": "A government that keeps its word on small things is believed on large ones, which is far cheaper than enforcement.",
+                "translation": "在小事上守信用的政府，在大事上也会被相信，这比强制执行便宜得多。",
+                "chunkSurface": "keeps its word",
+                "headSurface": "word"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sake",
+        "phonetic": {
+          "uk": "/seɪk/",
+          "us": "/seɪk/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "缘故；利益；理由"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "for the sake of",
+            "cn": "为了；为了…的利益",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He moved abroad for the sake of his health.",
+                "translation": "为了健康，他移居国外。",
+                "chunkSurface": "for the sake of",
+                "headSurface": "sake"
+              },
+              "normal": {
+                "sentence": "The rule exists for the sake of patients who cannot speak for themselves.",
+                "translation": "这条规则是为那些无法为自己发声的病人而设的。",
+                "chunkSurface": "for the sake of",
+                "headSurface": "sake"
+              },
+              "advanced": {
+                "sentence": "Arguments made for the sake of being heard rarely change anyone's mind in the room, however clever they sound.",
+                "translation": "为被听见而提出的论证，无论听起来多巧妙，都很少能改变在场任何人的想法。",
+                "chunkSurface": "for the sake of",
+                "headSurface": "sake"
+              }
+            }
+          },
+          {
+            "chunk": "for one's own sake",
+            "cn": "为了自己",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Learn the language for your own sake, not for the exam.",
+                "translation": "为自己学这门语言，不是为了考试。",
+                "chunkSurface": "for your own sake",
+                "headSurface": "sake"
+              },
+              "normal": {
+                "sentence": "She kept the letters for her own sake rather than for history.",
+                "translation": "她保存这些信件是为了自己，而不是为了历史。",
+                "chunkSurface": "for her own sake",
+                "headSurface": "sake"
+              },
+              "advanced": {
+                "sentence": "A country should keep its archives for its own sake, because a nation without records cannot argue with itself honestly.",
+                "translation": "一个国家应当为自己的缘故保存档案，因为没有记录的民族无法诚实地与自己争论。",
+                "chunkSurface": "for its own sake",
+                "headSurface": "sake"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "store",
+        "phonetic": {
+          "uk": "/stɔː/",
+          "us": "/stɔːr/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "商店；储备"
+          },
+          {
+            "pos": "vt.",
+            "cn": "储存"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in store",
+            "cn": "即将发生；储备着",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Nobody knows what is in store for the town.",
+                "translation": "没人知道这个镇将来会怎样。",
+                "chunkSurface": "in store",
+                "headSurface": "store"
+              },
+              "normal": {
+                "sentence": "There were surprises in store for the new manager in her first week.",
+                "translation": "新经理上任第一周就有意外等着她。",
+                "chunkSurface": "in store",
+                "headSurface": "store"
+              },
+              "advanced": {
+                "sentence": "What is in store for a generation that has never known a rising wage is a question politicians avoid in public.",
+                "translation": "对一个从未经历过工资上涨的代际而言，未来等待他们的是什么，是政客们在公开场合回避的问题。",
+                "chunkSurface": "in store",
+                "headSurface": "store"
+              }
+            }
+          },
+          {
+            "chunk": "store up",
+            "cn": "储存；积攒",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Squirrels store up food for the winter.",
+                "translation": "松鼠为冬天储存食物。",
+                "chunkSurface": "store up",
+                "headSurface": "store"
+              },
+              "normal": {
+                "sentence": "The dam stores up water in spring and releases it in summer.",
+                "translation": "大坝春天蓄水，夏天放水。",
+                "chunkSurface": "stores up",
+                "headSurface": "stores"
+              },
+              "advanced": {
+                "sentence": "Problems stored up during years of cheap credit surface all at once, which is why they look sudden and do.",
+                "translation": "廉价信贷年代积攒的问题会一下子浮出水面，这就是它们看起来突然的原因——它们确实突然。",
+                "chunkSurface": "stored up",
+                "headSurface": "stored"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "succession",
+        "phonetic": {
+          "uk": "/səkˈseʃn/",
+          "us": "/səkˈseʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "一连串；继承；继任"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in succession",
+            "cn": "连续地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She won three matches in succession.",
+                "translation": "她连赢三场比赛。",
+                "chunkSurface": "in succession",
+                "headSurface": "succession"
+              },
+              "normal": {
+                "sentence": "The town has suffered four floods in succession since the spring of 2018.",
+                "translation": "自2018年春以来，这个镇连续遭受四次洪水。",
+                "chunkSurface": "in succession",
+                "headSurface": "succession"
+              },
+              "advanced": {
+                "sentence": "Three ministers in succession promised the same reform, which suggests the promise costs very little to make indeed.",
+                "translation": "连续三任部长承诺同一项改革，这说明做出这个承诺几乎不花什么成本。",
+                "chunkSurface": "in succession",
+                "headSurface": "succession"
+              }
+            }
+          },
+          {
+            "chunk": "a succession of",
+            "cn": "一连串的",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "A succession of visitors came to the door.",
+                "translation": "一连串访客来到门口。",
+                "chunkSurface": "A succession of",
+                "headSurface": "succession"
+              },
+              "normal": {
+                "sentence": "A succession of small errors, none of them serious, brought the system down.",
+                "translation": "一连串都不严重的小错误，让系统崩溃了。",
+                "chunkSurface": "A succession of",
+                "headSurface": "succession"
+              },
+              "advanced": {
+                "sentence": "A succession of governments promised to fix the railway, and each discovered almost at once the same inconvenient arithmetic in the files.",
+                "translation": "一届又一届政府承诺修好铁路，而每一届几乎一上台就在文件里发现了同样令人为难的算术。",
+                "chunkSurface": "A succession of",
+                "headSurface": "succession"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "secret",
+        "phonetic": {
+          "uk": "/ˈsiːkrət/",
+          "us": "/ˈsiːkrət/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "秘密"
+          },
+          {
+            "pos": "a.",
+            "cn": "秘密的；隐秘的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in secret",
+            "cn": "秘密地；暗中",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The meeting was held in secret.",
+                "translation": "会议是秘密举行的。",
+                "chunkSurface": "in secret",
+                "headSurface": "secret"
+              },
+              "normal": {
+                "sentence": "For years the committee met in secret, and nobody thought to ask why.",
+                "translation": "多年来委员会秘密开会，没人想到要问为什么。",
+                "chunkSurface": "in secret",
+                "headSurface": "secret"
+              },
+              "advanced": {
+                "sentence": "What is decided in secret is rarely explained well afterwards, because no explanation was ever prepared properly for public use.",
+                "translation": "秘密做出的决定事后很少能被解释清楚，因为从未有人为公开使用认真准备过解释。",
+                "chunkSurface": "in secret",
+                "headSurface": "secret"
+              }
+            }
+          },
+          {
+            "chunk": "keep sth secret",
+            "cn": "对…保密",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They kept the plan secret for a month.",
+                "translation": "他们把计划保密了一个月。",
+                "chunkSurface": "kept the plan secret",
+                "headSurface": "secret"
+              },
+              "normal": {
+                "sentence": "The company kept the defect secret until a customer was badly hurt.",
+                "translation": "公司对缺陷保密，直到一位顾客受了重伤。",
+                "chunkSurface": "kept the defect secret",
+                "headSurface": "secret"
+              },
+              "advanced": {
+                "sentence": "A government that keeps its reasoning secret should not be surprised when nobody believes the conclusion it finally announces publicly.",
+                "translation": "一个对自己的推理保密的政府，在最终公开宣布结论时无人相信，也不该感到意外。",
+                "chunkSurface": "keeps its reasoning secret",
+                "headSurface": "secret"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "temper",
+        "phonetic": {
+          "uk": "/ˈtempə/",
+          "us": "/ˈtempər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "脾气；情绪；韧度"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "lose one's temper",
+            "cn": "发脾气",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He lost his temper and left the room.",
+                "translation": "他发了火，离开了房间。",
+                "chunkSurface": "lost his temper",
+                "headSurface": "temper"
+              },
+              "normal": {
+                "sentence": "The doctor lost her temper with a manager who had never met a patient.",
+                "translation": "这位医生对一位从未见过病人的经理发了火。",
+                "chunkSurface": "lost her temper",
+                "headSurface": "temper"
+              },
+              "advanced": {
+                "sentence": "Losing one's temper at work costs more than losing it at home, though few people behave as if they knew.",
+                "translation": "在工作中发脾气比在家发脾气代价更大，尽管很少有人表现得像是知道这一点。",
+                "chunkSurface": "Losing one's temper",
+                "headSurface": "temper"
+              }
+            }
+          },
+          {
+            "chunk": "keep one's temper",
+            "cn": "忍住不发火",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She kept her temper and said nothing.",
+                "translation": "她忍住火气，什么也没说。",
+                "chunkSurface": "kept her temper",
+                "headSurface": "temper"
+              },
+              "normal": {
+                "sentence": "Keeping his temper in that meeting cost him more than shouting would have.",
+                "translation": "在那场会上忍住不发火，比喊出来让他付出得更多。",
+                "chunkSurface": "Keeping his temper",
+                "headSurface": "temper"
+              },
+              "advanced": {
+                "sentence": "Anyone can keep their temper when they are winning; the test is keeping it when they are right and unheard.",
+                "translation": "占上风时谁都能忍住脾气；真正的考验是当你正确却无人听见时仍能忍住。",
+                "chunkSurface": "keep their temper",
+                "headSurface": "temper"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "token",
+        "phonetic": {
+          "uk": "/ˈtəʊkən/",
+          "us": "/ˈtoʊkən/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "象征；标志；代币"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "as a token of",
+            "cn": "作为…的表示",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He gave her flowers as a token of thanks.",
+                "translation": "他送她花以示感谢。",
+                "chunkSurface": "as a token of",
+                "headSurface": "token"
+              },
+              "normal": {
+                "sentence": "The school planted a tree as a token of its promise to the village.",
+                "translation": "学校种了一棵树，作为对村民承诺的象征。",
+                "chunkSurface": "as a token of",
+                "headSurface": "token"
+              },
+              "advanced": {
+                "sentence": "A refund offered as a token of goodwill is a way of avoiding the harder question of legal fault.",
+                "translation": "以善意之名提供的退款，是一种回避更棘手责任问题的方式。",
+                "chunkSurface": "as a token of",
+                "headSurface": "token"
+              }
+            }
+          },
+          {
+            "chunk": "by the same token",
+            "cn": "同样地；同理",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Prices rose, and by the same token, so did complaints.",
+                "translation": "价格上涨，同样地，投诉也多了。",
+                "chunkSurface": "by the same token",
+                "headSurface": "token"
+              },
+              "normal": {
+                "sentence": "By the same token, a rule that protects one industry harms another.",
+                "translation": "同理，保护一个行业的规则会损害另一个行业。",
+                "chunkSurface": "By the same token",
+                "headSurface": "token"
+              },
+              "advanced": {
+                "sentence": "By the same token, a country that can feed itself can afford to be slow about almost everything else for a while.",
+                "translation": "同理，一个能养活自己的国家，暂时在几乎其他所有事情上都可以慢一些。",
+                "chunkSurface": "By the same token",
+                "headSurface": "token"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "track",
+        "phonetic": {
+          "uk": "/træk/",
+          "us": "/træk/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "轨道；踪迹；跑道"
+          },
+          {
+            "pos": "vt.",
+            "cn": "追踪"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "keep track of",
+            "cn": "掌握…的动态；记录",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "It is hard to keep track of all these changes.",
+                "translation": "很难掌握所有这些变化。",
+                "chunkSurface": "keep track of",
+                "headSurface": "track"
+              },
+              "normal": {
+                "sentence": "No one kept track of how many applications were simply lost in the post.",
+                "translation": "没人记录有多少申请就这么在邮寄中丢失了。",
+                "chunkSurface": "kept track of",
+                "headSurface": "track"
+              },
+              "advanced": {
+                "sentence": "A system that cannot keep track of its own promises will break them without noticing and without any apology at all.",
+                "translation": "一个连自己的承诺都记不清的体系，会在毫无察觉、也毫无歉意的情况下违背它们。",
+                "chunkSurface": "keep track of",
+                "headSurface": "track"
+              }
+            }
+          },
+          {
+            "chunk": "on track",
+            "cn": "在正轨上；进展顺利",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The project is back on track.",
+                "translation": "项目重回正轨。",
+                "chunkSurface": "on track",
+                "headSurface": "track"
+              },
+              "normal": {
+                "sentence": "The recovery is broadly on track, though slower than the forecasts promised.",
+                "translation": "复苏总体在轨，尽管比预测的慢。",
+                "chunkSurface": "on track",
+                "headSurface": "track"
+              },
+              "advanced": {
+                "sentence": "Staying on track is easy when the track is short, the weather is kind and nobody is watching closely yet.",
+                "translation": "当路程短、天气好、又还没人密切注视时，保持在正轨上很容易。",
+                "chunkSurface": "on track",
+                "headSurface": "track"
+              }
+            }
+          },
+          {
+            "chunk": "lose track of",
+            "cn": "失去…的线索；记不清",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I lost track of time completely.",
+                "translation": "我完全忘了时间。",
+                "chunkSurface": "lost track of",
+                "headSurface": "track"
+              },
+              "normal": {
+                "sentence": "The agency lost track of thousands of children who were in its care.",
+                "translation": "该机构失去了数千名受其照管儿童的踪迹。",
+                "chunkSurface": "lost track of",
+                "headSurface": "track"
+              },
+              "advanced": {
+                "sentence": "An institution that loses track of its own decisions cannot explain them, and soon stops trying to anyone at all.",
+                "translation": "一个记不清自己决定的机构无法解释它们，很快就不再向任何人尝试解释。",
+                "chunkSurface": "loses track of",
+                "headSurface": "track"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "trust",
+        "phonetic": {
+          "uk": "/trʌst/",
+          "us": "/trʌst/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "信任；信托"
+          },
+          {
+            "pos": "v.",
+            "cn": "信任；托付"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "take sth on trust",
+            "cn": "不加验证地相信",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We took his story on trust.",
+                "translation": "我们不加怀疑地信了他的说法。",
+                "chunkSurface": "took his story on trust",
+                "headSurface": "trust"
+              },
+              "normal": {
+                "sentence": "Most of what we know about the past we take on trust from strangers.",
+                "translation": "我们对过去的了解，大多是从陌生人那里不加验证地接受的。",
+                "chunkSurface": "take on trust",
+                "headSurface": "trust"
+              },
+              "advanced": {
+                "sentence": "Science asks us to take on trust what almost none of us can check, and that is its weakest point.",
+                "translation": "科学要求我们不加验证地相信几乎无人能核查的东西，而这正是它最脆弱之处。",
+                "chunkSurface": "take on trust",
+                "headSurface": "trust"
+              }
+            }
+          },
+          {
+            "chunk": "in trust",
+            "cn": "受托保管",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The land was held in trust for the village.",
+                "translation": "这块地是代村里保管的。",
+                "chunkSurface": "in trust",
+                "headSurface": "trust"
+              },
+              "normal": {
+                "sentence": "The money was left in trust for children who had not yet been born.",
+                "translation": "这笔钱被托付保管，留给尚未出生的孩子。",
+                "chunkSurface": "in trust",
+                "headSurface": "trust"
+              },
+              "advanced": {
+                "sentence": "Power held in trust is different from power held by right, though the two look identical in photographs for a while.",
+                "translation": "受托持有的权力与凭权利持有的权力并不相同，尽管二者在照片里会有一段时间看起来一样。",
+                "chunkSurface": "held in trust",
+                "headSurface": "trust"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "absence",
+        "phonetic": {
+          "uk": "/ˈæbsns/",
+          "us": "/ˈæbsns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "缺席；缺乏；不在"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in the absence of",
+            "cn": "在缺乏…的情况下",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In the absence of evidence, the claim was dropped.",
+                "translation": "由于缺乏证据，这一说法被撤回。",
+                "chunkSurface": "In the absence of",
+                "headSurface": "absence"
+              },
+              "normal": {
+                "sentence": "In the absence of a clear rule, each office invented its own.",
+                "translation": "在没有明确规则的情况下，各部门各自发明了一套。",
+                "chunkSurface": "In the absence of",
+                "headSurface": "absence"
+              },
+              "advanced": {
+                "sentence": "In the absence of any serious opposition, a government begins to mistake its own habits for the public interest quite genuinely.",
+                "translation": "在缺乏任何严肃反对的情况下，政府会真心开始把自己的习惯误认为公共利益。",
+                "chunkSurface": "In the absence of",
+                "headSurface": "absence"
+              }
+            }
+          },
+          {
+            "chunk": "during sb's absence",
+            "cn": "在某人不在期间",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The office ran smoothly during her absence.",
+                "translation": "她不在期间，办公室运转顺利。",
+                "chunkSurface": "during her absence",
+                "headSurface": "absence"
+              },
+              "normal": {
+                "sentence": "Two decisions were taken during his absence, and neither was explained.",
+                "translation": "他不在期间做出两项决定，都没得到解释。",
+                "chunkSurface": "during his absence",
+                "headSurface": "absence"
+              },
+              "advanced": {
+                "sentence": "What happens during a leader's absence tells you more about an institution than anything said in their presence at meetings.",
+                "translation": "领导不在时发生的事情，比他们在场时会议上说的任何话都更能说明一个机构。",
+                "chunkSurface": "during a leader's absence",
+                "headSurface": "absence"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "excess",
+        "phonetic": {
+          "uk": "/ɪkˈses/",
+          "us": "/ɪkˈses/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "过量；过度；超额"
+          },
+          {
+            "pos": "a.",
+            "cn": "过量的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in excess of",
+            "cn": "超过；多于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The cost was in excess of ten thousand pounds.",
+                "translation": "费用超过一万英镑。",
+                "chunkSurface": "in excess of",
+                "headSurface": "excess"
+              },
+              "normal": {
+                "sentence": "Salaries in excess of the agreed limit must be published in full.",
+                "translation": "超过约定上限的薪酬必须全额公布。",
+                "chunkSurface": "in excess of",
+                "headSurface": "excess"
+              },
+              "advanced": {
+                "sentence": "A fine in excess of what a company earns in a year is meant to be fatal, and usually is.",
+                "translation": "超过一家公司一年收入的罚款意在致命，而且通常确实致命。",
+                "chunkSurface": "in excess of",
+                "headSurface": "excess"
+              }
+            }
+          },
+          {
+            "chunk": "to excess",
+            "cn": "过度地",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He drinks to excess at every party.",
+                "translation": "他每次聚会都喝得过量。",
+                "chunkSurface": "to excess",
+                "headSurface": "excess"
+              },
+              "normal": {
+                "sentence": "The report warns against relying on any single measure to excess in planning.",
+                "translation": "报告警告在规划中不要过度依赖任何单一指标。",
+                "chunkSurface": "to excess",
+                "headSurface": "excess"
+              },
+              "advanced": {
+                "sentence": "A virtue practised to excess easily becomes a fault that its owner can no longer see in the mirror at all.",
+                "translation": "过度实践的德行很容易变成一种其主人在镜中再也看不见的缺陷。",
+                "chunkSurface": "to excess",
+                "headSurface": "excess"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "length",
+        "phonetic": {
+          "uk": "/leŋθ/",
+          "us": "/leŋθ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "长度；时长；程度"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at length",
+            "cn": "最终；详细地",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The committee discussed the plan at length.",
+                "translation": "委员会详细讨论了该方案。",
+                "chunkSurface": "at length",
+                "headSurface": "length"
+              },
+              "normal": {
+                "sentence": "At length, the report appeared, and it was shorter than the delay suggested.",
+                "translation": "报告终于面世，比那段拖延所暗示的要短。",
+                "chunkSurface": "At length",
+                "headSurface": "length"
+              },
+              "advanced": {
+                "sentence": "The question was debated at length and settled, in the end, by a footnote that nobody actually read during the debate.",
+                "translation": "这个问题被长时间辩论，最终由一条辩论中无人真正读过的脚注决定了结。",
+                "chunkSurface": "at length",
+                "headSurface": "length"
+              }
+            }
+          },
+          {
+            "chunk": "go to great lengths",
+            "cn": "不遗余力；费尽心机",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They went to great lengths to keep the secret.",
+                "translation": "他们费尽心机保守秘密。",
+                "chunkSurface": "went to great lengths",
+                "headSurface": "lengths"
+              },
+              "normal": {
+                "sentence": "The company went to great lengths to hide a defect that was already public.",
+                "translation": "公司费尽心机掩盖一个已经公开的缺陷。",
+                "chunkSurface": "went to great lengths",
+                "headSurface": "lengths"
+              },
+              "advanced": {
+                "sentence": "People will go to great lengths to defend a belief they have never examined, which is why argument rarely works.",
+                "translation": "人们会不遗余力地捍卫一个从未审视过的信念，这正是论证很少奏效的原因。",
+                "chunkSurface": "go to great lengths",
+                "headSurface": "lengths"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "means",
+        "phonetic": {
+          "uk": "/miːnz/",
+          "us": "/miːnz/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "方法；手段；财力"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "by means of",
+            "cn": "通过；借助",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The door was opened by means of a thin card.",
+                "translation": "门是用一张薄卡片打开的。",
+                "chunkSurface": "by means of",
+                "headSurface": "means"
+              },
+              "normal": {
+                "sentence": "The study measures stress by means of a single, cheap blood test.",
+                "translation": "这项研究通过一次廉价的血液检测来测量压力。",
+                "chunkSurface": "by means of",
+                "headSurface": "means"
+              },
+              "advanced": {
+                "sentence": "A problem created by means of a computer will not be solved merely by means of a larger one and faster.",
+                "translation": "由计算机造成的问题，不会仅靠一台更大更快的计算机解决。",
+                "chunkSurface": "by means of",
+                "headSurface": "means"
+              }
+            }
+          },
+          {
+            "chunk": "by no means",
+            "cn": "决不；绝不",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The result is by no means certain.",
+                "translation": "结果绝不确定。",
+                "chunkSurface": "by no means",
+                "headSurface": "means"
+              },
+              "normal": {
+                "sentence": "The cheapest option is by no means the one that costs least over ten years.",
+                "translation": "最便宜的选项，绝非十年间花费最少的那个。",
+                "chunkSurface": "by no means",
+                "headSurface": "means"
+              },
+              "advanced": {
+                "sentence": "Being right is by no means the same as being persuasive, and politics punishes those who confuse the two daily.",
+                "translation": "正确绝不等于有说服力，而政治每天都在惩罚那些把两者混为一谈的人。",
+                "chunkSurface": "by no means",
+                "headSurface": "means"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "occasion",
+        "phonetic": {
+          "uk": "/əˈkeɪʒn/",
+          "us": "/əˈkeɪʒn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "场合；时机；理由"
+          },
+          {
+            "pos": "vt.",
+            "cn": "引起"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "on occasion",
+            "cn": "偶尔；有时",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He still writes to us on occasion.",
+                "translation": "他偶尔还给我们写信。",
+                "chunkSurface": "on occasion",
+                "headSurface": "occasion"
+              },
+              "normal": {
+                "sentence": "The river floods on occasion, though not as often as residents claim.",
+                "translation": "这条河偶尔泛滥，尽管不像居民说的那么频繁。",
+                "chunkSurface": "on occasion",
+                "headSurface": "occasion"
+              },
+              "advanced": {
+                "sentence": "A rule that is broken on occasion by almost everyone has stopped being a rule and become a ritual entirely.",
+                "translation": "一条几乎人人偶尔都会违反的规则，已经不再是规则，而完全成了一种仪式。",
+                "chunkSurface": "on occasion",
+                "headSurface": "occasion"
+              }
+            }
+          },
+          {
+            "chunk": "on the occasion of",
+            "cn": "在…之际",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He was given a watch on the occasion of his retirement.",
+                "translation": "退休之际，他获赠一块手表。",
+                "chunkSurface": "on the occasion of",
+                "headSurface": "occasion"
+              },
+              "normal": {
+                "sentence": "The hall was reopened on the occasion of the town's two hundredth birthday.",
+                "translation": "在镇子两百岁生日之际，礼堂重新开放。",
+                "chunkSurface": "on the occasion of",
+                "headSurface": "occasion"
+              },
+              "advanced": {
+                "sentence": "Speeches on the occasion of a victory are easy; the useful ones are made when the news is bad and far harder.",
+                "translation": "胜利之际的演讲很容易；有用的那些是在坏消息传来时做的，难度大得多。",
+                "chunkSurface": "on the occasion of",
+                "headSurface": "occasion"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "odds",
+        "phonetic": {
+          "uk": "/ɒdz/",
+          "us": "/ɑːdz/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "可能性；几率；不利条件"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at odds with",
+            "cn": "与…不一致；与…有分歧",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "His account is at odds with the facts.",
+                "translation": "他的说法与事实不符。",
+                "chunkSurface": "at odds with",
+                "headSurface": "odds"
+              },
+              "normal": {
+                "sentence": "The new policy is at odds with everything the party has said for a decade.",
+                "translation": "新政策与该党十年来的所有说法都不一致。",
+                "chunkSurface": "at odds with",
+                "headSurface": "odds"
+              },
+              "advanced": {
+                "sentence": "An institution whose rules are at odds with its habits will follow the habits every time, quietly and without fail.",
+                "translation": "规则与习惯不一致的机构，每次都会遵循习惯，悄无声息，从不例外。",
+                "chunkSurface": "at odds with",
+                "headSurface": "odds"
+              }
+            }
+          },
+          {
+            "chunk": "the odds are that",
+            "cn": "很可能",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The odds are that it will rain tomorrow.",
+                "translation": "明天很可能会下雨。",
+                "chunkSurface": "The odds are that",
+                "headSurface": "odds"
+              },
+              "normal": {
+                "sentence": "The odds are that the cheaper machine will cost more to run.",
+                "translation": "更便宜的机器很可能运行成本更高。",
+                "chunkSurface": "The odds are that",
+                "headSurface": "odds"
+              },
+              "advanced": {
+                "sentence": "The odds are that a policy designed in a hurry will be judged by how well it was announced rather than by what it did.",
+                "translation": "匆忙设计的政策，很可能是按其宣布得多漂亮而非其实际效果来评判。",
+                "chunkSurface": "The odds are that",
+                "headSurface": "odds"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "pain",
+        "phonetic": {
+          "uk": "/peɪn/",
+          "us": "/peɪn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "疼痛；痛苦；辛劳"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in pain",
+            "cn": "处于疼痛中",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The dog was clearly in pain.",
+                "translation": "那只狗显然很疼。",
+                "chunkSurface": "in pain",
+                "headSurface": "pain"
+              },
+              "normal": {
+                "sentence": "Patients in pain are not always able to describe where it hurts.",
+                "translation": "疼痛中的病人未必总能说清哪里疼。",
+                "chunkSurface": "in pain",
+                "headSurface": "pain"
+              },
+              "advanced": {
+                "sentence": "A system that asks people in pain to prove it in writing will be gamed by those who are merely articulate.",
+                "translation": "一个要求疼痛中的人以书面证明自己疼痛的制度，会被那些只是善于言辞的人钻空子。",
+                "chunkSurface": "in pain",
+                "headSurface": "pain"
+              }
+            }
+          },
+          {
+            "chunk": "take pains to",
+            "cn": "煞费苦心地做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She took pains to explain the rule.",
+                "translation": "她费心解释了这条规则。",
+                "chunkSurface": "took pains to",
+                "headSurface": "pains"
+              },
+              "normal": {
+                "sentence": "The authors took pains to note what their study could not show.",
+                "translation": "作者们特意说明他们的研究无法证明什么。",
+                "chunkSurface": "took pains to",
+                "headSurface": "pains"
+              },
+              "advanced": {
+                "sentence": "Officials took pains to say nothing that could later be quoted against them in public or in private.",
+                "translation": "官员们小心翼翼，不说任何日后可能被引用来对付自己的话——无论公开还是私下。",
+                "chunkSurface": "took pains to",
+                "headSurface": "pains"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "wake",
+        "phonetic": {
+          "uk": "/weɪk/",
+          "us": "/weɪk/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "醒来；唤醒"
+          },
+          {
+            "pos": "n.",
+            "cn": "尾流；守灵"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in the wake of",
+            "cn": "在…之后；随…而来",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The road was closed in the wake of the storm.",
+                "translation": "风暴过后道路封闭。",
+                "chunkSurface": "in the wake of",
+                "headSurface": "wake"
+              },
+              "normal": {
+                "sentence": "In the wake of the scandal, three officials resigned within a week.",
+                "translation": "丑闻之后，三名官员在一周内辞职。",
+                "chunkSurface": "In the wake of",
+                "headSurface": "wake"
+              },
+              "advanced": {
+                "sentence": "In the wake of a disaster, the temptation is to rebuild exactly what was there before, only faster and more cheaply.",
+                "translation": "灾难之后，人们总想原样重建过去的一切，只是更快、更便宜。",
+                "chunkSurface": "In the wake of",
+                "headSurface": "wake"
+              }
+            }
+          },
+          {
+            "chunk": "wake up to",
+            "cn": "意识到；醒悟到",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The town is beginning to wake up to the fact that the factory has gone.",
+                "translation": "这个镇开始意识到工厂已经不存在了。",
+                "chunkSurface": "wake up to",
+                "headSurface": "wake"
+              },
+              "normal": {
+                "sentence": "Investors rarely wake up to a risk until the shares have already fallen.",
+                "translation": "投资者往往直到股价已经下跌才意识到风险。",
+                "chunkSurface": "wake up to",
+                "headSurface": "wake"
+              },
+              "advanced": {
+                "sentence": "It often takes a flood for a city to wake up to a problem its engineers reported years earlier in writing.",
+                "translation": "往往要等一场洪水，城市才会意识到工程师多年前书面报告过的问题。",
+                "chunkSurface": "wake up to",
+                "headSurface": "wake"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "threat",
+        "phonetic": {
+          "uk": "/θret/",
+          "us": "/θret/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "威胁；恐吓；危险"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "under threat",
+            "cn": "受到威胁",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The library is under threat of closure.",
+                "translation": "图书馆面临关闭的威胁。",
+                "chunkSurface": "under threat of",
+                "headSurface": "threat"
+              },
+              "normal": {
+                "sentence": "The whole industry is under threat from a technology nobody had heard of five years ago.",
+                "translation": "整个行业正受到一种五年前无人知晓的技术的威胁。",
+                "chunkSurface": "under threat",
+                "headSurface": "threat"
+              },
+              "advanced": {
+                "sentence": "A tradition that survives only because it is under threat will not survive the threat's removal for very long.",
+                "translation": "一个仅因受到威胁才得以存续的传统，在威胁解除后也撑不了多久。",
+                "chunkSurface": "under threat",
+                "headSurface": "threat"
+              }
+            }
+          },
+          {
+            "chunk": "pose a threat to",
+            "cn": "对…构成威胁",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The new virus poses a threat to older patients.",
+                "translation": "这种新病毒对老年患者构成威胁。",
+                "chunkSurface": "poses a threat to",
+                "headSurface": "threat"
+              },
+              "normal": {
+                "sentence": "Cheap imports pose a threat to factories that cannot modernise quickly enough.",
+                "translation": "廉价进口对无法足够快实现现代化的工厂构成威胁。",
+                "chunkSurface": "pose a threat to",
+                "headSurface": "threat"
+              },
+              "advanced": {
+                "sentence": "The greatest threat to a language is not hostility but the reasonable decision of parents to speak something else at home.",
+                "translation": "一门语言最大的威胁不是敌意，而是父母在家中改说另一种语言的合理决定。",
+                "chunkSurface": "threat to",
+                "headSurface": "threat"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "pursuit",
+        "phonetic": {
+          "uk": "/pəˈsjuːt/",
+          "us": "/pərˈsuːt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "追求；追赶；消遣"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in pursuit of",
+            "cn": "追求；追赶",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They travelled north in pursuit of work.",
+                "translation": "他们北上去找工作。",
+                "chunkSurface": "in pursuit of",
+                "headSurface": "pursuit"
+              },
+              "normal": {
+                "sentence": "In pursuit of lower taxes, the town sold land it will never get back.",
+                "translation": "为追求更低税负，这个镇卖掉了永远拿不回来的土地。",
+                "chunkSurface": "In pursuit of",
+                "headSurface": "pursuit"
+              },
+              "advanced": {
+                "sentence": "In pursuit of a reputation for toughness, the minister rejected a deal that his own officials had patiently drafted over months.",
+                "translation": "为追求强硬的名声，部长否决了手下官员耐心起草数月的协议。",
+                "chunkSurface": "In pursuit of",
+                "headSurface": "pursuit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "retrospect",
+        "phonetic": {
+          "uk": "/ˈretrəspekt/",
+          "us": "/ˈretrəspekt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "回顾；回想"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "in retrospect",
+            "cn": "回想起来",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "In retrospect, the warning signs were obvious.",
+                "translation": "回想起来，警示信号很明显。",
+                "chunkSurface": "In retrospect",
+                "headSurface": "retrospect"
+              },
+              "normal": {
+                "sentence": "In retrospect, the decision to expand looks as reckless as it did at the time.",
+                "translation": "回想起来，扩张的决定和当时看来一样鲁莽。",
+                "chunkSurface": "In retrospect",
+                "headSurface": "retrospect"
+              },
+              "advanced": {
+                "sentence": "In retrospect, the only surprising thing about the collapse is how long it was treated as a success in public.",
+                "translation": "回想起来，这场崩溃唯一令人惊讶的地方，是它在公众视野中被当作成功对待了那么久。",
+                "chunkSurface": "In retrospect",
+                "headSurface": "retrospect"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "rely",
+        "phonetic": {
+          "uk": "/rɪˈlaɪ/",
+          "us": "/rɪˈlaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "依靠；信赖"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "rely on",
+            "cn": "依靠；依赖",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We rely on the bus to get to school.",
+                "translation": "我们靠公交去上学。",
+                "chunkSurface": "rely on",
+                "headSurface": "rely"
+              },
+              "normal": {
+                "sentence": "Rural clinics rely on a single doctor to cover four villages.",
+                "translation": "乡村诊所靠一名医生覆盖四个村子。",
+                "chunkSurface": "rely on",
+                "headSurface": "rely"
+              },
+              "advanced": {
+                "sentence": "A town that relies on one factory for its wages has no answer when the factory decides to move abroad.",
+                "translation": "一个靠一家工厂发工资的镇子，当工厂决定迁往海外时毫无对策。",
+                "chunkSurface": "relies on",
+                "headSurface": "relies"
+              }
+            }
+          },
+          {
+            "chunk": "rely heavily on",
+            "cn": "严重依赖",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The farm relies heavily on seasonal workers.",
+                "translation": "这个农场严重依赖季节工。",
+                "chunkSurface": "relies heavily on",
+                "headSurface": "relies"
+              },
+              "normal": {
+                "sentence": "The economy relies heavily on a single export, which is a fragile position.",
+                "translation": "经济严重依赖单一出口，这是很脆弱的位置。",
+                "chunkSurface": "relies heavily on",
+                "headSurface": "relies"
+              },
+              "advanced": {
+                "sentence": "Schools that rely heavily on testing to judge themselves will slowly teach only what the tests can see and measure.",
+                "translation": "严重依赖考试来评判自身的学校，会渐渐只教考试看得见、量得出的东西。",
+                "chunkSurface": "rely heavily on",
+                "headSurface": "rely"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "consist",
+        "phonetic": {
+          "uk": "/kənˈsɪst/",
+          "us": "/kənˈsɪst/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "组成；在于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "consist of",
+            "cn": "由…组成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The team consists of six students.",
+                "translation": "这个小组由六名学生组成。",
+                "chunkSurface": "consists of",
+                "headSurface": "consists"
+              },
+              "normal": {
+                "sentence": "The committee consists of twelve members, none of whom is a doctor.",
+                "translation": "委员会由十二名成员组成，其中没有一位是医生。",
+                "chunkSurface": "consists of",
+                "headSurface": "consists"
+              },
+              "advanced": {
+                "sentence": "A good apology consists of three parts: what happened, why it was wrong, and exactly what will change next time.",
+                "translation": "一个像样的道歉包含三部分：发生了什么、为什么错了、下次究竟会改变什么。",
+                "chunkSurface": "consists of",
+                "headSurface": "consists"
+              }
+            }
+          },
+          {
+            "chunk": "consist in",
+            "cn": "在于；存在于",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Her job consists in answering letters.",
+                "translation": "她的工作就是回信。",
+                "chunkSurface": "consists in",
+                "headSurface": "consists"
+              },
+              "normal": {
+                "sentence": "The value of the scheme consists in what it prevents, not in what it builds.",
+                "translation": "这个方案的价值在于它防止了什么，而不在于它建成了什么。",
+                "chunkSurface": "consists in",
+                "headSurface": "consists"
+              },
+              "advanced": {
+                "sentence": "True patience consists in waiting without making the person you are waiting for feel guilty in any way at all.",
+                "translation": "真正的耐心是在等待时不让你所等的人感到丝毫不安。",
+                "chunkSurface": "consists in",
+                "headSurface": "consists"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "refer",
+        "phonetic": {
+          "uk": "/rɪˈfɜː/",
+          "us": "/rɪˈfɜːr/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "提到；参考；指称"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "refer to",
+            "cn": "提到；参考；指的是",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The report refers to two earlier studies.",
+                "translation": "报告提到了两项更早的研究。",
+                "chunkSurface": "refers to",
+                "headSurface": "refers"
+              },
+              "normal": {
+                "sentence": "When the letter refers to 'recent events', nobody knows which events it means.",
+                "translation": "信中提到“近期事件”时，没人知道指的是哪些事件。",
+                "chunkSurface": "refers to",
+                "headSurface": "refers"
+              },
+              "advanced": {
+                "sentence": "Politicians who refer to 'the community' usually mean the people who agree with them, and nobody else at all.",
+                "translation": "政客口中的“社区”，通常指那些赞同他们的人，别无其他。",
+                "chunkSurface": "refer to",
+                "headSurface": "refer"
+              }
+            }
+          },
+          {
+            "chunk": "refer to ... as",
+            "cn": "把…称为",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The locals refer to the hill as the sleeping giant.",
+                "translation": "当地人把这座山称为睡着的巨人。",
+                "chunkSurface": "refer to the hill as",
+                "headSurface": "refer"
+              },
+              "normal": {
+                "sentence": "The company refers to the payments as 'investment', which the auditors dispute.",
+                "translation": "公司把这些付款称为“投资”，审计方对此有异议。",
+                "chunkSurface": "refers to the payments as",
+                "headSurface": "refers"
+              },
+              "advanced": {
+                "sentence": "What one generation refers to as tradition, the next generation may refer to as nothing but a convenient and self-serving excuse.",
+                "translation": "上一代人称为传统的东西，下一代人可能只称之为方便的、利己的借口。",
+                "chunkSurface": "refer to as",
+                "headSurface": "refer"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "belong",
+        "phonetic": {
+          "uk": "/bɪˈlɒŋ/",
+          "us": "/bɪˈlɔːŋ/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "属于；应在（某处）"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "belong to",
+            "cn": "属于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "This book belongs to my sister.",
+                "translation": "这本书是我妹妹的。",
+                "chunkSurface": "belongs to",
+                "headSurface": "belongs"
+              },
+              "normal": {
+                "sentence": "The forest belongs to the village, not to the state, and everyone knows it.",
+                "translation": "这片林子属于村子，不属于国家，人人都清楚这一点。",
+                "chunkSurface": "belongs to",
+                "headSurface": "belongs"
+              },
+              "advanced": {
+                "sentence": "A question that belongs to philosophy is often handed to engineers, who answer it whether or not it is theirs.",
+                "translation": "一个属于哲学的问题常被交给工程师，而他们不管是不是自己的问题都照答。",
+                "chunkSurface": "belongs to",
+                "headSurface": "belongs"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "care",
+        "phonetic": {
+          "uk": "/keə/",
+          "us": "/ker/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "关心；在意"
+          },
+          {
+            "pos": "v.",
+            "cn": "照顾"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "care about",
+            "cn": "关心；在乎",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She genuinely cares about her students.",
+                "translation": "她真心关心自己的学生。",
+                "chunkSurface": "cares about",
+                "headSurface": "cares"
+              },
+              "normal": {
+                "sentence": "Voters care about prices far more than about anything the parties say.",
+                "translation": "选民关心物价，远胜过关心政党的任何说辞。",
+                "chunkSurface": "care about",
+                "headSurface": "care"
+              },
+              "advanced": {
+                "sentence": "An institution that cares about its reputation will sometimes care too much about being mentioned in the press even briefly.",
+                "translation": "在意声誉的机构，有时会过于在意哪怕短暂地被媒体提及。",
+                "chunkSurface": "cares about",
+                "headSurface": "cares"
+              }
+            }
+          },
+          {
+            "chunk": "care for",
+            "cn": "照顾；喜欢",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She cares for her elderly father.",
+                "translation": "她照顾年迈的父亲。",
+                "chunkSurface": "cares for",
+                "headSurface": "cares"
+              },
+              "normal": {
+                "sentence": "The nurses care for patients whom no relative ever comes to visit.",
+                "translation": "护士们照顾那些从没有亲属来探望的病人。",
+                "chunkSurface": "care for",
+                "headSurface": "care"
+              },
+              "advanced": {
+                "sentence": "A society is judged less by how it cares for the successful than by how it cares for those who cannot repay it.",
+                "translation": "评判一个社会，看的不是它如何照顾成功者，而是它如何照顾那些无法回报它的人。",
+                "chunkSurface": "cares for",
+                "headSurface": "cares"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "concentrate",
+        "phonetic": {
+          "uk": "/ˈkɒnsntreɪt/",
+          "us": "/ˈkɑːnsntreɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "集中；专心；浓缩"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "concentrate on",
+            "cn": "集中于；专心于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I cannot concentrate on my work with the radio on.",
+                "translation": "开着收音机我没法专心工作。",
+                "chunkSurface": "concentrate on",
+                "headSurface": "concentrate"
+              },
+              "normal": {
+                "sentence": "The company will concentrate on two products and quietly drop the rest.",
+                "translation": "公司将专注于两款产品，悄悄放弃其余产品。",
+                "chunkSurface": "concentrate on",
+                "headSurface": "concentrate"
+              },
+              "advanced": {
+                "sentence": "It is hard to concentrate on a page when a phone beside you is waiting to be checked for attention.",
+                "translation": "当身旁的手机正等着被查看时，很难把注意力集中在书页上。",
+                "chunkSurface": "concentrate on",
+                "headSurface": "concentrate"
+              }
+            }
+          },
+          {
+            "chunk": "concentrate one's attention on",
+            "cn": "把注意力集中于",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report concentrates its attention on rural schools.",
+                "translation": "报告把注意力集中在乡村学校上。",
+                "chunkSurface": "concentrates its attention on",
+                "headSurface": "concentrates"
+              },
+              "normal": {
+                "sentence": "The committee concentrated its attention on one question and ignored the other nine.",
+                "translation": "委员会把注意力集中在一个问题上，忽略了另外九个。",
+                "chunkSurface": "concentrated its attention on",
+                "headSurface": "concentrated"
+              },
+              "advanced": {
+                "sentence": "By concentrating its attention on a single number, the ministry made every school teach that number all year round and nothing else.",
+                "translation": "通过把注意力集中在单一数字上，该部门让每所学校全年只教那个数字，别的什么都不教。",
+                "chunkSurface": "concentrating its attention on",
+                "headSurface": "concentrating"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "insist",
+        "phonetic": {
+          "uk": "/ɪnˈsɪst/",
+          "us": "/ɪnˈsɪst/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "坚持；坚决要求"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "insist on",
+            "cn": "坚持；坚决要求",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She insisted on paying for dinner.",
+                "translation": "她坚持要付饭钱。",
+                "chunkSurface": "insisted on",
+                "headSurface": "insisted"
+              },
+              "normal": {
+                "sentence": "The inspector insisted on seeing the files himself, though they were sealed.",
+                "translation": "检查员坚持要亲自看那些文件，尽管它们是封存的。",
+                "chunkSurface": "insisted on",
+                "headSurface": "insisted"
+              },
+              "advanced": {
+                "sentence": "A committee that insists on unanimity will end up with decisions that nobody defends and everyone quietly resents later on.",
+                "translation": "坚持全体一致的委员会，最终会做出无人辩护、日后人人暗自不满的决定。",
+                "chunkSurface": "insists on",
+                "headSurface": "insists"
+              }
+            }
+          },
+          {
+            "chunk": "insist that",
+            "cn": "坚持认为；坚决要求",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He insisted that he had done nothing wrong.",
+                "translation": "他坚持说自己没做错任何事。",
+                "chunkSurface": "insisted that",
+                "headSurface": "insisted"
+              },
+              "normal": {
+                "sentence": "The company insists that the delay is temporary, though it has said so for a year.",
+                "translation": "公司坚持说延误是暂时的，尽管这话已经说了一年。",
+                "chunkSurface": "insists that",
+                "headSurface": "insists"
+              },
+              "advanced": {
+                "sentence": "Officials insist that the system is secure, a claim that would be more reassuring if they had tested it properly.",
+                "translation": "官员坚称系统是安全的——如果他们认真测试过，这个说法会更让人安心。",
+                "chunkSurface": "insist that",
+                "headSurface": "insist"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "object",
+        "phonetic": {
+          "uk": "/əbˈdʒekt/",
+          "us": "/əbˈdʒekt/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "反对"
+          },
+          {
+            "pos": "n.",
+            "cn": "物体；目标"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "object to",
+            "cn": "反对",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The neighbours objected to the new fence.",
+                "translation": "邻居们反对新围栏。",
+                "chunkSurface": "objected to",
+                "headSurface": "objected"
+              },
+              "normal": {
+                "sentence": "Residents object to paying for a service that no longer exists at all.",
+                "translation": "居民反对为一个已完全不存在的服务付费。",
+                "chunkSurface": "object to",
+                "headSurface": "object"
+              },
+              "advanced": {
+                "sentence": "What people object to is rarely the change itself but the way it is announced, as if they had no right to know.",
+                "translation": "人们反对的很少是改变本身，而是宣布改变的方式，仿佛他们无权知情。",
+                "chunkSurface": "object to",
+                "headSurface": "object"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "prevent",
+        "phonetic": {
+          "uk": "/prɪˈvent/",
+          "us": "/prɪˈvent/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "阻止；防止；预防"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "prevent sb from doing",
+            "cn": "阻止某人做某事",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The rain prevented us from going out.",
+                "translation": "下雨使我们没能出门。",
+                "chunkSurface": "prevented us from",
+                "headSurface": "prevented"
+              },
+              "normal": {
+                "sentence": "Poor lighting prevents many old people from leaving home after dark.",
+                "translation": "照明不佳让许多老人天黑后不敢出门。",
+                "chunkSurface": "prevents many old people from",
+                "headSurface": "prevents"
+              },
+              "advanced": {
+                "sentence": "What prevents a country from fixing a problem is often not money but the fear of admitting who caused it.",
+                "translation": "阻碍一个国家解决问题的往往不是钱，而是害怕承认是谁造成的。",
+                "chunkSurface": "prevents a country from",
+                "headSurface": "prevents"
+              }
+            }
+          },
+          {
+            "chunk": "prevent the spread of",
+            "cn": "防止…蔓延",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Washing hands helps prevent the spread of infection.",
+                "translation": "洗手有助于防止感染传播。",
+                "chunkSurface": "prevent the spread of",
+                "headSurface": "prevent"
+              },
+              "normal": {
+                "sentence": "Closing schools early can prevent the spread of flu, at a cost.",
+                "translation": "提早停课能防止流感传播，但有代价。",
+                "chunkSurface": "prevent the spread of",
+                "headSurface": "prevent"
+              },
+              "advanced": {
+                "sentence": "Measures that prevent the spread of a disease are hardest to justify when they work, because nothing visible happens at all.",
+                "translation": "防止疾病蔓延的措施在奏效时最难证明其价值，因为什么也看不见发生。",
+                "chunkSurface": "prevent the spread of",
+                "headSurface": "prevent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "succeed",
+        "phonetic": {
+          "uk": "/səkˈsiːd/",
+          "us": "/səkˈsiːd/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "成功；接替"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "succeed in",
+            "cn": "在…方面成功；成功做到",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She succeeded in finishing the race.",
+                "translation": "她成功跑完了比赛。",
+                "chunkSurface": "succeeded in",
+                "headSurface": "succeeded"
+              },
+              "normal": {
+                "sentence": "The company succeeded in cutting costs and, in doing so, lost its best engineers.",
+                "translation": "公司成功削减了成本，也因此失去了最好的工程师。",
+                "chunkSurface": "succeeded in",
+                "headSurface": "succeeded"
+              },
+              "advanced": {
+                "sentence": "A reform succeeds in the end only if the people who carry it out believe in it more than they fear it.",
+                "translation": "一项改革最终能成功，前提是执行它的人对它的信任超过对它的恐惧。",
+                "chunkSurface": "succeeds in",
+                "headSurface": "succeeds"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "suffer",
+        "phonetic": {
+          "uk": "/ˈsʌfə/",
+          "us": "/ˈsʌfər/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "遭受；受苦；变差"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "suffer from",
+            "cn": "患有；受…之苦",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He suffers from headaches in summer.",
+                "translation": "他夏天常头痛。",
+                "chunkSurface": "suffers from",
+                "headSurface": "suffers"
+              },
+              "normal": {
+                "sentence": "The region suffers from a shortage of doctors and cannot attract more.",
+                "translation": "该地区医生短缺，又吸引不来更多。",
+                "chunkSurface": "suffers from",
+                "headSurface": "suffers"
+              },
+              "advanced": {
+                "sentence": "A city that suffers from traffic will build roads until the roads themselves become the problem it cannot solve even with money.",
+                "translation": "受交通之苦的城市会不断修路，直到道路本身成了它即使有钱也解决不了的问题。",
+                "chunkSurface": "suffers from",
+                "headSurface": "suffers"
+              }
+            }
+          },
+          {
+            "chunk": "suffer a loss",
+            "cn": "遭受损失",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The shop suffered a heavy loss last year.",
+                "translation": "这家店去年亏损严重。",
+                "chunkSurface": "suffered a heavy loss",
+                "headSurface": "suffered"
+              },
+              "normal": {
+                "sentence": "Farmers who suffer a loss in a dry year rarely recover the next.",
+                "translation": "在干旱年份亏损的农民，第二年很少能恢复过来。",
+                "chunkSurface": "suffer a loss",
+                "headSurface": "suffer"
+              },
+              "advanced": {
+                "sentence": "Firms that suffer a loss quietly are often the ones that later turn out to have hidden it from everyone.",
+                "translation": "悄悄承受亏损的公司，往往后来被发现有把亏损瞒着所有人。",
+                "chunkSurface": "suffer a loss",
+                "headSurface": "suffer"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "worry",
+        "phonetic": {
+          "uk": "/ˈwʌri/",
+          "us": "/ˈwɜːri/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "担心；使担忧"
+          },
+          {
+            "pos": "n.",
+            "cn": "忧虑"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "worry about",
+            "cn": "担心；为…发愁",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Parents worry about their children's exams.",
+                "translation": "父母担心孩子的考试。",
+                "chunkSurface": "worry about",
+                "headSurface": "worry"
+              },
+              "normal": {
+                "sentence": "The town worries about water more than about almost anything else.",
+                "translation": "这个镇对水的担忧超过几乎所有其他事情。",
+                "chunkSurface": "worries about",
+                "headSurface": "worries"
+              },
+              "advanced": {
+                "sentence": "People worry about the wrong risks, which is why governments find it so hard to be believed even when they are right.",
+                "translation": "人们担心的是错误的风险，所以政府即使在理也很难被相信。",
+                "chunkSurface": "worry about",
+                "headSurface": "worry"
+              }
+            }
+          },
+          {
+            "chunk": "worry that",
+            "cn": "担心…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She worries that the money will not last.",
+                "translation": "她担心钱不够用。",
+                "chunkSurface": "worries that",
+                "headSurface": "worries"
+              },
+              "normal": {
+                "sentence": "Officials worry that the new rules will be ignored, as the old ones were.",
+                "translation": "官员担心新规会像旧规一样被无视。",
+                "chunkSurface": "worry that",
+                "headSurface": "worry"
+              },
+              "advanced": {
+                "sentence": "Economists worry that wages will rise, and workers worry that they will not; both cannot be right at the same time.",
+                "translation": "经济学家担心工资上涨，工人担心工资不涨；两者不可能同时成立。",
+                "chunkSurface": "worry that",
+                "headSurface": "worry"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "adjust",
+        "phonetic": {
+          "uk": "/əˈdʒʌst/",
+          "us": "/əˈdʒʌst/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "调整；适应"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "adjust to",
+            "cn": "适应；调整以适应",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "It took him a month to adjust to the night shift.",
+                "translation": "他花了一个月才适应夜班。",
+                "chunkSurface": "adjust to",
+                "headSurface": "adjust"
+              },
+              "normal": {
+                "sentence": "Older workers adjust to new software more slowly, and then use it better.",
+                "translation": "年长员工适应新软件更慢，之后却用得更好。",
+                "chunkSurface": "adjust to",
+                "headSurface": "adjust"
+              },
+              "advanced": {
+                "sentence": "The hardest part of moving abroad is not learning the language but adjusting to being slightly wrong all the time.",
+                "translation": "移居国外最难的不是学语言，而是适应自己总是稍有差错的状态。",
+                "chunkSurface": "adjusting to",
+                "headSurface": "adjusting"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "agree",
+        "phonetic": {
+          "uk": "/əˈɡriː/",
+          "us": "/əˈɡriː/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "同意；一致；商定"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "agree with",
+            "cn": "同意（某人/看法）",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I agree with you about the plan.",
+                "translation": "关于这个方案我同意你的看法。",
+                "chunkSurface": "agree with",
+                "headSurface": "agree"
+              },
+              "normal": {
+                "sentence": "Most doctors agree with the report, though not with its angry tone.",
+                "translation": "多数医生同意报告内容，但不同意它愤怒的语调。",
+                "chunkSurface": "agree with",
+                "headSurface": "agree"
+              },
+              "advanced": {
+                "sentence": "It is easy to agree with a principle and much harder to agree with what it costs when the bill arrives.",
+                "translation": "同意一项原则很容易，当账单到来时同意它的代价就难得多。",
+                "chunkSurface": "agree with",
+                "headSurface": "agree"
+              }
+            }
+          },
+          {
+            "chunk": "agree on",
+            "cn": "就…达成一致",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The two sides agreed on a price.",
+                "translation": "双方就价格达成一致。",
+                "chunkSurface": "agreed on",
+                "headSurface": "agreed"
+              },
+              "normal": {
+                "sentence": "The committee agreed on the wording but not on who would say it.",
+                "translation": "委员会就措辞达成一致，但对由谁来说没有一致。",
+                "chunkSurface": "agreed on",
+                "headSurface": "agreed"
+              },
+              "advanced": {
+                "sentence": "Experts rarely agree on what caused a crash, though they agree quickly on who should pay for it, and exactly how much.",
+                "translation": "专家很少就崩溃的成因达成一致，却能迅速就谁该买单、究竟付多少达成一致。",
+                "chunkSurface": "agree on",
+                "headSurface": "agree"
+              }
+            }
+          },
+          {
+            "chunk": "agree to",
+            "cn": "同意（提议、条件）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She agreed to help us move house.",
+                "translation": "她同意帮我们搬家。",
+                "chunkSurface": "agreed to",
+                "headSurface": "agreed"
+              },
+              "normal": {
+                "sentence": "The council agreed to the plan after nearly two years of argument.",
+                "translation": "争论近两年后，委员会同意了该方案。",
+                "chunkSurface": "agreed to",
+                "headSurface": "agreed"
+              },
+              "advanced": {
+                "sentence": "A government may agree to a treaty it has no intention of keeping, which is why the wording matters more than the signature.",
+                "translation": "政府可能同意一项它根本不打算遵守的条约，所以措辞比签字更重要。",
+                "chunkSurface": "agree to",
+                "headSurface": "agree"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "apologize",
+        "phonetic": {
+          "uk": "/əˈpɒlədʒaɪz/",
+          "us": "/əˈpɑːlədʒaɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "道歉"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "apologize for",
+            "cn": "为…道歉",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He apologized for being late again.",
+                "translation": "他为再次迟到道歉。",
+                "chunkSurface": "apologized for",
+                "headSurface": "apologized"
+              },
+              "normal": {
+                "sentence": "The airline apologized for the long delay but offered no compensation.",
+                "translation": "航空公司为长时间延误道歉，却没有提供赔偿。",
+                "chunkSurface": "apologized for",
+                "headSurface": "apologized"
+              },
+              "advanced": {
+                "sentence": "An institution that apologizes for everything ends up apologizing for nothing in particular that anyone actually remembers afterwards at all.",
+                "translation": "对一切都道歉的机构，最终等于没有为什么具体的事道歉——事后也没人真正记得。",
+                "chunkSurface": "apologizes for",
+                "headSurface": "apologizes"
+              }
+            }
+          },
+          {
+            "chunk": "apologize to",
+            "cn": "向…道歉",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He apologized to the class the next morning.",
+                "translation": "第二天早上他向全班道了歉。",
+                "chunkSurface": "apologized to",
+                "headSurface": "apologized"
+              },
+              "normal": {
+                "sentence": "The minister apologized to the families, but not for the decision itself.",
+                "translation": "部长向家属道歉，但不是为决定本身道歉。",
+                "chunkSurface": "apologized to",
+                "headSurface": "apologized"
+              },
+              "advanced": {
+                "sentence": "It is much easier to apologize to a crowd than to the one person who was actually harmed by you.",
+                "translation": "向一群人道歉，比向那个真正被你伤害的人道歉容易得多。",
+                "chunkSurface": "apologize to",
+                "headSurface": "apologize"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "approve",
+        "phonetic": {
+          "uk": "/əˈpruːv/",
+          "us": "/əˈpruːv/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "赞成；批准"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "approve of",
+            "cn": "赞成；认可",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Her parents do not approve of the job.",
+                "translation": "她父母不认可这份工作。",
+                "chunkSurface": "approve of",
+                "headSurface": "approve"
+              },
+              "normal": {
+                "sentence": "Most readers approve of the idea and would object to paying for it.",
+                "translation": "多数读者赞成这个想法，却会反对为它付钱。",
+                "chunkSurface": "approve of",
+                "headSurface": "approve"
+              },
+              "advanced": {
+                "sentence": "People approve of thrift in public and practise something else in private, which is why sermons change so little indeed.",
+                "translation": "人们在公开场合赞成节俭，私下却另做一套，所以说教的作用确实微乎其微。",
+                "chunkSurface": "approve of",
+                "headSurface": "approve"
+              }
+            }
+          },
+          {
+            "chunk": "approve a plan",
+            "cn": "批准计划",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The board approved the plan on Monday.",
+                "translation": "董事会周一批准了该计划。",
+                "chunkSurface": "approved the plan",
+                "headSurface": "approved"
+              },
+              "normal": {
+                "sentence": "The council approved the plan without ever reading the cost estimate in full.",
+                "translation": "委员会从未完整看过成本估算就批准了该计划。",
+                "chunkSurface": "approved the plan",
+                "headSurface": "approved"
+              },
+              "advanced": {
+                "sentence": "A committee that approves a plan in ten minutes has in fact approved only the idea rather than the plan itself.",
+                "translation": "十分钟就批准方案的委员会，实际上批准的只是想法，而不是方案本身。",
+                "chunkSurface": "approves a plan",
+                "headSurface": "approves"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "complain",
+        "phonetic": {
+          "uk": "/kəmˈpleɪn/",
+          "us": "/kəmˈpleɪn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "抱怨；投诉"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "complain about",
+            "cn": "抱怨；投诉",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Customers complained about the cold soup.",
+                "translation": "顾客抱怨汤是凉的。",
+                "chunkSurface": "complained about",
+                "headSurface": "complained"
+              },
+              "normal": {
+                "sentence": "Neighbours complained about the noise for a year before anyone came.",
+                "translation": "邻居们抱怨噪音一年，才有人来处理。",
+                "chunkSurface": "complained about",
+                "headSurface": "complained"
+              },
+              "advanced": {
+                "sentence": "People complain about waiting far more than they complain about the quality of the service they receive in the end.",
+                "translation": "人们抱怨等待，远多于抱怨最终得到的服务质量。",
+                "chunkSurface": "complain about",
+                "headSurface": "complain"
+              }
+            }
+          },
+          {
+            "chunk": "complain to",
+            "cn": "向…投诉",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She complained to the manager about the bill.",
+                "translation": "她向经理投诉账单问题。",
+                "chunkSurface": "complained to",
+                "headSurface": "complained"
+              },
+              "normal": {
+                "sentence": "Residents complained to the council, which said it had no power to act.",
+                "translation": "居民向委员会投诉，委员会称无权处理。",
+                "chunkSurface": "complained to",
+                "headSurface": "complained"
+              },
+              "advanced": {
+                "sentence": "Complaining to a regulator is useful only if the regulator is not paid by the industry it is supposed to watch in secret.",
+                "translation": "只有当监管机构不是由它本该暗中监督的行业付钱时，向它投诉才有用。",
+                "chunkSurface": "Complaining to",
+                "headSurface": "Complaining"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "count",
+        "phonetic": {
+          "uk": "/kaʊnt/",
+          "us": "/kaʊnt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "数；算作；重要"
+          },
+          {
+            "pos": "n.",
+            "cn": "计数"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "count on",
+            "cn": "依靠；指望",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "You can count on me for help.",
+                "translation": "你可以指望我帮忙。",
+                "chunkSurface": "count on",
+                "headSurface": "count"
+              },
+              "normal": {
+                "sentence": "The hospital counts on volunteers to move patients between the wards.",
+                "translation": "医院依靠志愿者在病房之间转运病人。",
+                "chunkSurface": "counts on",
+                "headSurface": "counts"
+              },
+              "advanced": {
+                "sentence": "A plan that counts on everyone behaving well is not a plan but a hope with a budget and a timetable.",
+                "translation": "指望人人循规蹈矩的计划不是计划，而是带着预算和时间表的希望。",
+                "chunkSurface": "counts on",
+                "headSurface": "counts"
+              }
+            }
+          },
+          {
+            "chunk": "count as",
+            "cn": "算作；被视为",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "This does not count as an official absence.",
+                "translation": "这不算正式缺勤。",
+                "chunkSurface": "count as",
+                "headSurface": "count"
+              },
+              "normal": {
+                "sentence": "Time spent waiting does not count as working hours under the rules.",
+                "translation": "按规定，等待时间不计入工时。",
+                "chunkSurface": "count as",
+                "headSurface": "count"
+              },
+              "advanced": {
+                "sentence": "What counts as success in one department can count as failure in another, which makes genuine reform almost impossible in practice.",
+                "translation": "在一个部门算作成功的事，在另一个部门可能算作失败，这使真正的改革在实践中几乎不可能。",
+                "chunkSurface": "counts as",
+                "headSurface": "counts"
+              }
+            }
+          },
+          {
+            "chunk": "count for",
+            "cn": "有价值；有重要性",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Attendance counts for ten per cent of the mark.",
+                "translation": "出勤占成绩的百分之十。",
+                "chunkSurface": "counts for",
+                "headSurface": "counts"
+              },
+              "normal": {
+                "sentence": "In this office, speed counts for far more than accuracy, and everyone knows it.",
+                "translation": "在这个办公室，速度远比准确重要，而且人人都知道。",
+                "chunkSurface": "counts for",
+                "headSurface": "counts"
+              },
+              "advanced": {
+                "sentence": "Experience counts for little when a committee has already decided whom it wants long before the interviews actually begin.",
+                "translation": "当委员会早在面试真正开始前就已决定要谁时，经验几乎不起作用。",
+                "chunkSurface": "counts for",
+                "headSurface": "counts"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "differ",
+        "phonetic": {
+          "uk": "/ˈdɪfə/",
+          "us": "/ˈdɪfər/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "不同；有异议"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "differ from",
+            "cn": "与…不同",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "My answer differs from yours in one detail.",
+                "translation": "我的答案与你的有一处细节不同。",
+                "chunkSurface": "differs from",
+                "headSurface": "differs"
+              },
+              "normal": {
+                "sentence": "The two systems differ from each other mainly in how they handle mistakes.",
+                "translation": "这两个系统主要在如何处理错误上彼此不同。",
+                "chunkSurface": "differ from",
+                "headSurface": "differ"
+              },
+              "advanced": {
+                "sentence": "What makes a good school differ from a lucky one is what happens when something goes wrong and everyone is watching.",
+                "translation": "让好学校区别于幸运学校的是：当出了差错、所有人都在看时，会发生什么。",
+                "chunkSurface": "differ from",
+                "headSurface": "differ"
+              }
+            }
+          },
+          {
+            "chunk": "differ in",
+            "cn": "在…方面不同",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The twins differ in height by a foot.",
+                "translation": "这对双胞胎身高差一英尺。",
+                "chunkSurface": "differ in",
+                "headSurface": "differ"
+              },
+              "normal": {
+                "sentence": "The two candidates differ in experience far more than in character or ability.",
+                "translation": "两位候选人在经验上的差异，远大于在性格或能力上的差异。",
+                "chunkSurface": "differ in",
+                "headSurface": "differ"
+              },
+              "advanced": {
+                "sentence": "Countries differ in how much inequality they tolerate, and that difference explains more about them than any single policy ever does really.",
+                "translation": "各国对不平等的容忍度不同，而这一差异比任何单项政策都更能说明它们的状况。",
+                "chunkSurface": "differ in",
+                "headSurface": "differ"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "interfere",
+        "phonetic": {
+          "uk": "/ˌɪntəˈfɪə/",
+          "us": "/ˌɪntərˈfɪr/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "干扰；干涉"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "interfere with",
+            "cn": "妨碍；干扰",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Loud noise interferes with sleep and memory.",
+                "translation": "大噪音会干扰睡眠和记忆。",
+                "chunkSurface": "interferes with",
+                "headSurface": "interferes"
+              },
+              "normal": {
+                "sentence": "The new building interferes with the signal from the old mast.",
+                "translation": "新楼干扰了旧信号塔发出的信号。",
+                "chunkSurface": "interferes with",
+                "headSurface": "interferes"
+              },
+              "advanced": {
+                "sentence": "A rule that interferes with how people already work will be ignored, however sensible it looks on paper and daily.",
+                "translation": "干扰人们既有工作方式的规则会被无视，无论它在纸面上、日常中显得多么合理。",
+                "chunkSurface": "interferes with",
+                "headSurface": "interferes"
+              }
+            }
+          },
+          {
+            "chunk": "interfere in",
+            "cn": "干涉；干预",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The court refused to interfere in the dispute.",
+                "translation": "法院拒绝干预这场纠纷。",
+                "chunkSurface": "interfere in",
+                "headSurface": "interfere"
+              },
+              "normal": {
+                "sentence": "Neighbours should not interfere in how another family raises its children.",
+                "translation": "邻居不应干涉别人家如何养育孩子。",
+                "chunkSurface": "interfere in",
+                "headSurface": "interfere"
+              },
+              "advanced": {
+                "sentence": "The question is not whether the state should interfere in family life but where it must, and who decides that line.",
+                "translation": "问题不在于国家是否应干预家庭生活，而在于它必须在何处干预，以及由谁划定这条界线。",
+                "chunkSurface": "interfere in",
+                "headSurface": "interfere"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "participate",
+        "phonetic": {
+          "uk": "/pɑːˈtɪsɪpeɪt/",
+          "us": "/pɑːrˈtɪsɪpeɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "参加；参与"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "participate in",
+            "cn": "参加；参与",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "All students participate in the survey.",
+                "translation": "所有学生都参与这项调查。",
+                "chunkSurface": "participate in",
+                "headSurface": "participate"
+              },
+              "normal": {
+                "sentence": "Fewer than half the residents bothered to participate in the consultation last spring.",
+                "translation": "去年春天，不到一半的居民愿意参与咨询。",
+                "chunkSurface": "participate in",
+                "headSurface": "participate"
+              },
+              "advanced": {
+                "sentence": "People participate in decisions that they believe will happen anyway, which is not participation but merely polite applause at the end.",
+                "translation": "人们参与那些他们相信无论如何都会发生的决定，这不是参与，只是最后的礼貌鼓掌。",
+                "chunkSurface": "participate in",
+                "headSurface": "participate"
+              }
+            }
+          },
+          {
+            "chunk": "participate actively in",
+            "cn": "积极参与",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She participates actively in class discussions.",
+                "translation": "她在课堂讨论中积极发言。",
+                "chunkSurface": "participates actively in",
+                "headSurface": "participates"
+              },
+              "normal": {
+                "sentence": "Students who participate actively in seminars remember far more a year later.",
+                "translation": "积极参与研讨课的学生，一年后记得多得多。",
+                "chunkSurface": "participate actively in",
+                "headSurface": "participate"
+              },
+              "advanced": {
+                "sentence": "It is hard to participate actively in a meeting whose agenda was settled by others before you were even invited to attend.",
+                "translation": "在一个议程早在你受邀之前就由别人定好的会上，很难真正积极参与。",
+                "chunkSurface": "participate actively in",
+                "headSurface": "participate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "protest",
+        "phonetic": {
+          "uk": "/prəˈtest/",
+          "us": "/prəˈtest/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "抗议；反对"
+          },
+          {
+            "pos": "n.",
+            "cn": "抗议"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "protest against",
+            "cn": "抗议；反对",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Farmers protested against the new tax.",
+                "translation": "农民抗议新税。",
+                "chunkSurface": "protested against",
+                "headSurface": "protested"
+              },
+              "normal": {
+                "sentence": "Thousands protested against the planned closure of the town's only hospital last winter.",
+                "translation": "去年冬天，数千人抗议计划关闭镇上唯一的医院。",
+                "chunkSurface": "protested against",
+                "headSurface": "protested"
+              },
+              "advanced": {
+                "sentence": "What people protest against is often not the policy itself but the assumption that their opinion was never needed at all.",
+                "translation": "人们抗议的往往不是政策本身，而是那种认为根本不需要他们意见的预设。",
+                "chunkSurface": "protest against",
+                "headSurface": "protest"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "recover",
+        "phonetic": {
+          "uk": "/rɪˈkʌvə/",
+          "us": "/rɪˈkʌvər/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "恢复；康复；找回"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "recover from",
+            "cn": "从…中恢复",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He is recovering from a bad cold.",
+                "translation": "他正从重感冒中恢复。",
+                "chunkSurface": "recovering from",
+                "headSurface": "recovering"
+              },
+              "normal": {
+                "sentence": "The town has never fully recovered from losing its railway in 1963.",
+                "translation": "这个镇自1963年失去铁路以来，从未完全恢复。",
+                "chunkSurface": "recovered from",
+                "headSurface": "recovered"
+              },
+              "advanced": {
+                "sentence": "An economy recovers from a flood faster than from a rumour, because water eventually goes away and can be pumped.",
+                "translation": "经济从洪水中恢复得比从谣言中快，因为水终究会退去，还能抽干。",
+                "chunkSurface": "recovers from",
+                "headSurface": "recovers"
+              }
+            }
+          },
+          {
+            "chunk": "recover losses",
+            "cn": "挽回损失",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company hopes to recover its losses this year.",
+                "translation": "公司希望今年挽回损失。",
+                "chunkSurface": "recover its losses",
+                "headSurface": "recover"
+              },
+              "normal": {
+                "sentence": "Investors rarely recover the losses made in the first month of a panic.",
+                "translation": "投资者很少能挽回恐慌第一个月造成的损失。",
+                "chunkSurface": "recover the losses",
+                "headSurface": "recover"
+              },
+              "advanced": {
+                "sentence": "A bank that tries to recover its losses by lending more is repeating the mistake that caused them all over again.",
+                "translation": "试图靠多放贷来挽回损失的银行，是在把导致损失的错误重犯一遍。",
+                "chunkSurface": "recover its losses",
+                "headSurface": "recover"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "relate",
+        "phonetic": {
+          "uk": "/rɪˈleɪt/",
+          "us": "/rɪˈleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "有关；联系；讲述"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "relate to",
+            "cn": "与…有关；涉及",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The question relates to the cost of the scheme.",
+                "translation": "这个问题涉及方案的成本。",
+                "chunkSurface": "relates to",
+                "headSurface": "relates"
+              },
+              "normal": {
+                "sentence": "Most of the complaints relate to delays that nobody warned us about.",
+                "translation": "多数投诉涉及没人提前告知的延误。",
+                "chunkSurface": "relate to",
+                "headSurface": "relate"
+              },
+              "advanced": {
+                "sentence": "A rule that relates to a technology nobody uses any more is a trap for the careless and a nuisance for everyone.",
+                "translation": "针对一种已无人使用的技术的规则，是粗心者的陷阱，也是所有人的麻烦。",
+                "chunkSurface": "relates to",
+                "headSurface": "relates"
+              }
+            }
+          },
+          {
+            "chunk": "relate A to B",
+            "cn": "把A与B联系起来",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report relates the delay to the shortage of staff.",
+                "translation": "报告把延误与人员短缺联系起来。",
+                "chunkSurface": "relates the delay to",
+                "headSurface": "relates"
+              },
+              "normal": {
+                "sentence": "Researchers relate the fall in complaints directly to the new booking system.",
+                "translation": "研究者把投诉减少直接归因于新的预约系统。",
+                "chunkSurface": "relate the fall in complaints directly to",
+                "headSurface": "relate"
+              },
+              "advanced": {
+                "sentence": "What we call intelligence is largely the ability to relate a new problem to one that was solved years ago.",
+                "translation": "我们所谓的智力，很大程度上是把新问题与多年前已解决的问题联系起来的能力。",
+                "chunkSurface": "relate a new problem to",
+                "headSurface": "relate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "remind",
+        "phonetic": {
+          "uk": "/rɪˈmaɪnd/",
+          "us": "/rɪˈmaɪnd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "提醒；使想起"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "remind sb of",
+            "cn": "使某人想起",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "This song reminds me of school.",
+                "translation": "这首歌让我想起学校。",
+                "chunkSurface": "reminds me of",
+                "headSurface": "reminds"
+              },
+              "normal": {
+                "sentence": "The smell of the corridor reminded her of the hospital where she trained.",
+                "translation": "走廊的气味让她想起受训时的那家医院。",
+                "chunkSurface": "reminded her of",
+                "headSurface": "reminded"
+              },
+              "advanced": {
+                "sentence": "A building can remind a city of what it once was, which is not always what the city wants to remember.",
+                "translation": "一栋建筑能让一座城市想起它曾经的样子，而那未必是城市想记住的。",
+                "chunkSurface": "remind a city of",
+                "headSurface": "remind"
+              }
+            }
+          },
+          {
+            "chunk": "remind sb to do",
+            "cn": "提醒某人做某事",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Please remind me to call her.",
+                "translation": "请提醒我给她打电话。",
+                "chunkSurface": "remind me to",
+                "headSurface": "remind"
+              },
+              "normal": {
+                "sentence": "The app reminds patients to take their tablets twice a day without fail.",
+                "translation": "这款应用每天两次提醒病人按时服药，从不遗漏。",
+                "chunkSurface": "reminds patients to",
+                "headSurface": "reminds"
+              },
+              "advanced": {
+                "sentence": "Nothing reminds a manager to ask how the last decision turned out, which is why so few are ever reviewed.",
+                "translation": "没有什么会提醒管理者去问上一个决定结果如何，所以很少有决定被复盘。",
+                "chunkSurface": "reminds a manager to",
+                "headSurface": "reminds"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "respond",
+        "phonetic": {
+          "uk": "/rɪˈspɒnd/",
+          "us": "/rɪˈspɑːnd/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "回应；反应"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "respond to",
+            "cn": "回应；对…作出反应",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The government responded to the letter within a week.",
+                "translation": "政府一周内回复了那封信。",
+                "chunkSurface": "responded to",
+                "headSurface": "responded"
+              },
+              "normal": {
+                "sentence": "Hospitals respond to demand only after the corridors are already full and the staff exhausted.",
+                "translation": "医院只有在走廊已经挤满、员工筋疲力尽之后才回应需求。",
+                "chunkSurface": "respond to",
+                "headSurface": "respond"
+              },
+              "advanced": {
+                "sentence": "Institutions respond to what is measured, which is why the choice of measure is in the end a political act.",
+                "translation": "机构回应的是被衡量的东西，所以选择衡量什么，归根结底是一种政治行为。",
+                "chunkSurface": "respond to",
+                "headSurface": "respond"
+              }
+            }
+          },
+          {
+            "chunk": "respond by",
+            "cn": "以…回应",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company responded by cutting prices.",
+                "translation": "公司以降价回应。",
+                "chunkSurface": "responded by",
+                "headSurface": "responded"
+              },
+              "normal": {
+                "sentence": "The council responded by hiring two more inspectors instead of answering the letters.",
+                "translation": "委员会没有回信，而是又雇了两名检查员。",
+                "chunkSurface": "responded by",
+                "headSurface": "responded"
+              },
+              "advanced": {
+                "sentence": "When a system is criticised, it usually responds by measuring something new rather than changing anything that actually matters at all.",
+                "translation": "一个体系受到批评时，通常的反应是去衡量新的东西，而不是改变任何真正重要的东西。",
+                "chunkSurface": "responds by",
+                "headSurface": "responds"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "vote",
+        "phonetic": {
+          "uk": "/vəʊt/",
+          "us": "/voʊt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "投票；表决"
+          },
+          {
+            "pos": "n.",
+            "cn": "选票"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "vote for",
+            "cn": "投票支持",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Most of us voted for the library.",
+                "translation": "我们多数人投票支持建图书馆。",
+                "chunkSurface": "voted for",
+                "headSurface": "voted"
+              },
+              "normal": {
+                "sentence": "The town voted for a tax rise rather than lose its school.",
+                "translation": "这个镇投票支持增税，而不是失去学校。",
+                "chunkSurface": "voted for",
+                "headSurface": "voted"
+              },
+              "advanced": {
+                "sentence": "People vote for the candidate who explains least, because an explanation sounds like an excuse that nobody asked for.",
+                "translation": "人们投票给解释最少的候选人，因为解释听起来像是没人要求的借口。",
+                "chunkSurface": "vote for",
+                "headSurface": "vote"
+              }
+            }
+          },
+          {
+            "chunk": "vote against",
+            "cn": "投票反对",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Two members voted against the proposal.",
+                "translation": "两名成员投票反对该提案。",
+                "chunkSurface": "voted against",
+                "headSurface": "voted"
+              },
+              "normal": {
+                "sentence": "The committee voted against the ban after hearing only from the industry.",
+                "translation": "委员会只听取了行业一方意见就投票反对禁令。",
+                "chunkSurface": "voted against",
+                "headSurface": "voted"
+              },
+              "advanced": {
+                "sentence": "It is easier to vote against a plan than to explain what you would do instead, which is why debate is so poor.",
+                "translation": "投票反对一个方案，比解释你会怎么做要容易，这就是辩论如此糟糕的原因。",
+                "chunkSurface": "vote against",
+                "headSurface": "vote"
+              }
+            }
+          },
+          {
+            "chunk": "vote on",
+            "cn": "就…表决",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The members will vote on the budget tonight.",
+                "translation": "成员们今晚将就预算表决。",
+                "chunkSurface": "vote on",
+                "headSurface": "vote"
+              },
+              "normal": {
+                "sentence": "Parliament will vote on the bill next month, after three days of debate.",
+                "translation": "议会将在三天辩论后于下月就该法案表决。",
+                "chunkSurface": "vote on",
+                "headSurface": "vote"
+              },
+              "advanced": {
+                "sentence": "What a chamber votes on is rarely the question that matters, but the version of it that can survive a vote.",
+                "translation": "议会表决的很少是真正重要的问题，而是那个能挺过表决的版本。",
+                "chunkSurface": "votes on",
+                "headSurface": "votes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "wait",
+        "phonetic": {
+          "uk": "/weɪt/",
+          "us": "/weɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "等待"
+          },
+          {
+            "pos": "n.",
+            "cn": "等待"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "wait for",
+            "cn": "等待",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We waited for the bus in the rain.",
+                "translation": "我们在雨里等公交。",
+                "chunkSurface": "waited for",
+                "headSurface": "waited"
+              },
+              "normal": {
+                "sentence": "Patients here wait for a specialist for eleven weeks on average.",
+                "translation": "这里的病人平均要等十一周才能看上专科医生。",
+                "chunkSurface": "wait for",
+                "headSurface": "wait"
+              },
+              "advanced": {
+                "sentence": "A country that waits for a crisis before acting will always act in a hurry and pay too much afterwards.",
+                "translation": "等到危机来了才行动的国家，总是匆忙行动，事后付出过多。",
+                "chunkSurface": "waits for",
+                "headSurface": "waits"
+              }
+            }
+          },
+          {
+            "chunk": "can't wait to",
+            "cn": "迫不及待要…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The children can't wait to open the presents.",
+                "translation": "孩子们迫不及待要拆礼物。",
+                "chunkSurface": "can't wait to",
+                "headSurface": "wait"
+              },
+              "normal": {
+                "sentence": "New staff can't wait to start, and often quit within a year.",
+                "translation": "新员工迫不及待想上岗，却常常一年内就辞职。",
+                "chunkSurface": "can't wait to",
+                "headSurface": "wait"
+              },
+              "advanced": {
+                "sentence": "A city that cannot wait to be admired will build something that it cannot even afford to maintain properly for decades.",
+                "translation": "一座迫不及待想被赞美的城市，会建起某种它甚至无力妥善维护几十年的东西。",
+                "chunkSurface": "cannot wait to",
+                "headSurface": "wait"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "escape",
+        "phonetic": {
+          "uk": "/ɪˈskeɪp/",
+          "us": "/ɪˈskeɪp/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "逃跑；逃避；被忽略"
+          },
+          {
+            "pos": "n.",
+            "cn": "逃脱"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "escape from",
+            "cn": "从…逃脱",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Two prisoners escaped from the jail.",
+                "translation": "两名囚犯越狱了。",
+                "chunkSurface": "escaped from",
+                "headSurface": "escaped"
+              },
+              "normal": {
+                "sentence": "Nobody escaped from the fire unhurt, though the alarm had worked that night.",
+                "translation": "那晚没人毫发无伤地逃出火场，尽管警报器响了。",
+                "chunkSurface": "escaped from",
+                "headSurface": "escaped"
+              },
+              "advanced": {
+                "sentence": "It is hard to escape from a reputation once made, because the people who repeat it have never met you.",
+                "translation": "一旦名声形成就很难摆脱，因为传播它的人从未见过你。",
+                "chunkSurface": "escape from",
+                "headSurface": "escape"
+              }
+            }
+          },
+          {
+            "chunk": "escape punishment",
+            "cn": "逃脱惩罚",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The driver escaped punishment on a technicality.",
+                "translation": "那名司机因程序瑕疵逃脱了惩罚。",
+                "chunkSurface": "escaped punishment",
+                "headSurface": "escaped"
+              },
+              "normal": {
+                "sentence": "Officials who destroy records rarely escape punishment by accident, as courts know.",
+                "translation": "销毁记录的官员很少是偶然逃脱惩罚的，法院清楚这一点。",
+                "chunkSurface": "escape punishment",
+                "headSurface": "escape"
+              },
+              "advanced": {
+                "sentence": "What lets a company escape punishment is not innocence but the difficulty of proving what everyone already suspects publicly.",
+                "translation": "让公司逃脱惩罚的不是清白，而是证明人人都已公开怀疑之事有多难。",
+                "chunkSurface": "escape punishment",
+                "headSurface": "escape"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "inform",
+        "phonetic": {
+          "uk": "/ɪnˈfɔːm/",
+          "us": "/ɪnˈfɔːrm/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "通知；告知"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "inform sb of",
+            "cn": "把…告知某人",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Please inform us of any change of address.",
+                "translation": "地址有变请通知我们。",
+                "chunkSurface": "inform us of",
+                "headSurface": "inform"
+              },
+              "normal": {
+                "sentence": "The hospital did not inform the family of the second operation until March.",
+                "translation": "医院直到三月才把第二次手术告知家属。",
+                "chunkSurface": "inform the family of",
+                "headSurface": "inform"
+              },
+              "advanced": {
+                "sentence": "A patient who is informed of a risk can choose; one who is not has merely been reassured politely.",
+                "translation": "被告知风险的患者可以作选择；没被告知的，只是被礼貌地安抚了。",
+                "chunkSurface": "informed of",
+                "headSurface": "informed"
+              }
+            }
+          },
+          {
+            "chunk": "inform sb that",
+            "cn": "告知某人…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They informed us that the office had moved.",
+                "translation": "他们通知我们办公室搬了。",
+                "chunkSurface": "informed us that",
+                "headSurface": "informed"
+              },
+              "normal": {
+                "sentence": "The bank informed him that his account had been closed by mistake.",
+                "translation": "银行通知他，他的账户被误关了。",
+                "chunkSurface": "informed him that",
+                "headSurface": "informed"
+              },
+              "advanced": {
+                "sentence": "Nobody informed the villagers that the land had been sold, though the notice had been published legally in a newspaper.",
+                "translation": "没人告诉村民土地已被出售，尽管公告已依法在报纸上刊登。",
+                "chunkSurface": "informed the villagers that",
+                "headSurface": "informed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "live",
+        "phonetic": {
+          "uk": "/lɪv/",
+          "us": "/lɪv/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "生活；居住"
+          },
+          {
+            "pos": "a.",
+            "cn": "活的；现场的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "live on",
+            "cn": "靠…生活；以…为主食",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They live on a small pension.",
+                "translation": "他们靠一份微薄的养老金生活。",
+                "chunkSurface": "live on",
+                "headSurface": "live"
+              },
+              "normal": {
+                "sentence": "Millions of people live on less than two dollars a day in that region.",
+                "translation": "在那个地区，数百万人每天靠不到两美元生活。",
+                "chunkSurface": "live on",
+                "headSurface": "live"
+              },
+              "advanced": {
+                "sentence": "A country that lives on one crop is negotiating with the weather every year, and it usually loses every summer.",
+                "translation": "靠一种作物生存的国家，每年都在与天气谈判，而它每个夏天通常都输。",
+                "chunkSurface": "lives on",
+                "headSurface": "lives"
+              }
+            }
+          },
+          {
+            "chunk": "live up to",
+            "cn": "达到；不辜负",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The film did not live up to the book.",
+                "translation": "这部电影没达到原著的水准。",
+                "chunkSurface": "live up to",
+                "headSurface": "live"
+              },
+              "normal": {
+                "sentence": "Few students live up to the reputation of the school that admits them.",
+                "translation": "很少有学生能达到录取他们的那所学校的声誉。",
+                "chunkSurface": "live up to",
+                "headSurface": "live"
+              },
+              "advanced": {
+                "sentence": "A reputation is easy to build and hard to live up to, especially once other people start describing it for you.",
+                "translation": "声誉易建难守，尤其是当别人开始替你描述它之后。",
+                "chunkSurface": "live up to",
+                "headSurface": "live"
+              }
+            }
+          },
+          {
+            "chunk": "live with",
+            "cn": "忍受；接受",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He learned to live with the noise.",
+                "translation": "他学会了忍受噪音。",
+                "chunkSurface": "live with",
+                "headSurface": "live"
+              },
+              "normal": {
+                "sentence": "The family lives with the fact that the father may never work again.",
+                "translation": "这家人接受了一个事实：父亲可能再也不能工作。",
+                "chunkSurface": "lives with",
+                "headSurface": "lives"
+              },
+              "advanced": {
+                "sentence": "Most people can live with a bad decision; what they cannot live with is not being told about it at all.",
+                "translation": "多数人能接受糟糕的决定；他们无法接受的是根本没人告知。",
+                "chunkSurface": "live with",
+                "headSurface": "live"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "look",
+        "phonetic": {
+          "uk": "/lʊk/",
+          "us": "/lʊk/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "看；看起来"
+          },
+          {
+            "pos": "n.",
+            "cn": "看；样子"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "look after",
+            "cn": "照顾；照管",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She looks after her little brother.",
+                "translation": "她照顾弟弟。",
+                "chunkSurface": "looks after",
+                "headSurface": "looks"
+              },
+              "normal": {
+                "sentence": "The same nurse has looked after him for nearly eleven years now.",
+                "translation": "同一位护士照看他已近十一年。",
+                "chunkSurface": "looked after",
+                "headSurface": "looked"
+              },
+              "advanced": {
+                "sentence": "Nobody looks after a system that works, which is why working systems so often fail suddenly and without warning one day.",
+                "translation": "没人照管运行良好的系统，所以运行良好的系统常常有一天突然毫无预警地失灵。",
+                "chunkSurface": "looks after",
+                "headSurface": "looks"
+              }
+            }
+          },
+          {
+            "chunk": "look into",
+            "cn": "调查；研究",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The police looked into the complaint.",
+                "translation": "警方调查了这起投诉。",
+                "chunkSurface": "looked into",
+                "headSurface": "looked"
+              },
+              "normal": {
+                "sentence": "The company promised to look into the delays and did nothing for a year.",
+                "translation": "公司承诺调查延误，一年里什么也没做。",
+                "chunkSurface": "look into",
+                "headSurface": "look"
+              },
+              "advanced": {
+                "sentence": "To promise to look into a problem is to postpone it politely, which is why the phrase is so popular.",
+                "translation": "承诺“调查这个问题”，就是礼貌地把它往后拖，这正是这个说法如此流行的原因。",
+                "chunkSurface": "look into",
+                "headSurface": "look"
+              }
+            }
+          },
+          {
+            "chunk": "look for",
+            "cn": "寻找",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "We are looking for a flat near the school.",
+                "translation": "我们正在找学校附近的房子。",
+                "chunkSurface": "looking for",
+                "headSurface": "looking"
+              },
+              "normal": {
+                "sentence": "The committee spent a year looking for a reason to reject the plan.",
+                "translation": "委员会花了一年找理由否决该方案。",
+                "chunkSurface": "looking for",
+                "headSurface": "looking"
+              },
+              "advanced": {
+                "sentence": "People look for evidence that confirms what they already believe, and then patiently and honestly call it research.",
+                "translation": "人们寻找能证实自己既有信念的证据，然后耐心而诚实地称之为研究。",
+                "chunkSurface": "look for",
+                "headSurface": "look"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "operate",
+        "phonetic": {
+          "uk": "/ˈɒpəreɪt/",
+          "us": "/ˈɑːpəreɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "运行；操作；动手术；经营"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "operate on",
+            "cn": "给…做手术",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The surgeons operated on his knee.",
+                "translation": "外科医生给他的膝盖做了手术。",
+                "chunkSurface": "operated on",
+                "headSurface": "operated"
+              },
+              "normal": {
+                "sentence": "Doctors decided not to operate on the older patient until spring.",
+                "translation": "医生决定等到春天再给这位年长病人做手术。",
+                "chunkSurface": "operate on",
+                "headSurface": "operate"
+              },
+              "advanced": {
+                "sentence": "A hospital that operates on the wrong patient is usually a hospital whose forms were never read properly by anyone at all.",
+                "translation": "给错病人做手术的医院，通常是那种根本没人认真看过表格的医院。",
+                "chunkSurface": "operates on",
+                "headSurface": "operates"
+              }
+            }
+          },
+          {
+            "chunk": "operate a business",
+            "cn": "经营企业",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He operates a small business from home.",
+                "translation": "他在家经营一家小企业。",
+                "chunkSurface": "operates a small business",
+                "headSurface": "operates"
+              },
+              "normal": {
+                "sentence": "Firms that operate a business in three countries face three tax systems at once.",
+                "translation": "在三个国家经营企业的公司要同时面对三套税制。",
+                "chunkSurface": "operate a business",
+                "headSurface": "operate"
+              },
+              "advanced": {
+                "sentence": "Anyone can operate a business in a boom; the real skill appears when customers quietly stop coming and nobody says why.",
+                "translation": "繁荣时谁都能经营企业；真正的本事出现在顾客悄悄不再上门、又没人说明原因的时候。",
+                "chunkSurface": "operate a business",
+                "headSurface": "operate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "prefer",
+        "phonetic": {
+          "uk": "/prɪˈfɜː/",
+          "us": "/prɪˈfɜːr/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "更喜欢；宁愿"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "prefer A to B",
+            "cn": "喜欢A胜过B",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She prefers green tea to coffee.",
+                "translation": "她喜欢绿茶胜过咖啡。",
+                "chunkSurface": "prefers green tea to",
+                "headSurface": "prefers"
+              },
+              "normal": {
+                "sentence": "Most patients prefer a clear explanation to a confident one, surveys suggest.",
+                "translation": "调查显示，多数病人更喜欢清楚的解释，而不是自信的解释。",
+                "chunkSurface": "prefer a clear explanation to",
+                "headSurface": "prefer"
+              },
+              "advanced": {
+                "sentence": "Voters say they prefer honesty to competence, and then vote for whichever of the two sounds more certain in private.",
+                "translation": "选民说他们更看重诚实而非能力，然后私下投票给两者中听起来更确定的那个。",
+                "chunkSurface": "prefer honesty to",
+                "headSurface": "prefer"
+              }
+            }
+          },
+          {
+            "chunk": "prefer to do",
+            "cn": "更愿意做",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I prefer to walk when it is close.",
+                "translation": "路近的时候我更愿意走路。",
+                "chunkSurface": "prefer to",
+                "headSurface": "prefer"
+              },
+              "normal": {
+                "sentence": "Many older patients prefer to be told the truth at home.",
+                "translation": "许多年长病人更愿意在家里被告知实情。",
+                "chunkSurface": "prefer to",
+                "headSurface": "prefer"
+              },
+              "advanced": {
+                "sentence": "Doctors often prefer to be honest with relatives rather than with the patient, which is the opposite of what patients ask for.",
+                "translation": "医生往往更愿意对亲属说实情，而不是对病人说，这与病人的要求恰恰相反。",
+                "chunkSurface": "prefer to",
+                "headSurface": "prefer"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "think",
+        "phonetic": {
+          "uk": "/θɪŋk/",
+          "us": "/θɪŋk/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "想；认为；思考"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "think of",
+            "cn": "想到；想起；认为",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I cannot think of a better example.",
+                "translation": "我想不出更好的例子。",
+                "chunkSurface": "think of",
+                "headSurface": "think"
+              },
+              "normal": {
+                "sentence": "When people think of the sea, they rarely think of the people who work on it.",
+                "translation": "人们想到大海时，很少想到在海上劳作的人。",
+                "chunkSurface": "think of",
+                "headSurface": "think"
+              },
+              "advanced": {
+                "sentence": "What a country thinks of itself is shaped less by its history than by what it teaches children about it.",
+                "translation": "一个国家如何看待自己，与其说由历史塑造，不如说由它教给孩子的东西塑造。",
+                "chunkSurface": "thinks of",
+                "headSurface": "thinks"
+              }
+            }
+          },
+          {
+            "chunk": "think about",
+            "cn": "考虑；思考",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Think about it before you answer.",
+                "translation": "回答之前先想想。",
+                "chunkSurface": "Think about",
+                "headSurface": "Think"
+              },
+              "normal": {
+                "sentence": "The board thinks about every offer for a month and then says nothing.",
+                "translation": "董事会对每个报价都考虑一个月，然后什么也不说。",
+                "chunkSurface": "thinks about",
+                "headSurface": "thinks"
+              },
+              "advanced": {
+                "sentence": "It is easier to think about a problem for years than to even act on it decisively for a single week.",
+                "translation": "把一个难题想上好几年，比果断地动手干上一周要容易。",
+                "chunkSurface": "think about",
+                "headSurface": "think"
+              }
+            }
+          },
+          {
+            "chunk": "think over",
+            "cn": "仔细考虑",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He said he would think it over.",
+                "translation": "他说他会仔细考虑。",
+                "chunkSurface": "think it over",
+                "headSurface": "think"
+              },
+              "normal": {
+                "sentence": "She thinks over every offer for two days before politely refusing it.",
+                "translation": "每个提议她都要考虑两天，然后礼貌地拒绝。",
+                "chunkSurface": "thinks over",
+                "headSurface": "thinks"
+              },
+              "advanced": {
+                "sentence": "Thinking over a decision for a week is usually better than making it in a meeting that ended unexpectedly.",
+                "translation": "把决定考虑一周，通常好过在一场提前结束的会上做决定。",
+                "chunkSurface": "Thinking over",
+                "headSurface": "Thinking"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "arrive",
+        "phonetic": {
+          "uk": "/əˈraɪv/",
+          "us": "/əˈraɪv/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "到达；达成"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "arrive at",
+            "cn": "到达；达成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We arrived at the station early.",
+                "translation": "我们早早到了车站。",
+                "chunkSurface": "arrived at",
+                "headSurface": "arrived"
+              },
+              "normal": {
+                "sentence": "The committee arrived at a decision that nobody could explain satisfactorily.",
+                "translation": "委员会做出了一个谁也无法令人满意地解释的决定。",
+                "chunkSurface": "arrived at",
+                "headSurface": "arrived"
+              },
+              "advanced": {
+                "sentence": "It is one thing to arrive at a conclusion and another to explain honestly, in public, how the journey actually went.",
+                "translation": "得出结论是一回事，公开诚实地解释这段思路究竟怎么走的是另一回事。",
+                "chunkSurface": "arrive at",
+                "headSurface": "arrive"
+              }
+            }
+          },
+          {
+            "chunk": "arrive in",
+            "cn": "到达（城市、国家）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They arrived in Beijing on Monday.",
+                "translation": "他们周一到达北京。",
+                "chunkSurface": "arrived in",
+                "headSurface": "arrived"
+              },
+              "normal": {
+                "sentence": "The train arrived in the capital nearly four hours late that night.",
+                "translation": "那晚火车晚点近四小时才到首都。",
+                "chunkSurface": "arrived in",
+                "headSurface": "arrived"
+              },
+              "advanced": {
+                "sentence": "Aid arrives in a city long after the cameras have gone, which is when it is most needed and least recorded.",
+                "translation": "援助在摄像机离开很久之后才抵达城市，而那正是最需要它、也最少被记录的时候。",
+                "chunkSurface": "arrives in",
+                "headSurface": "arrives"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "ask",
+        "phonetic": {
+          "uk": "/ɑːsk/",
+          "us": "/æsk/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "问；请求；要求"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "ask for",
+            "cn": "请求；要求",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She asked for a glass of water.",
+                "translation": "她要了一杯水。",
+                "chunkSurface": "asked for",
+                "headSurface": "asked"
+              },
+              "normal": {
+                "sentence": "The hospital asked for more money and was told to save instead.",
+                "translation": "医院申请更多经费，却被要求节省。",
+                "chunkSurface": "asked for",
+                "headSurface": "asked"
+              },
+              "advanced": {
+                "sentence": "What people ask for and what they actually need are rarely the same, which is why surveys so often mislead ministers.",
+                "translation": "人们要求的和他们真正需要的很少一致，所以调查常常误导部长们。",
+                "chunkSurface": "ask for",
+                "headSurface": "ask"
+              }
+            }
+          },
+          {
+            "chunk": "ask about",
+            "cn": "询问；打听",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He asked about the price of the ticket.",
+                "translation": "他问了票价。",
+                "chunkSurface": "asked about",
+                "headSurface": "asked"
+              },
+              "normal": {
+                "sentence": "Nobody asked about the cost until after the building was finished completely.",
+                "translation": "直到大楼完全建成之后，才有人问起成本。",
+                "chunkSurface": "asked about",
+                "headSurface": "asked"
+              },
+              "advanced": {
+                "sentence": "The questions that people ask about a new policy reveal more about them than the answers they are willing to accept.",
+                "translation": "人们就新政策提出的问题，比他们愿意接受的答案更能说明他们是怎样的人。",
+                "chunkSurface": "ask about",
+                "headSurface": "ask"
+              }
+            }
+          },
+          {
+            "chunk": "ask sb to do",
+            "cn": "请某人做某事",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She asked me to wait outside.",
+                "translation": "她让我在外面等。",
+                "chunkSurface": "asked me to",
+                "headSurface": "asked"
+              },
+              "normal": {
+                "sentence": "The school asked parents to keep children at home for a week.",
+                "translation": "学校请家长让孩子在家待一周。",
+                "chunkSurface": "asked parents to",
+                "headSurface": "asked"
+              },
+              "advanced": {
+                "sentence": "Being asked to explain your own work to a stranger is the best test of whether you understand it properly.",
+                "translation": "被要求向陌生人解释自己的工作，是检验你是否真正理解它的最好方式。",
+                "chunkSurface": "asked to",
+                "headSurface": "asked"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "believe",
+        "phonetic": {
+          "uk": "/bɪˈliːv/",
+          "us": "/bɪˈliːv/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "相信；认为"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "believe in",
+            "cn": "相信；信任；信仰",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She believes in the value of practice.",
+                "translation": "她相信练习的价值。",
+                "chunkSurface": "believes in",
+                "headSurface": "believes"
+              },
+              "normal": {
+                "sentence": "Doctors still believe in the treatment even though the trial was small.",
+                "translation": "尽管试验规模很小，医生们仍相信这种疗法。",
+                "chunkSurface": "believe in",
+                "headSurface": "believe"
+              },
+              "advanced": {
+                "sentence": "A teacher who believes in a pupil can quietly change what that pupil believes about himself for many years afterwards.",
+                "translation": "一个相信学生的老师，能在此后许多年里悄悄改变这个学生对自己的看法。",
+                "chunkSurface": "believes in",
+                "headSurface": "believes"
+              }
+            }
+          },
+          {
+            "chunk": "believe it or not",
+            "cn": "信不信由你",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Believe it or not, the shop is still open.",
+                "translation": "信不信由你，那家店还开着。",
+                "chunkSurface": "Believe it or not",
+                "headSurface": "believe"
+              },
+              "normal": {
+                "sentence": "Believe it or not, the cheaper of the two options lasted longer by years.",
+                "translation": "信不信由你，两个选项中更便宜的那个反而多用好几年。",
+                "chunkSurface": "Believe it or not",
+                "headSurface": "believe"
+              },
+              "advanced": {
+                "sentence": "Believe it or not, most of the delay was caused by a single unread email quietly sitting in the finance office.",
+                "translation": "信不信由你，大部分延误是财务办公室里一封没人读过的邮件造成的。",
+                "chunkSurface": "Believe it or not",
+                "headSurface": "believe"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "congratulate",
+        "phonetic": {
+          "uk": "/kənˈɡrætʃuleɪt/",
+          "us": "/kənˈɡrætʃuleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "祝贺；恭喜"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "congratulate sb on",
+            "cn": "祝贺某人…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We congratulated her on passing the exam.",
+                "translation": "我们祝贺她通过考试。",
+                "chunkSurface": "congratulated her on",
+                "headSurface": "congratulated"
+              },
+              "normal": {
+                "sentence": "The mayor congratulated the team on a result that nobody had expected.",
+                "translation": "市长祝贺球队取得没人预料到的成绩。",
+                "chunkSurface": "congratulated the team on",
+                "headSurface": "congratulated"
+              },
+              "advanced": {
+                "sentence": "It is easy to congratulate a colleague on a promotion and harder to congratulate the person who got the job instead of you.",
+                "translation": "祝贺同事升职很容易，祝贺那个取代你得到职位的人就难得多。",
+                "chunkSurface": "congratulate a colleague on",
+                "headSurface": "congratulate"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "decide",
+        "phonetic": {
+          "uk": "/dɪˈsaɪd/",
+          "us": "/dɪˈsaɪd/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "决定；判定"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "decide on",
+            "cn": "选定；就…做出决定",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They decided on a name for the baby.",
+                "translation": "他们为宝宝选定了名字。",
+                "chunkSurface": "decided on",
+                "headSurface": "decided"
+              },
+              "normal": {
+                "sentence": "The committee decided on the cheaper design without ever seeing either of them.",
+                "translation": "委员会从未看过两个设计中的任何一个，就选定了更便宜的那个。",
+                "chunkSurface": "decided on",
+                "headSurface": "decided"
+              },
+              "advanced": {
+                "sentence": "What a country decides on in a referendum is often not the question that was actually printed on the ballot.",
+                "translation": "一个国家在公投中决定的，往往不是选票上实际印着的那个问题。",
+                "chunkSurface": "decides on",
+                "headSurface": "decides"
+              }
+            }
+          },
+          {
+            "chunk": "decide to do",
+            "cn": "决定做某事",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She decided to study medicine abroad.",
+                "translation": "她决定出国学医。",
+                "chunkSurface": "decided to",
+                "headSurface": "decided"
+              },
+              "normal": {
+                "sentence": "The firm decided to close the branch rather than raise the wages there.",
+                "translation": "公司决定关闭那家分店，而不是提高那里的工资。",
+                "chunkSurface": "decided to",
+                "headSurface": "decided"
+              },
+              "advanced": {
+                "sentence": "Having decided to build the road, the ministry discovered that the decision had already quietly been made by someone else.",
+                "translation": "决定修路之后，该部门发现这个决定早已被别人悄悄做过了。",
+                "chunkSurface": "decided to",
+                "headSurface": "decided"
+              }
+            }
+          },
+          {
+            "chunk": "decide against",
+            "cn": "决定不做",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They decided against moving house this year.",
+                "translation": "他们决定今年不搬家。",
+                "chunkSurface": "decided against",
+                "headSurface": "decided"
+              },
+              "normal": {
+                "sentence": "The council decided against charging visitors for the museum in the end.",
+                "translation": "委员会最终决定不对参观博物馆的人收费。",
+                "chunkSurface": "decided against",
+                "headSurface": "decided"
+              },
+              "advanced": {
+                "sentence": "Deciding against something is often harder than deciding for it, because nobody thanks you for what did not happen at all.",
+                "translation": "决定不做某事往往比决定做更难，因为没人会为没有发生的事感谢你。",
+                "chunkSurface": "Deciding against",
+                "headSurface": "Deciding"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "exclude",
+        "phonetic": {
+          "uk": "/ɪkˈskluːd/",
+          "us": "/ɪkˈskluːd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "排除；把…排斥在外；不包括"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "exclude from",
+            "cn": "把…排除在…之外",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The club excluded women from membership for years.",
+                "translation": "这家俱乐部多年来把女性排除在会员之外。",
+                "chunkSurface": "excluded women from",
+                "headSurface": "excluded"
+              },
+              "normal": {
+                "sentence": "Children who are excluded from school rarely return to it at all.",
+                "translation": "被学校开除的孩子很少真的回去。",
+                "chunkSurface": "excluded from",
+                "headSurface": "excluded"
+              },
+              "advanced": {
+                "sentence": "A rule that excludes one group from a benefit will be defended by people who never expected to need it.",
+                "translation": "把某一群体排除在福利之外的规则，会被那些从未想过自己会需要它的人捍卫。",
+                "chunkSurface": "excludes one group from",
+                "headSurface": "excludes"
+              }
+            }
+          },
+          {
+            "chunk": "exclude the possibility",
+            "cn": "排除…的可能性",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "We cannot exclude the possibility of rain.",
+                "translation": "我们不能排除下雨的可能。",
+                "chunkSurface": "exclude the possibility",
+                "headSurface": "exclude"
+              },
+              "normal": {
+                "sentence": "The report excludes the possibility that the fault was simply human at first.",
+                "translation": "报告最初排除了错误纯属人为的可能。",
+                "chunkSurface": "excludes the possibility",
+                "headSurface": "excludes"
+              },
+              "advanced": {
+                "sentence": "Good science excludes the possibility of its own error last of all, which is exactly what makes it a real science.",
+                "translation": "好的科学最后才排除自身出错的可能，而这恰恰使它成为真正的科学。",
+                "chunkSurface": "excludes the possibility",
+                "headSurface": "excludes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "inquire",
+        "phonetic": {
+          "uk": "/ɪnˈkwaɪə/",
+          "us": "/ɪnˈkwaɪər/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "询问；调查"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "inquire about",
+            "cn": "询问；打听",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She inquired about the price of the room.",
+                "translation": "她询问了房间的价格。",
+                "chunkSurface": "inquired about",
+                "headSurface": "inquired"
+              },
+              "normal": {
+                "sentence": "Several parents inquired about the new scholarship during the open day.",
+                "translation": "开放日那天，几位家长询问了新的奖学金。",
+                "chunkSurface": "inquired about",
+                "headSurface": "inquired"
+              },
+              "advanced": {
+                "sentence": "People rarely inquire about a service until they are already afraid of both the answer and the true price.",
+                "translation": "人们很少主动打听某项服务，直到他们既怕听到答案，又怕知道真实价格。",
+                "chunkSurface": "inquire about",
+                "headSurface": "inquire"
+              }
+            }
+          },
+          {
+            "chunk": "inquire into",
+            "cn": "调查；查究",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The board inquired into the missing money.",
+                "translation": "董事会对失踪的钱进行了调查。",
+                "chunkSurface": "inquired into",
+                "headSurface": "inquired"
+              },
+              "normal": {
+                "sentence": "A judge was appointed to inquire into the causes of the fire.",
+                "translation": "一位法官被指定调查火灾起因。",
+                "chunkSurface": "inquire into",
+                "headSurface": "inquire"
+              },
+              "advanced": {
+                "sentence": "To inquire into a failure is useful only if the people who caused it cannot themselves choose the investigator in advance.",
+                "translation": "调查一次失败，只有当造成失败的人无法自己预先指定调查者时才有用。",
+                "chunkSurface": "inquire into",
+                "headSurface": "inquire"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "refrain",
+        "phonetic": {
+          "uk": "/rɪˈfreɪn/",
+          "us": "/rɪˈfreɪn/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "克制；避免"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "refrain from",
+            "cn": "避免；克制不做",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Please refrain from smoking in this area.",
+                "translation": "请勿在此区域吸烟。",
+                "chunkSurface": "refrain from",
+                "headSurface": "refrain"
+              },
+              "normal": {
+                "sentence": "The paper refrained from naming the children involved in the accident at all.",
+                "translation": "报纸完全没有点名事故涉及的儿童。",
+                "chunkSurface": "refrained from",
+                "headSurface": "refrained"
+              },
+              "advanced": {
+                "sentence": "A newspaper that refrains from printing what it cannot verify will sometimes be badly beaten by one that does not.",
+                "translation": "拒绝刊登无法核实内容的报纸，有时会被不这么做的报纸狠狠击败。",
+                "chunkSurface": "refrains from",
+                "headSurface": "refrains"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "specialize",
+        "phonetic": {
+          "uk": "/ˈspeʃəlaɪz/",
+          "us": "/ˈspeʃəlaɪz/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "专门从事；专攻"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "specialize in",
+            "cn": "专攻；专门经营",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The clinic specializes in children's teeth.",
+                "translation": "这家诊所专看儿童牙齿。",
+                "chunkSurface": "specializes in",
+                "headSurface": "specializes"
+              },
+              "normal": {
+                "sentence": "She specializes in diseases that most doctors see once in a career.",
+                "translation": "她专攻那些多数医生一生只遇到一次的疾病。",
+                "chunkSurface": "specializes in",
+                "headSurface": "specializes"
+              },
+              "advanced": {
+                "sentence": "A firm that specializes in one product must either grow or be bought, which is why small makers quietly disappear.",
+                "translation": "只专做一款产品的公司要么壮大，要么被收购，这就是小制造商悄悄消失的原因。",
+                "chunkSurface": "specializes in",
+                "headSurface": "specializes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "stem",
+        "phonetic": {
+          "uk": "/stem/",
+          "us": "/stem/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "源于"
+          },
+          {
+            "pos": "n.",
+            "cn": "茎；主干"
+          },
+          {
+            "pos": "vt.",
+            "cn": "阻止"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "stem from",
+            "cn": "源于；由…造成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The problem stems from a lack of staff.",
+                "translation": "问题源于人手不足。",
+                "chunkSurface": "stems from",
+                "headSurface": "stems"
+              },
+              "normal": {
+                "sentence": "Most of the anger stems from being told nothing for three weeks.",
+                "translation": "大部分愤怒源于三周来什么也没被告知。",
+                "chunkSurface": "stems from",
+                "headSurface": "stems"
+              },
+              "advanced": {
+                "sentence": "What looks like rudeness in a hospital often stems from exhaustion, which is far cheaper to fix than a bad character.",
+                "translation": "医院里看似无礼的举动往往源于疲惫，而这比改善品性要省钱得多。",
+                "chunkSurface": "stems from",
+                "headSurface": "stems"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "subscribe",
+        "phonetic": {
+          "uk": "/səbˈskraɪb/",
+          "us": "/səbˈskraɪb/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "订阅；赞同；认购"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "subscribe to",
+            "cn": "订阅；赞同（观点）",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I subscribe to two science magazines.",
+                "translation": "我订阅了两本科学杂志。",
+                "chunkSurface": "subscribe to",
+                "headSurface": "subscribe"
+              },
+              "normal": {
+                "sentence": "The department subscribes to a database that nobody in it has ever used.",
+                "translation": "这个部门订阅了一个部门里从没人用过的数据库。",
+                "chunkSurface": "subscribes to",
+                "headSurface": "subscribes"
+              },
+              "advanced": {
+                "sentence": "Most people subscribe to the idea of fairness until somebody asks exactly what it would cost them personally in practice.",
+                "translation": "多数人赞同公平的理念，直到有人具体问它在实践中会让自已付出什么代价。",
+                "chunkSurface": "subscribe to",
+                "headSurface": "subscribe"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "suspect",
+        "phonetic": {
+          "uk": "/səˈspekt/",
+          "us": "/səˈspekt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "怀疑；猜想"
+          },
+          {
+            "pos": "n.",
+            "cn": "嫌疑人"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "suspect sb of",
+            "cn": "怀疑某人…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The police suspected him of theft.",
+                "translation": "警方怀疑他盗窃。",
+                "chunkSurface": "suspected him of",
+                "headSurface": "suspected"
+              },
+              "normal": {
+                "sentence": "Nobody suspected the accountant of anything at all until the audit last spring.",
+                "translation": "直到去年春天的审计，才有人开始怀疑那位会计。",
+                "chunkSurface": "suspected the accountant of",
+                "headSurface": "suspected"
+              },
+              "advanced": {
+                "sentence": "We suspect others of the faults we are most afraid of in ourselves, which is why accusations are so revealing.",
+                "translation": "我们怀疑别人身上的毛病，往往正是自己最怕有的，所以指责最能暴露人。",
+                "chunkSurface": "suspect others of",
+                "headSurface": "suspect"
+              }
+            }
+          },
+          {
+            "chunk": "suspect that",
+            "cn": "怀疑；猜疑",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I suspect that he knew about it.",
+                "translation": "我怀疑他知情。",
+                "chunkSurface": "suspect that",
+                "headSurface": "suspect"
+              },
+              "normal": {
+                "sentence": "The inspector suspected that the records had been changed after the visit.",
+                "translation": "检查员怀疑记录是在检查之后被改的。",
+                "chunkSurface": "suspected that",
+                "headSurface": "suspected"
+              },
+              "advanced": {
+                "sentence": "Historians suspect that the letter was written many years later, which would explain its convenient detail and its perfect timing.",
+                "translation": "历史学家怀疑这封信是许多年后写的，这能解释它为何细节如此称手、时机又如此完美。",
+                "chunkSurface": "suspect that",
+                "headSurface": "suspect"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "threaten",
+        "phonetic": {
+          "uk": "/ˈθretn/",
+          "us": "/ˈθretn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "威胁；恐吓；危及"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "threaten to do",
+            "cn": "威胁要做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The company threatened to close the factory.",
+                "translation": "公司威胁要关闭工厂。",
+                "chunkSurface": "threatened to",
+                "headSurface": "threatened"
+              },
+              "normal": {
+                "sentence": "The union threatened to strike if the night shift was cut again.",
+                "translation": "工会威胁说，如果夜班再被削减就罢工。",
+                "chunkSurface": "threatened to",
+                "headSurface": "threatened"
+              },
+              "advanced": {
+                "sentence": "A government that threatens to resign over every small defeat soon finds that nobody believes the threat whatsoever.",
+                "translation": "一个每逢小挫折就威胁辞职的政府，很快就会发现根本没人相信这种威胁。",
+                "chunkSurface": "threatens to",
+                "headSurface": "threatens"
+              }
+            }
+          },
+          {
+            "chunk": "be threatened with",
+            "cn": "面临…的威胁",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The library was threatened with closure.",
+                "translation": "图书馆面临关闭的威胁。",
+                "chunkSurface": "threatened with",
+                "headSurface": "threatened"
+              },
+              "normal": {
+                "sentence": "The village is threatened with losing its only remaining bus service next year.",
+                "translation": "这个村子明年可能失去仅存的公交线路。",
+                "chunkSurface": "threatened with",
+                "headSurface": "threatened"
+              },
+              "advanced": {
+                "sentence": "A species threatened with extinction attracts money; a species that is merely quietly becoming rare attracts almost nothing at all.",
+                "translation": "面临灭绝的物种能吸引资金；而只是悄悄变得稀少的物种，几乎什么也吸引不到。",
+                "chunkSurface": "threatened with",
+                "headSurface": "threatened"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "warn",
+        "phonetic": {
+          "uk": "/wɔːn/",
+          "us": "/wɔːrn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "警告；提醒"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "warn sb of",
+            "cn": "警告某人注意…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The doctor warned him of the risk.",
+                "translation": "医生警告他有风险。",
+                "chunkSurface": "warned him of",
+                "headSurface": "warned"
+              },
+              "normal": {
+                "sentence": "Engineers warned the city of the danger two years before the collapse.",
+                "translation": "工程师在垮塌两年前就警告过这座城市有危险。",
+                "chunkSurface": "warned the city of",
+                "headSurface": "warned"
+              },
+              "advanced": {
+                "sentence": "Being warned of a danger that arrives slowly is harder to act on than being warned of one that is already here.",
+                "translation": "对一个缓慢逼近的危险发出警告，比对一个已经到来的危险发出警告更难促使人行动。",
+                "chunkSurface": "warned of",
+                "headSurface": "warned"
+              }
+            }
+          },
+          {
+            "chunk": "warn against",
+            "cn": "告诫不要…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report warns against cutting the budget.",
+                "translation": "报告警告不要削减预算。",
+                "chunkSurface": "warns against",
+                "headSurface": "warns"
+              },
+              "normal": {
+                "sentence": "Doctors warn against using the drug for more than a week at a time.",
+                "translation": "医生告诫，这种药一次使用不要超过一周。",
+                "chunkSurface": "warn against",
+                "headSurface": "warn"
+              },
+              "advanced": {
+                "sentence": "Officials warn against panic while quietly buying for months what the public has been told not to want at all.",
+                "translation": "官员一边告诫不要恐慌，一边悄悄囤积数月之久那些被告知公众根本不需要的东西。",
+                "chunkSurface": "warn against",
+                "headSurface": "warn"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reason",
+        "phonetic": {
+          "uk": "/ˈriːzn/",
+          "us": "/ˈriːzn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "原因；理由；理性"
+          },
+          {
+            "pos": "v.",
+            "cn": "推理"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reason for",
+            "cn": "…的原因；…的理由",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is no reason for panic.",
+                "translation": "没有理由恐慌。",
+                "chunkSurface": "reason for",
+                "headSurface": "reason"
+              },
+              "normal": {
+                "sentence": "The report gives three reasons for the fall in demand.",
+                "translation": "报告给出了需求下降的三个原因。",
+                "chunkSurface": "reasons for",
+                "headSurface": "reasons"
+              },
+              "advanced": {
+                "sentence": "The reason for the delay was never hidden; it was simply never written down where anyone could find it again.",
+                "translation": "延误的原因从未被隐瞒，只是从未写在任何人能再次找到的地方。",
+                "chunkSurface": "reason for",
+                "headSurface": "reason"
+              }
+            }
+          },
+          {
+            "chunk": "for some reason",
+            "cn": "不知为何；由于某种原因",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "For some reason, the door was locked.",
+                "translation": "不知为何，门锁着。",
+                "chunkSurface": "For some reason",
+                "headSurface": "reason"
+              },
+              "normal": {
+                "sentence": "For some reason the town has never rebuilt the bridge since the flood.",
+                "translation": "不知为何，这个镇自洪水以后一直没重修那座桥。",
+                "chunkSurface": "For some reason",
+                "headSurface": "reason"
+              },
+              "advanced": {
+                "sentence": "For some reason, a rule that nobody can explain is obeyed more strictly than one that everybody understands in practice.",
+                "translation": "不知为何，没人能解释的规则，比人人都懂的规则在实践中被更严格地遵守。",
+                "chunkSurface": "For some reason",
+                "headSurface": "reason"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "keen",
+        "phonetic": {
+          "uk": "/kiːn/",
+          "us": "/kiːn/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "热衷的；渴望的；敏锐的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be keen on",
+            "cn": "热衷于；喜欢",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is very keen on tennis.",
+                "translation": "她非常喜欢网球。",
+                "chunkSurface": "keen on",
+                "headSurface": "keen"
+              },
+              "normal": {
+                "sentence": "He is keen on the idea, though he has not read the details.",
+                "translation": "他很赞同这个想法，尽管还没读细节。",
+                "chunkSurface": "keen on",
+                "headSurface": "keen"
+              },
+              "advanced": {
+                "sentence": "Being keen on a plan is not the same thing as being willing to pay for it out of your own pocket.",
+                "translation": "喜欢一个方案，和愿意自掏腰包为它付钱，并不是一回事。",
+                "chunkSurface": "keen on",
+                "headSurface": "keen"
+              }
+            }
+          },
+          {
+            "chunk": "be keen to",
+            "cn": "渴望做…；急于做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They are keen to help with the survey.",
+                "translation": "他们很想帮忙做这项调查。",
+                "chunkSurface": "keen to",
+                "headSurface": "keen"
+              },
+              "normal": {
+                "sentence": "New staff are usually keen to prove themselves in their first month.",
+                "translation": "新员工通常急于在第一个月证明自己。",
+                "chunkSurface": "keen to",
+                "headSurface": "keen"
+              },
+              "advanced": {
+                "sentence": "A government keen to be seen as green will always plant its trees where the photographs are easiest to take.",
+                "translation": "急于被视为环保的政府，总把树种在最容易拍照的地方。",
+                "chunkSurface": "keen to",
+                "headSurface": "keen"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "full",
+        "phonetic": {
+          "uk": "/fʊl/",
+          "us": "/fʊl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "满的；充满的；完全的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be full of",
+            "cn": "充满…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The room was full of books.",
+                "translation": "房间里堆满了书。",
+                "chunkSurface": "full of",
+                "headSurface": "full"
+              },
+              "normal": {
+                "sentence": "The report is full of confident numbers and rather short of conclusions.",
+                "translation": "报告里满是自信的数字，结论却相当少。",
+                "chunkSurface": "full of",
+                "headSurface": "full"
+              },
+              "advanced": {
+                "sentence": "A plan full of targets is often a plan with no priority at all, which is why it survives every review.",
+                "translation": "满是目标的计划往往毫无优先级，所以它总能通过每一次评审。",
+                "chunkSurface": "full of",
+                "headSurface": "full"
+              }
+            }
+          },
+          {
+            "chunk": "in full",
+            "cn": "全额；全文",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He paid the fee in full.",
+                "translation": "他全额支付了费用。",
+                "chunkSurface": "in full",
+                "headSurface": "full"
+              },
+              "normal": {
+                "sentence": "The report was published in full only after a court order.",
+                "translation": "报告直到法院下令后才全文公布。",
+                "chunkSurface": "in full",
+                "headSurface": "full"
+              },
+              "advanced": {
+                "sentence": "A promise paid in full is much rarer than one repeated in full, and both are usually counted exactly the same.",
+                "translation": "被全额兑现的承诺，比被全文重复的承诺稀少得多，而两者通常被算得一模一样。",
+                "chunkSurface": "in full",
+                "headSurface": "full"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "confident",
+        "phonetic": {
+          "uk": "/ˈkɒnfɪdənt/",
+          "us": "/ˈkɑːnfɪdənt/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "自信的；确信的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be confident of",
+            "cn": "对…有信心",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We are confident of a good result.",
+                "translation": "我们对好结果有信心。",
+                "chunkSurface": "confident of",
+                "headSurface": "confident"
+              },
+              "normal": {
+                "sentence": "The company is confident of winning the contract, though the price is high.",
+                "translation": "尽管价格偏高，公司有信心拿下合同。",
+                "chunkSurface": "confident of",
+                "headSurface": "confident"
+              },
+              "advanced": {
+                "sentence": "Being confident of a conclusion is not evidence for it, however many people around the table quietly share the confidence.",
+                "translation": "对结论有信心并不构成证据，无论桌边多少人默默抱有同样的信心。",
+                "chunkSurface": "confident of",
+                "headSurface": "confident"
+              }
+            }
+          },
+          {
+            "chunk": "be confident that",
+            "cn": "确信…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Doctors are confident that he will recover.",
+                "translation": "医生确信他会康复。",
+                "chunkSurface": "confident that",
+                "headSurface": "confident"
+              },
+              "normal": {
+                "sentence": "The minister is confident that the deal will pass, but has not read it.",
+                "translation": "部长确信协议会通过，却还没读过它。",
+                "chunkSurface": "confident that",
+                "headSurface": "confident"
+              },
+              "advanced": {
+                "sentence": "A government confident that it will be believed should ask why it has spent so much public money on advertising so far.",
+                "translation": "一个确信自己会被相信的政府，该问问自己为何至今在宣传上花了这么多公帑。",
+                "chunkSurface": "confident that",
+                "headSurface": "confident"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "familiar",
+        "phonetic": {
+          "uk": "/fəˈmɪliə/",
+          "us": "/fəˈmɪliər/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "熟悉的；常见的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be familiar with",
+            "cn": "熟悉；通晓",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I am familiar with this software.",
+                "translation": "我熟悉这个软件。",
+                "chunkSurface": "familiar with",
+                "headSurface": "familiar"
+              },
+              "normal": {
+                "sentence": "Most doctors are familiar with the drug but not with its price.",
+                "translation": "多数医生熟悉这种药，却不清楚它的价格。",
+                "chunkSurface": "familiar with",
+                "headSurface": "familiar"
+              },
+              "advanced": {
+                "sentence": "Being familiar with an argument is not the same as having examined it, which is why debates repeat for decades.",
+                "translation": "熟悉一个论点不等于审视过它，这就是争论会重复几十年的原因。",
+                "chunkSurface": "familiar with",
+                "headSurface": "familiar"
+              }
+            }
+          },
+          {
+            "chunk": "familiar to",
+            "cn": "为…所熟悉",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The story is familiar to every student.",
+                "translation": "这个故事每个学生都熟悉。",
+                "chunkSurface": "familiar to",
+                "headSurface": "familiar"
+              },
+              "normal": {
+                "sentence": "The smell was familiar to her, though she could not place it.",
+                "translation": "那气味她很熟悉，却说不出在哪里闻过。",
+                "chunkSurface": "familiar to",
+                "headSurface": "familiar"
+              },
+              "advanced": {
+                "sentence": "A face familiar to millions can walk through a city unobserved, which its owner finds both a relief and an insult.",
+                "translation": "一张千百万人都熟悉的脸可以不被注意地穿过城市，其主人觉得这既是解脱也是侮辱。",
+                "chunkSurface": "familiar to",
+                "headSurface": "familiar"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "free",
+        "phonetic": {
+          "uk": "/friː/",
+          "us": "/friː/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "自由的；免费的；免于…的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be free from",
+            "cn": "没有…的；免于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The water is free from bacteria.",
+                "translation": "这水不含细菌。",
+                "chunkSurface": "free from",
+                "headSurface": "free"
+              },
+              "normal": {
+                "sentence": "No report is free from the assumptions of the people who wrote it.",
+                "translation": "没有一份报告能摆脱撰写者的预设。",
+                "chunkSurface": "free from",
+                "headSurface": "free"
+              },
+              "advanced": {
+                "sentence": "A judgment free from prejudice is an ideal, not a description of any judgment actually made in public life.",
+                "translation": "不带偏见的判断是一种理想，而不是对公共生活中任何实际判断的描述。",
+                "chunkSurface": "free from",
+                "headSurface": "free"
+              }
+            }
+          },
+          {
+            "chunk": "free of charge",
+            "cn": "免费",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The repair was done free of charge.",
+                "translation": "这次维修是免费的。",
+                "chunkSurface": "free of charge",
+                "headSurface": "free"
+              },
+              "normal": {
+                "sentence": "The museum is free of charge on the first Sunday of each month.",
+                "translation": "博物馆每月第一个周日免费开放。",
+                "chunkSurface": "free of charge",
+                "headSurface": "free"
+              },
+              "advanced": {
+                "sentence": "A service free of charge is not free; somebody pays, and usually somebody who was never properly asked in advance.",
+                "translation": "免费的服务并不免费；总有人付钱，而且往往是事先从未被好好征询过的人。",
+                "chunkSurface": "free of charge",
+                "headSurface": "free"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "grateful",
+        "phonetic": {
+          "uk": "/ˈɡreɪtfl/",
+          "us": "/ˈɡreɪtfl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "感激的；感谢的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be grateful for",
+            "cn": "感激…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We are grateful for your help.",
+                "translation": "我们感谢你的帮助。",
+                "chunkSurface": "grateful for",
+                "headSurface": "grateful"
+              },
+              "normal": {
+                "sentence": "The town is grateful for the donation but would rather have the factory back.",
+                "translation": "这个镇感激这笔捐款，但更希望工厂回来。",
+                "chunkSurface": "grateful for",
+                "headSurface": "grateful"
+              },
+              "advanced": {
+                "sentence": "Being grateful for small mercies is a virtue, and a danger when it stops people asking for larger ones at all.",
+                "translation": "对小小的恩惠心存感激是美德，但当它让人根本不再争取更大的东西时，就成了一种危险。",
+                "chunkSurface": "grateful for",
+                "headSurface": "grateful"
+              }
+            }
+          },
+          {
+            "chunk": "be grateful to",
+            "cn": "感激（某人）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She is grateful to her teachers.",
+                "translation": "她很感激她的老师们。",
+                "chunkSurface": "grateful to",
+                "headSurface": "grateful"
+              },
+              "normal": {
+                "sentence": "Patients are grateful to anyone who takes time to explain what is happening.",
+                "translation": "病人感激任何肯花时间解释发生了什么的人。",
+                "chunkSurface": "grateful to",
+                "headSurface": "grateful"
+              },
+              "advanced": {
+                "sentence": "A public that is grateful to a hospital for surviving will not notice what it had to give up quietly.",
+                "translation": "一个因医院勉强维持而心怀感激的公众，不会注意到医院悄悄放弃了什么。",
+                "chunkSurface": "grateful to",
+                "headSurface": "grateful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "eager",
+        "phonetic": {
+          "uk": "/ˈiːɡə/",
+          "us": "/ˈiːɡər/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "渴望的；热切的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be eager to",
+            "cn": "渴望做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The students are eager to start.",
+                "translation": "学生们渴望开始。",
+                "chunkSurface": "eager to",
+                "headSurface": "eager"
+              },
+              "normal": {
+                "sentence": "New ministers are always eager to announce something in their first week.",
+                "translation": "新部长在第一周总急于宣布点什么。",
+                "chunkSurface": "eager to",
+                "headSurface": "eager"
+              },
+              "advanced": {
+                "sentence": "Being eager to please is a useful quality in a waiter and a dangerous one in a senior government adviser.",
+                "translation": "急于讨好，对服务员是有用的品质，对政府高级顾问则是危险的品质。",
+                "chunkSurface": "eager to",
+                "headSurface": "eager"
+              }
+            }
+          },
+          {
+            "chunk": "be eager for",
+            "cn": "渴望得到…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The town is eager for news.",
+                "translation": "这个镇渴望得到消息。",
+                "chunkSurface": "eager for",
+                "headSurface": "eager"
+              },
+              "normal": {
+                "sentence": "Investors are eager for any sign at all that the recession is ending.",
+                "translation": "投资者渴望看到衰退结束的任何迹象。",
+                "chunkSurface": "eager for",
+                "headSurface": "eager"
+              },
+              "advanced": {
+                "sentence": "A country eager for approval will borrow to build things it cannot maintain, and confidently call it progress for a decade.",
+                "translation": "渴望获得认可的国家会借钱建造自己无力维护的东西，并自信地称之为进步长达十年。",
+                "chunkSurface": "eager for",
+                "headSurface": "eager"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "liable",
+        "phonetic": {
+          "uk": "/ˈlaɪəbl/",
+          "us": "/ˈlaɪəbl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "易于…的；有责任的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be liable to",
+            "cn": "易于；往往会",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Old pipes are liable to burst in winter.",
+                "translation": "旧管道在冬天容易爆裂。",
+                "chunkSurface": "liable to",
+                "headSurface": "liable"
+              },
+              "normal": {
+                "sentence": "A tired driver is liable to miss a signal he has seen a hundred times.",
+                "translation": "疲劳的司机容易错过他看过一百遍的信号。",
+                "chunkSurface": "liable to",
+                "headSurface": "liable"
+              },
+              "advanced": {
+                "sentence": "Any measure that is easy to explain is liable to be believed, whether or not it actually works in practice at all.",
+                "translation": "任何容易解释的措施都容易被相信，无论它在实践中是否真的有效。",
+                "chunkSurface": "liable to",
+                "headSurface": "liable"
+              }
+            }
+          },
+          {
+            "chunk": "be liable for",
+            "cn": "对…负责；有…的责任",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company is liable for the damage.",
+                "translation": "公司对损害负有责任。",
+                "chunkSurface": "liable for",
+                "headSurface": "liable"
+              },
+              "normal": {
+                "sentence": "Owners are liable for repairs, even when tenants themselves cause the damage.",
+                "translation": "即使损害是租客自己造成的，房东也要负责维修。",
+                "chunkSurface": "liable for",
+                "headSurface": "liable"
+              },
+              "advanced": {
+                "sentence": "Nobody is liable for a decision that was made by everyone in the room and signed by no one individually.",
+                "translation": "一个由屋里所有人共同做出、却没有一个人单独签字的决定，谁也不必负责。",
+                "chunkSurface": "liable for",
+                "headSurface": "liable"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "similar",
+        "phonetic": {
+          "uk": "/ˈsɪmələ/",
+          "us": "/ˈsɪmələr/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "相似的；类似的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be similar to",
+            "cn": "与…相似",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "This case is similar to the last one.",
+                "translation": "这个案子与上一个相似。",
+                "chunkSurface": "similar to",
+                "headSurface": "similar"
+              },
+              "normal": {
+                "sentence": "The two schemes are similar to each other in cost but not in effect.",
+                "translation": "两个方案在成本上彼此相似，效果却不同。",
+                "chunkSurface": "similar to",
+                "headSurface": "similar"
+              },
+              "advanced": {
+                "sentence": "A policy similar to one that failed elsewhere may still work, which is a favourite argument and a weak one.",
+                "translation": "与别处失败政策相似的政策也可能奏效，这是人们爱用的论证，却是站不住的论证。",
+                "chunkSurface": "similar to",
+                "headSurface": "similar"
+              }
+            }
+          },
+          {
+            "chunk": "similar in",
+            "cn": "在…方面相似",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The two houses are similar in size.",
+                "translation": "这两栋房子大小相近。",
+                "chunkSurface": "similar in",
+                "headSurface": "similar"
+              },
+              "normal": {
+                "sentence": "The two candidates are similar in experience but very different in temperament.",
+                "translation": "两位候选人经验相近，性情却大不相同。",
+                "chunkSurface": "similar in",
+                "headSurface": "similar"
+              },
+              "advanced": {
+                "sentence": "Countries similar in income can differ wildly in health, which suggests that money is not the whole story at all.",
+                "translation": "收入相近的国家在健康水平上可能差别极大，这说明钱根本不是全部原因。",
+                "chunkSurface": "similar in",
+                "headSurface": "similar"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sure",
+        "phonetic": {
+          "uk": "/ʃʊə/",
+          "us": "/ʃʊr/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "确信的；一定的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be sure of",
+            "cn": "确信；对…有把握",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I am sure of the answer.",
+                "translation": "我确信答案。",
+                "chunkSurface": "sure of",
+                "headSurface": "sure"
+              },
+              "normal": {
+                "sentence": "Nobody is sure of the number, though three offices have published one.",
+                "translation": "没人确定这个数字，尽管已有三个部门公布了它。",
+                "chunkSurface": "sure of",
+                "headSurface": "sure"
+              },
+              "advanced": {
+                "sentence": "Being sure of something is a feeling, not a proof, and the feeling is usually strongest where evidence is thinnest.",
+                "translation": "对某事确信是一种感觉而非证明，而这种感觉通常在证据最薄弱处最强。",
+                "chunkSurface": "sure of",
+                "headSurface": "sure"
+              }
+            }
+          },
+          {
+            "chunk": "make sure",
+            "cn": "确保；查明",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Make sure the door is locked.",
+                "translation": "确认门锁好了。",
+                "chunkSurface": "Make sure",
+                "headSurface": "sure"
+              },
+              "normal": {
+                "sentence": "The nurse made sure that every patient had water within reach.",
+                "translation": "护士确保每位病人手边都有水。",
+                "chunkSurface": "made sure",
+                "headSurface": "sure"
+              },
+              "advanced": {
+                "sentence": "A manager who makes sure of everything personally becomes the reason that nothing at all happens when she is away.",
+                "translation": "凡事都要亲自确认的经理，会变成她不在时什么事都办不成的原因。",
+                "chunkSurface": "makes sure of",
+                "headSurface": "sure"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "sensitive",
+        "phonetic": {
+          "uk": "/ˈsensətɪv/",
+          "us": "/ˈsensətɪv/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "敏感的；灵敏的；体贴的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be sensitive to",
+            "cn": "对…敏感；体察",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The instrument is sensitive to temperature.",
+                "translation": "这台仪器对温度敏感。",
+                "chunkSurface": "sensitive to",
+                "headSurface": "sensitive"
+              },
+              "normal": {
+                "sentence": "Employers should be more sensitive to requests for flexible working hours than they are.",
+                "translation": "雇主对弹性工时的请求应比现在更体察。",
+                "chunkSurface": "sensitive to",
+                "headSurface": "sensitive"
+              },
+              "advanced": {
+                "sentence": "A system sensitive to every complaint will end up serving whoever complains loudest rather than whoever actually needs the most help.",
+                "translation": "对每条投诉都敏感的体系，最终服务的是抱怨最响的人，而不是最需要帮助的人。",
+                "chunkSurface": "sensitive to",
+                "headSurface": "sensitive"
+              }
+            }
+          },
+          {
+            "chunk": "sensitive about",
+            "cn": "对…敏感；在意",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He is sensitive about his accent.",
+                "translation": "他对自己的口音很敏感。",
+                "chunkSurface": "sensitive about",
+                "headSurface": "sensitive"
+              },
+              "normal": {
+                "sentence": "The company is unusually sensitive about questions concerning its safety record these days.",
+                "translation": "这家公司近来对涉及其安全记录的问题异常敏感。",
+                "chunkSurface": "sensitive about",
+                "headSurface": "sensitive"
+              },
+              "advanced": {
+                "sentence": "People are most sensitive about the faults they suspect are true, which is why the mildest remark can start a quarrel.",
+                "translation": "人们对自认为属实的缺点最为敏感，所以最温和的一句话也能引发争吵。",
+                "chunkSurface": "sensitive about",
+                "headSurface": "sensitive"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "guilty",
+        "phonetic": {
+          "uk": "/ˈɡɪlti/",
+          "us": "/ˈɡɪlti/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "有罪的；内疚的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be guilty of",
+            "cn": "犯有…；有…的罪责",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He was found guilty of fraud.",
+                "translation": "他被判犯有诈骗罪。",
+                "chunkSurface": "guilty of",
+                "headSurface": "guilty"
+              },
+              "normal": {
+                "sentence": "The company was guilty of the same error in three separate reports.",
+                "translation": "这家公司在三份不同的报告里犯了同样的错误。",
+                "chunkSurface": "guilty of",
+                "headSurface": "guilty"
+              },
+              "advanced": {
+                "sentence": "A society can be guilty of a habit without any person being guilty of a crime, which is why blame is so unsatisfying.",
+                "translation": "一个社会可以犯有某种习气之过，却没有一个人犯下罪行，这就是追责总让人不满的原因。",
+                "chunkSurface": "guilty of",
+                "headSurface": "guilty"
+              }
+            }
+          },
+          {
+            "chunk": "feel guilty about",
+            "cn": "对…感到内疚",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She feels guilty about leaving early.",
+                "translation": "她为早走感到内疚。",
+                "chunkSurface": "feels guilty about",
+                "headSurface": "guilty"
+              },
+              "normal": {
+                "sentence": "Parents often feel guilty about working long hours, and children rarely notice.",
+                "translation": "父母常为长时间工作而内疚，孩子却很少察觉。",
+                "chunkSurface": "feel guilty about",
+                "headSurface": "guilty"
+              },
+              "advanced": {
+                "sentence": "Feeling guilty about something you cannot change is a way of paying for it without doing anything useful at all.",
+                "translation": "为无法改变的事感到内疚，是一种什么有用的事都不做就算偿付的方式。",
+                "chunkSurface": "Feeling guilty about",
+                "headSurface": "guilty"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "attitude",
+        "phonetic": {
+          "uk": "/ˈætɪtjuːd/",
+          "us": "/ˈætɪtuːd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "态度；看法"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "attitude to",
+            "cn": "对…的态度",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "His attitude to work has changed.",
+                "translation": "他对工作的态度变了。",
+                "chunkSurface": "attitude to",
+                "headSurface": "attitude"
+              },
+              "normal": {
+                "sentence": "The report examines public attitudes to the proposed railway and finds them divided.",
+                "translation": "报告考察了公众对拟建铁路的态度，发现意见分裂。",
+                "chunkSurface": "attitudes to",
+                "headSurface": "attitudes"
+              },
+              "advanced": {
+                "sentence": "What a country's attitude to failure reveals is whether it expects people to try again or to hide quietly for years afterwards.",
+                "translation": "一个国家对失败的态度所揭示的，是它期待人们再试一次，还是悄悄躲起来好多年。",
+                "chunkSurface": "attitude to",
+                "headSurface": "attitude"
+              }
+            }
+          },
+          {
+            "chunk": "change one's attitude",
+            "cn": "改变态度",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He changed his attitude after the meeting.",
+                "translation": "会后他改变了态度。",
+                "chunkSurface": "changed his attitude",
+                "headSurface": "attitude"
+              },
+              "normal": {
+                "sentence": "The campaign changed attitudes to waste more than any law has managed.",
+                "translation": "这场运动对人们废弃物态度的改变，超过任何法律所能做到的。",
+                "chunkSurface": "changed attitudes to",
+                "headSurface": "attitudes"
+              },
+              "advanced": {
+                "sentence": "What changes an attitude is rarely an argument; it is usually a person, and often a person who is not trying.",
+                "translation": "改变态度的很少是论证，通常是一个人，而且往往是一个并未刻意为之的人。",
+                "chunkSurface": "changes an attitude",
+                "headSurface": "attitude"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "belief",
+        "phonetic": {
+          "uk": "/bɪˈliːf/",
+          "us": "/bɪˈliːf/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "信念；相信；信仰"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "belief in",
+            "cn": "对…的信念；相信",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She has belief in her students.",
+                "translation": "她相信自己的学生。",
+                "chunkSurface": "belief in",
+                "headSurface": "belief"
+              },
+              "normal": {
+                "sentence": "The plan rests on a belief in the value of small classes.",
+                "translation": "这个方案建立在相信小班价值的信念之上。",
+                "chunkSurface": "belief in",
+                "headSurface": "belief"
+              },
+              "advanced": {
+                "sentence": "A belief in progress is easier to hold when you have never had to explain it to someone it passed by.",
+                "translation": "当你从未需要向被进步抛下的人解释它时，相信进步要容易得多。",
+                "chunkSurface": "belief in",
+                "headSurface": "belief"
+              }
+            }
+          },
+          {
+            "chunk": "beyond belief",
+            "cn": "难以置信",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The final cost was beyond belief.",
+                "translation": "最终费用令人难以置信。",
+                "chunkSurface": "beyond belief",
+                "headSurface": "belief"
+              },
+              "normal": {
+                "sentence": "The waste in that department was beyond belief, and nobody resigned.",
+                "translation": "那个部门的浪费令人难以置信，却没人辞职。",
+                "chunkSurface": "beyond belief",
+                "headSurface": "belief"
+              },
+              "advanced": {
+                "sentence": "What makes a disaster beyond belief is not its size but the number of warnings that were filed and never read.",
+                "translation": "让一场灾难难以置信的不是它的规模，而是被归档却从未被阅读的警告数量。",
+                "chunkSurface": "beyond belief",
+                "headSurface": "belief"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "comment",
+        "phonetic": {
+          "uk": "/ˈkɒment/",
+          "us": "/ˈkɑːment/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "评论"
+          },
+          {
+            "pos": "v.",
+            "cn": "评论"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "comment on",
+            "cn": "对…发表评论",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The minister refused to comment on the case.",
+                "translation": "部长拒绝就此案发表评论。",
+                "chunkSurface": "comment on",
+                "headSurface": "comment"
+              },
+              "normal": {
+                "sentence": "The company did not comment on why the recall took six months.",
+                "translation": "公司没有说明为何召回用了六个月。",
+                "chunkSurface": "comment on",
+                "headSurface": "comment"
+              },
+              "advanced": {
+                "sentence": "Officials will comment on a failure only when they have already decided, in private, whom to blame for it.",
+                "translation": "官员只有在私下已决定归咎于谁之后，才会对一次失误发表评论。",
+                "chunkSurface": "comment on",
+                "headSurface": "comment"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "confidence",
+        "phonetic": {
+          "uk": "/ˈkɒnfɪdəns/",
+          "us": "/ˈkɑːnfɪdəns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "信心；信任；自信"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "confidence in",
+            "cn": "对…的信心",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Voters have lost confidence in the board.",
+                "translation": "选民对董事会失去了信心。",
+                "chunkSurface": "confidence in",
+                "headSurface": "confidence"
+              },
+              "normal": {
+                "sentence": "Confidence in the police fell sharply after the report was suppressed.",
+                "translation": "报告被压下后，公众对警方的信任急剧下降。",
+                "chunkSurface": "Confidence in",
+                "headSurface": "Confidence"
+              },
+              "advanced": {
+                "sentence": "Confidence in an institution is slow to build, quick to lose, and almost impossible to recover once it has been spent.",
+                "translation": "对机构的信任建立得慢、失去得快，一旦耗尽几乎无法恢复。",
+                "chunkSurface": "Confidence in",
+                "headSurface": "Confidence"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "damage",
+        "phonetic": {
+          "uk": "/ˈdæmɪdʒ/",
+          "us": "/ˈdæmɪdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "损害；损失"
+          },
+          {
+            "pos": "vt.",
+            "cn": "损害"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "damage to",
+            "cn": "对…的损害",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The storm caused damage to the roof.",
+                "translation": "暴风雨对屋顶造成了损坏。",
+                "chunkSurface": "damage to",
+                "headSurface": "damage"
+              },
+              "normal": {
+                "sentence": "The report found no damage to the structure, only to its reputation.",
+                "translation": "报告认定结构没有受损，受损的只是声誉。",
+                "chunkSurface": "damage to",
+                "headSurface": "damage"
+              },
+              "advanced": {
+                "sentence": "The damage to a child's confidence is rarely visible in the year it happens, and often quietly lasts for decades.",
+                "translation": "孩子自信所受的伤害在发生那年很少看得出来，且往往悄悄持续数十年。",
+                "chunkSurface": "damage to",
+                "headSurface": "damage"
+              }
+            }
+          },
+          {
+            "chunk": "do damage to",
+            "cn": "对…造成损害",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The delay did damage to the company's name.",
+                "translation": "这次延误损害了公司的名声。",
+                "chunkSurface": "did damage to",
+                "headSurface": "damage"
+              },
+              "normal": {
+                "sentence": "A single careless sentence can do damage to a career built over thirty years.",
+                "translation": "一句不慎的话就能损害三十年建立的事业。",
+                "chunkSurface": "do damage to",
+                "headSurface": "damage"
+              },
+              "advanced": {
+                "sentence": "What does damage to a public service is not one scandal but the habit of explaining nothing at all to anyone.",
+                "translation": "真正损害公共服务的不是一桩丑闻，而是对任何人都不作任何解释的习惯。",
+                "chunkSurface": "does damage to",
+                "headSurface": "damage"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "emphasis",
+        "phonetic": {
+          "uk": "/ˈemfəsɪs/",
+          "us": "/ˈemfəsɪs/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "强调；重点"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "emphasis on",
+            "cn": "对…的强调；侧重",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is more emphasis on speaking now.",
+                "translation": "现在更强调口语。",
+                "chunkSurface": "emphasis on",
+                "headSurface": "emphasis"
+              },
+              "normal": {
+                "sentence": "The new course puts far greater emphasis on evidence than on opinion.",
+                "translation": "新课程远比重视观点更重视证据。",
+                "chunkSurface": "emphasis on",
+                "headSurface": "emphasis"
+              },
+              "advanced": {
+                "sentence": "An emphasis on measurable results can quietly change, within a few years, what a school believes its whole purpose to be.",
+                "translation": "对可量化成果的强调，能在几年内悄悄改变一所学校对自身全部使命的认知。",
+                "chunkSurface": "emphasis on",
+                "headSurface": "emphasis"
+              }
+            }
+          },
+          {
+            "chunk": "place emphasis on",
+            "cn": "强调；重视",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report places emphasis on prevention.",
+                "translation": "报告强调预防。",
+                "chunkSurface": "places emphasis on",
+                "headSurface": "emphasis"
+              },
+              "normal": {
+                "sentence": "The government places emphasis on training rather than on wages or housing.",
+                "translation": "政府重视培训，而不是工资或住房。",
+                "chunkSurface": "places emphasis on",
+                "headSurface": "emphasis"
+              },
+              "advanced": {
+                "sentence": "Placing emphasis on a target is a way of choosing, quietly and politely, which parts of a problem to ignore publicly.",
+                "translation": "强调某个指标，是一种悄悄而礼貌地选择哪些问题可以公开忽视的方式。",
+                "chunkSurface": "Placing emphasis on",
+                "headSurface": "emphasis"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "exception",
+        "phonetic": {
+          "uk": "/ɪkˈsepʃn/",
+          "us": "/ɪkˈsepʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "例外；除外"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "exception to",
+            "cn": "…的例外",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is an exception to every rule.",
+                "translation": "每条规则都有例外。",
+                "chunkSurface": "exception to",
+                "headSurface": "exception"
+              },
+              "normal": {
+                "sentence": "The library is an exception to the town's record of closing services.",
+                "translation": "在这个镇不断关闭公共服务的记录中，图书馆是个例外。",
+                "chunkSurface": "exception to",
+                "headSurface": "exception"
+              },
+              "advanced": {
+                "sentence": "Every exception to a rule sends a message about who matters, and everybody affected reads it very quickly indeed.",
+                "translation": "规则的每个例外都在传递“谁更重要”的信息，而所有受影响的人都读得极快。",
+                "chunkSurface": "exception to",
+                "headSurface": "exception"
+              }
+            }
+          },
+          {
+            "chunk": "without exception",
+            "cn": "无一例外",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Every member, without exception, agreed to the change.",
+                "translation": "每位成员无一例外都同意这一变动。",
+                "chunkSurface": "without exception",
+                "headSurface": "exception"
+              },
+              "normal": {
+                "sentence": "Every report he wrote, without exception, ended with a request for more staff.",
+                "translation": "他写的每份报告无一例外都以请求增加人手结尾。",
+                "chunkSurface": "without exception",
+                "headSurface": "exception"
+              },
+              "advanced": {
+                "sentence": "Rules that are enforced without exception are rare, and rules that claim to be are usually lying to everyone about it.",
+                "translation": "被无一例外执行的规则很少见，而声称如此的规则通常是在对所有人撒谎。",
+                "chunkSurface": "without exception",
+                "headSurface": "exception"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "faith",
+        "phonetic": {
+          "uk": "/feɪθ/",
+          "us": "/feɪθ/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "信任；信念；信仰"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "faith in",
+            "cn": "对…的信任",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She has faith in her team.",
+                "translation": "她信任自己的团队。",
+                "chunkSurface": "faith in",
+                "headSurface": "faith"
+              },
+              "normal": {
+                "sentence": "The public's faith in the test was never restored after the error.",
+                "translation": "出错之后，公众对这种检测的信任再未恢复。",
+                "chunkSurface": "faith in",
+                "headSurface": "faith"
+              },
+              "advanced": {
+                "sentence": "Faith in a method is a useful thing until it quietly stops you from asking whether the method still works.",
+                "translation": "对某种方法的信任是有用的，直到它悄悄让你不再追问这种方法是否仍然有效。",
+                "chunkSurface": "Faith in",
+                "headSurface": "Faith"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "harm",
+        "phonetic": {
+          "uk": "/hɑːm/",
+          "us": "/hɑːrm/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "伤害；损害"
+          },
+          {
+            "pos": "vt.",
+            "cn": "损害"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "harm to",
+            "cn": "对…的伤害",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The smoke caused harm to the lungs.",
+                "translation": "烟雾对肺造成了伤害。",
+                "chunkSurface": "harm to",
+                "headSurface": "harm"
+              },
+              "normal": {
+                "sentence": "The report found no evidence of long-term harm to residents nearby.",
+                "translation": "报告未发现附近居民受到长期伤害的证据。",
+                "chunkSurface": "harm to",
+                "headSurface": "harm"
+              },
+              "advanced": {
+                "sentence": "The harm to a community from a closed factory usually outlasts by decades the small payments made to compensate it.",
+                "translation": "工厂关闭给社区造成的伤害，通常比那点补偿金持续得久几十年。",
+                "chunkSurface": "harm to",
+                "headSurface": "harm"
+              }
+            }
+          },
+          {
+            "chunk": "do harm to",
+            "cn": "对…造成伤害",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Too much praise can do harm to a child.",
+                "translation": "过多的表扬可能对孩子有害。",
+                "chunkSurface": "do harm to",
+                "headSurface": "harm"
+              },
+              "normal": {
+                "sentence": "Ignoring a small fault can do more harm to the whole team than naming it.",
+                "translation": "忽视小毛病对整个团队的伤害，可能大于把它指出来。",
+                "chunkSurface": "do more harm to",
+                "headSurface": "harm"
+              },
+              "advanced": {
+                "sentence": "What does harm to a reputation is not the mistake itself but the week spent quietly pretending there was none.",
+                "translation": "损害声誉的不是错误本身，而是那一周悄悄假装什么都没发生。",
+                "chunkSurface": "does harm to",
+                "headSurface": "harm"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "influence",
+        "phonetic": {
+          "uk": "/ˈɪnfluəns/",
+          "us": "/ˈɪnfluəns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "影响"
+          },
+          {
+            "pos": "vt.",
+            "cn": "影响"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "influence on",
+            "cn": "对…的影响",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "His influence on the team was clear.",
+                "translation": "他对球队的影响很明显。",
+                "chunkSurface": "influence on",
+                "headSurface": "influence"
+              },
+              "normal": {
+                "sentence": "The report examines how class size has an influence on results in primary schools.",
+                "translation": "报告考察了班级规模如何影响小学的成绩。",
+                "chunkSurface": "influence on",
+                "headSurface": "influence"
+              },
+              "advanced": {
+                "sentence": "A teacher's influence on a pupil is easiest to see twenty years later, when nobody is really measuring anything at all.",
+                "translation": "老师对学生的影响，在二十年后再看最清楚，那时已没人在真正测量什么。",
+                "chunkSurface": "influence on",
+                "headSurface": "influence"
+              }
+            }
+          },
+          {
+            "chunk": "under the influence of",
+            "cn": "在…的影响下",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He spoke under the influence of anger.",
+                "translation": "他在怒气之下说了话。",
+                "chunkSurface": "under the influence of",
+                "headSurface": "influence"
+              },
+              "normal": {
+                "sentence": "Decisions taken under the influence of a deadline are rarely the best ones.",
+                "translation": "在截止日期压力下做出的决定很少是最好的。",
+                "chunkSurface": "under the influence of",
+                "headSurface": "influence"
+              },
+              "advanced": {
+                "sentence": "A country acting under the influence of fear will buy things it does not need and forget things it does.",
+                "translation": "在恐惧影响下行动的国家，会买下不需要的东西，忘掉已有的东西。",
+                "chunkSurface": "under the influence of",
+                "headSurface": "influence"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "key",
+        "phonetic": {
+          "uk": "/kiː/",
+          "us": "/kiː/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "钥匙；关键"
+          },
+          {
+            "pos": "a.",
+            "cn": "关键的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "key to",
+            "cn": "…的关键；…的钥匙",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Hard work is the key to success.",
+                "translation": "努力是成功的关键。",
+                "chunkSurface": "key to",
+                "headSurface": "key"
+              },
+              "normal": {
+                "sentence": "The key to the scheme is a single office that answers the phone.",
+                "translation": "这个方案的关键是一个接电话的办公室。",
+                "chunkSurface": "key to",
+                "headSurface": "key"
+              },
+              "advanced": {
+                "sentence": "The key to a good apology is naming the harm, which is also the part that people so often skip.",
+                "translation": "好的道歉关键在于说出造成的伤害，而这恰恰是人们常常跳过的部分。",
+                "chunkSurface": "key to",
+                "headSurface": "key"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "lack",
+        "phonetic": {
+          "uk": "/læk/",
+          "us": "/læk/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "缺乏"
+          },
+          {
+            "pos": "vt.",
+            "cn": "缺少"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "lack of",
+            "cn": "缺乏…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The delay was caused by a lack of staff.",
+                "translation": "延误是人员不足造成的。",
+                "chunkSurface": "lack of",
+                "headSurface": "lack"
+              },
+              "normal": {
+                "sentence": "A lack of sleep looks like a lack of character by the third week.",
+                "translation": "到第三周，缺觉看起来就像缺乏意志品质。",
+                "chunkSurface": "lack of",
+                "headSurface": "lack"
+              },
+              "advanced": {
+                "sentence": "What looks like a lack of interest in class is often simply a severe lack of sleep at home.",
+                "translation": "课堂上看起来像缺乏兴趣的表现，往往只是在家里严重缺觉。",
+                "chunkSurface": "lack of",
+                "headSurface": "lack"
+              }
+            }
+          },
+          {
+            "chunk": "for lack of",
+            "cn": "因缺少…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The plan failed for lack of money.",
+                "translation": "计划因缺钱而失败。",
+                "chunkSurface": "for lack of",
+                "headSurface": "lack"
+              },
+              "normal": {
+                "sentence": "Two clinics closed last year for lack of a single doctor each.",
+                "translation": "去年两家诊所因各缺一名医生而关闭。",
+                "chunkSurface": "for lack of",
+                "headSurface": "lack"
+              },
+              "advanced": {
+                "sentence": "Projects fail for lack of a person who will answer the phone, more often than for lack of a plan.",
+                "translation": "项目因缺少一个接电话的人而失败，比因缺少计划而失败更常见。",
+                "chunkSurface": "for lack of",
+                "headSurface": "lack"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "need",
+        "phonetic": {
+          "uk": "/niːd/",
+          "us": "/niːd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "需要；需求"
+          },
+          {
+            "pos": "v.",
+            "cn": "需要"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "need for",
+            "cn": "对…的需要",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is a need for more nurses.",
+                "translation": "需要更多护士。",
+                "chunkSurface": "need for",
+                "headSurface": "need"
+              },
+              "normal": {
+                "sentence": "The report questions the need for a second runway at the airport.",
+                "translation": "报告质疑机场是否有必要建第二条跑道。",
+                "chunkSurface": "need for",
+                "headSurface": "need"
+              },
+              "advanced": {
+                "sentence": "A need for approval can look like kindness until it quietly starts shaping the advice that you give other people.",
+                "translation": "渴望被认可可以看起来像善意，直到它悄悄开始塑造你给别人的建议。",
+                "chunkSurface": "need for",
+                "headSurface": "need"
+              }
+            }
+          },
+          {
+            "chunk": "in need of",
+            "cn": "需要…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The building is in need of repair.",
+                "translation": "这栋楼需要维修。",
+                "chunkSurface": "in need of",
+                "headSurface": "need"
+              },
+              "normal": {
+                "sentence": "The scheme is in need of a manager rather than another review.",
+                "translation": "这个方案需要的是管理者，而不是又一次审查。",
+                "chunkSurface": "in need of",
+                "headSurface": "need"
+              },
+              "advanced": {
+                "sentence": "An institution in need of reform rarely asks for it; it asks for more time to explain itself once again.",
+                "translation": "需要改革的机构很少主动要求改革；它要求的是再多一点时间，好再一次解释自己。",
+                "chunkSurface": "in need of",
+                "headSurface": "need"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "proof",
+        "phonetic": {
+          "uk": "/pruːf/",
+          "us": "/pruːf/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "证据；证明"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "proof of",
+            "cn": "…的证据",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is no proof of that claim.",
+                "translation": "那个说法没有证据。",
+                "chunkSurface": "proof of",
+                "headSurface": "proof"
+              },
+              "normal": {
+                "sentence": "A receipt is proof of purchase, though not proof of quality or value.",
+                "translation": "收据是购买凭证，但不是质量或价值的证明。",
+                "chunkSurface": "proof of",
+                "headSurface": "proof"
+              },
+              "advanced": {
+                "sentence": "What is offered as proof of progress is usually proof of activity, which is quite a different thing.",
+                "translation": "被当作进步证据提供的，通常是活动的证据，而那是完全不同的事。",
+                "chunkSurface": "proof of",
+                "headSurface": "proof"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reaction",
+        "phonetic": {
+          "uk": "/riˈækʃn/",
+          "us": "/riˈækʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "反应；回应"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reaction to",
+            "cn": "对…的反应",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Her reaction to the news surprised us.",
+                "translation": "她对这消息的反应让我们惊讶。",
+                "chunkSurface": "reaction to",
+                "headSurface": "reaction"
+              },
+              "normal": {
+                "sentence": "The reaction to the report was far louder than the report itself.",
+                "translation": "对报告的反应远比报告本身更响。",
+                "chunkSurface": "reaction to",
+                "headSurface": "reaction"
+              },
+              "advanced": {
+                "sentence": "A first reaction to a change is almost always about the change itself, and rarely about the reasons for it at all.",
+                "translation": "对变化的第一反应几乎总是关于变化本身，而很少涉及变化的原因。",
+                "chunkSurface": "reaction to",
+                "headSurface": "reaction"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "solution",
+        "phonetic": {
+          "uk": "/səˈluːʃn/",
+          "us": "/səˈluːʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "解决办法；溶液"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "solution to",
+            "cn": "…的解决办法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is no simple solution to the problem.",
+                "translation": "这个问题没有简单的解决办法。",
+                "chunkSurface": "solution to",
+                "headSurface": "solution"
+              },
+              "normal": {
+                "sentence": "The solution to the shortage is not more doctors but fewer forms.",
+                "translation": "解决短缺的办法不是增加医生，而是减少表格。",
+                "chunkSurface": "solution to",
+                "headSurface": "solution"
+              },
+              "advanced": {
+                "sentence": "A solution to one problem is often the cause of the next, which is why reforms are so rarely finished.",
+                "translation": "一个问题的解决办法往往成为下一个问题的成因，所以改革很少真正完成。",
+                "chunkSurface": "solution to",
+                "headSurface": "solution"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "answer",
+        "phonetic": {
+          "uk": "/ˈɑːnsə/",
+          "us": "/ˈænsər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "答案；回答"
+          },
+          {
+            "pos": "v.",
+            "cn": "回答"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "answer to",
+            "cn": "…的答案；…的解决办法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is no easy answer to that question.",
+                "translation": "那个问题没有简单的答案。",
+                "chunkSurface": "answer to",
+                "headSurface": "answer"
+              },
+              "normal": {
+                "sentence": "The answer to the shortage is not a new form but fewer forms.",
+                "translation": "解决人手短缺的办法不是新表格，而是更少的表格。",
+                "chunkSurface": "answer to",
+                "headSurface": "answer"
+              },
+              "advanced": {
+                "sentence": "An answer to a problem that you have not described is usually simply a product looking for a buyer somewhere.",
+                "translation": "对你尚未描述的问题给出的答案，通常只是一个在找买家的产品。",
+                "chunkSurface": "answer to",
+                "headSurface": "answer"
+              }
+            }
+          },
+          {
+            "chunk": "in answer to",
+            "cn": "作为对…的回答",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She wrote in answer to his letter.",
+                "translation": "她写信回复了他的来信。",
+                "chunkSurface": "in answer to",
+                "headSurface": "answer"
+              },
+              "normal": {
+                "sentence": "The minister said nothing at all in answer to the first question.",
+                "translation": "部长对第一个问题完全没有作答。",
+                "chunkSurface": "in answer to",
+                "headSurface": "answer"
+              },
+              "advanced": {
+                "sentence": "What is offered in answer to a complaint is often a phone number, which is a way of moving it.",
+                "translation": "对投诉给出的答复常常是一个电话号码，那是一种把问题挪走的方式。",
+                "chunkSurface": "in answer to",
+                "headSurface": "answer"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "expert",
+        "phonetic": {
+          "uk": "/ˈekspɜːt/",
+          "us": "/ˈekspɜːrt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "专家"
+          },
+          {
+            "pos": "a.",
+            "cn": "熟练的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "expert in",
+            "cn": "…方面的专家",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is an expert in tax law.",
+                "translation": "她是税法方面的专家。",
+                "chunkSurface": "expert in",
+                "headSurface": "expert"
+              },
+              "normal": {
+                "sentence": "The panel included two independent experts in infectious disease and one insurer.",
+                "translation": "专家组包括两名传染病独立专家和一名保险商。",
+                "chunkSurface": "experts in",
+                "headSurface": "experts"
+              },
+              "advanced": {
+                "sentence": "An expert in one field is usually the very last person to notice where the limits of that field lie.",
+                "translation": "某一领域的专家，往往最晚察觉该领域的边界在哪里。",
+                "chunkSurface": "expert in",
+                "headSurface": "expert"
+              }
+            }
+          },
+          {
+            "chunk": "expert at",
+            "cn": "擅长…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He is expert at finding excuses.",
+                "translation": "他擅长找借口。",
+                "chunkSurface": "expert at",
+                "headSurface": "expert"
+              },
+              "normal": {
+                "sentence": "The team is expert at making a very small budget look generous.",
+                "translation": "这个团队擅长让很小的预算看起来宽裕。",
+                "chunkSurface": "expert at",
+                "headSurface": "expert"
+              },
+              "advanced": {
+                "sentence": "Being expert at explaining a failure is not at all the same as being able to prevent one from happening.",
+                "translation": "擅长解释失败，和能够阻止失败发生，完全不是一回事。",
+                "chunkSurface": "expert at",
+                "headSurface": "expert"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "stress",
+        "phonetic": {
+          "uk": "/stres/",
+          "us": "/stres/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "压力；重音"
+          },
+          {
+            "pos": "vt.",
+            "cn": "强调"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "stress on",
+            "cn": "对…的压力",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The new rules put stress on small firms.",
+                "translation": "新规定给小公司带来压力。",
+                "chunkSurface": "stress on",
+                "headSurface": "stress"
+              },
+              "normal": {
+                "sentence": "The stress on teachers has grown steadily since the inspections began.",
+                "translation": "自检查开始以来，教师承受的压力持续增加。",
+                "chunkSurface": "stress on",
+                "headSurface": "stress"
+              },
+              "advanced": {
+                "sentence": "The stress on a hospital is usually measured in waiting times, which is both convenient and extremely incomplete.",
+                "translation": "医院承受的压力通常用等候时间来衡量，这既方便又极不完整。",
+                "chunkSurface": "stress on",
+                "headSurface": "stress"
+              }
+            }
+          },
+          {
+            "chunk": "under stress",
+            "cn": "在压力下",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The metal bends under stress but does not break.",
+                "translation": "金属在受力时会弯曲，但不会断裂。",
+                "chunkSurface": "under stress",
+                "headSurface": "stress"
+              },
+              "normal": {
+                "sentence": "Under stress, people fall back on the habits they learned very early.",
+                "translation": "在压力下，人会退回到很早学到的习惯。",
+                "chunkSurface": "under stress",
+                "headSurface": "stress"
+              },
+              "advanced": {
+                "sentence": "What a system does under stress tells you far more than any report about how it is supposed to work.",
+                "translation": "系统在压力下的表现，远比任何关于它应如何运作的报告更能说明问题。",
+                "chunkSurface": "under stress",
+                "headSurface": "stress"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "opinion",
+        "phonetic": {
+          "uk": "/əˈpɪnjən/",
+          "us": "/əˈpɪnjən/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "意见；看法"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "opinion of",
+            "cn": "对…的看法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I value your opinion of my work.",
+                "translation": "我很看重你对我工作的看法。",
+                "chunkSurface": "opinion of",
+                "headSurface": "opinion"
+              },
+              "normal": {
+                "sentence": "The survey asked parents for their opinions of the new school timetable.",
+                "translation": "调查询问了家长对新校历的看法。",
+                "chunkSurface": "opinions of",
+                "headSurface": "opinions"
+              },
+              "advanced": {
+                "sentence": "What lowers an opinion of a newspaper is not a wrong story but a correction quietly buried on page nine.",
+                "translation": "拉低对一份报纸评价的，不是一篇错误报道，而是悄悄埋在第九版的更正。",
+                "chunkSurface": "opinion of",
+                "headSurface": "opinion"
+              }
+            }
+          },
+          {
+            "chunk": "in my opinion",
+            "cn": "在我看来",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "In my opinion, the plan will fail.",
+                "translation": "在我看来，这个计划会失败。",
+                "chunkSurface": "In my opinion",
+                "headSurface": "opinion"
+              },
+              "normal": {
+                "sentence": "In my opinion, the cheaper option is also the more honest one.",
+                "translation": "在我看来，更便宜的选项也是更诚实的选项。",
+                "chunkSurface": "In my opinion",
+                "headSurface": "opinion"
+              },
+              "advanced": {
+                "sentence": "The phrase in my opinion often introduces a fact that the speaker has never once bothered to check properly.",
+                "translation": "“在我看来”这个说法，常常引出一个说话者从未费心好好核实过的事实。",
+                "chunkSurface": "in my opinion",
+                "headSurface": "opinion"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "appeal",
+        "phonetic": {
+          "uk": "/əˈpiːl/",
+          "us": "/əˈpiːl/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "呼吁；有吸引力；上诉"
+          },
+          {
+            "pos": "n.",
+            "cn": "呼吁；吸引力"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "appeal to",
+            "cn": "对…有吸引力；向…呼吁",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The design appeals to younger buyers.",
+                "translation": "这个设计对年轻买家有吸引力。",
+                "chunkSurface": "appeals to",
+                "headSurface": "appeals"
+              },
+              "normal": {
+                "sentence": "The campaign appealed to voters who felt completely ignored by both parties.",
+                "translation": "这场竞选吸引了那些觉得被两党完全忽视的选民。",
+                "chunkSurface": "appealed to",
+                "headSurface": "appealed"
+              },
+              "advanced": {
+                "sentence": "An argument that appeals to fairness will beat one that appeals to cost, even when the cost is far higher.",
+                "translation": "讲公平的论证会胜过讲成本的论证，即使成本高得多。",
+                "chunkSurface": "appeals to",
+                "headSurface": "appeals"
+              }
+            }
+          },
+          {
+            "chunk": "appeal for",
+            "cn": "呼吁；请求",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The family appealed for help from neighbours.",
+                "translation": "这家人向邻居求助。",
+                "chunkSurface": "appealed for",
+                "headSurface": "appealed"
+              },
+              "normal": {
+                "sentence": "Last night the mayor appealed for calm and patience after the announcement.",
+                "translation": "昨晚公告发布后，市长呼吁保持冷静与耐心。",
+                "chunkSurface": "appealed for",
+                "headSurface": "appealed"
+              },
+              "advanced": {
+                "sentence": "An appeal for patience is what an institution makes when it has quietly decided to change absolutely nothing at all.",
+                "translation": "呼吁耐心，是机构在悄悄决定什么都不改时发出的请求。",
+                "chunkSurface": "appeal for",
+                "headSurface": "appeal"
+              }
+            }
+          },
+          {
+            "chunk": "appeal against",
+            "cn": "对…提出上诉",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company appealed against the decision in court.",
+                "translation": "公司就这一裁决向法院上诉。",
+                "chunkSurface": "appealed against",
+                "headSurface": "appealed"
+              },
+              "normal": {
+                "sentence": "Few families appeal against a refusal, though most of them legally could.",
+                "translation": "很少有家庭对拒绝决定提出上诉，尽管大多数在法律上都可以。",
+                "chunkSurface": "appeal against",
+                "headSurface": "appeal"
+              },
+              "advanced": {
+                "sentence": "The right to appeal against a decision is worth very little without someone patient to explain it in plain words.",
+                "translation": "如果没有耐心的人用平实的语言解释，对决定提出上诉的权利几乎一文不值。",
+                "chunkSurface": "appeal against",
+                "headSurface": "appeal"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "admit",
+        "phonetic": {
+          "uk": "/ədˈmɪt/",
+          "us": "/ədˈmɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "承认；准许进入"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "admit to",
+            "cn": "承认…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He admitted to the mistake at once.",
+                "translation": "他立刻承认了错误。",
+                "chunkSurface": "admitted to",
+                "headSurface": "admitted"
+              },
+              "normal": {
+                "sentence": "Very few officials admit to reading the long reports that they sign.",
+                "translation": "很少有官员承认自己读过他们签字的长篇报告。",
+                "chunkSurface": "admit to",
+                "headSurface": "admit"
+              },
+              "advanced": {
+                "sentence": "Admitting to a small error is usually a cheap way of avoiding any question about a much larger one altogether.",
+                "translation": "承认一个小错误，通常是完全回避更大问题追问的廉价办法。",
+                "chunkSurface": "Admitting to",
+                "headSurface": "Admitting"
+              }
+            }
+          },
+          {
+            "chunk": "be admitted to",
+            "cn": "获准进入；被接收",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She was admitted to hospital on Friday.",
+                "translation": "她周五住进了医院。",
+                "chunkSurface": "admitted to",
+                "headSurface": "admitted"
+              },
+              "normal": {
+                "sentence": "Only six students are admitted to the programme each year, and all pay.",
+                "translation": "这个项目每年只录取六名学生，且都要自费。",
+                "chunkSurface": "admitted to",
+                "headSurface": "admitted"
+              },
+              "advanced": {
+                "sentence": "Being admitted to a good school changes a child's life far less than being expected to actually do well there.",
+                "translation": "进入好学校对孩子人生的改变，远不如被期待在那里真正学好来得大。",
+                "chunkSurface": "admitted to",
+                "headSurface": "admitted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "react",
+        "phonetic": {
+          "uk": "/riˈækt/",
+          "us": "/riˈækt/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "反应；作出反应"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "react to",
+            "cn": "对…作出反应",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She reacted to the news calmly.",
+                "translation": "她平静地对待这个消息。",
+                "chunkSurface": "reacted to",
+                "headSurface": "reacted"
+              },
+              "normal": {
+                "sentence": "The market reacted to the announcement within minutes, before anyone had read it.",
+                "translation": "市场在几分钟内就对公告作出反应，那时还没人读完它。",
+                "chunkSurface": "reacted to",
+                "headSurface": "reacted"
+              },
+              "advanced": {
+                "sentence": "How a company reacts to a complaint is usually a far better measure of its values than any page on its website.",
+                "translation": "一家公司如何回应投诉，通常比其网站上的任何页面都更能衡量它的价值观。",
+                "chunkSurface": "reacts to",
+                "headSurface": "reacts"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "vary",
+        "phonetic": {
+          "uk": "/ˈveəri/",
+          "us": "/ˈveri/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "变化；不同"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "vary in",
+            "cn": "在…方面不同",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The rooms vary in size but not in price.",
+                "translation": "这些房间大小不同，价格却一样。",
+                "chunkSurface": "vary in",
+                "headSurface": "vary"
+              },
+              "normal": {
+                "sentence": "Results vary in quality from one clinic to the next, and nobody publishes them.",
+                "translation": "各家诊所的治疗效果参差不齐，却没人公布这些数据。",
+                "chunkSurface": "vary in",
+                "headSurface": "vary"
+              },
+              "advanced": {
+                "sentence": "Countries vary in income far less than they vary in the quality of their public institutions and the trust those inspire.",
+                "translation": "各国收入的差距，远小于其公共机构质量及这些机构所赢得信任的差距。",
+                "chunkSurface": "vary in",
+                "headSurface": "vary"
+              }
+            }
+          },
+          {
+            "chunk": "vary with",
+            "cn": "随…而变化",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Prices vary with the season and the exchange rate.",
+                "translation": "价格随季节和汇率变化。",
+                "chunkSurface": "vary with",
+                "headSurface": "vary"
+              },
+              "normal": {
+                "sentence": "The correct dose varies with the weight and the age of each patient.",
+                "translation": "正确的剂量随每位病人的体重和年龄而变化。",
+                "chunkSurface": "varies with",
+                "headSurface": "varies"
+              },
+              "advanced": {
+                "sentence": "What a rule means varies with who is applying it, which is exactly why written rules always need clear named owners.",
+                "translation": "规则的含义随执行者而变，这正是书面规则总需要明确责任人的原因。",
+                "chunkSurface": "varies with",
+                "headSurface": "varies"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "compete",
+        "phonetic": {
+          "uk": "/kəmˈpiːt/",
+          "us": "/kəmˈpiːt/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "竞争；比赛"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "compete with",
+            "cn": "与…竞争",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Small shops cannot compete with supermarkets.",
+                "translation": "小商店无法与超市竞争。",
+                "chunkSurface": "compete with",
+                "headSurface": "compete"
+              },
+              "normal": {
+                "sentence": "Local firms compete with imports that are cheaper and just as good.",
+                "translation": "本地企业要与更便宜且同样好的进口货竞争。",
+                "chunkSurface": "compete with",
+                "headSurface": "compete"
+              },
+              "advanced": {
+                "sentence": "A public library cannot compete with a phone for attention, and it should not ever seriously try to do so.",
+                "translation": "公共图书馆无法与手机争夺注意力，也不该认真地去尝试。",
+                "chunkSurface": "compete with",
+                "headSurface": "compete"
+              }
+            }
+          },
+          {
+            "chunk": "compete for",
+            "cn": "争夺；角逐",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Three firms competed for the contract.",
+                "translation": "三家公司争夺这份合同。",
+                "chunkSurface": "competed for",
+                "headSurface": "competed"
+              },
+              "normal": {
+                "sentence": "Students compete for places that are far fewer than the number of applicants.",
+                "translation": "学生们争夺远少于申请人数量的名额。",
+                "chunkSurface": "compete for",
+                "headSurface": "compete"
+              },
+              "advanced": {
+                "sentence": "Cities compete for attention by building ever more expensive towers, and then compete for the skilled workers who must fill them.",
+                "translation": "城市靠建造越来越贵的摩天楼争夺关注，然后又争夺必须填满这些楼的熟练工人。",
+                "chunkSurface": "compete for",
+                "headSurface": "compete"
+              }
+            }
+          },
+          {
+            "chunk": "compete against",
+            "cn": "与…对抗；同…竞争",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They compete against teams from other schools.",
+                "translation": "他们与其他学校的队伍比赛。",
+                "chunkSurface": "compete against",
+                "headSurface": "compete"
+              },
+              "normal": {
+                "sentence": "The company competes against rivals that pay almost no tax at all.",
+                "translation": "这家公司与几乎不缴税的对手竞争。",
+                "chunkSurface": "competes against",
+                "headSurface": "competes"
+              },
+              "advanced": {
+                "sentence": "A country that competes against itself on wages will win the argument and quietly lose its most skilled workers.",
+                "translation": "一个在工资上与自己竞争的国家会赢得争论，却悄悄失去最熟练的工人。",
+                "chunkSurface": "competes against",
+                "headSurface": "competes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "devote",
+        "phonetic": {
+          "uk": "/dɪˈvəʊt/",
+          "us": "/dɪˈvoʊt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "把…奉献给；致力于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "devote sth to sth",
+            "cn": "把…用于；把…献给",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She devotes her weekends to gardening.",
+                "translation": "她把周末用于园艺。",
+                "chunkSurface": "devotes her weekends to",
+                "headSurface": "devotes"
+              },
+              "normal": {
+                "sentence": "He devoted ten years of his life to a project that was never built.",
+                "translation": "他把生命中的十年献给了一个从未建成的项目。",
+                "chunkSurface": "devoted ten years of his life to",
+                "headSurface": "devoted"
+              },
+              "advanced": {
+                "sentence": "What a person devotes their evenings to usually tells you far more than what they openly say about themselves.",
+                "translation": "一个人把夜晚投入什么，通常比他们公开谈论自己更能说明问题。",
+                "chunkSurface": "devotes their evenings to",
+                "headSurface": "devotes"
+              }
+            }
+          },
+          {
+            "chunk": "devote oneself to",
+            "cn": "献身于；专心于",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She devoted herself to her family.",
+                "translation": "她把全部身心献给了家庭。",
+                "chunkSurface": "devoted herself to",
+                "headSurface": "devoted"
+              },
+              "normal": {
+                "sentence": "He devoted himself to the work and expected others to do the same.",
+                "translation": "他全身心投入工作，并期望别人也如此。",
+                "chunkSurface": "devoted himself to",
+                "headSurface": "devoted"
+              },
+              "advanced": {
+                "sentence": "Devoting oneself to a cause is admirable, and dangerous when the cause is the only thing left in life.",
+                "translation": "献身于某项事业令人敬佩，但当这项事业成了生活中唯一的东西时便很危险。",
+                "chunkSurface": "Devoting oneself to",
+                "headSurface": "Devoting"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "divide",
+        "phonetic": {
+          "uk": "/dɪˈvaɪd/",
+          "us": "/dɪˈvaɪd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "分开；划分；使分裂"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "divide into",
+            "cn": "把…分成",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The class was divided into four groups.",
+                "translation": "全班被分成四组。",
+                "chunkSurface": "divided into",
+                "headSurface": "divided"
+              },
+              "normal": {
+                "sentence": "The report divides the problem into three neat parts and solves none of them.",
+                "translation": "报告把问题分成三个整齐的部分，一个也没解决。",
+                "chunkSurface": "divides",
+                "headSurface": "divides"
+              },
+              "advanced": {
+                "sentence": "A hard question divided into enough neat little parts will always seem manageable, and it will never really get answered.",
+                "translation": "一个难题被分成足够多整齐的小块后，总显得可以应付，却永远不会真正得到回答。",
+                "chunkSurface": "divided into",
+                "headSurface": "divided"
+              }
+            }
+          },
+          {
+            "chunk": "divide between",
+            "cn": "在…之间分配",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The money was divided between the two schools.",
+                "translation": "这笔钱分给了两所学校。",
+                "chunkSurface": "divided between",
+                "headSurface": "divided"
+              },
+              "normal": {
+                "sentence": "Her working time is divided between the clinic and the classroom.",
+                "translation": "她的工作时间分配在诊室和教室之间。",
+                "chunkSurface": "divided between",
+                "headSurface": "divided"
+              },
+              "advanced": {
+                "sentence": "A budget divided between too many projects is a way of deciding, quietly, that none of them really matters very much.",
+                "translation": "预算分摊到过多项目上，是一种悄悄决定它们都不太重要的方式。",
+                "chunkSurface": "divided between",
+                "headSurface": "divided"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "invest",
+        "phonetic": {
+          "uk": "/ɪnˈvest/",
+          "us": "/ɪnˈvest/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "投资；投入"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "invest in",
+            "cn": "在…上投资",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The firm invests in new machines.",
+                "translation": "这家公司投资购置新机器。",
+                "chunkSurface": "invests in",
+                "headSurface": "invests"
+              },
+              "normal": {
+                "sentence": "The council has invested heavily in buses rather than in new car parks.",
+                "translation": "市政会大力投资公交，而不是新建停车场。",
+                "chunkSurface": "invested heavily in",
+                "headSurface": "invested"
+              },
+              "advanced": {
+                "sentence": "A country that invests in its schools will wait a generation for the result, and few governments can wait that long.",
+                "translation": "投资学校的国家要等一代人才能看到结果，而很少有政府等得起。",
+                "chunkSurface": "invests in",
+                "headSurface": "invests"
+              }
+            }
+          },
+          {
+            "chunk": "invest heavily in",
+            "cn": "大力投资于",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company invested heavily in research.",
+                "translation": "公司在研发上投入巨大。",
+                "chunkSurface": "invested heavily in",
+                "headSurface": "invested"
+              },
+              "normal": {
+                "sentence": "The city has invested heavily in cycling lanes, and traffic has fallen sharply.",
+                "translation": "这座城市大力投资自行车道，交通流量大幅下降。",
+                "chunkSurface": "invested heavily in",
+                "headSurface": "invested"
+              },
+              "advanced": {
+                "sentence": "A hospital that invests heavily in machines but not in staff has bought very expensive equipment that it cannot properly use.",
+                "translation": "只重金买设备却不投入人手的医院，买回的是无法正常使用的昂贵设备。",
+                "chunkSurface": "invests heavily in",
+                "headSurface": "invests"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "commit",
+        "phonetic": {
+          "uk": "/kəˈmɪt/",
+          "us": "/kəˈmɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "承诺；投入；犯（罪）"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "commit to",
+            "cn": "承诺；投入于",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The firm committed to the deal.",
+                "translation": "公司承诺了这笔交易。",
+                "chunkSurface": "committed to",
+                "headSurface": "committed"
+              },
+              "normal": {
+                "sentence": "The government has finally committed to building the whole line by 2030.",
+                "translation": "政府终于承诺在2030年前建成整条线路。",
+                "chunkSurface": "committed to",
+                "headSurface": "committed"
+              },
+              "advanced": {
+                "sentence": "What a government commits to in public is often far smaller than the sum that it has already quietly spent.",
+                "translation": "政府公开承诺的数额，往往远小于它已悄悄花掉的钱。",
+                "chunkSurface": "commits to",
+                "headSurface": "commits"
+              }
+            }
+          },
+          {
+            "chunk": "commit oneself to",
+            "cn": "致力于；承诺做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She committed herself to the campaign.",
+                "translation": "她投身于这场运动。",
+                "chunkSurface": "committed herself to",
+                "headSurface": "committed"
+              },
+              "normal": {
+                "sentence": "He committed himself to finishing the whole book before the summer holidays.",
+                "translation": "他承诺在暑假前写完整本书。",
+                "chunkSurface": "committed himself to",
+                "headSurface": "committed"
+              },
+              "advanced": {
+                "sentence": "Committing oneself to a date is easy; being ready on that date is usually the part that costs the most.",
+                "translation": "承诺一个日期很容易；到那天真正准备好，通常才是最费力的部分。",
+                "chunkSurface": "Committing oneself to",
+                "headSurface": "Committing"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "persuade",
+        "phonetic": {
+          "uk": "/pəˈsweɪd/",
+          "us": "/pərˈsweɪd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "说服；劝服"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "persuade sb to",
+            "cn": "说服某人做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She persuaded her father to stay for dinner.",
+                "translation": "她说服父亲留下来吃晚饭。",
+                "chunkSurface": "persuaded her father to",
+                "headSurface": "persuaded"
+              },
+              "normal": {
+                "sentence": "The campaign persuaded thousands of young people to register before the deadline.",
+                "translation": "这场运动说服了数千名年轻人在截止日期前登记。",
+                "chunkSurface": "persuaded thousands of young people to",
+                "headSurface": "persuaded"
+              },
+              "advanced": {
+                "sentence": "What persuades a person to change a habit is rarely evidence, and it is almost never a stranger with a neat chart.",
+                "translation": "让人改变习惯的很少是证据，更几乎从不是一个拿着漂亮图表的陌生人。",
+                "chunkSurface": "persuades a person to",
+                "headSurface": "persuades"
+              }
+            }
+          },
+          {
+            "chunk": "persuade sb into",
+            "cn": "说服某人做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They persuaded him into buying the car.",
+                "translation": "他们说服他买下了那辆车。",
+                "chunkSurface": "persuaded him into",
+                "headSurface": "persuaded"
+              },
+              "normal": {
+                "sentence": "She was persuaded into signing a contract that she had not read.",
+                "translation": "她被人说服签了一份自己没读过的合同。",
+                "chunkSurface": "persuaded into",
+                "headSurface": "persuaded"
+              },
+              "advanced": {
+                "sentence": "Being persuaded into a decision is very different from making it yourself, though the paperwork usually looks exactly the same afterwards.",
+                "translation": "被说服做一个决定和自己做决定大不相同，尽管事后文件看起来完全一样。",
+                "chunkSurface": "persuaded into",
+                "headSurface": "persuaded"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "qualify",
+        "phonetic": {
+          "uk": "/ˈkwɒlɪfaɪ/",
+          "us": "/ˈkwɑːlɪfaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "有资格；合格"
+          },
+          {
+            "pos": "vt.",
+            "cn": "使合格"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "qualify for",
+            "cn": "有资格获得…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Few families qualify for the payment.",
+                "translation": "很少有家庭符合领取这笔补助的条件。",
+                "chunkSurface": "qualify for",
+                "headSurface": "qualify"
+              },
+              "normal": {
+                "sentence": "Workers qualify for the scheme only after two years in the job.",
+                "translation": "工人须在职满两年才有资格参加该计划。",
+                "chunkSurface": "qualify for",
+                "headSurface": "qualify"
+              },
+              "advanced": {
+                "sentence": "Nobody qualifies for help by being the loudest, though the system often makes it look very much that way.",
+                "translation": "没有人因为嗓门最大就有资格获得帮助，尽管这个体系常常让它看起来很像那么回事。",
+                "chunkSurface": "qualifies for",
+                "headSurface": "qualifies"
+              }
+            }
+          },
+          {
+            "chunk": "be qualified to",
+            "cn": "有资格做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She is qualified to teach chemistry.",
+                "translation": "她有资格教化学。",
+                "chunkSurface": "qualified to",
+                "headSurface": "qualified"
+              },
+              "normal": {
+                "sentence": "Only two of the staff are qualified to run the test safely.",
+                "translation": "只有两名员工有资格安全地进行这项检测。",
+                "chunkSurface": "qualified to",
+                "headSurface": "qualified"
+              },
+              "advanced": {
+                "sentence": "Being qualified to do a job and being able to do it are two entirely different things, and a certificate says nothing about the second.",
+                "translation": "有资格做一份工作和真能做好它完全是两回事，而证书对后者只字未提。",
+                "chunkSurface": "qualified to",
+                "headSurface": "qualified"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "replace",
+        "phonetic": {
+          "uk": "/rɪˈpleɪs/",
+          "us": "/rɪˈpleɪs/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "取代；替换"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "replace sth with sth",
+            "cn": "用…替换…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They replaced the old pipes with plastic ones.",
+                "translation": "他们用塑料管替换了旧管道。",
+                "chunkSurface": "replaced the old pipes with",
+                "headSurface": "replaced"
+              },
+              "normal": {
+                "sentence": "The hospital replaced its paper records with a system that crashes every week.",
+                "translation": "医院用一套每周都崩溃的系统取代了纸质病历。",
+                "chunkSurface": "replaced its paper records with",
+                "headSurface": "replaced"
+              },
+              "advanced": {
+                "sentence": "What is replaced with something cheaper is, in the end, almost never replaced with something that really works any better.",
+                "translation": "用更便宜的东西替换掉的东西，最终几乎从不会被换成真正更好用的东西。",
+                "chunkSurface": "replaced with",
+                "headSurface": "replaced"
+              }
+            }
+          },
+          {
+            "chunk": "be replaced by",
+            "cn": "被…取代",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The old bridge was replaced by a wider one.",
+                "translation": "旧桥被一座更宽的桥取代。",
+                "chunkSurface": "replaced by",
+                "headSurface": "replaced"
+              },
+              "normal": {
+                "sentence": "Within five years the whole system was replaced by a much cheaper rival.",
+                "translation": "五年之内，整个系统就被一个便宜得多的对手取代。",
+                "chunkSurface": "replaced by",
+                "headSurface": "replaced"
+              },
+              "advanced": {
+                "sentence": "A habit is not replaced by a rule; it is usually replaced by another habit, which is why bans disappoint.",
+                "translation": "习惯不会被规则取代；它通常被另一个习惯取代，所以禁令总让人失望。",
+                "chunkSurface": "replaced by",
+                "headSurface": "replaced"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "translate",
+        "phonetic": {
+          "uk": "/trænzˈleɪt/",
+          "us": "/trænsˈleɪt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "翻译；转化"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "translate into",
+            "cn": "翻译成；转化为",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The book was translated into twelve languages.",
+                "translation": "这本书被译成十二种语言。",
+                "chunkSurface": "translated into",
+                "headSurface": "translated"
+              },
+              "normal": {
+                "sentence": "A good idea translates into practice only when one person clearly owns it.",
+                "translation": "好想法只有在某个人明确负责时才会转化为实践。",
+                "chunkSurface": "translates into",
+                "headSurface": "translates"
+              },
+              "advanced": {
+                "sentence": "A promise translates into money or it does not translate at all, whatever the carefully chosen wording.",
+                "translation": "承诺要转化成钱，否则根本算不上转化，无论措辞多么精心挑选。",
+                "chunkSurface": "translates into",
+                "headSurface": "translates"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "settle",
+        "phonetic": {
+          "uk": "/ˈsetl/",
+          "us": "/ˈsetl/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "解决；安顿；定居"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "settle for",
+            "cn": "勉强接受；将就",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We settled for a smaller flat.",
+                "translation": "我们将就要了一套小一点的公寓。",
+                "chunkSurface": "settled for",
+                "headSurface": "settled"
+              },
+              "normal": {
+                "sentence": "Voters settled for the safer candidate and regretted it within a year.",
+                "translation": "选民将就选了较稳妥的候选人，不到一年就后悔了。",
+                "chunkSurface": "settled for",
+                "headSurface": "settled"
+              },
+              "advanced": {
+                "sentence": "Settling for what is available is sensible until it quietly becomes the reason that nothing better is ever asked for at all.",
+                "translation": "将就现有的东西是明智的，直到它悄悄变成人们根本不再争取更好事物的原因。",
+                "chunkSurface": "Settling for",
+                "headSurface": "Settling"
+              }
+            }
+          },
+          {
+            "chunk": "settle in",
+            "cn": "适应；安顿下来",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The children settled in quickly at the new school.",
+                "translation": "孩子们很快适应了新学校。",
+                "chunkSurface": "settled in",
+                "headSurface": "settled"
+              },
+              "normal": {
+                "sentence": "It took her a year to settle in and admit she was homesick.",
+                "translation": "她花了一年才适应下来，并承认自己想家。",
+                "chunkSurface": "settle in",
+                "headSurface": "settle"
+              },
+              "advanced": {
+                "sentence": "New staff settle in far faster when somebody senior is paid to notice how they are actually doing from the start.",
+                "translation": "当有资深人士从一开始就负责关注新人的真实状况时，新员工适应得快得多。",
+                "chunkSurface": "settle in",
+                "headSurface": "settle"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "struggle",
+        "phonetic": {
+          "uk": "/ˈstrʌɡl/",
+          "us": "/ˈstrʌɡl/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "挣扎；奋斗；艰难地做"
+          },
+          {
+            "pos": "n.",
+            "cn": "斗争"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "struggle with",
+            "cn": "艰难应对…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Many first-year students struggle with basic maths.",
+                "translation": "许多一年级学生连基础数学都很吃力。",
+                "chunkSurface": "struggle with",
+                "headSurface": "struggle"
+              },
+              "normal": {
+                "sentence": "The department still struggles with a backlog of letters that nobody answers.",
+                "translation": "这个部门仍在艰难处理一堆没人回复的来信。",
+                "chunkSurface": "struggles with",
+                "headSurface": "struggles"
+              },
+              "advanced": {
+                "sentence": "A service that struggles with the easy cases will not be saved by an expensive new computer system.",
+                "translation": "连简单案例都应付不了的服务，靠一套昂贵的新计算机系统救不了。",
+                "chunkSurface": "struggles with",
+                "headSurface": "struggles"
+              }
+            }
+          },
+          {
+            "chunk": "struggle to do",
+            "cn": "艰难地做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He struggled to open the window.",
+                "translation": "他费力地想打开窗户。",
+                "chunkSurface": "struggled to",
+                "headSurface": "struggled"
+              },
+              "normal": {
+                "sentence": "Small clinics struggle to fill even one vacancy, let alone three.",
+                "translation": "小诊所连一个空缺都难招满，更别说三个。",
+                "chunkSurface": "struggle to",
+                "headSurface": "struggle"
+              },
+              "advanced": {
+                "sentence": "People struggle to describe a problem they have lived with for years, which is why good outsiders are occasionally so useful.",
+                "translation": "人们很难描述自己忍受多年的问题，所以好的外部人士偶尔特别有用。",
+                "chunkSurface": "struggle to",
+                "headSurface": "struggle"
+              }
+            }
+          },
+          {
+            "chunk": "struggle against",
+            "cn": "与…斗争",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The town struggled against the rising water.",
+                "translation": "全镇与上涨的洪水搏斗。",
+                "chunkSurface": "struggled against",
+                "headSurface": "struggled"
+              },
+              "normal": {
+                "sentence": "Local fishermen have struggled against the new rules for more than a decade.",
+                "translation": "当地渔民与新规定抗争了十多年。",
+                "chunkSurface": "struggled against",
+                "headSurface": "struggled"
+              },
+              "advanced": {
+                "sentence": "Struggling publicly against a rule that you helped to write is a rather particular and lasting kind of embarrassment.",
+                "translation": "公开反对一条你自己参与制定的规则，是一种相当特别而持久的尴尬。",
+                "chunkSurface": "Struggling publicly against",
+                "headSurface": "Struggling"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "supply",
+        "phonetic": {
+          "uk": "/səˈplaɪ/",
+          "us": "/səˈplaɪ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "供应；提供"
+          },
+          {
+            "pos": "n.",
+            "cn": "供应；供给"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "supply sb with sth",
+            "cn": "向某人供应…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The farm supplies the school with vegetables.",
+                "translation": "农场向学校供应蔬菜。",
+                "chunkSurface": "supplies the school with",
+                "headSurface": "supplies"
+              },
+              "normal": {
+                "sentence": "The agency supplies hospitals with temporary staff at very short notice.",
+                "translation": "这家机构在极短通知期内向医院提供临时人员。",
+                "chunkSurface": "supplies hospitals with",
+                "headSurface": "supplies"
+              },
+              "advanced": {
+                "sentence": "What a school supplies its pupils with is usually remembered long after the official syllabus has been entirely forgotten.",
+                "translation": "学校提供给学生的东西，通常在官方教学大纲被彻底遗忘之后仍被记得。",
+                "chunkSurface": "supplies its pupils with",
+                "headSurface": "supplies"
+              }
+            }
+          },
+          {
+            "chunk": "supply sth to sb",
+            "cn": "把…供应给…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The company supplies parts to three carmakers.",
+                "translation": "这家公司向三家汽车制造商供应零件。",
+                "chunkSurface": "supplies parts to",
+                "headSurface": "supplies"
+              },
+              "normal": {
+                "sentence": "It supplies electricity to villages that the national grid never reached.",
+                "translation": "它为那些国家电网从未覆盖的村庄供电。",
+                "chunkSurface": "supplies electricity to",
+                "headSurface": "supplies"
+              },
+              "advanced": {
+                "sentence": "What is supplied to a market that cannot pay for it is not aid but a debt in another form.",
+                "translation": "向无力支付的市场供应东西，不是援助，而是另一种形式的债务。",
+                "chunkSurface": "supplied to",
+                "headSurface": "supplied"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "treat",
+        "phonetic": {
+          "uk": "/triːt/",
+          "us": "/triːt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "对待；治疗；处理"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "treat as",
+            "cn": "把…当作",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They treated the warning as a joke.",
+                "translation": "他们把警告当成了玩笑。",
+                "chunkSurface": "treated the warning as",
+                "headSurface": "treated"
+              },
+              "normal": {
+                "sentence": "The report treats a serious risk as a minor matter of procedure.",
+                "translation": "报告把一项严重风险当作程序上的小事。",
+                "chunkSurface": "treats a serious risk as",
+                "headSurface": "treats"
+              },
+              "advanced": {
+                "sentence": "A patient treated as a case will usually behave like one, which is much cheaper and far worse for everyone.",
+                "translation": "被当作病例对待的病人通常会表现得像个病例，这省钱得多，对所有人都糟得多。",
+                "chunkSurface": "treated as",
+                "headSurface": "treated"
+              }
+            }
+          },
+          {
+            "chunk": "treat with",
+            "cn": "以…对待；用…处理",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "You can treat the stain with cold water.",
+                "translation": "你可以用冷水处理这块污渍。",
+                "chunkSurface": "treat the stain with",
+                "headSurface": "treat"
+              },
+              "normal": {
+                "sentence": "The proposal was treated with deep suspicion by both sides in the dispute.",
+                "translation": "这一提议受到争端双方深深的怀疑。",
+                "chunkSurface": "treated with",
+                "headSurface": "treated"
+              },
+              "advanced": {
+                "sentence": "An idea treated with contempt at first can become quite obvious in ten years, and nobody will ever admit it.",
+                "translation": "起初被嗤之以鼻的想法，十年后可能变得相当显然，却没人愿意承认。",
+                "chunkSurface": "treated with",
+                "headSurface": "treated"
+              }
+            }
+          },
+          {
+            "chunk": "treat sb for",
+            "cn": "给某人治疗…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The doctor treated him for a chest infection.",
+                "translation": "医生为他治疗胸部感染。",
+                "chunkSurface": "treated him for",
+                "headSurface": "treated"
+              },
+              "normal": {
+                "sentence": "Hundreds of patients are treated for the same injury in this hospital every winter.",
+                "translation": "每年冬天这家医院都要治疗数百名同样的伤者。",
+                "chunkSurface": "treated for",
+                "headSurface": "treated"
+              },
+              "advanced": {
+                "sentence": "Being treated for a symptom is cheaper than finding its underlying cause, which is why the cause usually waits quietly for years.",
+                "translation": "对症治疗比查找根本原因便宜，所以根本原因往往悄悄潜伏多年。",
+                "chunkSurface": "treated for",
+                "headSurface": "treated"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "urge",
+        "phonetic": {
+          "uk": "/ɜːdʒ/",
+          "us": "/ɜːrdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "敦促；力劝"
+          },
+          {
+            "pos": "n.",
+            "cn": "强烈愿望"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "urge sb to",
+            "cn": "敦促某人做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The doctors urged him to rest for a week.",
+                "translation": "医生力劝他休息一周。",
+                "chunkSurface": "urged him to",
+                "headSurface": "urged"
+              },
+              "normal": {
+                "sentence": "The report urges ministers to publish all the data that they already hold.",
+                "translation": "报告敦促部长们公布他们已掌握的全部数据。",
+                "chunkSurface": "urges ministers to",
+                "headSurface": "urges"
+              },
+              "advanced": {
+                "sentence": "Urging people to try harder is simply what a weak manager does when he has no idea how to change the system.",
+                "translation": "敦促人们更努力，不过是一个不知道如何改变体系的软弱管理者所做的事。",
+                "chunkSurface": "Urging people to",
+                "headSurface": "Urging"
+              }
+            }
+          },
+          {
+            "chunk": "urge that",
+            "cn": "主张…；敦促…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The report urges that funding be restored.",
+                "translation": "报告主张恢复拨款。",
+                "chunkSurface": "urges that",
+                "headSurface": "urges"
+              },
+              "normal": {
+                "sentence": "The committee urged that the final decision be delayed until the spring.",
+                "translation": "委员会敦促将最终决定推迟到春天。",
+                "chunkSurface": "urged that",
+                "headSurface": "urged"
+              },
+              "advanced": {
+                "sentence": "That the report urges caution is far less interesting than the things that it has quietly left out altogether.",
+                "translation": "报告主张谨慎，这一点远不如它悄悄完全略去的那些内容有意思。",
+                "chunkSurface": "urges caution",
+                "headSurface": "urges"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "careful",
+        "phonetic": {
+          "uk": "/ˈkeəfl/",
+          "us": "/ˈkerfl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "小心的；仔细的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be careful about",
+            "cn": "对…谨慎；注意",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Be careful about what you promise.",
+                "translation": "许诺要谨慎。",
+                "chunkSurface": "careful about",
+                "headSurface": "careful"
+              },
+              "normal": {
+                "sentence": "Doctors are careful about promising a full recovery too early in treatment.",
+                "translation": "医生在治疗早期对承诺完全康复很谨慎。",
+                "chunkSurface": "careful about",
+                "headSurface": "careful"
+              },
+              "advanced": {
+                "sentence": "Being careful about what you say is not the same as being honest, though it often passes for it in public.",
+                "translation": "说话谨慎并不等于诚实，尽管在公开场合前者常被当作后者。",
+                "chunkSurface": "careful about",
+                "headSurface": "careful"
+              }
+            }
+          },
+          {
+            "chunk": "be careful with",
+            "cn": "小心处理；对…慎重",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Please be careful with the glass bowls.",
+                "translation": "请小心这些玻璃碗。",
+                "chunkSurface": "careful with",
+                "headSurface": "careful"
+              },
+              "normal": {
+                "sentence": "The report is careful with every number that it cannot fully verify.",
+                "translation": "报告对每个无法完全核实的数字都很慎重。",
+                "chunkSurface": "careful with",
+                "headSurface": "careful"
+              },
+              "advanced": {
+                "sentence": "A government careful with public money but careless with time will waste both, and still be praised for the first.",
+                "translation": "对公帑精打细算却对时间漫不经心的政府，两者都会浪费，却仍会因前者受赞。",
+                "chunkSurface": "careful with",
+                "headSurface": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "concerned",
+        "phonetic": {
+          "uk": "/kənˈsɜːnd/",
+          "us": "/kənˈsɜːrnd/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "担心的；有关的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be concerned about",
+            "cn": "担心…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Parents are concerned about the new timetable.",
+                "translation": "家长担心新的课程表。",
+                "chunkSurface": "concerned about",
+                "headSurface": "concerned"
+              },
+              "normal": {
+                "sentence": "Residents are concerned about the noise from the site at night.",
+                "translation": "居民担心工地夜间的噪音。",
+                "chunkSurface": "concerned about",
+                "headSurface": "concerned"
+              },
+              "advanced": {
+                "sentence": "Being concerned about a risk is not the same as being able to do anything useful about it at all.",
+                "translation": "担心风险，并不等于真能对它做任何有用的事。",
+                "chunkSurface": "concerned about",
+                "headSurface": "concerned"
+              }
+            }
+          },
+          {
+            "chunk": "be concerned with",
+            "cn": "涉及；关心",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The book is concerned with tax policy.",
+                "translation": "这本书讲的是税收政策。",
+                "chunkSurface": "concerned with",
+                "headSurface": "concerned"
+              },
+              "normal": {
+                "sentence": "The report is concerned with how decisions are made, not with what they cost.",
+                "translation": "报告关注决定如何做出，而不关注其代价。",
+                "chunkSurface": "concerned with",
+                "headSurface": "concerned"
+              },
+              "advanced": {
+                "sentence": "A study concerned with only what can be measured will quietly decide the answer before it has actually even begun.",
+                "translation": "只关心可测量内容的研究，会在真正开始之前就悄悄定下答案。",
+                "chunkSurface": "concerned with",
+                "headSurface": "concerned"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "conscious",
+        "phonetic": {
+          "uk": "/ˈkɒnʃəs/",
+          "us": "/ˈkɑːnʃəs/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "意识到的；有知觉的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be conscious of",
+            "cn": "意识到…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He is conscious of his accent.",
+                "translation": "他意识到自己的口音。",
+                "chunkSurface": "conscious of",
+                "headSurface": "conscious"
+              },
+              "normal": {
+                "sentence": "Few managers are conscious of how much working time their meetings consume.",
+                "translation": "很少有管理者意识到会议消耗了多少工作时间。",
+                "chunkSurface": "conscious of",
+                "headSurface": "conscious"
+              },
+              "advanced": {
+                "sentence": "Being conscious of a habit is the first step, and the one that most people easily mistake for the last.",
+                "translation": "意识到一个习惯是第一步，而多数人轻易把它误当成最后一步。",
+                "chunkSurface": "conscious of",
+                "headSurface": "conscious"
+              }
+            }
+          },
+          {
+            "chunk": "become conscious of",
+            "cn": "开始意识到",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She became conscious of a pain in her arm.",
+                "translation": "她感到手臂一阵疼痛。",
+                "chunkSurface": "became conscious of",
+                "headSurface": "conscious"
+              },
+              "normal": {
+                "sentence": "The firm became conscious of the problem only after its customers complained publicly.",
+                "translation": "直到客户公开投诉，公司才意识到问题。",
+                "chunkSurface": "became conscious of",
+                "headSurface": "conscious"
+              },
+              "advanced": {
+                "sentence": "People become conscious of a privilege only when someone else points it out, and then they call it a burden.",
+                "translation": "人们只有在别人指出时才意识到某种特权，随后便把它称作负担。",
+                "chunkSurface": "become conscious of",
+                "headSurface": "conscious"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "curious",
+        "phonetic": {
+          "uk": "/ˈkjʊəriəs/",
+          "us": "/ˈkjʊəriəs/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "好奇的；奇怪的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be curious about",
+            "cn": "对…好奇",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Young children are curious about almost everything.",
+                "translation": "幼儿几乎对一切都好奇。",
+                "chunkSurface": "curious about",
+                "headSurface": "curious"
+              },
+              "normal": {
+                "sentence": "Investors are curious about why the factory closed so suddenly last month.",
+                "translation": "投资者好奇这家工厂上月为何突然关闭。",
+                "chunkSurface": "curious about",
+                "headSurface": "curious"
+              },
+              "advanced": {
+                "sentence": "Being curious about a problem is usually more useful than being certain about it, and much harder to fake convincingly.",
+                "translation": "对问题保持好奇通常比确信不疑更有用，也更难装得像。",
+                "chunkSurface": "curious about",
+                "headSurface": "curious"
+              }
+            }
+          },
+          {
+            "chunk": "curious to know",
+            "cn": "很想知道",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She was curious to know the result.",
+                "translation": "她很想知道结果。",
+                "chunkSurface": "curious to know",
+                "headSurface": "curious"
+              },
+              "normal": {
+                "sentence": "The committee was curious to know how the figure had been calculated.",
+                "translation": "委员会很想知道这个数字是怎么算出来的。",
+                "chunkSurface": "curious to know",
+                "headSurface": "curious"
+              },
+              "advanced": {
+                "sentence": "Being curious to know what people think is useful, until you quietly start asking only those who already agree with you.",
+                "translation": "想知道别人怎么想是有用的，直到你悄悄只去问那些本来就同意你的人。",
+                "chunkSurface": "curious to know",
+                "headSurface": "curious"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "dependent",
+        "phonetic": {
+          "uk": "/dɪˈpendənt/",
+          "us": "/dɪˈpendənt/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "依赖的；取决于…的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be dependent on",
+            "cn": "依赖…；取决于…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The town is dependent on one factory.",
+                "translation": "这个镇依赖一家工厂。",
+                "chunkSurface": "dependent on",
+                "headSurface": "dependent"
+              },
+              "normal": {
+                "sentence": "The clinic is dependent on volunteers who can leave at any time.",
+                "translation": "这家诊所依赖随时可能离开的志愿者。",
+                "chunkSurface": "dependent on",
+                "headSurface": "dependent"
+              },
+              "advanced": {
+                "sentence": "A service dependent on goodwill will fail exactly when goodwill is hardest to find, which is when it matters most.",
+                "translation": "依赖善意的服务，恰在善意最难寻时失效，而那正是它最关键的时刻。",
+                "chunkSurface": "dependent on",
+                "headSurface": "dependent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "essential",
+        "phonetic": {
+          "uk": "/ɪˈsenʃl/",
+          "us": "/ɪˈsenʃl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "必不可少的；本质的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be essential to",
+            "cn": "对…至关重要",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Trust is essential to any team.",
+                "translation": "信任对任何团队都至关重要。",
+                "chunkSurface": "essential to",
+                "headSurface": "essential"
+              },
+              "normal": {
+                "sentence": "Clean water is essential to the health of the whole district.",
+                "translation": "清洁饮水对整个地区的健康至关重要。",
+                "chunkSurface": "essential to",
+                "headSurface": "essential"
+              },
+              "advanced": {
+                "sentence": "What is essential to a good school is far harder to measure than what is merely visible to visiting inspectors.",
+                "translation": "一所好学校最本质的东西，远比巡视督学看得见的表象难以衡量。",
+                "chunkSurface": "essential to",
+                "headSurface": "essential"
+              }
+            }
+          },
+          {
+            "chunk": "essential for",
+            "cn": "对…必不可少",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Enough sleep is essential for memory and mood.",
+                "translation": "充足睡眠对记忆和情绪必不可少。",
+                "chunkSurface": "essential for",
+                "headSurface": "essential"
+              },
+              "normal": {
+                "sentence": "Two things are essential for the plan: money and one person who owns it.",
+                "translation": "这个计划需要两样东西：资金和一个真正负责的人。",
+                "chunkSurface": "essential for",
+                "headSurface": "essential"
+              },
+              "advanced": {
+                "sentence": "Patience is essential for any serious reform, which is why reforms announced in a hurry rarely survive very long.",
+                "translation": "任何认真的改革都需要耐心，所以匆忙宣布的改革很少能长久。",
+                "chunkSurface": "essential for",
+                "headSurface": "essential"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "famous",
+        "phonetic": {
+          "uk": "/ˈfeɪməs/",
+          "us": "/ˈfeɪməs/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "著名的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be famous for",
+            "cn": "以…闻名",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The town is famous for its bridge.",
+                "translation": "这个镇以它的桥闻名。",
+                "chunkSurface": "famous for",
+                "headSurface": "famous"
+              },
+              "normal": {
+                "sentence": "The hospital is famous for a surgeon who left ten years ago.",
+                "translation": "这家医院因一位十年前离开的外科医生而闻名。",
+                "chunkSurface": "famous for",
+                "headSurface": "famous"
+              },
+              "advanced": {
+                "sentence": "A city famous for a single building will protect that building and quietly neglect everything else that once made it possible.",
+                "translation": "因一栋建筑闻名的城市会保护那栋楼，却悄悄忽视曾经成就它的一切。",
+                "chunkSurface": "famous for",
+                "headSurface": "famous"
+              }
+            }
+          },
+          {
+            "chunk": "famous as",
+            "cn": "作为…而闻名",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She is famous as a teacher, not a writer.",
+                "translation": "她以教师而非作家闻名。",
+                "chunkSurface": "famous as",
+                "headSurface": "famous"
+              },
+              "normal": {
+                "sentence": "The valley is famous as a place where almost nothing ever happens.",
+                "translation": "这个山谷以几乎从不发生任何事而闻名。",
+                "chunkSurface": "famous as",
+                "headSurface": "famous"
+              },
+              "advanced": {
+                "sentence": "Being famous as an honest man is a hard reputation to keep and a very easy one to lose overnight.",
+                "translation": "以诚实闻名是很难维持、却极易一夜失去的名声。",
+                "chunkSurface": "famous as",
+                "headSurface": "famous"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "fond",
+        "phonetic": {
+          "uk": "/fɒnd/",
+          "us": "/fɑːnd/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "喜爱的；深情的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be fond of",
+            "cn": "喜爱…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is fond of old films.",
+                "translation": "她喜欢老电影。",
+                "chunkSurface": "fond of",
+                "headSurface": "fond"
+              },
+              "normal": {
+                "sentence": "He is fond of the idea but has never paid for it.",
+                "translation": "他喜欢这个想法，却从没为它花过钱。",
+                "chunkSurface": "fond of",
+                "headSurface": "fond"
+              },
+              "advanced": {
+                "sentence": "Being fond of a place is not the same as being willing to live there through a long, dark winter actually.",
+                "translation": "喜欢一个地方，和愿意在那里熬过漫长阴冷的冬天，并不是一回事。",
+                "chunkSurface": "fond of",
+                "headSurface": "fond"
+              }
+            }
+          },
+          {
+            "chunk": "grow fond of",
+            "cn": "逐渐喜欢上",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He grew fond of the small town.",
+                "translation": "他渐渐喜欢上了这个小镇。",
+                "chunkSurface": "grew fond of",
+                "headSurface": "fond"
+              },
+              "normal": {
+                "sentence": "Patients grow fond of the nurses who take time to explain what is happening.",
+                "translation": "病人会喜欢那些肯花时间解释情况的护士。",
+                "chunkSurface": "grow fond of",
+                "headSurface": "fond"
+              },
+              "advanced": {
+                "sentence": "People grow fond of a routine that is bad for them, which is why change is resisted long after the reason.",
+                "translation": "人们会喜欢上对自己不利的惯例，所以过了很久仍在抗拒改变。",
+                "chunkSurface": "grow fond of",
+                "headSurface": "fond"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "independent",
+        "phonetic": {
+          "uk": "/ˌɪndɪˈpendənt/",
+          "us": "/ˌɪndɪˈpendənt/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "独立的；不受支配的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be independent of",
+            "cn": "不依赖…；独立于…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The review must be independent of the company.",
+                "translation": "这项审查必须独立于公司。",
+                "chunkSurface": "independent of",
+                "headSurface": "independent"
+              },
+              "normal": {
+                "sentence": "The new office is independent of the ministry, at least on paper.",
+                "translation": "这个新机构独立于部里，至少纸面上如此。",
+                "chunkSurface": "independent of",
+                "headSurface": "independent"
+              },
+              "advanced": {
+                "sentence": "An adviser who is independent of the people he advises is rare and expensive, which is precisely the point of him.",
+                "translation": "独立于被建议者的顾问既稀少又昂贵，而这恰恰是他的价值所在。",
+                "chunkSurface": "independent of",
+                "headSurface": "independent"
+              }
+            }
+          },
+          {
+            "chunk": "independent from",
+            "cn": "独立于…（美式）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The agency became independent from the ministry in 1998.",
+                "translation": "该机构于1998年脱离部里独立。",
+                "chunkSurface": "independent from",
+                "headSurface": "independent"
+              },
+              "normal": {
+                "sentence": "Very few departments are truly independent from the budget office in practice.",
+                "translation": "实际上，很少有部门真正独立于预算办公室。",
+                "chunkSurface": "independent from",
+                "headSurface": "independent"
+              },
+              "advanced": {
+                "sentence": "Being independent from a parent company sounds like freedom until the first large invoices arrive at the end of the month.",
+                "translation": "脱离母公司听起来像自由，直到月底第一批大额账单寄来。",
+                "chunkSurface": "independent from",
+                "headSurface": "independent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "proud",
+        "phonetic": {
+          "uk": "/praʊd/",
+          "us": "/praʊd/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "自豪的；骄傲的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be proud of",
+            "cn": "为…感到自豪",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is proud of her students.",
+                "translation": "她为学生感到自豪。",
+                "chunkSurface": "proud of",
+                "headSurface": "proud"
+              },
+              "normal": {
+                "sentence": "The town is proud of a library it can no longer afford.",
+                "translation": "这个镇为一座它已负担不起的图书馆而自豪。",
+                "chunkSurface": "proud of",
+                "headSurface": "proud"
+              },
+              "advanced": {
+                "sentence": "Being proud of a place is easy; paying for the things that make it worth admiring is much harder actually.",
+                "translation": "为一个地方自豪很容易；为那些让它值得赞美的东西付钱，才真正难得多。",
+                "chunkSurface": "proud of",
+                "headSurface": "proud"
+              }
+            }
+          },
+          {
+            "chunk": "proud to do",
+            "cn": "为做…而自豪",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She is proud to work here.",
+                "translation": "她为在这里工作而自豪。",
+                "chunkSurface": "proud to",
+                "headSurface": "proud"
+              },
+              "normal": {
+                "sentence": "The company is proud to sponsor a team that loses every week.",
+                "translation": "公司为赞助一支每周都输的球队而自豪。",
+                "chunkSurface": "proud to",
+                "headSurface": "proud"
+              },
+              "advanced": {
+                "sentence": "A university proud to admit anyone with a large cheque is not really proud of anything worth the word at all.",
+                "translation": "一所乐于录取任何付得起大额支票者的大学，其实并不为任何名副其实的东西自豪。",
+                "chunkSurface": "proud to",
+                "headSurface": "proud"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "responsible",
+        "phonetic": {
+          "uk": "/rɪˈspɒnsəbl/",
+          "us": "/rɪˈspɑːnsəbl/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "负责的；有责任的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be responsible for",
+            "cn": "对…负责；是…的原因",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is responsible for the whole team.",
+                "translation": "她负责整个团队。",
+                "chunkSurface": "responsible for",
+                "headSurface": "responsible"
+              },
+              "normal": {
+                "sentence": "One office is responsible for answering every letter within a week.",
+                "translation": "由一个办公室负责在一周内回复每封信。",
+                "chunkSurface": "responsible for",
+                "headSurface": "responsible"
+              },
+              "advanced": {
+                "sentence": "Being responsible for a decision is not the same as having actually made it, which is why titles matter so much.",
+                "translation": "对一个决定负责，并不等于真的做过这个决定，所以头衔才如此重要。",
+                "chunkSurface": "responsible for",
+                "headSurface": "responsible"
+              }
+            }
+          },
+          {
+            "chunk": "responsible to",
+            "cn": "对…负责（向上级）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The agency is responsible to parliament.",
+                "translation": "该机构对议会负责。",
+                "chunkSurface": "responsible to",
+                "headSurface": "responsible"
+              },
+              "normal": {
+                "sentence": "Managers are responsible to the board, not to the people they serve.",
+                "translation": "管理者对董事会负责，而不是对他们服务的人负责。",
+                "chunkSurface": "responsible to",
+                "headSurface": "responsible"
+              },
+              "advanced": {
+                "sentence": "A public body responsible to nobody in particular will answer every question politely, and still change absolutely nothing at all.",
+                "translation": "一个不对任何具体对象负责的公共机构，会礼貌地回答每个问题，却依然什么都不改。",
+                "chunkSurface": "responsible to",
+                "headSurface": "responsible"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "tired",
+        "phonetic": {
+          "uk": "/ˈtaɪəd/",
+          "us": "/ˈtaɪərd/"
+        },
+        "senses": [
+          {
+            "pos": "a.",
+            "cn": "疲倦的；厌倦的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be tired of",
+            "cn": "厌倦…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She is tired of the same excuse.",
+                "translation": "她听腻了同一个借口。",
+                "chunkSurface": "tired of",
+                "headSurface": "tired"
+              },
+              "normal": {
+                "sentence": "Voters are tired of being told that nothing at all can be done.",
+                "translation": "选民厌倦了被告知什么都做不了。",
+                "chunkSurface": "tired of",
+                "headSurface": "tired"
+              },
+              "advanced": {
+                "sentence": "Being tired of a problem is not the same as having a plan, though it is often the beginning of one.",
+                "translation": "厌倦一个问题不等于有了方案，尽管它常常是方案的起点。",
+                "chunkSurface": "tired of",
+                "headSurface": "tired"
+              }
+            }
+          },
+          {
+            "chunk": "tired from",
+            "cn": "因…而疲倦",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He was tired from the long drive.",
+                "translation": "长途开车让他很疲惫。",
+                "chunkSurface": "tired from",
+                "headSurface": "tired"
+              },
+              "normal": {
+                "sentence": "Nurses are tired from shifts that leave them no time to eat properly.",
+                "translation": "护士们因轮班而疲惫，连好好吃饭的时间都没有。",
+                "chunkSurface": "tired from",
+                "headSurface": "tired"
+              },
+              "advanced": {
+                "sentence": "A team tired from constant firefighting has no energy left for the patient work that would actually prevent the fires.",
+                "translation": "一支因不断救火而疲惫的队伍，已没有精力去做真正能防火的长期工作。",
+                "chunkSurface": "tired from",
+                "headSurface": "tired"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "fault",
+        "phonetic": {
+          "uk": "/fɔːlt/",
+          "us": "/fɔːlt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "过错；缺点"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "find fault with",
+            "cn": "挑…的毛病",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He finds fault with every plan.",
+                "translation": "他对每个方案都挑毛病。",
+                "chunkSurface": "finds fault with",
+                "headSurface": "fault"
+              },
+              "normal": {
+                "sentence": "It is easy to find fault with a scheme you did not design.",
+                "translation": "挑一个不是自己设计的方案的毛病很容易。",
+                "chunkSurface": "find fault with",
+                "headSurface": "fault"
+              },
+              "advanced": {
+                "sentence": "People who find fault with everything are genuinely useful once, and then simply exhausting every single day after that.",
+                "translation": "对一切都挑毛病的人，只有一次是有用的，之后每一天都只让人疲惫。",
+                "chunkSurface": "find fault with",
+                "headSurface": "fault"
+              }
+            }
+          },
+          {
+            "chunk": "at fault",
+            "cn": "有错；有责任",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Nobody was at fault in the accident.",
+                "translation": "这起事故中没人有过错。",
+                "chunkSurface": "at fault",
+                "headSurface": "fault"
+              },
+              "normal": {
+                "sentence": "The report decides who was at fault but says nothing about who pays.",
+                "translation": "报告判定谁有错，却只字不提谁付钱。",
+                "chunkSurface": "at fault",
+                "headSurface": "fault"
+              },
+              "advanced": {
+                "sentence": "Being at fault is a fact; admitting it is a decision, and the two can be separated by many years.",
+                "translation": "有错是事实；承认有错是决定，而两者可能相隔多年。",
+                "chunkSurface": "at fault",
+                "headSurface": "fault"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "objection",
+        "phonetic": {
+          "uk": "/əbˈdʒekʃn/",
+          "us": "/əbˈdʒekʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "反对；异议"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "objection to",
+            "cn": "对…的反对",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is one objection to the plan.",
+                "translation": "对这个方案有一条反对意见。",
+                "chunkSurface": "objection to",
+                "headSurface": "objection"
+              },
+              "normal": {
+                "sentence": "The main objection to the scheme is its cost, not its purpose.",
+                "translation": "对该方案的主要反对意见是成本，而不是目的。",
+                "chunkSurface": "objection to",
+                "headSurface": "objection"
+              },
+              "advanced": {
+                "sentence": "An objection to a proposal is useful only when it says clearly what would make the proposal acceptable to the objector.",
+                "translation": "对提案的反对意见，只有在清楚说明怎样才肯接受时才有用。",
+                "chunkSurface": "objection to",
+                "headSurface": "objection"
+              }
+            }
+          },
+          {
+            "chunk": "have no objection to",
+            "cn": "不反对…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I have no objection to the change.",
+                "translation": "我不反对这项变动。",
+                "chunkSurface": "no objection to",
+                "headSurface": "objection"
+              },
+              "normal": {
+                "sentence": "The council has no objection to the plan in principle, only in practice.",
+                "translation": "议会原则上不反对该方案，只是实际上反对。",
+                "chunkSurface": "no objection to",
+                "headSurface": "objection"
+              },
+              "advanced": {
+                "sentence": "Having no objection to something is not the same as support, though committees usually record it as if it were.",
+                "translation": "不反对某事并不等于支持，尽管委员会通常记成支持的样子。",
+                "chunkSurface": "no objection to",
+                "headSurface": "objection"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "reference",
+        "phonetic": {
+          "uk": "/ˈrefrəns/",
+          "us": "/ˈrefrəns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "提及；参考；推荐信"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "reference to",
+            "cn": "对…的提及",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He made no reference to the delay.",
+                "translation": "他没有提到延误。",
+                "chunkSurface": "reference to",
+                "headSurface": "reference"
+              },
+              "normal": {
+                "sentence": "The report makes only one brief public reference to the missing money.",
+                "translation": "报告只在一处简短公开提到那笔失踪的钱。",
+                "chunkSurface": "reference to",
+                "headSurface": "reference"
+              },
+              "advanced": {
+                "sentence": "A reference to a problem in a footnote is a way of acknowledging it without ever really discussing it honestly at all.",
+                "translation": "在脚注里提到某个问题，是一种承认它却从不真正诚实讨论它的方式。",
+                "chunkSurface": "reference to",
+                "headSurface": "reference"
+              }
+            }
+          },
+          {
+            "chunk": "with reference to",
+            "cn": "关于…；参照…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "With reference to your letter, we agree.",
+                "translation": "关于您的来信，我们同意。",
+                "chunkSurface": "With reference to",
+                "headSurface": "reference"
+              },
+              "normal": {
+                "sentence": "With reference to the earlier report, the main figures have not changed at all.",
+                "translation": "参照早先的报告，主要数字完全没有变化。",
+                "chunkSurface": "With reference to",
+                "headSurface": "reference"
+              },
+              "advanced": {
+                "sentence": "Letters that begin with reference to your recent letter usually end by saying, very politely, absolutely nothing at all.",
+                "translation": "以“关于您最近的来信”开头的信，通常以极其礼貌地什么也不说结束。",
+                "chunkSurface": "with reference to",
+                "headSurface": "reference"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "taste",
+        "phonetic": {
+          "uk": "/teɪst/",
+          "us": "/teɪst/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "品味；味道"
+          },
+          {
+            "pos": "v.",
+            "cn": "尝起来"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "taste for",
+            "cn": "对…的喜好",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He has a taste for adventure.",
+                "translation": "他喜爱冒险。",
+                "chunkSurface": "taste for",
+                "headSurface": "taste"
+              },
+              "normal": {
+                "sentence": "The firm has developed a taste for risky projects and expensive lawyers.",
+                "translation": "这家公司养成了偏爱高风险项目和昂贵律师的口味。",
+                "chunkSurface": "taste for",
+                "headSurface": "taste"
+              },
+              "advanced": {
+                "sentence": "A taste for power is easy to acquire, hard to admit, and, once acquired, almost impossible to give up.",
+                "translation": "对权力的喜好容易养成、难以承认，而一旦养成几乎无法放弃。",
+                "chunkSurface": "taste for",
+                "headSurface": "taste"
+              }
+            }
+          },
+          {
+            "chunk": "taste of",
+            "cn": "有…的味道",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The soup tastes of garlic.",
+                "translation": "这汤有蒜味。",
+                "chunkSurface": "tastes of",
+                "headSurface": "tastes"
+              },
+              "normal": {
+                "sentence": "Success tasted of nothing at all until he could share it with someone.",
+                "translation": "在能与人分享之前，成功对他来说毫无滋味。",
+                "chunkSurface": "tasted of",
+                "headSurface": "tasted"
+              },
+              "advanced": {
+                "sentence": "What a first victory tastes of is rarely the thing that people spend the rest of their lives chasing.",
+                "translation": "初次胜利的滋味，很少是人们余生所追逐的东西。",
+                "chunkSurface": "tastes of",
+                "headSurface": "tastes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "balance",
+        "phonetic": {
+          "uk": "/ˈbæləns/",
+          "us": "/ˈbæləns/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "平衡；余额"
+          },
+          {
+            "pos": "v.",
+            "cn": "使平衡"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "balance between",
+            "cn": "…之间的平衡",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The job is a balance between speed and care.",
+                "translation": "这份工作要求速度与细心之间的平衡。",
+                "chunkSurface": "balance between",
+                "headSurface": "balance"
+              },
+              "normal": {
+                "sentence": "Every budget is a balance between what is needed and what is said aloud.",
+                "translation": "每份预算都是需求与公开表态之间的平衡。",
+                "chunkSurface": "balance between",
+                "headSurface": "balance"
+              },
+              "advanced": {
+                "sentence": "The balance between work and rest is never found once and for all; it is quietly renegotiated every single week.",
+                "translation": "工作与休息的平衡从不可能一劳永逸，它每周都在被悄悄重新协商。",
+                "chunkSurface": "balance between",
+                "headSurface": "balance"
+              }
+            }
+          },
+          {
+            "chunk": "on balance",
+            "cn": "总的来说",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "On balance, the change was worth it.",
+                "translation": "总的来说，这次变动值得。",
+                "chunkSurface": "On balance",
+                "headSurface": "balance"
+              },
+              "normal": {
+                "sentence": "On balance, the scheme has cost rather more than it has saved.",
+                "translation": "总的来说，这个方案花掉的比省下的还多一些。",
+                "chunkSurface": "On balance",
+                "headSurface": "balance"
+              },
+              "advanced": {
+                "sentence": "The phrase on balance is what people say when the evidence points both ways and they quietly decided long ago.",
+                "translation": "“总的来说”这句话，是人们在证据两边都有、而自己早已悄悄决定时才说的。",
+                "chunkSurface": "on balance",
+                "headSurface": "balance"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "credit",
+        "phonetic": {
+          "uk": "/ˈkredɪt/",
+          "us": "/ˈkredɪt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "赞扬；信用；赊账"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "credit for",
+            "cn": "因…获得赞扬",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She took credit for the idea.",
+                "translation": "她把这个主意算作自己的功劳。",
+                "chunkSurface": "credit for",
+                "headSurface": "credit"
+              },
+              "normal": {
+                "sentence": "Nobody claimed credit for the reform until it finally began to work.",
+                "translation": "直到改革终于见效，才有人出来邀功。",
+                "chunkSurface": "credit for",
+                "headSurface": "credit"
+              },
+              "advanced": {
+                "sentence": "Taking credit for a success you publicly opposed is a skill that politics teaches surprisingly early and never lets you forget.",
+                "translation": "把公开反对过的成功算作自己的功劳，是政治教得极早、且从不让你忘记的本领。",
+                "chunkSurface": "credit for",
+                "headSurface": "credit"
+              }
+            }
+          },
+          {
+            "chunk": "on credit",
+            "cn": "赊账",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "They bought the furniture on credit.",
+                "translation": "他们赊账买了家具。",
+                "chunkSurface": "on credit",
+                "headSurface": "credit"
+              },
+              "normal": {
+                "sentence": "The company lives on credit and quietly calls the result its own growth.",
+                "translation": "这家公司靠赊账运转，还悄悄把结果称作自身增长。",
+                "chunkSurface": "on credit",
+                "headSurface": "credit"
+              },
+              "advanced": {
+                "sentence": "A country that lives on credit will one day discover, quite suddenly, who was really paying for its national confidence.",
+                "translation": "靠信贷度日的国家，总有一天会相当突然地发现，究竟是谁在为它的国家自信买单。",
+                "chunkSurface": "on credit",
+                "headSurface": "credit"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "difficulty",
+        "phonetic": {
+          "uk": "/ˈdɪfɪkəlti/",
+          "us": "/ˈdɪfɪkəlti/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "困难；难题"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "difficulty in",
+            "cn": "在…方面的困难",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "There is difficulty in finding staff.",
+                "translation": "招人存在困难。",
+                "chunkSurface": "difficulty in",
+                "headSurface": "difficulty"
+              },
+              "normal": {
+                "sentence": "The real difficulty in measuring success is that everyone defines it differently.",
+                "translation": "衡量成功的真正困难在于，每个人对它的定义都不同。",
+                "chunkSurface": "difficulty in",
+                "headSurface": "difficulty"
+              },
+              "advanced": {
+                "sentence": "The difficulty in answering a question often lies not in the facts but in the carefully chosen words it was asked with.",
+                "translation": "回答一个问题的困难，往往不在事实，而在提问时精心挑选的措辞。",
+                "chunkSurface": "difficulty in",
+                "headSurface": "difficulty"
+              }
+            }
+          },
+          {
+            "chunk": "have difficulty doing",
+            "cn": "做…有困难",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Students have difficulty remembering irregular verbs.",
+                "translation": "学生记不规则动词有困难。",
+                "chunkSurface": "have difficulty remembering",
+                "headSurface": "difficulty"
+              },
+              "normal": {
+                "sentence": "Older patients often have difficulty following instructions that are written in small print.",
+                "translation": "年长病人常常难以看懂用小字印的说明。",
+                "chunkSurface": "have difficulty following",
+                "headSurface": "difficulty"
+              },
+              "advanced": {
+                "sentence": "People usually have difficulty believing a risk that they have never seen themselves, which is why warnings arrive so late.",
+                "translation": "人们通常难以相信自己从未亲见的风险，所以警告总是来得太晚。",
+                "chunkSurface": "have difficulty believing",
+                "headSurface": "difficulty"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "duty",
+        "phonetic": {
+          "uk": "/ˈdjuːti/",
+          "us": "/ˈduːti/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "责任；义务；值班"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "duty to",
+            "cn": "对…的责任",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The company has a duty to its workers.",
+                "translation": "公司对员工负有责任。",
+                "chunkSurface": "duty to",
+                "headSurface": "duty"
+              },
+              "normal": {
+                "sentence": "A doctor's first duty to a patient is to explain the options honestly.",
+                "translation": "医生对病人的首要责任是诚实说明各种选择。",
+                "chunkSurface": "duty to",
+                "headSurface": "duty"
+              },
+              "advanced": {
+                "sentence": "A duty to the public is easy to announce and hard to divide among the people who must carry it.",
+                "translation": "对公众的责任容易宣布，却难以在必须承担它的人之间分摊。",
+                "chunkSurface": "duty to",
+                "headSurface": "duty"
+              }
+            }
+          },
+          {
+            "chunk": "on duty",
+            "cn": "值班",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "Two nurses are on duty at night.",
+                "translation": "夜里有两名护士值班。",
+                "chunkSurface": "on duty",
+                "headSurface": "duty"
+              },
+              "normal": {
+                "sentence": "The only doctor on duty had been awake for twenty hours.",
+                "translation": "唯一值班的医生已经二十小时没睡。",
+                "chunkSurface": "on duty",
+                "headSurface": "duty"
+              },
+              "advanced": {
+                "sentence": "Whoever is on duty when a system fails usually becomes the whole explanation, which is both unfair and extremely convenient.",
+                "translation": "系统出错时谁在值班，通常就成了全部解释，这既不公平又极其方便。",
+                "chunkSurface": "on duty",
+                "headSurface": "duty"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "example",
+        "phonetic": {
+          "uk": "/ɪɡˈzɑːmpl/",
+          "us": "/ɪɡˈzæmpl/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "例子；榜样"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "for example",
+            "cn": "例如",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Take the new bridge, for example.",
+                "translation": "以这座新桥为例。",
+                "chunkSurface": "for example",
+                "headSurface": "example"
+              },
+              "normal": {
+                "sentence": "Some towns, for example, have closed every library to save a little money.",
+                "translation": "例如，一些小镇为了省一点钱关掉了所有图书馆。",
+                "chunkSurface": "for example",
+                "headSurface": "example"
+              },
+              "advanced": {
+                "sentence": "Statistics, for example, can be true and still tell you nothing at all about the thing you really meant to measure.",
+                "translation": "比方说，统计数据可以是真的，却对你真正想衡量的东西一无说明。",
+                "chunkSurface": "for example",
+                "headSurface": "example"
+              }
+            }
+          },
+          {
+            "chunk": "set an example",
+            "cn": "树立榜样",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The captain set an example for the team.",
+                "translation": "队长为全队树立了榜样。",
+                "chunkSurface": "set an example",
+                "headSurface": "example"
+              },
+              "normal": {
+                "sentence": "Ministers who set an example on expenses are rarer than the rules suggest.",
+                "translation": "在报销上以身作则的部长，比规定所暗示的要少。",
+                "chunkSurface": "set an example",
+                "headSurface": "example"
+              },
+              "advanced": {
+                "sentence": "Setting a good example costs nothing to announce, and rather a lot to keep up in private from one year to the next.",
+                "translation": "树立好榜样在宣布时不花分文，私下年复一年地坚持却代价不小。",
+                "chunkSurface": "Setting a good example",
+                "headSurface": "example"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "failure",
+        "phonetic": {
+          "uk": "/ˈfeɪljə/",
+          "us": "/ˈfeɪljər/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "失败；未做到"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "failure to",
+            "cn": "未能…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The failure to act cost lives.",
+                "translation": "未能采取行动让人付出了生命。",
+                "chunkSurface": "failure to",
+                "headSurface": "failure"
+              },
+              "normal": {
+                "sentence": "The report blames a failure to record what was decided at the meeting.",
+                "translation": "报告把问题归咎于没有记录会上决定了什么。",
+                "chunkSurface": "failure to",
+                "headSurface": "failure"
+              },
+              "advanced": {
+                "sentence": "A failure to explain a decision is usually read as a decision made against you, whether rightly or not.",
+                "translation": "不解释一个决定，通常会被理解为针对你的决定，无论是否真的如此。",
+                "chunkSurface": "failure to",
+                "headSurface": "failure"
+              }
+            }
+          },
+          {
+            "chunk": "end in failure",
+            "cn": "以失败告终",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The first attempt ended in failure.",
+                "translation": "第一次尝试以失败告终。",
+                "chunkSurface": "ended in failure",
+                "headSurface": "failure"
+              },
+              "normal": {
+                "sentence": "Most reforms end in failure, though the official reports rarely say so.",
+                "translation": "多数改革以失败告终，尽管官方报告很少这么说。",
+                "chunkSurface": "end in failure",
+                "headSurface": "failure"
+              },
+              "advanced": {
+                "sentence": "Plans that end in failure usually began with a timetable nobody believed and a budget that nobody had checked.",
+                "translation": "以失败告终的计划，起初往往带着没人相信的时间表和没人核对过的预算。",
+                "chunkSurface": "end in failure",
+                "headSurface": "failure"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "hope",
+        "phonetic": {
+          "uk": "/həʊp/",
+          "us": "/hoʊp/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "希望"
+          },
+          {
+            "pos": "v.",
+            "cn": "希望"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "hope for",
+            "cn": "希望得到…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We hope for better news tomorrow.",
+                "translation": "我们希望明天有好消息。",
+                "chunkSurface": "hope for",
+                "headSurface": "hope"
+              },
+              "normal": {
+                "sentence": "The village hopes for a bus service that comes twice a day.",
+                "translation": "村里希望有一条每天两班的公交。",
+                "chunkSurface": "hopes for",
+                "headSurface": "hopes"
+              },
+              "advanced": {
+                "sentence": "What people hope for and what they vote for are usually quite different things, and both are perfectly honest.",
+                "translation": "人们所希望的和所投票选的通常是完全不同的东西，而两者都完全真诚。",
+                "chunkSurface": "hope for",
+                "headSurface": "hope"
+              }
+            }
+          },
+          {
+            "chunk": "in the hope of",
+            "cn": "希望…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He wrote in the hope of an answer.",
+                "translation": "他写信是希望得到答复。",
+                "chunkSurface": "in the hope of",
+                "headSurface": "hope"
+              },
+              "normal": {
+                "sentence": "She moved to the city in the hope of finding steady work.",
+                "translation": "她搬到城里，希望能找到稳定的工作。",
+                "chunkSurface": "in the hope of",
+                "headSurface": "hope"
+              },
+              "advanced": {
+                "sentence": "Moves made in the hope of a promotion are usually read very clearly by everyone except the person making them.",
+                "translation": "为争取晋升而做的举动，除了当事人，别人通常都看得非常清楚。",
+                "chunkSurface": "in the hope of",
+                "headSurface": "hope"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "impression",
+        "phonetic": {
+          "uk": "/ɪmˈpreʃn/",
+          "us": "/ɪmˈpreʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "印象；感想"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "impression of",
+            "cn": "对…的印象",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "I have a poor impression of the service.",
+                "translation": "我对这项服务印象很差。",
+                "chunkSurface": "impression of",
+                "headSurface": "impression"
+              },
+              "normal": {
+                "sentence": "The report gives a clear impression of a system that is under strain.",
+                "translation": "报告清楚呈现出一种承受压力的体制的印象。",
+                "chunkSurface": "impression of",
+                "headSurface": "impression"
+              },
+              "advanced": {
+                "sentence": "A first impression of a place is usually just a description of the person who showed you round it really.",
+                "translation": "对一个地方的第一印象，通常不过是那个带你参观的人的写照。",
+                "chunkSurface": "impression of",
+                "headSurface": "impression"
+              }
+            }
+          },
+          {
+            "chunk": "make an impression on",
+            "cn": "给…留下印象",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The speech made an impression on the students.",
+                "translation": "演讲给学生留下了印象。",
+                "chunkSurface": "made an impression on",
+                "headSurface": "impression"
+              },
+              "normal": {
+                "sentence": "What makes an impression on a visitor is rarely the thing the brochure mentions.",
+                "translation": "给访客留下印象的，很少是宣传册上提到的东西。",
+                "chunkSurface": "makes an impression on",
+                "headSurface": "impression"
+              },
+              "advanced": {
+                "sentence": "Trying to make an impression on everyone is the surest way of being remembered by none of them at all.",
+                "translation": "想让所有人都记住你，是最容易让所有人都记不住你的办法。",
+                "chunkSurface": "make an impression on",
+                "headSurface": "impression"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "intention",
+        "phonetic": {
+          "uk": "/ɪnˈtenʃn/",
+          "us": "/ɪnˈtenʃn/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "意图；打算"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "intention of",
+            "cn": "…的意图",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He had no intention of resigning.",
+                "translation": "他无意辞职。",
+                "chunkSurface": "intention of",
+                "headSurface": "intention"
+              },
+              "normal": {
+                "sentence": "The company announced its intention of closing the plant at the end of May.",
+                "translation": "公司宣布打算在五月底关闭工厂。",
+                "chunkSurface": "intention of",
+                "headSurface": "intention"
+              },
+              "advanced": {
+                "sentence": "A stated intention of doing better is worth what a timetable is worth, which is nothing without a name.",
+                "translation": "口头表示要做得更好，价值等同于一份时间表——没有责任人便一文不值。",
+                "chunkSurface": "intention of",
+                "headSurface": "intention"
+              }
+            }
+          },
+          {
+            "chunk": "with the intention of",
+            "cn": "意图…；带着…的目的",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She arrived with the intention of staying.",
+                "translation": "她来时打算留下。",
+                "chunkSurface": "with the intention of",
+                "headSurface": "intention"
+              },
+              "normal": {
+                "sentence": "The letter was sent with the intention of ending the dispute quietly.",
+                "translation": "这封信寄出的目的是悄悄结束争端。",
+                "chunkSurface": "with the intention of",
+                "headSurface": "intention"
+              },
+              "advanced": {
+                "sentence": "Rules written with the intention of preventing one kind of failure often make the next one much harder to see.",
+                "translation": "为防住某一类失误而写的规则，常让下一类失误更难被看见。",
+                "chunkSurface": "with the intention of",
+                "headSurface": "intention"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "method",
+        "phonetic": {
+          "uk": "/ˈmeθəd/",
+          "us": "/ˈmeθəd/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "方法；条理"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "method of",
+            "cn": "…的方法",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They tried a new method of teaching.",
+                "translation": "他们尝试了一种新的教学方法。",
+                "chunkSurface": "method of",
+                "headSurface": "method"
+              },
+              "normal": {
+                "sentence": "The method of counting cases has changed three times in five years.",
+                "translation": "病例统计方法五年里改了三次。",
+                "chunkSurface": "method of",
+                "headSurface": "method"
+              },
+              "advanced": {
+                "sentence": "A method of measuring that nobody can explain is a way of ending an argument, not of settling it properly.",
+                "translation": "没人能解释的测量方法，只能终止争论，而不能真正解决问题。",
+                "chunkSurface": "method of",
+                "headSurface": "method"
+              }
+            }
+          },
+          {
+            "chunk": "method for",
+            "cn": "用于…的方法",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "There is no method for predicting storms.",
+                "translation": "目前没有预测风暴的方法。",
+                "chunkSurface": "method for",
+                "headSurface": "method"
+              },
+              "normal": {
+                "sentence": "The team has no method for deciding which project should come first.",
+                "translation": "团队没有确定项目优先顺序的方法。",
+                "chunkSurface": "method for",
+                "headSurface": "method"
+              },
+              "advanced": {
+                "sentence": "A method for choosing between options is only as good as the facts that it is actually allowed to see.",
+                "translation": "在选项之间做选择的方法，其好坏只取决于它实际能看到的事实。",
+                "chunkSurface": "method for",
+                "headSurface": "method"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "moment",
+        "phonetic": {
+          "uk": "/ˈməʊmənt/",
+          "us": "/ˈmoʊmənt/"
+        },
+        "senses": [
+          {
+            "pos": "n.",
+            "cn": "时刻；片刻"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "at the moment",
+            "cn": "目前；此刻",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The office is closed at the moment.",
+                "translation": "办公室目前关门。",
+                "chunkSurface": "at the moment",
+                "headSurface": "moment"
+              },
+              "normal": {
+                "sentence": "At the moment, nobody in the department can say how the error happened.",
+                "translation": "目前部门里没人说得出这个错误是怎么发生的。",
+                "chunkSurface": "At the moment",
+                "headSurface": "moment"
+              },
+              "advanced": {
+                "sentence": "What looks like a crisis at the moment is often simply a problem that has been quietly growing for years.",
+                "translation": "此刻看似危机的事，往往只是一个悄悄滋长多年的问题。",
+                "chunkSurface": "at the moment",
+                "headSurface": "moment"
+              }
+            }
+          },
+          {
+            "chunk": "for the moment",
+            "cn": "暂时；目前",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "For the moment, the plan is on hold.",
+                "translation": "计划暂时搁置。",
+                "chunkSurface": "For the moment",
+                "headSurface": "moment"
+              },
+              "normal": {
+                "sentence": "For the moment, the department has money and no staff to spend it on.",
+                "translation": "眼下这个部门有钱，却没有人手去花。",
+                "chunkSurface": "For the moment",
+                "headSurface": "moment"
+              },
+              "advanced": {
+                "sentence": "For the moment is what a government says when it quietly hopes the whole problem will be forgotten by spring.",
+                "translation": "“暂时”是政府悄悄指望整个问题到春天被忘掉时所说的话。",
+                "chunkSurface": "For the moment",
+                "headSurface": "moment"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "confess",
+        "phonetic": {
+          "uk": "/kənˈfes/",
+          "us": "/kənˈfes/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "承认；坦白"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "confess to",
+            "cn": "承认…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He confessed to the theft at last.",
+                "translation": "他终于承认了偷窃。",
+                "chunkSurface": "confessed to",
+                "headSurface": "confessed"
+              },
+              "normal": {
+                "sentence": "She confessed to reading the file before anyone had signed it.",
+                "translation": "她承认在任何人签字之前就看过了那份文件。",
+                "chunkSurface": "confessed to",
+                "headSurface": "confessed"
+              },
+              "advanced": {
+                "sentence": "Confessing to a small fault is often a quiet way of keeping a much larger one entirely out of the conversation.",
+                "translation": "承认小错，常常是把大得多的错完全排除在谈话之外的巧妙办法。",
+                "chunkSurface": "Confessing to",
+                "headSurface": "Confessing"
+              }
+            }
+          },
+          {
+            "chunk": "confess that",
+            "cn": "承认…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He confessed that he had forgotten.",
+                "translation": "他承认自己忘了。",
+                "chunkSurface": "confessed that",
+                "headSurface": "confessed"
+              },
+              "normal": {
+                "sentence": "The director confessed that the final figures had been edited by hand.",
+                "translation": "主管承认最终数字是手工改过的。",
+                "chunkSurface": "confessed that",
+                "headSurface": "confessed"
+              },
+              "advanced": {
+                "sentence": "Very few institutions confess publicly that a rule exists mainly to protect the senior people who quietly wrote it in the first place.",
+                "translation": "很少有机构公开承认，某条规则主要是为了保护当初悄悄写下它的高层。",
+                "chunkSurface": "confess",
+                "headSurface": "confess"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "connect",
+        "phonetic": {
+          "uk": "/kəˈnekt/",
+          "us": "/kəˈnekt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "连接；联系"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "connect to",
+            "cn": "连接到…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The pipe connects to the main tank.",
+                "translation": "这根管子接到主水箱。",
+                "chunkSurface": "connects to",
+                "headSurface": "connects"
+              },
+              "normal": {
+                "sentence": "The new line will connect the port to the inland railway.",
+                "translation": "新线路将把港口与内陆铁路连接起来。",
+                "chunkSurface": "connect",
+                "headSurface": "connect"
+              },
+              "advanced": {
+                "sentence": "A bridge that connects two poor regions can sometimes make both of them poorer and the case for it stronger.",
+                "translation": "连接两个贫困地区的桥，有时会让两地更穷，却让建桥的理由更充分。",
+                "chunkSurface": "connects",
+                "headSurface": "connects"
+              }
+            }
+          },
+          {
+            "chunk": "connect with",
+            "cn": "与…相连；与…建立联系",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "This road connects with the motorway.",
+                "translation": "这条路与高速公路相连。",
+                "chunkSurface": "connects with",
+                "headSurface": "connects"
+              },
+              "normal": {
+                "sentence": "The report connects the fall in cases with a change in testing.",
+                "translation": "报告把病例减少与检测方式的变化联系起来。",
+                "chunkSurface": "connects",
+                "headSurface": "connects"
+              },
+              "advanced": {
+                "sentence": "What connects a policy with its results is usually a chain of people, each of whom can quietly break it.",
+                "translation": "把政策与其结果连接起来的，通常是一连串人，其中任何一个都能悄悄让它断掉。",
+                "chunkSurface": "connects",
+                "headSurface": "connects"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "consult",
+        "phonetic": {
+          "uk": "/kənˈsʌlt/",
+          "us": "/kənˈsʌlt/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "咨询；商议；查阅"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "consult with",
+            "cn": "与…商议",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The mayor consulted with local doctors.",
+                "translation": "市长与当地医生商议。",
+                "chunkSurface": "consulted with",
+                "headSurface": "consulted"
+              },
+              "normal": {
+                "sentence": "The company consulted with the unions before announcing the closure publicly.",
+                "translation": "公司在公开宣布关闭前与工会进行了商议。",
+                "chunkSurface": "consulted with",
+                "headSurface": "consulted"
+              },
+              "advanced": {
+                "sentence": "Consulting with people whose advice you cannot really take is often worse than not consulting with them at all.",
+                "translation": "与那些你根本无法采纳其建议的人商议，往往比完全不去商议更糟。",
+                "chunkSurface": "Consulting with",
+                "headSurface": "Consulting"
+              }
+            }
+          },
+          {
+            "chunk": "consult sb about",
+            "cn": "就…征求某人意见",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He consulted his lawyer about the letter.",
+                "translation": "他就这封信咨询了律师。",
+                "chunkSurface": "consulted his lawyer about",
+                "headSurface": "consulted"
+              },
+              "normal": {
+                "sentence": "Ministers rarely consult the staff about the changes that affect them most.",
+                "translation": "部长们很少就最影响员工的变动征求员工意见。",
+                "chunkSurface": "consult the staff about",
+                "headSurface": "consult"
+              },
+              "advanced": {
+                "sentence": "Being consulted about a decision is not the same as being able to influence it, and people know the difference.",
+                "translation": "被征求意见不等于能够影响决定，而人们清楚这两者的区别。",
+                "chunkSurface": "consulted about",
+                "headSurface": "consulted"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "head",
+        "phonetic": {
+          "uk": "/hed/",
+          "us": "/hed/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "前往；领导"
+          },
+          {
+            "pos": "n.",
+            "cn": "头；负责人"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "head for",
+            "cn": "前往；朝…方向发展",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We headed for the station at noon.",
+                "translation": "我们中午动身去车站。",
+                "chunkSurface": "headed for",
+                "headSurface": "headed"
+              },
+              "normal": {
+                "sentence": "The company is heading for a loss that it cannot hide for long.",
+                "translation": "这家公司正走向一场无法长期掩盖的亏损。",
+                "chunkSurface": "heading for",
+                "headSurface": "heading"
+              },
+              "advanced": {
+                "sentence": "An institution heading for trouble rarely lacks warnings; it simply lacks someone senior allowed to repeat them publicly, again and again.",
+                "translation": "走向麻烦的机构从不缺警告；它只是缺一个被允许公开反复重述警告的高层。",
+                "chunkSurface": "heading for",
+                "headSurface": "heading"
+              }
+            }
+          },
+          {
+            "chunk": "head off",
+            "cn": "阻止；拦住",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She headed off the argument with a joke.",
+                "translation": "她用一句玩笑化解了争吵。",
+                "chunkSurface": "headed off",
+                "headSurface": "headed"
+              },
+              "normal": {
+                "sentence": "The manager headed off a strike by agreeing to talk to the union.",
+                "translation": "经理同意与工会对话，从而避免了罢工。",
+                "chunkSurface": "headed off",
+                "headSurface": "headed"
+              },
+              "advanced": {
+                "sentence": "A crisis headed off in private is rarely credited, and a crisis allowed to happen publicly is always remembered long afterwards.",
+                "translation": "私下化解的危机很少被记功，而被允许公开发生的危机总会被长久记住。",
+                "chunkSurface": "headed off",
+                "headSurface": "headed"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "indulge",
+        "phonetic": {
+          "uk": "/ɪnˈdʌldʒ/",
+          "us": "/ɪnˈdʌldʒ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "沉溺；放纵；满足"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "indulge in",
+            "cn": "沉溺于；尽情享受",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He indulged in a long lunch.",
+                "translation": "他尽情享受了一顿漫长的午餐。",
+                "chunkSurface": "indulged in",
+                "headSurface": "indulged"
+              },
+              "normal": {
+                "sentence": "The report indulges in a little cautious optimism near the end.",
+                "translation": "报告在结尾处流露出一点谨慎的乐观。",
+                "chunkSurface": "indulges in",
+                "headSurface": "indulges"
+              },
+              "advanced": {
+                "sentence": "A newspaper that indulges in outrage every single morning will find its own readers almost entirely numb by Friday afternoon.",
+                "translation": "每天早晨都沉溺于愤怒的报纸，会发现自己的读者到周五下午几乎完全麻木。",
+                "chunkSurface": "indulges in",
+                "headSurface": "indulges"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "inspire",
+        "phonetic": {
+          "uk": "/ɪnˈspaɪə/",
+          "us": "/ɪnˈspaɪər/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "激励；启发；引起"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "inspire sb to",
+            "cn": "激励某人做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Her talk inspired him to apply.",
+                "translation": "她的演讲激励他去申请。",
+                "chunkSurface": "inspired him to",
+                "headSurface": "inspired"
+              },
+              "normal": {
+                "sentence": "The letter inspired hundreds of complete strangers to send small sums of money.",
+                "translation": "这封信让数百名素不相识的人寄来了小额捐款。",
+                "chunkSurface": "inspired hundreds of complete strangers to",
+                "headSurface": "inspired"
+              },
+              "advanced": {
+                "sentence": "What inspires people to give is a face and a name, not a table of figures however carefully arranged really.",
+                "translation": "让人愿意捐助的是面孔和名字，而不是一张无论排得多么精细的数字表。",
+                "chunkSurface": "inspires people to",
+                "headSurface": "inspires"
+              }
+            }
+          },
+          {
+            "chunk": "be inspired by",
+            "cn": "受…启发",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The design was inspired by a shell.",
+                "translation": "这个设计灵感来自一枚贝壳。",
+                "chunkSurface": "inspired by",
+                "headSurface": "inspired"
+              },
+              "normal": {
+                "sentence": "The scheme was inspired by a project that failed in another city.",
+                "translation": "这个方案灵感来自另一个城市失败过的项目。",
+                "chunkSurface": "inspired by",
+                "headSurface": "inspired"
+              },
+              "advanced": {
+                "sentence": "Being inspired by a model is useful only if you also carefully copy the conditions that made it actually work.",
+                "translation": "受榜样启发只有在你同时仔细复制了让它真正奏效的条件时才有用。",
+                "chunkSurface": "inspired by",
+                "headSurface": "inspired"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "judge",
+        "phonetic": {
+          "uk": "/dʒʌdʒ/",
+          "us": "/dʒʌdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "判断；评判"
+          },
+          {
+            "pos": "n.",
+            "cn": "法官"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "judge by",
+            "cn": "根据…判断",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "Judged by its buildings, the school looks rich.",
+                "translation": "从校舍看，这所学校显得很富有。",
+                "chunkSurface": "Judged by",
+                "headSurface": "Judged"
+              },
+              "normal": {
+                "sentence": "Judged by the waiting list, the clinic is the best in the city.",
+                "translation": "从等候名单看，这家诊所是全市最好的。",
+                "chunkSurface": "Judged by",
+                "headSurface": "Judged"
+              },
+              "advanced": {
+                "sentence": "Judged by what it spends, the department is generous; judged by what it actually delivers, it is not at all.",
+                "translation": "从支出看，这个部门很慷慨；从实际产出看，则完全不是。",
+                "chunkSurface": "Judged by",
+                "headSurface": "Judged"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "lean",
+        "phonetic": {
+          "uk": "/liːn/",
+          "us": "/liːn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "倾斜；依靠"
+          },
+          {
+            "pos": "a.",
+            "cn": "瘦的"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "lean on",
+            "cn": "依靠；对…施压",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She leaned on the table for support.",
+                "translation": "她扶着桌子支撑身体。",
+                "chunkSurface": "leaned on",
+                "headSurface": "leaned"
+              },
+              "normal": {
+                "sentence": "Small firms lean on one large customer far more than they admit.",
+                "translation": "小公司对单一大客户的依赖远超它们承认的程度。",
+                "chunkSurface": "lean on",
+                "headSurface": "lean"
+              },
+              "advanced": {
+                "sentence": "A government that leans on a regulator to hurry will get the decision it asked for and deserve the result.",
+                "translation": "施压监管机构加快进度的政府，会得到它想要的裁决，也活该承受那个结果。",
+                "chunkSurface": "leans on",
+                "headSurface": "leans"
+              }
+            }
+          },
+          {
+            "chunk": "lean against",
+            "cn": "靠在…上",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The ladder leans against the wall.",
+                "translation": "梯子靠在墙上。",
+                "chunkSurface": "leans against",
+                "headSurface": "leans"
+              },
+              "normal": {
+                "sentence": "He leaned against the closed door and quietly waited for an answer.",
+                "translation": "他靠在那扇关着的门上，静静等着答复。",
+                "chunkSurface": "leaned against",
+                "headSurface": "leaned"
+              },
+              "advanced": {
+                "sentence": "A policy that leans against the market will hold only as long as the government is willing to push steadily.",
+                "translation": "逆市场而行的政策，只在政府愿意持续用力时才站得住。",
+                "chunkSurface": "leans against",
+                "headSurface": "leans"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "limit",
+        "phonetic": {
+          "uk": "/ˈlɪmɪt/",
+          "us": "/ˈlɪmɪt/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "限制"
+          },
+          {
+            "pos": "n.",
+            "cn": "限度"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "be limited to",
+            "cn": "限于…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The damage was limited to one room.",
+                "translation": "损坏仅限于一个房间。",
+                "chunkSurface": "limited to",
+                "headSurface": "limited"
+              },
+              "normal": {
+                "sentence": "Attendance is limited to two hundred people because of the fire rules.",
+                "translation": "由于消防规定，参加人数限于两百人。",
+                "chunkSurface": "limited to",
+                "headSurface": "limited"
+              },
+              "advanced": {
+                "sentence": "What a report can say is limited to what its authors were actually ever allowed to read, quote and publish.",
+                "translation": "报告能说的，仅限于作者实际被允许阅读、引用和发表的内容。",
+                "chunkSurface": "limited to",
+                "headSurface": "limited"
+              }
+            }
+          },
+          {
+            "chunk": "within limits",
+            "cn": "在一定限度内",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The noise from the site is within limits.",
+                "translation": "工地的噪音在限值之内。",
+                "chunkSurface": "within limits",
+                "headSurface": "limits"
+              },
+              "normal": {
+                "sentence": "The council can help, within limits, but it cannot pay for everything.",
+                "translation": "市政会可以在一定限度内帮忙，但不可能什么都付。",
+                "chunkSurface": "within limits",
+                "headSurface": "limits"
+              },
+              "advanced": {
+                "sentence": "Promising to help within limits is a very quiet way of helping nobody at all and still being thanked by everyone.",
+                "translation": "承诺“在限度内提供帮助”，是一种非常隐蔽的什么都不帮、却仍被所有人感谢的方式。",
+                "chunkSurface": "within limits",
+                "headSurface": "limits"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "manage",
+        "phonetic": {
+          "uk": "/ˈmænɪdʒ/",
+          "us": "/ˈmænɪdʒ/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "设法做到；管理"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "manage to",
+            "cn": "设法做成…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She managed to finish before noon.",
+                "translation": "她设法在中午前完成了。",
+                "chunkSurface": "managed to",
+                "headSurface": "managed"
+              },
+              "normal": {
+                "sentence": "The team managed to lose a match that it had already won.",
+                "translation": "这支球队把一场已经赢下的比赛输掉了。",
+                "chunkSurface": "managed to",
+                "headSurface": "managed"
+              },
+              "advanced": {
+                "sentence": "What a senior manager manages to do in a week is often less impressive than what the team manages without her.",
+                "translation": "一位高管一周能做成的事，往往不如团队在没有她时做成的事令人印象深刻。",
+                "chunkSurface": "manages to",
+                "headSurface": "manages"
+              }
+            }
+          },
+          {
+            "chunk": "manage without",
+            "cn": "没有…也能应付",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "We managed without a car for a year.",
+                "translation": "我们一年没有车也过来了。",
+                "chunkSurface": "managed without",
+                "headSurface": "managed"
+              },
+              "normal": {
+                "sentence": "The ward managed without a senior nurse for three long weeks.",
+                "translation": "这个病房在缺少资深护士的情况下撑过了漫长的三周。",
+                "chunkSurface": "managed without",
+                "headSurface": "managed"
+              },
+              "advanced": {
+                "sentence": "Being able to manage without something for a whole month is the best test of whether you actually needed it at all.",
+                "translation": "能在整整一个月里不用某样东西，是检验你是否真的需要它的最好办法。",
+                "chunkSurface": "manage without",
+                "headSurface": "manage"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "matter",
+        "phonetic": {
+          "uk": "/ˈmætə/",
+          "us": "/ˈmætər/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "要紧"
+          },
+          {
+            "pos": "n.",
+            "cn": "事情；问题"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "matter to",
+            "cn": "对…重要",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The result matters to everyone here.",
+                "translation": "结果对这里每个人都很重要。",
+                "chunkSurface": "matters to",
+                "headSurface": "matters"
+              },
+              "normal": {
+                "sentence": "What voters think matters to a minister only in the year before an election.",
+                "translation": "选民怎么想，对部长来说只在选举前一年才重要。",
+                "chunkSurface": "matters to",
+                "headSurface": "matters"
+              },
+              "advanced": {
+                "sentence": "What matters to a patient is not the average waiting time but whether anyone can honestly tell her when she will be seen really.",
+                "translation": "对病人重要的不是平均等候时间，而是有没有人能如实告诉她何时能看上病。",
+                "chunkSurface": "matters to",
+                "headSurface": "matters"
+              }
+            }
+          },
+          {
+            "chunk": "no matter how",
+            "cn": "无论多么…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "No matter how hard he tries, the door sticks.",
+                "translation": "无论他怎么用力，门还是卡住。",
+                "chunkSurface": "No matter how",
+                "headSurface": "matter"
+              },
+              "normal": {
+                "sentence": "No matter how often the figures are checked, the same small error returns.",
+                "translation": "无论数字被核对多少遍，同一个小错误总会重现。",
+                "chunkSurface": "No matter how",
+                "headSurface": "matter"
+              },
+              "advanced": {
+                "sentence": "No matter how carefully a rule is written, someone will read it as permission for the thing it was meant to stop.",
+                "translation": "无论一条规则写得多么严谨，总有人会把它读成对它所禁止之事的许可。",
+                "chunkSurface": "No matter how",
+                "headSurface": "matter"
+              }
+            }
+          },
+          {
+            "chunk": "a matter of",
+            "cn": "…的问题",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "It is a matter of time.",
+                "translation": "这只是时间问题。",
+                "chunkSurface": "a matter of",
+                "headSurface": "matter"
+              },
+              "normal": {
+                "sentence": "Whether the plan works is a matter of money, not of will.",
+                "translation": "这个计划成不成是钱的问题，不是意愿的问题。",
+                "chunkSurface": "a matter of",
+                "headSurface": "matter"
+              },
+              "advanced": {
+                "sentence": "What looks like a matter of principle is often simply a matter of who was never properly consulted in the first place.",
+                "translation": "看似原则问题的事，往往只是当初谁没被好好征询的问题。",
+                "chunkSurface": "a matter of",
+                "headSurface": "matter"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "owe",
+        "phonetic": {
+          "uk": "/əʊ/",
+          "us": "/oʊ/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "欠；应把…归功于"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "owe sth to sb",
+            "cn": "把…归功于某人",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She owes her career to one teacher.",
+                "translation": "她的事业要归功于一位老师。",
+                "chunkSurface": "owes her career to",
+                "headSurface": "owes"
+              },
+              "normal": {
+                "sentence": "The team owes its survival to a loan that it cannot repay.",
+                "translation": "这支球队靠一笔还不起的贷款才活下来。",
+                "chunkSurface": "owes its survival to",
+                "headSurface": "owes"
+              },
+              "advanced": {
+                "sentence": "What a newspaper owes to its readers is much harder to state clearly than what it owes to its owners actually.",
+                "translation": "报纸对读者负有什么，比它对老板负有什么更难说清楚。",
+                "chunkSurface": "owes to",
+                "headSurface": "owes"
+              }
+            }
+          },
+          {
+            "chunk": "owe sb sth",
+            "cn": "欠某人…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "I owe you a real apology.",
+                "translation": "我欠你一个真诚的道歉。",
+                "chunkSurface": "owe you",
+                "headSurface": "owe"
+              },
+              "normal": {
+                "sentence": "The company owes its former staff three months of unpaid wages still.",
+                "translation": "这家公司仍欠前员工三个月的工资。",
+                "chunkSurface": "owes its former staff",
+                "headSurface": "owes"
+              },
+              "advanced": {
+                "sentence": "A country that owes its citizens a decent public service cannot repay that debt merely by praising the hard-working staff.",
+                "translation": "欠公民一份像样公共服务的国家，不能只靠表扬辛勤的员工来偿还这笔债。",
+                "chunkSurface": "owes its citizens",
+                "headSurface": "owes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "propose",
+        "phonetic": {
+          "uk": "/prəˈpəʊz/",
+          "us": "/prəˈpoʊz/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "提议；求婚"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "propose to",
+            "cn": "向…求婚",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He proposed to her on the bridge.",
+                "translation": "他在桥上向她求婚。",
+                "chunkSurface": "proposed to",
+                "headSurface": "proposed"
+              },
+              "normal": {
+                "sentence": "He proposed to her in the same small restaurant where they first met.",
+                "translation": "他在他们初次相遇的那家小餐馆向她求婚。",
+                "chunkSurface": "proposed to",
+                "headSurface": "proposed"
+              },
+              "advanced": {
+                "sentence": "Proposing to someone in a public place is a way of asking the audience rather than the person herself.",
+                "translation": "在公开场合向人求婚，是在问观众，而不是在问那个人本人。",
+                "chunkSurface": "Proposing to",
+                "headSurface": "Proposing"
+              }
+            }
+          },
+          {
+            "chunk": "propose doing",
+            "cn": "提议做…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She proposed meeting on Friday morning.",
+                "translation": "她提议周五上午见面。",
+                "chunkSurface": "proposed meeting",
+                "headSurface": "proposed"
+              },
+              "normal": {
+                "sentence": "The report proposes charging drivers to enter the city centre at peak times.",
+                "translation": "报告提议对高峰时段进入市中心的司机收费。",
+                "chunkSurface": "proposes charging",
+                "headSurface": "proposes"
+              },
+              "advanced": {
+                "sentence": "What a committee proposes doing is usually what its members can agree to say, not what they would actually do.",
+                "translation": "委员会提议做的事，通常是成员们能一致说出口的事，而不是他们真会去做的事。",
+                "chunkSurface": "proposes doing",
+                "headSurface": "proposes"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "resign",
+        "phonetic": {
+          "uk": "/rɪˈzaɪn/",
+          "us": "/rɪˈzaɪn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "辞职；听任"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "resign from",
+            "cn": "从…辞职",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She resigned from the board in June.",
+                "translation": "她六月从董事会辞职。",
+                "chunkSurface": "resigned from",
+                "headSurface": "resigned"
+              },
+              "normal": {
+                "sentence": "Two ministers resigned from the cabinet over the same unpublished report.",
+                "translation": "两位部长因同一份未公开的报告从内阁辞职。",
+                "chunkSurface": "resigned from",
+                "headSurface": "resigned"
+              },
+              "advanced": {
+                "sentence": "Resigning from a senior post that you were lucky to get is a decision that looks better with every passing year.",
+                "translation": "从一个你侥幸得到的资深职位上辞职，是随岁月流逝越看越对的决定。",
+                "chunkSurface": "Resigning from",
+                "headSurface": "Resigning"
+              }
+            }
+          },
+          {
+            "chunk": "resign oneself to",
+            "cn": "听任；只好接受",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "He resigned himself to another long wait.",
+                "translation": "他只好接受又一次漫长等待。",
+                "chunkSurface": "resigned himself to",
+                "headSurface": "resigned"
+              },
+              "normal": {
+                "sentence": "The village has quietly resigned itself to losing its only bus service.",
+                "translation": "这个村子已悄悄接受失去唯一公交线路的现实。",
+                "chunkSurface": "resigned itself to",
+                "headSurface": "resigned"
+              },
+              "advanced": {
+                "sentence": "Resigning oneself to a bad situation is sensible once, and quietly becomes a habit by the third time.",
+                "translation": "对糟糕处境认命一次还算明智，到第三次便悄悄成了习惯。",
+                "chunkSurface": "Resigning oneself to",
+                "headSurface": "Resigning"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "resist",
+        "phonetic": {
+          "uk": "/rɪˈzɪst/",
+          "us": "/rɪˈzɪst/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "抵制；抵抗"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "resist doing",
+            "cn": "忍不住做…；抵制做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He could not resist checking his phone.",
+                "translation": "他忍不住去看手机。",
+                "chunkSurface": "resist checking",
+                "headSurface": "resist"
+              },
+              "normal": {
+                "sentence": "Very few ministers can resist announcing a plan that they have not funded.",
+                "translation": "很少有部长能忍住不宣布一个尚未拨款的项目。",
+                "chunkSurface": "resist announcing",
+                "headSurface": "resist"
+              },
+              "advanced": {
+                "sentence": "What makes a bad habit hard to break is not pleasure but the difficulty of resisting it at the usual hour.",
+                "translation": "坏习惯难改的原因不是快感，而是总在惯常时刻难以抗拒它。",
+                "chunkSurface": "resisting it",
+                "headSurface": "resisting"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "retire",
+        "phonetic": {
+          "uk": "/rɪˈtaɪə/",
+          "us": "/rɪˈtaɪər/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "退休；退役"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "retire from",
+            "cn": "从…退休",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "He retired from the army in 2015.",
+                "translation": "他2015年从军队退役。",
+                "chunkSurface": "retired from",
+                "headSurface": "retired"
+              },
+              "normal": {
+                "sentence": "She retired from teaching after thirty years at the very same school.",
+                "translation": "在同一所学校教了三十年后，她退休了。",
+                "chunkSurface": "retired from",
+                "headSurface": "retired"
+              },
+              "advanced": {
+                "sentence": "Retiring from a job you loved is harder than leaving one you hated, which nobody really warns you about in advance.",
+                "translation": "从热爱的工作退休，比离开厌恶的工作更难，而这一点没人会事先真正提醒你。",
+                "chunkSurface": "Retiring from",
+                "headSurface": "Retiring"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "rid",
+        "phonetic": {
+          "uk": "/rɪd/",
+          "us": "/rɪd/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "使摆脱；去除"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "get rid of",
+            "cn": "摆脱；处理掉",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "They got rid of the old furniture.",
+                "translation": "他们把旧家具处理掉了。",
+                "chunkSurface": "got rid of",
+                "headSurface": "rid"
+              },
+              "normal": {
+                "sentence": "The city has never quite got rid of the smell from the river.",
+                "translation": "这座城市始终没能彻底去除河水的味道。",
+                "chunkSurface": "got rid of",
+                "headSurface": "rid"
+              },
+              "advanced": {
+                "sentence": "Getting rid of a rule is harder than writing one, because somebody is still well paid to keep it alive.",
+                "translation": "废除一条规则比写一条更难，因为仍有人拿着优厚报酬让它活着。",
+                "chunkSurface": "Getting rid of",
+                "headSurface": "rid"
+              }
+            }
+          },
+          {
+            "chunk": "rid sb of",
+            "cn": "使某人摆脱…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The treatment rid him of the pain.",
+                "translation": "治疗使他摆脱了疼痛。",
+                "chunkSurface": "rid him of",
+                "headSurface": "rid"
+              },
+              "normal": {
+                "sentence": "A single test will not rid the system of its worst error.",
+                "translation": "一次检测无法让体系摆脱它最严重的错误。",
+                "chunkSurface": "rid the system of",
+                "headSurface": "rid"
+              },
+              "advanced": {
+                "sentence": "What rids an organisation of a bad habit is rarely a decision; it is a person who actually keeps asking.",
+                "translation": "让组织摆脱坏习惯的很少是某个决定，而是一个真正不断追问的人。",
+                "chunkSurface": "rids an organisation of",
+                "headSurface": "rids"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "rob",
+        "phonetic": {
+          "uk": "/rɒb/",
+          "us": "/rɑːb/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "抢劫；剥夺"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "rob sb of",
+            "cn": "抢走；剥夺",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The delay robbed him of his confidence.",
+                "translation": "这次延误夺走了他的信心。",
+                "chunkSurface": "robbed him of",
+                "headSurface": "robbed"
+              },
+              "normal": {
+                "sentence": "A single bad exam result can rob a student of a whole year.",
+                "translation": "一次糟糕的考试成绩就能夺走一个学生整整一年。",
+                "chunkSurface": "rob a student of",
+                "headSurface": "rob"
+              },
+              "advanced": {
+                "sentence": "What robs a reform of its support is rarely the cost but the suspicion that nobody really thought it through.",
+                "translation": "夺走改革支持的很少是成本，而是“没人真正想清楚”的疑虑。",
+                "chunkSurface": "robs a reform of",
+                "headSurface": "robs"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "run",
+        "phonetic": {
+          "uk": "/rʌn/",
+          "us": "/rʌn/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "跑；运转；经营"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "run out of",
+            "cn": "用完；耗尽",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "We always run out of time and paper.",
+                "translation": "我们总是把时间和纸用光。",
+                "chunkSurface": "run out of",
+                "headSurface": "run"
+              },
+              "normal": {
+                "sentence": "Hospitals often run out of beds before the end of the second week.",
+                "translation": "医院常常在第二周还没结束就没床位了。",
+                "chunkSurface": "run out of",
+                "headSurface": "run"
+              },
+              "advanced": {
+                "sentence": "An argument that runs out of evidence usually ends by quietly questioning the character of whoever asked the question.",
+                "translation": "论据用尽的论证，通常以悄悄质疑提问者人品收场。",
+                "chunkSurface": "runs out of",
+                "headSurface": "runs"
+              }
+            }
+          },
+          {
+            "chunk": "run into",
+            "cn": "遇到；陷入",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The project runs into trouble every March.",
+                "translation": "这个项目每年三月都会遇到麻烦。",
+                "chunkSurface": "runs into",
+                "headSurface": "runs"
+              },
+              "normal": {
+                "sentence": "Any plan to widen the road will run into the same familiar objection.",
+                "translation": "任何拓宽道路的计划都会遇到同样熟悉的反对。",
+                "chunkSurface": "run into",
+                "headSurface": "run"
+              },
+              "advanced": {
+                "sentence": "Projects run into serious trouble quietly, long before anyone is actually willing to put the real trouble in writing.",
+                "translation": "项目陷入严重麻烦时往往悄无声息，远早于任何人真愿意把麻烦写下来。",
+                "chunkSurface": "run into",
+                "headSurface": "run"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "stand",
+        "phonetic": {
+          "uk": "/stænd/",
+          "us": "/stænd/"
+        },
+        "senses": [
+          {
+            "pos": "v.",
+            "cn": "站立；代表；忍受"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "stand for",
+            "cn": "代表；容忍",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "The letters stand for three separate rules.",
+                "translation": "这些字母代表三条不同的规则。",
+                "chunkSurface": "stand for",
+                "headSurface": "stand"
+              },
+              "normal": {
+                "sentence": "Nobody is quite sure what the new party actually stands for yet.",
+                "translation": "还没人十分确定这个新政党究竟代表什么。",
+                "chunkSurface": "stands for",
+                "headSurface": "stands"
+              },
+              "advanced": {
+                "sentence": "What a flag stands for depends on who is saluting it, which is why flags always start such bitter arguments.",
+                "translation": "旗帜代表什么取决于谁在向它敬礼，所以旗帜总会引发如此激烈的争论。",
+                "chunkSurface": "stands for",
+                "headSurface": "stands"
+              }
+            }
+          },
+          {
+            "chunk": "stand out",
+            "cn": "突出；显眼",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "One sentence stands out in the report.",
+                "translation": "报告里有一句话格外突出。",
+                "chunkSurface": "stands out",
+                "headSurface": "stands"
+              },
+              "normal": {
+                "sentence": "What stands out in the interview is how little anybody dared to disagree.",
+                "translation": "采访中最突出的是几乎没人敢提出异议。",
+                "chunkSurface": "stands out",
+                "headSurface": "stands"
+              },
+              "advanced": {
+                "sentence": "In a room of confident men, the one who admits ignorance is the one who stands out and the one nobody thanks.",
+                "translation": "在一屋子自信的人里，承认无知的人最显眼，也最没人感谢。",
+                "chunkSurface": "stands out",
+                "headSurface": "stands"
+              }
+            }
+          },
+          {
+            "chunk": "stand by",
+            "cn": "支持；坚持（承诺）",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "She stands by her brother whenever he needs her.",
+                "translation": "弟弟需要她时，她总会支持他。",
+                "chunkSurface": "stands by",
+                "headSurface": "stands"
+              },
+              "normal": {
+                "sentence": "The company stands by its decision even after the final court ruling.",
+                "translation": "即使在法院终审判决后，公司仍坚持自己的决定。",
+                "chunkSurface": "stands by",
+                "headSurface": "stands"
+              },
+              "advanced": {
+                "sentence": "Standing by a promise is easy until keeping it actually starts to cost the person who made it something real.",
+                "translation": "信守承诺很容易，直到守诺真的开始让许诺者付出实实在在的代价。",
+                "chunkSurface": "Standing by",
+                "headSurface": "Standing"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "suggest",
+        "phonetic": {
+          "uk": "/səˈdʒest/",
+          "us": "/səˈdʒest/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "建议；表明"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "suggest doing",
+            "cn": "建议做…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She suggested taking the earlier train.",
+                "translation": "她建议坐早一班火车。",
+                "chunkSurface": "suggested taking",
+                "headSurface": "suggested"
+              },
+              "normal": {
+                "sentence": "The doctor suggested waiting another full week before starting any treatment.",
+                "translation": "医生建议再等整整一周再开始任何治疗。",
+                "chunkSurface": "suggested waiting",
+                "headSurface": "suggested"
+              },
+              "advanced": {
+                "sentence": "Suggesting cutting a local service is easy; naming what would replace it is usually the part that actually costs money.",
+                "translation": "建议砍掉一项本地服务很容易；说出用什么替代它，通常才是真正花钱的部分。",
+                "chunkSurface": "Suggesting cutting",
+                "headSurface": "Suggesting"
+              }
+            }
+          },
+          {
+            "chunk": "suggest that",
+            "cn": "建议…；表明…",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "The data suggests that the drug works.",
+                "translation": "数据表明这种药有效。",
+                "chunkSurface": "suggests that",
+                "headSurface": "suggests"
+              },
+              "normal": {
+                "sentence": "The report suggests that the office should move to a cheaper city.",
+                "translation": "报告建议把办公室迁往成本更低的城市。",
+                "chunkSurface": "suggests that",
+                "headSurface": "suggests"
+              },
+              "advanced": {
+                "sentence": "The figures suggest that the problem is far older than the summary actually admits, which nobody wants to say aloud.",
+                "translation": "数字表明问题比摘要实际承认的要久远得多，而这一点没人愿意大声说出来。",
+                "chunkSurface": "suggest that",
+                "headSurface": "suggest"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "thank",
+        "phonetic": {
+          "uk": "/θæŋk/",
+          "us": "/θæŋk/"
+        },
+        "senses": [
+          {
+            "pos": "vt.",
+            "cn": "感谢"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "thank sb for",
+            "cn": "因…感谢某人",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She thanked him for the lift.",
+                "translation": "她感谢他让她搭车。",
+                "chunkSurface": "thanked him for",
+                "headSurface": "thanked"
+              },
+              "normal": {
+                "sentence": "The mayor thanked the volunteers for a job that nobody else wanted.",
+                "translation": "市长感谢志愿者承担了没人愿意做的工作。",
+                "chunkSurface": "thanked the volunteers for",
+                "headSurface": "thanked"
+              },
+              "advanced": {
+                "sentence": "Thanking people publicly for their patience is what an institution does when it fully intends to test it once again.",
+                "translation": "公开感谢人们的耐心，是机构打算再一次考验这份耐心时会做的事。",
+                "chunkSurface": "Thanking people publicly for",
+                "headSurface": "Thanking"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "word": "long",
+        "phonetic": {
+          "uk": "/lɒŋ/",
+          "us": "/lɔːŋ/"
+        },
+        "senses": [
+          {
+            "pos": "vi.",
+            "cn": "渴望"
+          },
+          {
+            "pos": "a.",
+            "cn": "长的"
+          },
+          {
+            "pos": "ad.",
+            "cn": "长久地"
+          }
+        ],
+        "chunks": [
+          {
+            "chunk": "long for",
+            "cn": "渴望…",
+            "core": true,
+            "examples": {
+              "simple": {
+                "sentence": "She longs for a quiet weekend.",
+                "translation": "她渴望一个安静的周末。",
+                "chunkSurface": "longs for",
+                "headSurface": "longs"
+              },
+              "normal": {
+                "sentence": "The village longs for the day when the road is finally repaired.",
+                "translation": "村里盼着道路终于修好的那一天。",
+                "chunkSurface": "longs for",
+                "headSurface": "longs"
+              },
+              "advanced": {
+                "sentence": "What people long for is rarely what they would really choose if it actually arrived on a cold Monday morning.",
+                "translation": "人们渴望的东西，若真在一个阴冷的周一早晨到来，很少会是他们真正会选的。",
+                "chunkSurface": "long for",
+                "headSurface": "long"
+              }
+            }
+          },
+          {
+            "chunk": "as long as",
+            "cn": "只要",
+            "core": false,
+            "examples": {
+              "simple": {
+                "sentence": "You can stay as long as you like.",
+                "translation": "你想待多久就待多久。",
+                "chunkSurface": "as long as",
+                "headSurface": "long"
+              },
+              "normal": {
+                "sentence": "The scheme will keep running as long as the annual central funding lasts.",
+                "translation": "只要每年的中央拨款还在，这个方案就会继续运转。",
+                "chunkSurface": "as long as",
+                "headSurface": "long"
+              },
+              "advanced": {
+                "sentence": "A rule is usually obeyed as long as it is cheaper to obey than to explain why you did not.",
+                "translation": "只要遵守规则比解释为何没遵守更省事，规则通常就会被遵守。",
+                "chunkSurface": "as long as",
+                "headSurface": "long"
+              }
+            }
+          }
+        ]
       }
     ]
   };
 
 window.CIZHUHUI_EXAMS = [
-    {
-      "key": "cet4",
-      "label": "四级"
-    },
-    {
-      "key": "cet6",
-      "label": "六级"
-    },
     {
       "key": "kaoyan",
       "label": "考研"

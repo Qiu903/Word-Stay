@@ -19,7 +19,7 @@ $resources = @(
     "index.html", "library.html", "card.html", "detect.html", "write.html",
     "confuse.html", "train.html", "stats.html", "feedback.html",
     "theme.css", "app.css", "theme.js", "data.js", "core.js", "ui.js",
-    "chunk-score.js", "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png"
+    "manifest.webmanifest", "sw.js", "icon-192.png", "icon-512.png"
 )
 foreach ($item in $resources) {
     try {
@@ -31,7 +31,7 @@ foreach ($item in $resources) {
 }
 
 Write-Host "== 2. JS 语法 =="
-foreach ($js in @("theme.js", "data.js", "core.js", "ui.js", "chunk-score.js", "sw.js")) {
+foreach ($js in @("theme.js", "data.js", "core.js", "ui.js", "sw.js")) {
     & node --check (Join-Path $root "prototype\$js") 2>$null
     if ($LASTEXITCODE -eq 0) { Pass $js } else { Fail "$js 语法错误" }
 }
@@ -62,7 +62,7 @@ function ExpectNot($html, $pattern, $label) {
     if ($html -match $pattern) { Fail "$label（仍有 $pattern）" } else { Pass $label }
 }
 
-$index = Get-Rendered "$base/index.html?build=17"
+$index = Get-Rendered "$base/index.html?build=20"
 Expect $index 'id="planExam"' "首页：当前考试"
 Expect $index 'id="planActions"' "首页：今日计划"
 ExpectNot $index '继续练' "首页：不再有继续练模块"
@@ -71,8 +71,9 @@ ExpectNot $index 'data-exam=' "首页：不再有考试切换卡片"
 $library = Get-Rendered "$base/library.html"
 Expect $library 'chunk-row' "词库：词块列表已渲染"
 Expect $library 'abandon' "词库：能读到词条数据"
+ExpectNot $library 'examFilter' "词库：不再有考试筛选"
 
-$card = Get-Rendered "$base/card.html?mode=review&chunk=cet4%3Astate%3A%3Astate%20of%20affairs&exam=cet4"
+$card = Get-Rendered "$base/card.html?mode=review&chunk=kaoyan%3Astate%3A%3Astate%20of%20affairs&exam=kaoyan"
 Expect $card 'id="chunkCard"' "卡片页：卡片容器"
 Expect $card 'id="revealDockBtn"' "卡片页：查看答案按钮"
 Expect $card 'id="ratingDock"' "卡片页：底部评分栏"
@@ -86,6 +87,7 @@ $stats = Get-Rendered "$base/stats.html"
 Expect $stats 'id="settingsBar"' "我的页：设置横栏"
 Expect $stats 'id="feedbackBar"' "我的页：反馈横栏"
 Expect $stats '最近 7 天' "我的页：最近 7 天图表"
+ExpectNot $stats 'scopeSwitch' "我的页：不再有统计范围切换"
 ExpectNot $stats '写作缺口' "我的页：不再有写作缺口"
 ExpectNot $stats '掌握分布' "我的页：不再有掌握分布"
 
@@ -101,14 +103,14 @@ Expect $train 'train-grid' "训练页：训练卡"
 ExpectNot $train '怎么选' "训练页：不再有怎么选模块"
 
 $feedback = Get-Rendered "$base/feedback.html"
-Expect $feedback '个人信息' "反馈页：个人信息区块"
-Expect $feedback '内容待补充' "反馈页：占位内容"
+Expect $feedback '邮箱联系' "反馈页：邮箱联系区块"
+Expect $feedback '1484052468@qq.com' "反馈页：联系邮箱"
 
 Write-Host "== 4. PWA 配置 =="
 $manifest = Get-Content (Join-Path $root "prototype\manifest.webmanifest") -Raw
 $ui = Get-Content (Join-Path $root "prototype\ui.js") -Raw
 if ($manifest -match '"display": "standalone"') { Pass "manifest standalone" } else { Fail "manifest 缺 display" }
-if ($manifest -match 'build=17') { Pass "manifest start_url 带缓存版本" } else { Fail "manifest start_url 未带 build" }
+if ($manifest -match 'build=20') { Pass "manifest start_url 带缓存版本" } else { Fail "manifest start_url 未带 build" }
 if ($manifest -match 'icon-512.png') { Pass "manifest 图标" } else { Fail "manifest 缺图标" }
 if ($ui -match 'unregister') { Pass "开发期 Service Worker 已注销" } else { Fail "ui.js 未注销 SW" }
 if ($ui -match 'serviceWorker\.register') { Fail "ui.js 仍在注册 SW" } else { Pass "ui.js 不再注册 SW" }

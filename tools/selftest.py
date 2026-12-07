@@ -69,8 +69,8 @@ def base_word(head: str, chunks: list[dict] | None = None) -> dict:
 
 
 def build_fixture() -> dict:
-    fixture = {"exams": copy.deepcopy(chunklib.DEFAULT_EXAMS), "words": {"cet4": []}}
-    words = fixture["words"]["cet4"]
+    fixture = {"exams": copy.deepcopy(chunklib.DEFAULT_EXAMS), "words": {"kaoyan": []}}
+    words = fixture["words"]["kaoyan"]
 
     # 1. 完全合法：不应产生任何问题
     words.append(base_word("good"))
@@ -132,18 +132,18 @@ def build_fixture() -> dict:
 
 
 EXPECTED = [
-    ("error", "cet4:nosense", "senses 至少要有 1 个义项"),
-    ("error", "cet4:big", "超过上限 3"),
-    ("error", "cet4:good", "同一考试内词条重复"),
-    ("error", "cet4:banned » make a decision", "命中「直接淘汰」清单"),
-    ("error", "cet4:surface » surface into [simple]", "chunkSurface「surfaces into」没有出现在句子里"),
-    ("error", "cet4:head » head off [simple]", "headSurface「heads」不在 chunkSurface「headed off」里"),
-    ("error", "cet4:missing » missing on", "缺少该档例句"),
-    ("error", "cet4:noun » noun of [normal]", "缺少 translation"),
-    ("error", "cet4:nodup » nodup for", "同一词条内词组重复"),
-    ("warning", "cet4:warny » make a plan", "疑似「动词+冠词+名词」的透明搭配"),
-    ("warning", "cet4:warny", "没有任何 core:true"),
-    ("warning", "cet4:warny » warny [simple]", "太短"),
+    ("error", "kaoyan:nosense", "senses 至少要有 1 个义项"),
+    ("error", "kaoyan:big", "超过上限 3"),
+    ("error", "kaoyan:good", "同一考试内词条重复"),
+    ("error", "kaoyan:banned » make a decision", "命中「直接淘汰」清单"),
+    ("error", "kaoyan:surface » surface into [simple]", "chunkSurface「surfaces into」没有出现在句子里"),
+    ("error", "kaoyan:head » head off [simple]", "headSurface「heads」不在 chunkSurface「headed off」里"),
+    ("error", "kaoyan:missing » missing on", "缺少该档例句"),
+    ("error", "kaoyan:noun » noun of [normal]", "缺少 translation"),
+    ("error", "kaoyan:nodup » nodup for", "同一词条内词组重复"),
+    ("warning", "kaoyan:warny » make a plan", "疑似「动词+冠词+名词」的透明搭配"),
+    ("warning", "kaoyan:warny", "没有任何 core:true"),
+    ("warning", "kaoyan:warny » warny [simple]", "太短"),
 ]
 
 EXPECTED_ERRORS = 13
@@ -211,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
             if (stats.get("words"), stats.get("chunks"), stats.get("examples")) != (1, 2, 6):
                 failures.append("示例 CSV 聚合数量不对：%s" % stats)
             try:
-                surface = payload["words"]["cet4"][0]["chunks"][0]["examples"]["normal"]["chunkSurface"]
+                surface = payload["words"]["kaoyan"][0]["chunks"][0]["examples"]["normal"]["chunkSurface"]
             except (KeyError, IndexError, TypeError):
                 failure_surface = "<取不到>"
             else:

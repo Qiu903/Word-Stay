@@ -7,7 +7,7 @@ body[data-theme="paper"] {
   --surface-2: #f5f0e8;
   --ink: #292621;
   --muted: #6d655c;
-  --muted-2: #91887d;
+  --muted-2: #837a6f;
   --line: #e4ddd2;
   --line-strong: #d6ccbe;
   --accent: #ad5f46;
@@ -34,7 +34,7 @@ body[data-theme="mint"] {
   --surface-2: #edf4ec;
   --ink: #252b26;
   --muted: #617064;
-  --muted-2: #849386;
+  --muted-2: #76877a;
   --line: #dce7dd;
   --line-strong: #cbdbcd;
   --accent: #4e7a63;
@@ -61,7 +61,7 @@ body[data-theme="sky"] {
   --surface-2: #edf3f7;
   --ink: #232a31;
   --muted: #5f6d77;
-  --muted-2: #82909a;
+  --muted-2: #74838e;
   --line: #dce5ea;
   --line-strong: #c8d7df;
   --accent: #50738c;
@@ -88,7 +88,7 @@ body[data-theme="lavender"] {
   --surface-2: #f1ecf5;
   --ink: #29242e;
   --muted: #6b6274;
-  --muted-2: #8f8599;
+  --muted-2: #817689;
   --line: #e4dde9;
   --line-strong: #d4c9dd;
   --accent: #725f86;
@@ -115,7 +115,7 @@ body[data-theme="peach"] {
   --surface-2: #f7ede6;
   --ink: #2d2824;
   --muted: #73665d;
-  --muted-2: #9a8a7f;
+  --muted-2: #8b7b6f;
   --line: #eadcd3;
   --line-strong: #dccabc;
   --accent: #a76454;
@@ -161,3 +161,7 @@ body[data-theme="night"] {
   --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.24);
   --input-bg: #1c1a17;
 }
+
+/* 让浏览器原生控件（下拉、输入框滚动条）跟随当前主题，避免深色系统里浅色主题出现黑控件 */
+:root { color-scheme: light; }
+body[data-theme="night"] { color-scheme: dark; }

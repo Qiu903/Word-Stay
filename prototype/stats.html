@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 我的</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body data-theme="paper">
 
@@ -18,11 +18,7 @@
       <div>
         <p class="eyebrow">YOUR CHUNKS</p>
         <h1 class="page-title">看见积累，<br class="mobile-break">才不容易放弃。</h1>
-        <p class="lede" id="scopeNote">当前考试：六级</p>
-      </div>
-      <div class="segmented" id="scopeSwitch" aria-label="统计范围">
-        <button type="button" data-scope="exam" class="active">当前考试</button>
-        <button type="button" data-scope="all">全部</button>
+        <p class="lede" id="scopeNote">考研</p>
       </div>
     </section>
 
@@ -39,12 +35,16 @@
         <span class="section-note">每天动过的词块</span>
       </div>
       <div class="chart" id="weekChart"></div>
+      <div class="empty-guide" id="emptyGuide" hidden>
+        <p>还没有学习记录，回忆从第一个词块开始。</p>
+        <a class="btn btn-primary btn-sm" id="emptyGuideLink" href="card.html?mode=learn">开始学习 →</a>
+      </div>
       <div class="aside-row" style="margin-top:8px"><span>连续学习</span><b id="streakText">0 天</b></div>
     </section>
 
     <button class="settings-bar" type="button" id="settingsBar">
       <span class="settings-bar-icon" aria-hidden="true" id="settingsIcon"></span>
-      <span class="settings-bar-text"><b>设置</b><small>考试词库 · 每日计划 · 外观 · 备份</small></span>
+      <span class="settings-bar-text"><b>设置</b><small>每日计划 · 外观 · 备份</small></span>
       <span class="settings-bar-arrow">›</span>
     </button>
 
@@ -62,15 +62,14 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
   UI.init({ active: "me", settings: "system" });
 
   const settings = Core.getSettings();
-  let scope = "exam";
   let exam = settings.exam;
 
   document.getElementById("settingsIcon").innerHTML = UI.icon("gear");
@@ -88,26 +87,24 @@
   }
 
   function render() {
-    const stats = Core.getStats(scope === "all" ? null : exam);
+    const stats = Core.getStats(exam);
     document.getElementById("statMastered").textContent = stats.counts.mastered;
     document.getElementById("statNew").textContent = stats.todayNew;
     document.getElementById("statReview").textContent = stats.todayReview;
     document.getElementById("statDue").textContent = stats.due;
-    document.getElementById("scopeNote").textContent = scope === "all"
-      ? "全部考试 · " + stats.totalChunks + " 个词块"
-      : Core.examLabel(exam) + " · " + stats.totalChunks + " 个词块";
+    document.getElementById("scopeNote").textContent =
+      Core.examLabel(exam) + " · " + stats.totalChunks + " 个词块";
     renderWeek(stats);
-  }
 
-  document.querySelectorAll("[data-scope]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      scope = button.dataset.scope;
-      document.querySelectorAll("[data-scope]").forEach(function (item) {
-        item.classList.toggle("active", item === button);
-      });
-      render();
-    });
-  });
+    const hasActivity = (stats.counts.mastered + stats.todayNew + stats.todayReview + stats.due) > 0
+      || stats.days.some(function (day) { return day.count > 0; });
+    const guide = document.getElementById("emptyGuide");
+    guide.hidden = hasActivity;
+    if (!hasActivity) {
+      document.getElementById("emptyGuideLink").href =
+        "card.html?mode=learn&exam=" + exam;
+    }
+  }
 
   document.getElementById("settingsBar").addEventListener("click", function () { UI.openSettings("system"); });
   window.addEventListener("cizhuhui:settings", function () {

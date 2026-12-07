@@ -18,13 +18,22 @@
   const LEGACY_LOG_KEY = "cizhuhui_log_v1";
   const STARTED_KEY = "cizhuhui_v3_started";
 
+  // 进度缓存：localStorage 读取 + JSON.parse 开销大，页面内复用同一份对象
+  let progressCache = null;
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("storage", function (event) {
+      if (event.key === PROGRESS_KEY) progressCache = null;
+    });
+  }
+
   const DEFAULT_SETTINGS = {
     dailyNewChunks: 8,
     reviewCap: 20,
-    difficulty: "normal",
+    sessionSize: 0,
+    exampleCount: 1,
     autoSpeak: true,
     theme: "paper",
-    exam: "cet6"
+    exam: "kaoyan"
   };
 
   const EXAMS = window.CIZHUHUI_EXAMS || [];
@@ -137,25 +146,76 @@
 
   function getExams() { return EXAMS.slice(); }
 
-  // 考试层级：四级 ⊂ 六级 ⊂ 考研。低层级的内容自动包含在高层级里。
-  const EXAM_RANK = { cet4: 0, cet6: 1, kaoyan: 2 };
+  /* 一次性迁移：旧本地记录里带 cet4/cet6 前缀的词块 ID，统一改成 kaoyan。 */
+  const EXAM_SCOPE_KEY = "cizhuhui_exam_unified_v1";
 
-  function withinExam(itemExam, exam) {
-    if (!exam) return true;
-    if (!Object.prototype.hasOwnProperty.call(EXAM_RANK, itemExam) ||
-        !Object.prototype.hasOwnProperty.call(EXAM_RANK, exam)) {
-      return itemExam === exam;
-    }
-    return EXAM_RANK[itemExam] <= EXAM_RANK[exam];
+  function normalizeExamKey(exam) {
+    return exam === "cet4" || exam === "cet6" ? "kaoyan" : exam;
   }
 
+  function normalizeChunkId(chunkId) {
+    if (typeof chunkId !== "string" || CHUNK_MAP[chunkId]) return chunkId;
+    const next = chunkId.replace(/^(cet4|cet6):/, "kaoyan:");
+    return CHUNK_MAP[next] ? next : chunkId;
+  }
+
+  function repairExamScope() {
+    try {
+      if (localStorage.getItem(EXAM_SCOPE_KEY)) return;
+    } catch (err) {
+      return;
+    }
+    const progress = read(PROGRESS_KEY, null);
+    if (progress && typeof progress === "object") {
+      const next = {};
+      Object.keys(progress).forEach(function (chunkId) {
+        const target = normalizeChunkId(chunkId);
+        if (!next[target]) next[target] = progress[chunkId];
+      });
+      write(PROGRESS_KEY, next);
+    }
+    const events = read(EVENTS_KEY, null);
+    if (Array.isArray(events)) {
+      write(EVENTS_KEY, events.map(function (event) {
+        return Object.assign({}, event, {
+          exam: normalizeExamKey(event.exam),
+          chunkId: normalizeChunkId(event.chunkId)
+        });
+      }));
+    }
+    const session = read(SESSION_KEY, null);
+    if (session && typeof session === "object") {
+      session.exam = normalizeExamKey(session.exam);
+      if (Array.isArray(session.items)) session.items = session.items.map(normalizeChunkId);
+      write(SESSION_KEY, session);
+    }
+    const writing = read(WRITE_KEY, null);
+    if (Array.isArray(writing)) {
+      write(WRITE_KEY, writing.map(function (entry) {
+        return Object.assign({}, entry, {
+          exam: normalizeExamKey(entry.exam),
+          chunkIds: Array.isArray(entry.chunkIds) ? entry.chunkIds.map(normalizeChunkId) : entry.chunkIds
+        });
+      }));
+    }
+    const confuse = read(CONFUSE_KEY, null);
+    if (confuse && Array.isArray(confuse.answers)) {
+      confuse.answers.forEach(function (entry) { entry.exam = normalizeExamKey(entry.exam); });
+      write(CONFUSE_KEY, confuse);
+    }
+    write(EXAM_SCOPE_KEY, "1");
+  }
+
+  repairExamScope();
+
+  // 词库只保留考研一个考试，不再做四级/六级/考研的层级合并。
   function getWords(exam) {
     if (!exam) return WORDS.slice();
-    return WORDS.filter(function (word) { return withinExam(word.exam, exam); });
+    return WORDS.filter(function (word) { return word.exam === exam; });
   }
   function getChunks(exam) {
     if (!exam) return CHUNKS.slice();
-    return CHUNKS.filter(function (chunk) { return withinExam(chunk.exam, exam); });
+    return CHUNKS.filter(function (chunk) { return chunk.exam === exam; });
   }
   function getChunk(id) { return CHUNK_MAP[id] || null; }
   function getChunkForWord(exam, headword) {
@@ -173,9 +233,21 @@
     if (!chunk) return [];
     return getChunkForWord(chunk.exam, chunk.headword);
   }
-  function getExample(chunk, difficulty) {
+  function getExample(chunk) {
     const examples = chunk.examples || {};
-    return examples[difficulty] || examples.normal || examples.simple || examples.advanced || null;
+    return examples.normal || examples.simple || examples.advanced || null;
+  }
+
+  const EXAMPLE_LEVELS = ["simple", "normal", "advanced"];
+
+  // 按数量返回例句，固定按简单 → 正常 → 高级排序
+  function getExamples(chunk, count) {
+    if (!chunk || !chunk.examples) return [];
+    const total = Math.max(1, Math.min(3, Math.round(Number(count) || 1)));
+    return EXAMPLE_LEVELS
+      .filter(function (level) { return chunk.examples[level]; })
+      .slice(0, total)
+      .map(function (level) { return { level: level, example: chunk.examples[level] }; });
   }
 
   /* ---------------------------------------------------------------- 设置 */
@@ -186,6 +258,9 @@
     const settings = Object.assign({}, DEFAULT_SETTINGS, stored);
     settings.dailyNewChunks = Math.max(1, Math.min(999, Math.round(Number(settings.dailyNewChunks) || DEFAULT_SETTINGS.dailyNewChunks)));
     settings.reviewCap = Math.max(1, Math.min(999, Math.round(Number(settings.reviewCap) || DEFAULT_SETTINGS.reviewCap)));
+    // 0 表示跟随每日计划，不做单次数量限制
+    settings.sessionSize = Math.max(0, Math.min(999, Math.round(Number(settings.sessionSize) || 0)));
+    settings.exampleCount = Math.max(1, Math.min(3, Math.round(Number(settings.exampleCount) || 1)));
     if (EXAM_KEYS.length && EXAM_KEYS.indexOf(settings.exam) === -1) {
       settings.exam = EXAM_KEYS[0];
     }
@@ -223,7 +298,6 @@
     const dailyNewChunks = dailyGoal >= 20 ? 12 : dailyGoal >= 15 ? 10 : dailyGoal >= 10 ? 8 : 6;
     write(SETTINGS_KEY, Object.assign({}, DEFAULT_SETTINGS, {
       dailyNewChunks: dailyNewChunks,
-      difficulty: legacy.difficulty || DEFAULT_SETTINGS.difficulty,
       autoSpeak: legacy.autoSpeak !== false,
       exam: EXAM_KEYS.indexOf(legacy.exam) >= 0 ? legacy.exam : DEFAULT_SETTINGS.exam
     }));
@@ -297,10 +371,12 @@
 
   function getProgress() {
     ensureReady();
-    return read(PROGRESS_KEY, {}) || {};
+    if (!progressCache) progressCache = read(PROGRESS_KEY, {}) || {};
+    return progressCache;
   }
 
   function saveProgress(progress) {
+    progressCache = progress;
     write(PROGRESS_KEY, progress);
   }
 
@@ -369,7 +445,8 @@
     };
     const wasNew = !progress[chunk.id];
     const item = Object.assign({}, previous);
-    item.source = sourceOverride || previous.source || "study";
+    // source 记录首次进入学习库的来源；后续检测/辨析不覆盖，避免“今日新学”统计回退
+    item.source = wasNew ? (sourceOverride || "study") : (previous.source || "study");
 
     item.reps = (previous.reps || 0) + 1;
     item.lastAt = now.toISOString();
@@ -517,12 +594,17 @@
     const todayNew = countTodayNew(exam);
     const remaining = Math.max(0, settings.dailyNewChunks - todayNew);
     const due = getDueChunks(exam);
-    const newChunks = getNewChunks(exam).slice(0, remaining);
+    // 单次词块数量优先于每日复习上限；未设置时保持原有计划逻辑
+    const sessionSize = settings.sessionSize > 0 ? settings.sessionSize : 0;
+    const reviewLimit = sessionSize || settings.reviewCap;
+    const newLimit = sessionSize ? Math.min(remaining, sessionSize) : remaining;
+    const newChunks = getNewChunks(exam).slice(0, newLimit);
     return {
       exam: exam,
       dueCount: due.length,
-      reviewCount: Math.min(due.length, settings.reviewCap),
-      review: due.slice(0, settings.reviewCap),
+      reviewCount: Math.min(due.length, reviewLimit),
+      reviewLimit: reviewLimit,
+      review: due.slice(0, reviewLimit),
       todayNew: todayNew,
       newTarget: settings.dailyNewChunks,
       newRemaining: remaining,
@@ -564,7 +646,7 @@
             const pb = getProgressFor(b) || {};
             return new Date(pa.lastAt || 0) - new Date(pb.lastAt || 0);
           })
-          .slice(0, settings.reviewCap)
+          .slice(0, settings.sessionSize > 0 ? settings.sessionSize : settings.reviewCap)
           .map(function (chunk) { return chunk.id; });
         ahead = items.length > 0;
       }
@@ -759,8 +841,8 @@
     return sentence.slice(0, at) + "______" + sentence.slice(at + surface.length);
   }
 
-  function makePair(a, b, difficulty) {
-    const example = getExample(a, difficulty);
+  function makePair(a, b) {
+    const example = getExample(a);
     if (!example) return null;
     const question = blankSentence(example.sentence, example.chunkSurface || a.text);
     if (!question) return null;
@@ -778,9 +860,7 @@
     };
   }
 
-  function getConfusionPairs(exam, difficulty) {
-    const settings = getSettings();
-    const level = difficulty || settings.difficulty;
+  function getConfusionPairs(exam) {
     const chunks = getChunks(exam);
     const byWord = {};
     chunks.forEach(function (chunk) {
@@ -802,8 +882,8 @@
       const core = list.filter(function (chunk) { return chunk.core; })[0] || list[0];
       list.forEach(function (chunk) {
         if (chunk.id === core.id) return;
-        push(makePair(core, chunk, level));
-        push(makePair(chunk, core, level));
+        push(makePair(core, chunk));
+        push(makePair(chunk, core));
       });
     });
 
@@ -813,8 +893,8 @@
       if (!listA || !listB) return;
       const a = listA.filter(function (chunk) { return chunk.core; })[0] || listA[0];
       const b = listB.filter(function (chunk) { return chunk.core; })[0] || listB[0];
-      push(makePair(a, b, level));
-      push(makePair(b, a, level));
+      push(makePair(a, b));
+      push(makePair(b, a));
     });
 
     return pairs;
@@ -978,26 +1058,6 @@
       });
     }
 
-    const tagMap = {};
-    chunks.forEach(function (chunk) {
-      chunk.tags.forEach(function (tag) {
-        if (!tagMap[tag]) tagMap[tag] = { tag: tag, total: 0, learned: 0 };
-        tagMap[tag].total += 1;
-        if (getStatus(chunk) !== "new") tagMap[tag].learned += 1;
-      });
-    });
-
-    const forecast = [];
-    for (let offset = 0; offset < 3; offset++) {
-      const key = dateKeyOffset(offset);
-      const count = chunks.filter(function (chunk) {
-        const item = progress[chunk.id];
-        if (!item || !item.dueAt) return false;
-        return todayKey(new Date(item.dueAt)) === key;
-      }).length;
-      forecast.push({ key: key, label: offset === 0 ? "今天" : offset === 1 ? "明天" : "后天", count: count });
-    }
-
     const writing = getWritingSummary(exam);
     const confuse = getConfuseSummary(exam);
 
@@ -1012,9 +1072,6 @@
       todayReview: countTodayReview(exam),
       streak: computeStreak(exam),
       days: days,
-      tags: Object.keys(tagMap).map(function (key) { return tagMap[key]; })
-        .sort(function (a, b) { return b.total - a.total; }),
-      forecast: forecast,
       writing: writing,
       confuse: confuse
     };
@@ -1051,6 +1108,7 @@
     if (!data.progress || typeof data.progress !== "object") throw new Error("缺少词块进度");
     if (!Array.isArray(data.events)) throw new Error("缺少学习事件");
     write(PROGRESS_KEY, data.progress);
+    progressCache = null;
     write(EVENTS_KEY, data.events.slice(-5000));
     write(WRITE_KEY, Array.isArray(data.writeLog) ? data.writeLog : []);
     write(CONFUSE_KEY, data.confuseLog && Array.isArray(data.confuseLog.answers) ? data.confuseLog : { answers: [] });
@@ -1083,6 +1141,7 @@
     }
 
     write(PROGRESS_KEY, {});
+    progressCache = null;
     write(EVENTS_KEY, []);
     write(WRITE_KEY, []);
     write(CONFUSE_KEY, { answers: [] });
@@ -1103,6 +1162,7 @@
     getChunkForWord: getChunkForWord,
     getFamily: getFamily,
     getExample: getExample,
+    getExamples: getExamples,
     getSettings: getSettings,
     saveSettings: saveSettings,
     getProgress: getProgress,

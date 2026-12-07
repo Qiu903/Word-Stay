@@ -9,7 +9,7 @@
 用法：
     D:\\\\Miniconda2\\\\envs\\\\Word_env\\\\python.exe tools\\\\csv_to_words.py
     D:\\\\Miniconda2\\\\envs\\\\Word_env\\\\python.exe tools\\\\csv_to_words.py --input data\\\\words.sample.csv --output tmp.json
-    ... --input data\\\\batches\\\\cet4-batch2.csv --output data\\\\words.json --merge   # 增量追加
+    ... --input data\\\\batches\\\\bulk-merged.csv --output data\\\\words.json --merge   # 增量追加
     ... --force     # 校验有错也照样写出（不建议）
 
 --merge：输出文件已存在时，把 CSV 里的词条并进现有词库，而不是整体覆盖：
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = ROOT / "data" / "words.csv"
 DEFAULT_OUTPUT = ROOT / "data" / "words.json"
 
-EXAM_LABELS = {"cet4": "四级", "cet6": "六级", "kaoyan": "考研"}
+EXAM_LABELS = {"kaoyan": "考研"}
 
 # 列名别名：每列认哪些表头（都转小写后比较）
 COLUMNS = {
@@ -136,6 +136,8 @@ def convert(rows: list[list[str]], mapping: dict[str, int]) -> tuple[dict, list[
 
     for line, row in enumerate(rows, start=2):
         exam = pick(row, mapping, "exam").lower()
+        if exam in ("cet4", "cet6"):
+            exam = "kaoyan"
         head = pick(row, mapping, "word")
         chunk_text = pick(row, mapping, "chunk")
         if not exam or not head or not chunk_text:

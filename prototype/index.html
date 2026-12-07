@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 今日</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 <script>
 (function () {
   if (new URLSearchParams(location.search).get("reset") !== "1") return;
-  var finish = function () { location.replace("index.html?build=17"); };
+  var finish = function () { location.replace("index.html?build=20"); };
   if (!("serviceWorker" in navigator)) { finish(); return; }
   navigator.serviceWorker.getRegistrations().then(function (list) {
     return Promise.all(list.map(function (item) { return item.unregister(); }));
@@ -26,7 +26,7 @@
 (function () {
   var params = new URLSearchParams(location.search);
   if (params.get("reset") === "1" || params.has("build")) return;
-  params.set("build", "16");
+  params.set("build", "20");
   location.replace(location.pathname + "?" + params.toString());
 })();
 </script>
@@ -46,7 +46,7 @@
 
       <section class="plan-card" aria-label="今日计划">
         <div class="plan-top">
-          <span class="plan-kicker">今天 · <span id="planExam">四级</span></span>
+          <span class="plan-kicker">今天 · <span id="planExam">考研</span></span>
           <span class="tag" id="planTag">今日计划</span>
         </div>
 
@@ -82,10 +82,10 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
   UI.init({ active: "today", settings: "system" });
 
@@ -124,7 +124,7 @@
       actions.push('<a class="btn ' + (plan.reviewCount > 0 ? "btn-soft" : "btn-primary") + '" href="card.html?mode=learn">新学 · ' + plan.newCount + ' 个</a>');
     }
     if (!actions.length && plan.learnedCount > 0) {
-      actions.push('<a class="btn btn-primary" href="card.html?mode=review&ahead=1">提前复习 · ' + Math.min(plan.learnedCount, Core.getSettings().reviewCap) + ' 个</a>');
+      actions.push('<a class="btn btn-primary" href="card.html?mode=review&ahead=1">提前复习 · ' + Math.min(plan.learnedCount, plan.reviewLimit) + ' 个</a>');
       actions.push('<a class="btn btn-soft" href="write.html">去写 3 句</a>');
     }
     if (!actions.length) {

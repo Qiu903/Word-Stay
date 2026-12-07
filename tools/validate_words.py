@@ -51,8 +51,6 @@ def main(argv: list[str] | None = None) -> int:
     report = chunklib.validate(raw)
     if args.quiet:
         print("错误 %d · 警告 %d" % (len(report.errors), len(report.warnings)))
-        for issue in report.issues:
-            print("[%s] %s %s" % (issue.level, issue.where, issue.message))
     else:
         chunklib.print_report(report, source=str(path))
     return 0 if report.ok() else 1

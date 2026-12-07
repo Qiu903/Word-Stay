@@ -11,7 +11,7 @@
  * 视口宽度就是你要的宽度，移动端断点才会真的生效。
  */
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -39,10 +39,16 @@ if (!pages.length) {
 
 mkdirSync(out, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), "czh-shot-"));
-spawn(CHROME, [
+const chrome = spawn(CHROME, [
   "--headless=new", "--disable-gpu", "--hide-scrollbars",
   `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`, "about:blank",
 ], { stdio: "ignore" });
+
+// 无论正常结束还是异常退出，都回收 Chrome 与临时 profile
+process.on("exit", () => {
+  try { chrome.kill(); } catch (err) { /* ignore */ }
+  try { rmSync(profile, { recursive: true, force: true }); } catch (err) { /* ignore */ }
+});
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

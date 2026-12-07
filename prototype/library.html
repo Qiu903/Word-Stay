@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 词块库</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body data-theme="paper">
 
@@ -23,16 +23,15 @@
     <div class="lib-toolbar">
       <label class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="searchInput" type="search" placeholder="搜索词块、中文意思或单词" autocomplete="off">
+        <input id="searchInput" type="search" placeholder="搜索词块或意思" autocomplete="off" aria-label="搜索词块或中文意思">
       </label>
       <div class="segmented" id="viewSwitch" aria-label="切换视图">
-        <button type="button" data-view="chunks" class="active">词块</button>
-        <button type="button" data-view="words">单词</button>
+        <button type="button" data-view="chunks" class="active" aria-pressed="true">词块</button>
+        <button type="button" data-view="words" aria-pressed="false">单词</button>
       </div>
     </div>
 
     <div class="filter-row">
-      <select class="select" id="examFilter" aria-label="按考试筛选"></select>
       <select class="select" id="statusFilter" aria-label="按状态筛选">
         <option value="all">全部状态</option>
         <option value="new">未学</option>
@@ -59,10 +58,10 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
   UI.init({ active: "chunks" });
 
@@ -75,16 +74,9 @@
     tag: "all"
   };
 
-  const examFilter = document.getElementById("examFilter");
   const statusFilter = document.getElementById("statusFilter");
   const tagFilter = document.getElementById("tagFilter");
   const listEl = document.getElementById("libList");
-
-  examFilter.innerHTML = '<option value="all">全部考试</option>' +
-    Core.getExams().map(function (exam) {
-      return '<option value="' + exam.key + '">' + UI.escape(exam.label) + '</option>';
-    }).join("");
-  examFilter.value = state.exam;
 
   function chunkMatches(chunk) {
     const status = Core.getStatus(chunk);
@@ -123,7 +115,7 @@
 
   function renderChunks(chunks) {
     if (!chunks.length) {
-      listEl.innerHTML = '<div class="empty"><b>没有符合条件的词块</b>换个关键词、考试或状态试试。</div>';
+      listEl.innerHTML = '<div class="empty"><b>没有符合条件的词块</b>换个关键词或状态试试。</div>';
       return;
     }
     listEl.innerHTML = chunks.map(chunkRow).join("");
@@ -131,7 +123,7 @@
 
   function renderWords(chunks) {
     if (!chunks.length) {
-      listEl.innerHTML = '<div class="empty"><b>没有符合条件的词块</b>换个关键词、考试或状态试试。</div>';
+      listEl.innerHTML = '<div class="empty"><b>没有符合条件的词块</b>换个关键词或状态试试。</div>';
       return;
     }
     const groups = {};
@@ -194,17 +186,14 @@
     button.addEventListener("click", function () {
       state.view = button.dataset.view;
       document.querySelectorAll("[data-view]").forEach(function (item) {
-        item.classList.toggle("active", item === button);
+        const isActive = item === button;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", isActive ? "true" : "false");
       });
       render();
     });
   });
 
-  examFilter.addEventListener("change", function () {
-    state.exam = examFilter.value;
-    refreshTags();
-    render();
-  });
   statusFilter.addEventListener("change", function () {
     state.status = statusFilter.value;
     render();
@@ -216,9 +205,8 @@
 
   window.addEventListener("cizhuhui:settings", function (event) {
     const next = event.detail || Core.getSettings();
-    if (next.exam !== state.exam && state.exam !== "all") {
+    if (next.exam !== state.exam) {
       state.exam = next.exam;
-      examFilter.value = state.exam;
       refreshTags();
     }
     render();

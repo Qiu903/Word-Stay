@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 写作输出</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body data-theme="paper">
 
@@ -73,16 +73,18 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
   UI.init({ active: "train", back: "train.html" });
 
   const params = new URLSearchParams(location.search);
   const examParam = params.get("exam");
-  const exam = ["cet4", "cet6", "kaoyan"].indexOf(examParam) >= 0 ? examParam : Core.getSettings().exam;
+  const exam = Core.getExams().some(function (item) { return item.key === examParam; })
+    ? examParam
+    : Core.getSettings().exam;
   const settings = Core.getSettings();
 
   let targets = Core.getWritingTargets(exam, 3);
@@ -106,10 +108,9 @@
   }
 
   function renderTargets() {
-    const currentSettings = Core.getSettings();
     document.getElementById("targetMeta").textContent = targets.length + " 个目标词块";
     targetList.innerHTML = targets.map(function (target, index) {
-      const example = Core.getExample(target, currentSettings.difficulty);
+      const example = Core.getExample(target);
       return '<div class="target-card">' +
         '<span class="target-num">' + (index + 1) + '</span>' +
         '<span class="target-main">' +
@@ -222,6 +223,7 @@
   saveBtn.addEventListener("click", save);
 
   document.addEventListener("keydown", function (event) {
+    if (UI.isSettingsOpen()) return;
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
       if (saveBtn.hidden || saveBtn.disabled) check();

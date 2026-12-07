@@ -2,12 +2,12 @@
 """把 ECDICT 的考试词灌进 SQLite 工作库（只做词表层，不含词组卡）。
 
 ECDICT（MIT，© skywind3000）提供单词、音标、中文释义、考试标签和词频。
-脚本按 tag 筛出四级 / 六级 / 考研，写入 words 表，status=draft，
+脚本按 tag 筛出四级 / 六级 / 考研，统一写入 kaoyan，status=draft，
 等你后续生成词组和三档例句后再转成 published。
 
 用法：
     python tools/import_ecdict.py --ecdict data/_ecdict/ecdict.db
-    ... --exams cet4,cet6,kaoyan --limit 100    # 先小批量试
+    ... --exams kaoyan --limit 100    # 先小批量试
     ... --dry-run                              # 只统计，不写库
 
 数据包下载（GitHub 直连不通时用镜像）：
@@ -28,9 +28,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chunklib  # noqa: E402
 from words_db import DEFAULT_DB, connect, init_db  # noqa: E402
 
-TAG_TO_EXAM = {"cet4": "cet4", "cet6": "cet6", "ky": "kaoyan"}
-EXAM_ORDER = ("cet4", "cet6", "kaoyan")
-EXAM_LABELS = {"cet4": "四级", "cet6": "六级", "kaoyan": "考研"}
+TAG_TO_EXAM = {"cet4": "kaoyan", "cet6": "kaoyan", "ky": "kaoyan"}
+EXAM_ORDER = ("kaoyan",)
+EXAM_LABELS = {"kaoyan": "考研"}
 
 POS_LINE = re.compile(r"^([a-z]+\.)\s*(.*)$", re.IGNORECASE)
 WORD_OK = re.compile(r"^[A-Za-z][A-Za-z'-]*$")
@@ -122,8 +122,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ECDICT → SQLite 工作库（词表层）")
     parser.add_argument("--ecdict", required=True, help="ECDICT 的 .db 或 .csv 路径")
     parser.add_argument("--db", default=str(DEFAULT_DB), help="工作库路径（默认 data/words.db）")
-    parser.add_argument("--exams", default="cet4,cet6,kaoyan",
-                        help="要导入的考试，逗号分隔（cet4,cet6,kaoyan）")
+    parser.add_argument("--exams", default="kaoyan",
+                        help="要导入的考试（当前只支持 kaoyan）")
     parser.add_argument("--limit", type=int, default=0, help="最多处理多少行（调试用）")
     parser.add_argument("--dry-run", action="store_true", help="只统计，不写库")
     args = parser.parse_args(argv)
@@ -131,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     wanted = [item.strip().lower() for item in args.exams.split(",") if item.strip()]
     unknown = [item for item in wanted if item not in EXAM_ORDER]
     if unknown:
-        print("未知考试：%s（只认 cet4 / cet6 / kaoyan）" % "、".join(unknown))
+        print("未知考试：%s（当前只支持 kaoyan）" % "、".join(unknown))
         return 1
 
     source = Path(args.ecdict)
@@ -139,7 +139,13 @@ def main(argv: list[str] | None = None) -> int:
         print("找不到 ECDICT 文件：%s" % source)
         return 1
 
-    conn = connect(Path(args.db))
+    if args.dry_run:
+        # dry-run 用内存库，避免在磁盘上创建/改动 words.db
+        conn = sqlite3.connect(":memory:")
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA foreign_keys = ON")
+    else:
+        conn = connect(Path(args.db))
     try:
         init_db(conn)
         inserted = {exam: 0 for exam in wanted}

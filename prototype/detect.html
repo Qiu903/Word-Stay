@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>词住会 · 检测</title>
-<link rel="stylesheet" href="theme.css?v=17">
-<link rel="stylesheet" href="app.css?v=17">
+<link rel="stylesheet" href="theme.css?v=20">
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body data-theme="paper">
 
@@ -55,10 +55,10 @@
 
 <div id="settingsRoot"></div>
 
-<script src="theme.js?v=17"></script>
-<script src="data.js?v=17"></script>
-<script src="core.js?v=17"></script>
-<script src="ui.js?v=17"></script>
+<script src="theme.js?v=20"></script>
+<script src="data.js?v=20"></script>
+<script src="core.js?v=20"></script>
+<script src="ui.js?v=20"></script>
 <script>
   UI.init({ active: "train", back: "train.html" });
 
@@ -142,9 +142,8 @@
   function buildQuestions(pool) {
     const usable = shuffle(pool).slice(0, TOTAL);
     const all = Core.getChunks(exam);
-    const currentSettings = Core.getSettings();
     return usable.map(function (chunk) {
-      const example = Core.getExample(chunk, currentSettings.difficulty) || Core.getExample(chunk, "normal");
+      const example = Core.getExample(chunk);
       const useBlank = example && Math.random() < 0.45;
       if (useBlank) {
         const prompt = blankOut(example.sentence, example.chunkSurface || chunk.text);
@@ -251,7 +250,7 @@
       else if (i === optionIndex) button.classList.add("wrong");
     });
 
-    const example = Core.getExample(question.chunk, Core.getSettings().difficulty);
+    const example = Core.getExample(question.chunk);
     feedbackBox.innerHTML =
       '<div class="feedback ' + (correct ? "ok" : "bad") + '">' +
         '<div class="feedback-title">' + (correct ? "答对了" : "正确答案：" + UI.escape(question.correct)) + '</div>' +
@@ -318,7 +317,7 @@
   nextBtn.addEventListener("click", nextQuestion);
 
   document.addEventListener("keydown", function (event) {
-    if (quizPanel.hidden) return;
+    if (quizPanel.hidden || UI.isSettingsOpen()) return;
     if (!answered && /^[1-4]$/.test(event.key)) {
       const button = document.querySelector('[data-index="' + (Number(event.key) - 1) + '"]');
       if (button) button.click();

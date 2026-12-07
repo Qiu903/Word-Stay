@@ -25,8 +25,6 @@ DIFFICULTIES = ("simple", "normal", "advanced")
 DIFFICULTY_LABELS = {"simple": "简单", "normal": "正常", "advanced": "高级"}
 
 DEFAULT_EXAMS = [
-    {"key": "cet4", "label": "四级"},
-    {"key": "cet6", "label": "六级"},
     {"key": "kaoyan", "label": "考研"},
 ]
 
@@ -60,7 +58,7 @@ _WORD_TOKEN = re.compile(r"[A-Za-z']+")
 @dataclass
 class Issue:
     level: str  # "error" | "warning"
-    where: str  # 定位串，如 "cet4:abandon » with abandon [normal]"
+    where: str  # 定位串，如 "kaoyan:abandon » with abandon [normal]"
     message: str
 
 
@@ -158,7 +156,7 @@ def validate(raw: object) -> Report:
 
     words_by_exam = raw.get("words")
     if not isinstance(words_by_exam, dict):
-        report.error("words", "缺失或不是对象；应为 {\"cet4\": [词条...], \"cet6\": [...], \"kaoyan\": [...]}")
+        report.error("words", "缺失或不是对象；应为 {\"kaoyan\": [词条...]}")
         return report
 
     exam_keys = [e["key"] for e in exams]
@@ -210,10 +208,10 @@ def _validate_exams(exams: object, report: Report) -> bool:
         key = _as_str(exam.get("key"))
         label = _as_str(exam.get("label"))
         if not key or not re.fullmatch(r"[a-z][a-z0-9_]*", key):
-            report.error(where, "key 必须是小写英文/数字/下划线，如 cet4")
+            report.error(where, "key 必须是小写英文/数字/下划线，如 kaoyan")
             return False
         if not label:
-            report.error(where, "缺少 label，如 四级")
+            report.error(where, "缺少 label，如 考研")
             return False
         if key in seen:
             report.error(where, "key %r 重复" % key)

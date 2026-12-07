@@ -3,7 +3,7 @@
   "short_name": "词住会",
   "description": "以词块为最小单位、以输出为验收标准的英语学习工具。",
   "id": "./index.html",
-  "start_url": "./index.html?build=17",
+  "start_url": "./index.html?build=20",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

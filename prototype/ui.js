@@ -6,7 +6,7 @@
   "use strict";
 
   const NAV = [
-    { key: "today", label: "今日", href: "index.html?build=17", icon: "home" },
+    { key: "today", label: "今日", href: "index.html?build=20", icon: "home" },
     { key: "chunks", label: "词块", href: "library.html", icon: "layers" },
     { key: "train", label: "训练", href: "train.html", icon: "compass" },
     { key: "me", label: "我的", href: "stats.html", icon: "chart" }
@@ -14,7 +14,9 @@
 
   const DAILY_PRESETS = [8, 20, 50, 100, 200];
   const REVIEW_PRESETS = [10, 20, 50, 100, 200];
+  const SESSION_PRESETS = [5, 10, 20, 50];
   let defaultSettingsScope = "system";
+  let lastSettingsFocus = null;
 
   const ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
@@ -57,7 +59,7 @@
     const topbar = document.getElementById("topbar");
     if (topbar) {
       topbar.innerHTML =
-        '<a class="brand" href="index.html?build=17" aria-label="词住会首页">' +
+        '<a class="brand" href="index.html?build=20" aria-label="词住会首页">' +
           '<span class="brand-mark">词</span>' +
           '<span class="brand-text"><b>词住会</b><span>chunk-first English</span></span>' +
         '</a>' +
@@ -74,6 +76,13 @@
           else window.location.href = back;
         });
       }
+
+      // 吸顶栏滚动后加深分隔线，避免正文与标题视觉粘连
+      const syncTopbar = function () {
+        topbar.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      window.addEventListener("scroll", syncTopbar, { passive: true });
+      syncTopbar();
     }
 
     const tabbar = document.getElementById("tabbar");
@@ -89,6 +98,7 @@
     }
 
     document.querySelectorAll("[data-settings]").forEach(function (button) {
+      button.setAttribute("aria-expanded", "false");
       button.addEventListener("click", function () { openSettings(); });
     });
   }
@@ -99,6 +109,9 @@
     document.body.dataset.theme = next;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", themeColor(next));
+    // 同步原生控件配色，避免浅色主题在深色系统下出现黑色下拉框
+    const scheme = document.querySelector('meta[name="color-scheme"]');
+    if (scheme) scheme.setAttribute("content", next === "night" ? "dark" : "light");
     return next;
   }
 
@@ -188,6 +201,14 @@
     }).join("") + '<option value="custom">自定义</option>';
   }
 
+  function sessionSizeOptions() {
+    return '<option value="0">跟随每日计划</option>' +
+      SESSION_PRESETS.map(function (n) {
+        return '<option value="' + n + '">' + n + ' 个</option>';
+      }).join("") +
+      '<option value="custom">自定义</option>';
+  }
+
   function settingsMarkup() {
     const themes = [
       { key: "paper", label: "暖纸" },
@@ -199,23 +220,13 @@
     ];
     return '' +
       '<div class="overlay" id="settingsOverlay"></div>' +
-      '<aside class="sheet" id="settingsSheet" aria-hidden="true" aria-label="设置">' +
+      '<aside class="sheet" id="settingsSheet" aria-hidden="true" aria-label="设置" inert tabindex="-1">' +
         '<div class="sheet-head">' +
           '<div><p class="eyebrow" id="settingsEyebrow">SETTINGS</p><h2 id="settingsTitle">设置</h2></div>' +
           '<button class="icon-btn" type="button" id="settingsClose" aria-label="关闭设置">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
           '</button>' +
         '</div>' +
-
-        '<section class="setting-group" data-scope="system">' +
-          '<h3>考试词库</h3>' +
-          '<div class="segmented segmented--full" id="setExam" aria-label="当前考试">' +
-            window.Core.getExams().map(function (exam) {
-              return '<button type="button" data-exam-setting="' + exam.key + '">' + escapeHtml(exam.label) + '</button>';
-            }).join("") +
-          '</div>' +
-          '<p class="setting-hint">切换后首页计划、词库和学习内容都会跟着换。</p>' +
-        '</section>' +
 
         '<section class="setting-group" data-scope="system">' +
           '<h3>每日计划</h3>' +
@@ -235,16 +246,22 @@
         '</section>' +
 
         '<section class="setting-group" data-scope="study">' +
-          '<h3>学习页面</h3>' +
-          '<label class="setting-row"><span class="setting-label">例句难度</span>' +
-            '<select class="select" id="setDifficulty">' +
-              '<option value="simple">简单</option>' +
-              '<option value="normal">正常</option>' +
-              '<option value="advanced">高级</option>' +
+          '<h3>学习与复习</h3>' +
+          '<label class="setting-row"><span class="setting-label">本次词块数量</span>' +
+            '<span class="setting-number">' +
+              '<select class="select" id="setSessionSize">' + sessionSizeOptions() + '</select>' +
+              '<input class="setting-input" type="number" id="setSessionSizeCustom" min="1" max="999" inputmode="numeric" aria-label="自定义本次词块数量" hidden>' +
+            '</span>' +
+          '</label>' +
+          '<label class="setting-row"><span class="setting-label">例句数量</span>' +
+            '<select class="select" id="setExampleCount">' +
+              '<option value="1">1 条</option>' +
+              '<option value="2">2 条</option>' +
+              '<option value="3">3 条</option>' +
             '</select>' +
           '</label>' +
           '<label class="setting-check"><input type="checkbox" id="setAutoSpeak"> 进入卡片自动朗读词块</label>' +
-          '<p class="setting-hint">这些选项只影响学习和复习卡片，不会改动「我的」页面里的系统设置。</p>' +
+          '<p class="setting-hint">例句固定按简单 → 正常 → 高级的顺序由上到下显示。数量控制每次进入学习或复习时的词块数；还没开始评分的一组会立即按新数量出题，已开始的一组不会中断。这些选项不会改动「我的」页面里的系统设置。</p>' +
         '</section>' +
 
         '<section class="setting-group" data-scope="system">' +
@@ -267,7 +284,7 @@
             '<input type="file" id="importFile" accept="application/json,.json" hidden>' +
           '</div>' +
           '<div class="danger-zone">' +
-            '<button class="btn btn-danger" type="button" id="resetExamBtn">清空当前考试记录</button>' +
+            '<button class="btn btn-danger" type="button" id="resetExamBtn">清空学习记录</button>' +
             '<button class="btn btn-danger" type="button" id="resetAllBtn">清空全部学习记录</button>' +
             '<p class="setting-hint" id="resetHint"></p>' +
           '</div>' +
@@ -297,6 +314,53 @@
     const patch = {};
     patch[key] = value;
     return patch;
+  }
+
+  function syncSessionSizeControl(value) {
+    const select = document.getElementById("setSessionSize");
+    const input = document.getElementById("setSessionSizeCustom");
+    if (!select || !input) return;
+    const size = Number(value) || 0;
+    if (!size) {
+      select.value = "0";
+      input.value = "";
+      input.hidden = true;
+      return;
+    }
+    if (SESSION_PRESETS.indexOf(size) >= 0) {
+      select.value = String(size);
+      input.value = String(size);
+      input.hidden = true;
+    } else {
+      select.value = "custom";
+      input.value = String(size);
+      input.hidden = false;
+    }
+  }
+
+  function bindSessionSizeControl() {
+    const select = document.getElementById("setSessionSize");
+    const input = document.getElementById("setSessionSizeCustom");
+    if (!select || !input) return;
+    select.addEventListener("change", function () {
+      if (select.value === "custom") {
+        input.hidden = false;
+        input.focus();
+        if (input.select) input.select();
+        return;
+      }
+      input.hidden = true;
+      const size = Number(select.value) || 0;
+      input.value = size ? String(size) : "";
+      updateSetting(makePatch("sessionSize", size));
+      toast(size ? "本次词块数量已改为 " + size + " 个" : "本次词块数量已跟随每日计划");
+    });
+    input.addEventListener("change", function () {
+      const value = Math.max(1, Math.min(999, Math.round(Number(input.value) || 1)));
+      input.value = String(value);
+      updateSetting(makePatch("sessionSize", value));
+      toast("本次词块数量已改为 " + value + " 个");
+    });
   }
 
   function bindNumberControl(selectId, inputId, key, label) {
@@ -329,25 +393,28 @@
     if (!daily) return;
     syncNumberControl("setDailyNew", "setDailyNewCustom", settings.dailyNewChunks, DAILY_PRESETS);
     syncNumberControl("setReviewCap", "setReviewCapCustom", settings.reviewCap, REVIEW_PRESETS);
-    document.getElementById("setDifficulty").value = settings.difficulty;
+    syncSessionSizeControl(settings.sessionSize);
+    document.getElementById("setExampleCount").value = String(settings.exampleCount);
     document.getElementById("setAutoSpeak").checked = Boolean(settings.autoSpeak);
-    document.querySelectorAll("[data-exam-setting]").forEach(function (button) {
-      button.classList.toggle("active", button.dataset.examSetting === settings.exam);
-    });
     document.querySelectorAll(".swatch[data-theme]").forEach(function (button) {
       button.classList.toggle("active", button.dataset.theme === settings.theme);
     });
     const resetHint = document.getElementById("resetHint");
     if (resetHint) {
-      resetHint.textContent = "当前考试：" + window.Core.examLabel(settings.exam) +
+      resetHint.textContent = "当前词库：" + window.Core.examLabel(settings.exam) +
         "。清空后不可撤销，建议先导出备份。";
     }
+  }
+
+  function isSettingsOpen() {
+    return document.body.classList.contains("sheet-open");
   }
 
   function openSettings(scope) {
     const sheet = document.getElementById("settingsSheet");
     const overlay = document.getElementById("settingsOverlay");
     if (!sheet) return;
+    lastSettingsFocus = document.activeElement;
     const mode = scope === "study" || scope === "system" ? scope : defaultSettingsScope;
     document.getElementById("settingsTitle").textContent = mode === "study" ? "学习设置" : "设置";
     document.getElementById("settingsEyebrow").textContent = mode === "study" ? "STUDY SETTINGS" : "SETTINGS";
@@ -355,18 +422,42 @@
       group.hidden = group.dataset.scope !== mode;
     });
     syncSettingsUI();
+    sheet.inert = false;
+    const appRoot = document.querySelector(".app");
+    if (appRoot) appRoot.inert = true;
     sheet.classList.add("open");
     sheet.setAttribute("aria-hidden", "false");
     overlay.classList.add("show");
+    document.body.classList.add("sheet-open");
+    document.querySelectorAll("[data-settings]").forEach(function (button) {
+      button.setAttribute("aria-expanded", "true");
+    });
+    // 等抽屉完成可见性切换后再移入焦点，否则 focus 会被忽略
+    setTimeout(function () {
+      if (!sheet.classList.contains("open")) return;
+      const close = document.getElementById("settingsClose");
+      if (close) close.focus({ preventScroll: true });
+    }, 60);
   }
 
   function closeSettings() {
     const sheet = document.getElementById("settingsSheet");
     const overlay = document.getElementById("settingsOverlay");
-    if (!sheet) return;
+    if (!sheet || !sheet.classList.contains("open")) return;
     sheet.classList.remove("open");
     sheet.setAttribute("aria-hidden", "true");
     overlay.classList.remove("show");
+    sheet.inert = true;
+    const appRoot = document.querySelector(".app");
+    if (appRoot) appRoot.inert = false;
+    document.body.classList.remove("sheet-open");
+    document.querySelectorAll("[data-settings]").forEach(function (button) {
+      button.setAttribute("aria-expanded", "false");
+    });
+    if (lastSettingsFocus && typeof lastSettingsFocus.focus === "function") {
+      try { lastSettingsFocus.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    }
+    lastSettingsFocus = null;
   }
 
   function updateSetting(patch) {
@@ -384,17 +475,11 @@
 
     bindNumberControl("setDailyNew", "setDailyNewCustom", "dailyNewChunks", "每日新学");
     bindNumberControl("setReviewCap", "setReviewCapCustom", "reviewCap", "每日复习上限");
-    document.querySelectorAll("[data-exam-setting]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        const settings = updateSetting({ exam: button.dataset.examSetting });
-        document.querySelectorAll("[data-exam-setting]").forEach(function (item) {
-          item.classList.toggle("active", item === button);
-        });
-        toast("已切换到「" + window.Core.examLabel(settings.exam) + "」");
-      });
-    });
-    document.getElementById("setDifficulty").addEventListener("change", function (event) {
-      updateSetting({ difficulty: event.target.value });
+    bindSessionSizeControl();
+    document.getElementById("setExampleCount").addEventListener("change", function (event) {
+      const count = Number(event.target.value) || 1;
+      updateSetting({ exampleCount: count });
+      toast("每张卡例句数量已改为 " + count + " 条");
     });
     document.getElementById("setAutoSpeak").addEventListener("change", function (event) {
       updateSetting({ autoSpeak: event.target.checked });
@@ -501,6 +586,7 @@
     statusBadge: statusBadge,
     tagPills: tagPills,
     icon: icon,
+    isSettingsOpen: isSettingsOpen,
     openSettings: openSettings,
     closeSettings: closeSettings
   };

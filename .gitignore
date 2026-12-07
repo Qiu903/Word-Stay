@@ -17,5 +17,10 @@ data/_ecdict/
 .trae-html-share-packages/
 .screenshots/
 
+# 词库备份与迁移快照（体积大，本地保留即可）
+data/_legacy/
+data/*.bak
+data/*.bak[0-9]*
+
 # 编辑器本地配置
 .vscode/
