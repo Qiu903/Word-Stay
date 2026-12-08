@@ -3,6 +3,7 @@ export default defineAppConfig({
     'pages/home/index',
     'pages/library/index',
     'pages/mine/index',
+    'pages/wrongbook/index',
     'pages/study/index',
   ],
   window: {

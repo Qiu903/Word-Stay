@@ -89,6 +89,23 @@ function interleave(first: SessionItem[], second: SessionItem[]): SessionItem[] 
   return result;
 }
 
+export function getWeakChunks(words: Word[], progress: ProgressMap): SessionItem[] {
+  return flattenChunks(words)
+    .filter((item) => {
+      const record = progress[item.key];
+      return Boolean(record && record.stage < 4 && (record.wrong > 0 || record.fuzzy > 0));
+    })
+    .sort((a, b) => {
+      const left = progress[a.key];
+      const right = progress[b.key];
+      return (
+        right.wrong - left.wrong ||
+        right.fuzzy - left.fuzzy ||
+        left.lastReview.localeCompare(right.lastReview)
+      );
+    });
+}
+
 export function buildSession(
   mode: SessionMode,
   words: Word[],
@@ -110,6 +127,9 @@ export function buildSession(
   }
   if (mode === 'learn') {
     return fresh.slice(0, settings.dailyNew);
+  }
+  if (mode === 'weak') {
+    return getWeakChunks(words, progress).slice(0, settings.dailyReview);
   }
   return interleave(due.slice(0, settings.dailyReview), fresh.slice(0, settings.dailyNew));
 }
@@ -180,6 +200,7 @@ export function getStats(words: Word[], progress: ProgressMap, activity: DailyAc
     masteredChunks: mastered.length,
     dueChunks: due.length,
     newChunks: all.length - learned.length,
+    weakChunks: getWeakChunks(words, progress).length,
     todayNew: learned.filter((item) => progress[item.key].learnedAt === today).length,
     todayReviewed: learned.filter((item) => progress[item.key].lastReview === today).length,
     streak: computeStreak(activity),

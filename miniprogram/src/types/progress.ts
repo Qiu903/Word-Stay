@@ -23,7 +23,7 @@ export interface Settings {
   exampleCount: 1 | 2 | 3;
 }
 
-export type SessionMode = 'learn' | 'review' | 'mix';
+export type SessionMode = 'learn' | 'review' | 'weak' | 'mix';
 
 export type Rating = 'again' | 'hard' | 'good';
 
@@ -46,6 +46,7 @@ export interface LearningStats {
   masteredChunks: number;
   dueChunks: number;
   newChunks: number;
+  weakChunks: number;
   todayNew: number;
   todayReviewed: number;
   streak: number;

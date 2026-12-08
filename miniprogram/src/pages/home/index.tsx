@@ -90,6 +90,17 @@ const HomePage: React.FC = () => {
         </View>
       </View>
 
+      <View className={styles.weakCard} onClick={() => Taro.navigateTo({ url: '/pages/wrongbook/index' })}>
+        <View className={styles.weakInfo}>
+          <Text className={styles.weakTitle}>错词本</Text>
+          <Text className={styles.weakHint}>
+            {stats.weakChunks > 0 ? '把忘记和模糊的词块再练一遍' : '暂时没有需要强化的词块'}
+          </Text>
+        </View>
+        <Text className={styles.weakCount}>{stats.weakChunks}</Text>
+        <Text className={styles.weakArrow}>›</Text>
+      </View>
+
       <View className={styles.noteCard}>
         <Text className={styles.noteTitle}>学习提示</Text>
         <Text className={styles.noteText}>

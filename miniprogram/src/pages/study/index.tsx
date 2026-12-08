@@ -19,13 +19,15 @@ import styles from './index.module.scss';
 const MODE_LABELS: Record<SessionMode, string> = {
   learn: '新学',
   review: '复习',
+  weak: '错词强化',
   mix: '今日学习',
 };
 
 const StudyPage: React.FC = () => {
   const router = useRouter();
   const rawMode = router.params.mode;
-  const mode: SessionMode = rawMode === 'learn' || rawMode === 'review' ? rawMode : 'mix';
+  const mode: SessionMode =
+    rawMode === 'learn' || rawMode === 'review' || rawMode === 'weak' ? rawMode : 'mix';
   const [settings] = useState(() => loadSettings());
   const [progress, setProgress] = useState(() => loadProgress());
   const [session, setSession] = useState<SessionItem[]>(() =>
@@ -107,9 +109,13 @@ const StudyPage: React.FC = () => {
 
       {session.length === 0 ? (
         <View className={styles.empty}>
-          <Text className={styles.emptyTitle}>暂时没有需要学习的词块</Text>
+          <Text className={styles.emptyTitle}>
+            {mode === 'weak' ? '错词本已经清空' : '暂时没有需要学习的词块'}
+          </Text>
           <Text className={styles.emptyText}>
-            今天到期的词块已经复习完，或者新词已经学完。明天再来看看。
+            {mode === 'weak'
+              ? '标记为忘记或模糊的词块都复习完了，继续保持。'
+              : '今天到期的词块已经复习完，或者新词已经学完。明天再来看看。'}
           </Text>
           <View className={styles.emptyBtn} onClick={goHome}>
             <Text className={styles.emptyBtnText}>回到今日</Text>

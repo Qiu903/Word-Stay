@@ -172,6 +172,56 @@
   font-size: 22rpx;
 }
 
+.weakCard {
+  display: flex;
+  align-items: center;
+  margin-top: 24rpx;
+  padding: 26rpx 32rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: rgba(255, 253, 248, 0.72);
+  transition: background $transition-fast;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.weakInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.weakTitle {
+  display: block;
+  color: $color-text-primary;
+  font-size: 27rpx;
+  font-weight: $font-weight-medium;
+}
+
+.weakHint {
+  display: block;
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.weakCount {
+  margin-left: 16rpx;
+  color: $color-primary;
+  font-family: $font-serif;
+  font-size: 36rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+}
+
+.weakArrow {
+  margin-left: 10rpx;
+  color: $color-text-tertiary;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
 .noteCard {
   margin-top: 24rpx;
   padding: 28rpx 32rpx;
