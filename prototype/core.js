@@ -264,6 +264,10 @@
     if (EXAM_KEYS.length && EXAM_KEYS.indexOf(settings.exam) === -1) {
       settings.exam = EXAM_KEYS[0];
     }
+    // 已移除的主题（如 peach）自动回退到暖纸，避免设置里出现无效值
+    if (["paper", "mint", "sky", "lavender", "night"].indexOf(settings.theme) === -1) {
+      settings.theme = "paper";
+    }
     return settings;
   }
 

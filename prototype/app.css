@@ -1375,7 +1375,6 @@ textarea:focus-visible {
 .swatch--mint span { background: #dfeede; }
 .swatch--sky span { background: #dbe8ef; }
 .swatch--lavender span { background: #e7ddf0; }
-.swatch--peach span { background: #f4dfd5; }
 .swatch--night span { background: #24211d; }
 .swatch:hover { border-color: var(--line-strong); color: var(--ink); }
 .swatch.active { border-color: var(--accent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }

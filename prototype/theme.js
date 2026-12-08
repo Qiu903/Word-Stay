@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const THEMES = ["paper", "mint", "sky", "lavender", "peach", "night"];
+  const THEMES = ["paper", "mint", "sky", "lavender", "night"];
   const SETTINGS_KEY = "cizhuhui_settings_v3";
 
   function readTheme() {

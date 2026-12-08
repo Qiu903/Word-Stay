@@ -104,7 +104,7 @@
   }
 
   function applyTheme(theme) {
-    const allowed = ["paper", "mint", "sky", "lavender", "peach", "night"];
+    const allowed = ["paper", "mint", "sky", "lavender", "night"];
     const next = allowed.indexOf(theme) >= 0 ? theme : "paper";
     document.body.dataset.theme = next;
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -121,7 +121,6 @@
       mint: "#f2f7f1",
       sky: "#f2f6f8",
       lavender: "#f6f3f8",
-      peach: "#f9f3ef",
       night: "#171614"
     }[theme] || "#f7f3ec";
   }
@@ -131,7 +130,7 @@
     defaultSettingsScope = opts.settings === "study" ? "study" : "system";
     const queryTheme = new URLSearchParams(location.search).get("theme");
     const settings = window.Core.getSettings();
-    const theme = queryTheme && ["paper", "mint", "sky", "lavender", "peach", "night"].indexOf(queryTheme) >= 0
+    const theme = queryTheme && ["paper", "mint", "sky", "lavender", "night"].indexOf(queryTheme) >= 0
       ? queryTheme
       : settings.theme || "paper";
     applyTheme(theme);
@@ -215,7 +214,6 @@
       { key: "mint", label: "薄荷" },
       { key: "sky", label: "天空" },
       { key: "lavender", label: "薰衣草" },
-      { key: "peach", label: "蜜桃" },
       { key: "night", label: "夜间" }
     ];
     return '' +

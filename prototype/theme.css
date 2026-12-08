@@ -108,33 +108,6 @@ body[data-theme="lavender"] {
   --input-bg: #fcfaff;
 }
 
-body[data-theme="peach"] {
-  --bg: #f9f3ee;
-  --bg-2: #fdf8f4;
-  --surface: #fffdfb;
-  --surface-2: #f7ede6;
-  --ink: #2d2824;
-  --muted: #73665d;
-  --muted-2: #8b7b6f;
-  --line: #eadcd3;
-  --line-strong: #dccabc;
-  --accent: #a76454;
-  --accent-soft: #f6e5de;
-  --accent-ink: #ffffff;
-  --hl-bg: #f8e1c7;
-  --hl-ink: #4c3118;
-  --success: #53705f;
-  --success-soft: #e8efe9;
-  --warning: #997134;
-  --warning-soft: #f7eeda;
-  --danger: #a35245;
-  --danger-soft: #f8e8e3;
-  --nav-bg: rgba(255, 253, 251, 0.9);
-  --shadow: 0 24px 60px rgba(55, 42, 34, 0.08);
-  --shadow-sm: 0 8px 24px rgba(55, 42, 34, 0.05);
-  --input-bg: #fffaf7;
-}
-
 body[data-theme="night"] {
   --bg: #171614;
   --bg-2: #1d1b18;
