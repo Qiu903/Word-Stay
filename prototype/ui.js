@@ -61,7 +61,7 @@
       topbar.innerHTML =
         '<a class="brand" href="index.html?build=20" aria-label="词住会首页">' +
           '<span class="brand-mark">词</span>' +
-          '<span class="brand-text"><b>词住会</b><span>chunk-first English</span></span>' +
+          '<span class="brand-text"><b>词住会</b><span>Words Stay</span></span>' +
         '</a>' +
         '<nav class="top-nav" aria-label="主导航">' + navMarkup(active, false) + '</nav>' +
         '<div class="top-actions">' +

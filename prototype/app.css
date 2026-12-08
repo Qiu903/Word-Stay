@@ -1415,52 +1415,48 @@ textarea:focus-visible {
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-.tabbar { display: none; }
+.tabbar {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 90;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 620px;
+  justify-content: space-around;
+  padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+}
+.tab-item {
+  flex: 1;
+  max-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 4px;
+  border-radius: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  transition: 0.18s var(--ease);
+}
+.tab-item svg { width: 19px; height: 19px; }
+.tab-item.active { color: var(--accent); background: var(--accent-soft); }
 
 /* ---------------------------------------------------------------- 响应式 */
 
-@media (max-width: 860px) {
-  .app { padding: 0 18px 100px; }
-  .top-nav { display: none; }
-  .top-actions { margin-left: auto; }
+@media (max-width: 1023px) {
+  .app { padding: 0 18px 56px; }
   .page { max-width: 620px; padding-top: 8px; }
   .page--wide { display: block; }
   .page-aside { margin-top: 16px; }
   .write-layout { grid-template-columns: 1fr; }
   .write-side { order: 2; }
-
-  .tabbar {
-    position: fixed;
-    left: 50%;
-    bottom: 0;
-    z-index: 90;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 620px;
-    display: flex;
-    justify-content: space-around;
-    padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background: var(--nav-bg);
-    backdrop-filter: blur(18px);
-  }
-  .tab-item {
-    flex: 1;
-    max-width: 110px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    padding: 5px 4px;
-    border-radius: 10px;
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.66rem;
-    letter-spacing: 0.03em;
-    transition: 0.18s var(--ease);
-  }
-  .tab-item svg { width: 19px; height: 19px; }
-  .tab-item.active { color: var(--accent); background: var(--accent-soft); }
 
   .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
   .rating-dock.sticky-mobile {
@@ -1475,6 +1471,14 @@ textarea:focus-visible {
     padding: 12px 0 8px;
     background: linear-gradient(transparent, var(--bg) 42%);
   }
+}
+
+/* 窄屏使用底部导航；宽屏触摸设备由下方触摸规则接管 */
+@media (max-width: 860px) {
+  .app { padding-bottom: 100px; }
+  .top-nav { display: none; }
+  .top-actions { margin-left: auto; }
+  .tabbar { display: flex; }
 }
 
 @media (max-width: 760px) {
@@ -1637,6 +1641,45 @@ body.sheet-open { overflow: hidden; }
   .setting-input { font-size: 16px; }
   .tab-item { min-height: 48px; }
   .sheet { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+}
+
+/* 触摸设备：无论横竖屏都保留底部导航，并放大触控目标 */
+@media (hover: none) and (pointer: coarse) {
+  .top-nav { display: none; }
+  .top-actions { margin-left: auto; }
+  .tabbar { display: flex; }
+  .app { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+  .rating-dock.sticky-mobile {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    width: min(620px, calc(100vw - 30px));
+    padding: 8px;
+  }
+  .quiz-actions.sticky-mobile {
+    position: sticky;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    z-index: 20;
+    padding: 12px 0 8px;
+    background: linear-gradient(transparent, var(--bg) 42%);
+  }
+  .icon-btn { width: 44px; height: 44px; border-radius: 12px; }
+  .btn { min-height: 44px; }
+  .btn-sm { min-height: 36px; }
+  .chip { min-height: 36px; padding: 8px 13px; }
+  .segmented button { min-height: 36px; }
+  .select { height: 42px; font-size: 16px; }
+  .search-box input { height: 46px; font-size: 16px; }
+  .setting-input { font-size: 16px; }
+  .tab-item { min-height: 48px; }
+}
+
+/* 宽屏触摸设备：底部导航呈居中悬浮条，避免整宽白条显得生硬 */
+@media (min-width: 861px) and (hover: none) and (pointer: coarse) {
+  .tabbar {
+    border-radius: 18px 18px 0 0;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
 }
 
 @keyframes option-in {
