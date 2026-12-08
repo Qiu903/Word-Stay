@@ -1,0 +1,204 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 40rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+}
+
+.eyebrow {
+  display: block;
+  color: $color-primary;
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  font-weight: $font-weight-medium;
+}
+
+.title {
+  display: block;
+  margin-top: 16rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 48rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.35;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 12rpx;
+  color: $color-text-tertiary;
+  font-size: 26rpx;
+}
+
+.planCard {
+  margin-top: 36rpx;
+  padding: 32rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.planTitle {
+  color: $color-text-primary;
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.planMeta {
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+}
+
+.planNumbers {
+  display: flex;
+  align-items: center;
+  margin: 28rpx 0 32rpx;
+}
+
+.planItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.planValue {
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 60rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.1;
+}
+
+.planLabel {
+  margin-top: 8rpx;
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+}
+
+.planDivider {
+  width: 1rpx;
+  height: 64rpx;
+  background: $color-divider;
+}
+
+.primaryBtn {
+  height: 96rpx;
+  border-radius: 40rpx;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.99);
+  }
+}
+
+.primaryText {
+  color: $color-text-white;
+  font-size: 30rpx;
+  font-weight: $font-weight-medium;
+}
+
+.secondaryRow {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.secondaryBtn {
+  flex: 1;
+  height: 80rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 36rpx;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background $transition-fast;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.secondaryText {
+  color: $color-text-secondary;
+  font-size: 26rpx;
+}
+
+.btnDisabled {
+  opacity: 0.45;
+}
+
+.statsRow {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.statTile {
+  flex: 1;
+  padding: 24rpx 20rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.statValue {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.2;
+}
+
+.statLabel {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}
+
+.noteCard {
+  margin-top: 24rpx;
+  padding: 28rpx 32rpx;
+  border-left: 6rpx solid $color-primary;
+  border-radius: $radius-md;
+  background: rgba(255, 253, 248, 0.65);
+}
+
+.noteTitle {
+  display: block;
+  color: $color-text-primary;
+  font-size: 26rpx;
+  font-weight: $font-weight-medium;
+}
+
+.noteText {
+  display: block;
+  margin-top: 8rpx;
+  color: $color-text-secondary;
+  font-size: 25rpx;
+  line-height: 1.75;
+}
+
+.link {
+  display: block;
+  margin-top: 28rpx;
+  color: $color-primary;
+  font-size: 26rpx;
+  text-align: center;
+}

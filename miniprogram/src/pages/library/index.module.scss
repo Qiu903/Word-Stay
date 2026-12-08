@@ -1,0 +1,258 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 40rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+}
+
+.eyebrow {
+  display: block;
+  color: $color-primary;
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  font-weight: $font-weight-medium;
+}
+
+.title {
+  display: block;
+  margin-top: 12rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 48rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 8rpx;
+  color: $color-text-tertiary;
+  font-size: 25rpx;
+}
+
+.searchWrap {
+  margin-top: 28rpx;
+}
+
+.search {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 40rpx;
+  background: $color-bg-card;
+  color: $color-text-primary;
+  font-size: 27rpx;
+}
+
+.placeholder {
+  color: $color-text-disabled;
+}
+
+.filters {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.chip {
+  padding: 12rpx 24rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 30rpx;
+  background: $color-bg-card;
+  transition: all $transition-fast;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.chipActive {
+  border-color: $color-primary;
+  background: #f0e2d8;
+}
+
+.chipText {
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+}
+
+.chipTextActive {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.count {
+  display: block;
+  margin: 24rpx 4rpx 0;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.wordCard {
+  margin-top: 18rpx;
+  padding: 28rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+
+  &:active {
+    background: #fdf9f2;
+  }
+}
+
+.wordHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.wordMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 14rpx;
+}
+
+.word {
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.phonetic {
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 4rpx 14rpx;
+  border-radius: $radius-xs;
+  font-size: 21rpx;
+}
+
+.statusNew {
+  background: $color-bg-hover;
+  color: $color-text-tertiary;
+}
+
+.statusLearning {
+  background: #f5ead6;
+  color: $color-warning;
+}
+
+.statusMastered {
+  background: #e6efe8;
+  color: $color-success;
+}
+
+.coreRow {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.coreTag {
+  flex-shrink: 0;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-xs;
+  background: #f0e2d8;
+  color: $color-primary;
+  font-size: 20rpx;
+}
+
+.coreChunk {
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 30rpx;
+}
+
+.coreCn {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-secondary;
+  font-size: 25rpx;
+}
+
+.detail {
+  margin-top: 20rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.chunkList {
+  margin-top: 8rpx;
+}
+
+.chunkItem {
+  padding: 12rpx 0;
+  border-top: 1rpx solid $color-divider;
+
+  &:first-child {
+    border-top: none;
+  }
+}
+
+.chunkName {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 27rpx;
+}
+
+.chunkCn {
+  display: block;
+  margin-top: 2rpx;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.loadMore {
+  margin-top: 24rpx;
+  height: 80rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 40rpx;
+  background: rgba(255, 253, 248, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.loadMoreText {
+  color: $color-text-secondary;
+  font-size: 26rpx;
+}
+
+.empty {
+  margin-top: 40rpx;
+  padding: 56rpx 32rpx;
+  border: 1rpx dashed $color-border;
+  border-radius: $radius-card;
+  background: rgba(255, 253, 248, 0.55);
+  text-align: center;
+}
+
+.emptyTitle {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 32rpx;
+}
+
+.emptyText {
+  display: block;
+  margin-top: 10rpx;
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+  line-height: 1.7;
+}

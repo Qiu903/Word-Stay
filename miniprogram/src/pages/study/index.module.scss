@@ -1,0 +1,348 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76rpx;
+  margin-bottom: 16rpx;
+}
+
+.back,
+.backPlaceholder {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+.backIcon {
+  color: $color-text-primary;
+  font-size: 52rpx;
+  line-height: 1;
+}
+
+.modeBox {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.modeLabel {
+  color: $color-text-primary;
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+}
+
+.counter {
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.card {
+  margin-top: 28rpx;
+  padding: 36rpx 32rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+}
+
+.wordRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.word {
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 64rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.phonetic {
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+}
+
+.senses {
+  margin-top: 20rpx;
+}
+
+.sense {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  margin-top: 6rpx;
+}
+
+.sensePos {
+  flex-shrink: 0;
+  color: $color-primary;
+  font-size: 22rpx;
+}
+
+.senseCn {
+  color: $color-text-secondary;
+  font-size: 27rpx;
+  line-height: 1.6;
+}
+
+.chunkBox {
+  margin-top: 26rpx;
+  padding: 22rpx 24rpx;
+  border-left: 6rpx solid $color-primary;
+  border-radius: $radius-md;
+  background: #f8efe6;
+}
+
+.chunkLabel {
+  display: block;
+  color: $color-primary;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+}
+
+.chunk {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 36rpx;
+  line-height: 1.4;
+}
+
+.revealArea {
+  margin-top: 34rpx;
+}
+
+.hint {
+  display: block;
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.revealBtn {
+  margin-top: 18rpx;
+  height: 88rpx;
+  border-radius: 40rpx;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.99);
+  }
+}
+
+.revealText {
+  color: $color-text-white;
+  font-size: 29rpx;
+  font-weight: $font-weight-medium;
+}
+
+.answerArea {
+  margin-top: 26rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.chunkCn {
+  display: block;
+  color: $color-text-primary;
+  font-size: 29rpx;
+  font-weight: $font-weight-medium;
+  line-height: 1.6;
+}
+
+.ratingRow {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 28rpx;
+}
+
+.ratingBtn {
+  flex: 1;
+  min-width: 0;
+  padding: 18rpx 8rpx;
+  border: 1rpx solid transparent;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform $transition-fast;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.ratingAgain {
+  background: #fdf1ee;
+  border-color: #ead6cf;
+}
+
+.ratingHard {
+  background: #fbf4e6;
+  border-color: #eadcc0;
+}
+
+.ratingGood {
+  background: #edf4ef;
+  border-color: #d6e4da;
+}
+
+.ratingTitle {
+  font-family: $font-serif;
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.ratingAgain .ratingTitle {
+  color: $color-error;
+}
+
+.ratingHard .ratingTitle {
+  color: $color-warning;
+}
+
+.ratingGood .ratingTitle {
+  color: $color-success;
+}
+
+.ratingHint {
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  white-space: nowrap;
+}
+
+.summaryCard,
+.empty {
+  margin-top: 40rpx;
+  padding: 44rpx 32rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+  text-align: center;
+}
+
+.summaryKicker {
+  display: block;
+  color: $color-primary;
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+}
+
+.summaryTitle,
+.emptyTitle {
+  display: block;
+  margin-top: 14rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.summaryText,
+.emptyText {
+  display: block;
+  margin-top: 12rpx;
+  color: $color-text-secondary;
+  font-size: 25rpx;
+  line-height: 1.8;
+}
+
+.summaryRow {
+  display: flex;
+  gap: 12rpx;
+  margin: 28rpx 0;
+}
+
+.summaryTile {
+  flex: 1;
+  padding: 18rpx 8rpx;
+  border-radius: $radius-md;
+  background: $color-bg-hover;
+}
+
+.summaryValue {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 38rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.summaryLabel {
+  display: block;
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+}
+
+.primaryBtn,
+.emptyBtn {
+  height: 88rpx;
+  border-radius: 40rpx;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active {
+    opacity: 0.9;
+  }
+}
+
+.primaryText,
+.emptyBtnText {
+  color: $color-text-white;
+  font-size: 28rpx;
+  font-weight: $font-weight-medium;
+}
+
+.secondaryBtn {
+  margin-top: 14rpx;
+  height: 80rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.secondaryText {
+  color: $color-text-secondary;
+  font-size: 26rpx;
+}
+
+.emptyBtn {
+  margin-top: 28rpx;
+}

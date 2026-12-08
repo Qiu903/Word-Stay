@@ -1,0 +1,284 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 40rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+}
+
+.eyebrow {
+  display: block;
+  color: $color-primary;
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  font-weight: $font-weight-medium;
+}
+
+.title {
+  display: block;
+  margin-top: 12rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 48rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 8rpx;
+  color: $color-text-tertiary;
+  font-size: 25rpx;
+}
+
+.statsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.statTile {
+  width: calc(50% - 8rpx);
+  padding: 26rpx 24rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+}
+
+.statValue {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 46rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.15;
+}
+
+.statLabel {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.card {
+  margin-top: 20rpx;
+  padding: 30rpx 28rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+}
+
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cardTitle {
+  color: $color-text-primary;
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.cardMeta {
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}
+
+.chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 220rpx;
+  margin-top: 24rpx;
+}
+
+.barCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.barCount {
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  line-height: 1.2;
+}
+
+.barTrack {
+  flex: 1;
+  width: 26rpx;
+  margin: 8rpx 0;
+  border-radius: $radius-xs;
+  background: $color-divider;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.bar {
+  width: 100%;
+  border-radius: $radius-xs;
+  background: $color-primary;
+  transition: height $transition-base;
+}
+
+.barEmpty {
+  background: $color-text-disabled;
+}
+
+.barLabel {
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+}
+
+.settingRow,
+.settingColumn,
+.resetCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 24rpx 0;
+  border-top: 1rpx solid $color-divider;
+}
+
+.settingRow:first-of-type {
+  margin-top: 12rpx;
+}
+
+.settingColumn {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.settingInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.settingLabel {
+  display: block;
+  color: $color-text-primary;
+  font-size: 27rpx;
+}
+
+.settingHint {
+  display: block;
+  margin-top: 4rpx;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+}
+
+.stepBtn {
+  width: 56rpx;
+  height: 56rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-card;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.stepSymbol {
+  color: $color-text-secondary;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+.stepValue {
+  min-width: 64rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 32rpx;
+  text-align: center;
+}
+
+.segment {
+  display: flex;
+  gap: 10rpx;
+}
+
+.segmentItem {
+  padding: 10rpx 24rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 26rpx;
+  background: $color-bg-card;
+}
+
+.segmentActive {
+  border-color: $color-primary;
+  background: #f0e2d8;
+}
+
+.segmentText {
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+}
+
+.segmentTextActive {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.resetCard {
+  margin-top: 20rpx;
+  padding: 26rpx 28rpx;
+  border: 1rpx solid #ead6cf;
+  border-radius: $radius-card;
+  background: #fdf6f2;
+}
+
+.resetBtn {
+  flex-shrink: 0;
+  padding: 10rpx 28rpx;
+  border: 1rpx solid #d9b6ab;
+  border-radius: 28rpx;
+
+  &:active {
+    background: #f6e5de;
+  }
+}
+
+.resetText {
+  color: $color-error;
+  font-size: 24rpx;
+}
+
+.about {
+  margin-top: 36rpx;
+  text-align: center;
+}
+
+.aboutBrand {
+  display: block;
+  color: $color-text-secondary;
+  font-family: $font-serif;
+  font-size: 28rpx;
+}
+
+.aboutText {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}

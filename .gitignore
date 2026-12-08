@@ -24,3 +24,9 @@ data/*.bak[0-9]*
 
 # 编辑器本地配置
 .vscode/
+
+# 小程序构建与本地预览产物
+miniprogram/node_modules/
+miniprogram/dist/
+miniprogram/.pai/
+miniprogram/.auth/

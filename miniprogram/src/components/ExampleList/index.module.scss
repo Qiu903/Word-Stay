@@ -1,0 +1,50 @@
+@use '@/styles/variables.scss' as *;
+
+.list {
+  width: 100%;
+}
+
+.item,
+.itemCompact {
+  padding: 20rpx 0;
+  border-top: 1rpx solid $color-divider;
+
+  &:first-child {
+    border-top: none;
+    padding-top: 8rpx;
+  }
+}
+
+.itemCompact {
+  padding: 14rpx 0;
+}
+
+.head {
+  margin-bottom: 6rpx;
+}
+
+.level {
+  display: inline-block;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-xs;
+  background: $color-bg-hover;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  line-height: 1.5;
+}
+
+.sentence {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 30rpx;
+  line-height: 1.65;
+}
+
+.translation {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
