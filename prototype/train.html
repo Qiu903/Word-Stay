@@ -82,7 +82,7 @@
     const exam = Core.getSettings().exam;
     const plan = Core.getTodayPlan(exam);
     const stats = Core.getStats(exam);
-    document.getElementById("planMeta").textContent = Core.examLabel(exam) + " · 今日计划";
+    document.getElementById("planMeta").textContent = "今日计划";
     document.getElementById("planDue").textContent = plan.dueCount;
     document.getElementById("planNew").textContent = plan.todayNew;
     document.getElementById("planTarget").textContent = plan.newTarget;

@@ -112710,7 +112710,7 @@ window.CIZHUHUI_DATA = {
 window.CIZHUHUI_EXAMS = [
     {
       "key": "kaoyan",
-      "label": "考研"
+      "label": "词库"
     }
   ];
 

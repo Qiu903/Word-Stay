@@ -401,8 +401,7 @@
     });
     const resetHint = document.getElementById("resetHint");
     if (resetHint) {
-      resetHint.textContent = "当前词库：" + window.Core.examLabel(settings.exam) +
-        "。清空后不可撤销，建议先导出备份。";
+      resetHint.textContent = "清空后不可撤销，建议先导出备份。";
     }
   }
 
@@ -533,7 +532,7 @@
 
     document.getElementById("resetExamBtn").addEventListener("click", function () {
       const settings = window.Core.getSettings();
-      if (!window.confirm("确定清空「" + window.Core.examLabel(settings.exam) + "」的学习记录吗？此操作不可撤销。")) return;
+      if (!window.confirm("确定清空当前学习记录吗？此操作不可撤销。")) return;
       window.Core.reset("exam");
       closeSettings();
       toast("当前考试记录已清空");

@@ -25,7 +25,7 @@ DIFFICULTIES = ("simple", "normal", "advanced")
 DIFFICULTY_LABELS = {"simple": "简单", "normal": "正常", "advanced": "高级"}
 
 DEFAULT_EXAMS = [
-    {"key": "kaoyan", "label": "考研"},
+    {"key": "kaoyan", "label": "词库"},
 ]
 
 MAX_CHUNKS_PER_WORD = 3
@@ -211,7 +211,7 @@ def _validate_exams(exams: object, report: Report) -> bool:
             report.error(where, "key 必须是小写英文/数字/下划线，如 kaoyan")
             return False
         if not label:
-            report.error(where, "缺少 label，如 考研")
+            report.error(where, "缺少 label，如 词库")
             return False
         if key in seen:
             report.error(where, "key %r 重复" % key)

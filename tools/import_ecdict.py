@@ -2,7 +2,7 @@
 """把 ECDICT 的考试词灌进 SQLite 工作库（只做词表层，不含词组卡）。
 
 ECDICT（MIT，© skywind3000）提供单词、音标、中文释义、考试标签和词频。
-脚本按 tag 筛出四级 / 六级 / 考研，统一写入 kaoyan，status=draft，
+脚本按 tag 筛出考试词，统一写入 kaoyan，status=draft，
 等你后续生成词组和三档例句后再转成 published。
 
 用法：
@@ -30,7 +30,7 @@ from words_db import DEFAULT_DB, connect, init_db  # noqa: E402
 
 TAG_TO_EXAM = {"cet4": "kaoyan", "cet6": "kaoyan", "ky": "kaoyan"}
 EXAM_ORDER = ("kaoyan",)
-EXAM_LABELS = {"kaoyan": "考研"}
+EXAM_LABELS = {"kaoyan": "词库"}
 
 POS_LINE = re.compile(r"^([a-z]+\.)\s*(.*)$", re.IGNORECASE)
 WORD_OK = re.compile(r"^[A-Za-z][A-Za-z'-]*$")

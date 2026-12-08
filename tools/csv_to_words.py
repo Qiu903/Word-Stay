@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = ROOT / "data" / "words.csv"
 DEFAULT_OUTPUT = ROOT / "data" / "words.json"
 
-EXAM_LABELS = {"kaoyan": "考研"}
+EXAM_LABELS = {"kaoyan": "词库"}
 
 # 列名别名：每列认哪些表头（都转小写后比较）
 COLUMNS = {

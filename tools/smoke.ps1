@@ -63,8 +63,8 @@ function ExpectNot($html, $pattern, $label) {
 }
 
 $index = Get-Rendered "$base/index.html?build=20"
-Expect $index 'id="planExam"' "首页：当前考试"
 Expect $index 'id="planActions"' "首页：今日计划"
+ExpectNot $index '考研' "首页：不再显示考研"
 ExpectNot $index '继续练' "首页：不再有继续练模块"
 ExpectNot $index 'data-exam=' "首页：不再有考试切换卡片"
 
@@ -72,9 +72,11 @@ $library = Get-Rendered "$base/library.html"
 Expect $library 'chunk-row' "词库：词块列表已渲染"
 Expect $library 'abandon' "词库：能读到词条数据"
 ExpectNot $library 'examFilter' "词库：不再有考试筛选"
+ExpectNot $library '考研' "词库：不再显示考研"
 
 $card = Get-Rendered "$base/card.html?mode=review&chunk=kaoyan%3Astate%3A%3Astate%20of%20affairs&exam=kaoyan"
 Expect $card 'id="chunkCard"' "卡片页：卡片容器"
+ExpectNot $card '考研' "卡片页：不再显示考研"
 Expect $card 'id="revealDockBtn"' "卡片页：查看答案按钮"
 Expect $card 'id="ratingDock"' "卡片页：底部评分栏"
 
@@ -87,6 +89,7 @@ $stats = Get-Rendered "$base/stats.html"
 Expect $stats 'id="settingsBar"' "我的页：设置横栏"
 Expect $stats 'id="feedbackBar"' "我的页：反馈横栏"
 Expect $stats '最近 7 天' "我的页：最近 7 天图表"
+ExpectNot $stats '考研' "我的页：不再显示考研"
 ExpectNot $stats 'scopeSwitch' "我的页：不再有统计范围切换"
 ExpectNot $stats '写作缺口' "我的页：不再有写作缺口"
 ExpectNot $stats '掌握分布' "我的页：不再有掌握分布"
@@ -100,6 +103,7 @@ Expect $write 'id="targetList"' "写作页：任务卡"
 
 $train = Get-Rendered "$base/train.html"
 Expect $train 'train-grid' "训练页：训练卡"
+ExpectNot $train '考研' "训练页：不再显示考研"
 ExpectNot $train '怎么选' "训练页：不再有怎么选模块"
 
 $feedback = Get-Rendered "$base/feedback.html"

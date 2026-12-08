@@ -208,7 +208,7 @@
 
   repairExamScope();
 
-  // 词库只保留考研一个考试，不再做四级/六级/考研的层级合并。
+  // 词库只保留一个考试，不再做多考试的层级合并。
   function getWords(exam) {
     if (!exam) return WORDS.slice();
     return WORDS.filter(function (word) { return word.exam === exam; });

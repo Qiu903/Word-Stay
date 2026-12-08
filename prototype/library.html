@@ -109,7 +109,7 @@
           UI.tagPills(chunk.tags, 1) +
         '</span>' +
       '</span>' +
-      '<span class="chunk-row-side">' + UI.statusBadge(chunk) + '<br>' + (item ? "下次 " + next : chunk.examLabel) + '</span>' +
+      '<span class="chunk-row-side">' + UI.statusBadge(chunk) + (item ? '<br>下次 ' + next : '') + '</span>' +
     '</a>';
   }
 

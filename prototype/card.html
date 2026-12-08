@@ -98,7 +98,7 @@
 
   function chunkMeta(chunk) {
     return '<div class="chunk-meta">' +
-      '<span class="chunk-kicker">' + UI.escape(chunk.examLabel) + ' · ' + (chunk.core ? "核心词块" : "扩展词块") + '</span>' +
+      '<span class="chunk-kicker">' + (chunk.core ? "核心词块" : "扩展词块") + '</span>' +
       UI.tagPills(chunk.tags, 1) +
       UI.statusBadge(chunk) +
     '</div>';

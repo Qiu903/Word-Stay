@@ -46,7 +46,7 @@
 
       <section class="plan-card" aria-label="今日计划">
         <div class="plan-top">
-          <span class="plan-kicker">今天 · <span id="planExam">考研</span></span>
+          <span class="plan-kicker">今天</span>
           <span class="tag" id="planTag">今日计划</span>
         </div>
 
@@ -93,7 +93,6 @@
   const planActions = document.getElementById("planActions");
 
   function renderPlan(plan, stats) {
-    document.getElementById("planExam").textContent = Core.examLabel(exam);
     document.getElementById("dueCount").textContent = plan.dueCount;
     document.getElementById("newDone").textContent = plan.todayNew;
     document.getElementById("newTarget").textContent = plan.newTarget;

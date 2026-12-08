@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 单考试完整性测试：词库只保留「考研」。
+ * 单考试完整性测试：词库只保留一个考试。
  * 直接加载 prototype/data.js + core.js，检查考试定义、数据归属与词块完整性。
  * 用法：node tools/exam_test.mjs
  */
@@ -58,7 +58,7 @@ if (wrongExam.length) {
 const allChunks = Core.getChunks(null);
 const examChunks = Core.getChunks("kaoyan");
 if (allChunks.length !== examChunks.length) {
-  fail(`考研词块 ${examChunks.length} 与全部词块 ${allChunks.length} 不一致`);
+  fail(`词库词块 ${examChunks.length} 与全部词块 ${allChunks.length} 不一致`);
 }
 
 const ids = new Set();
@@ -80,7 +80,7 @@ const totalExamples = allChunks.reduce(
 
 if (!ok) process.exit(1);
 console.log(
-  "单考试测试通过：考研 %d 词 / %d 词块 / %d 例句",
+  "单考试测试通过：%d 词 / %d 词块 / %d 例句",
   words.length,
   allChunks.length,
   totalExamples
