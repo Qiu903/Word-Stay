@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyNew: 10,
   dailyReview: 20,
   exampleCount: 2,
+  accent: 'uk',
 };
 
 function readJson<T>(key: string, fallback: T): T {
@@ -46,9 +47,10 @@ function clamp(value: number, min: number, max: number): number {
 export function normalizeSettings(input?: Partial<Settings>): Settings {
   const exampleCount = clamp(Number(input?.exampleCount ?? DEFAULT_SETTINGS.exampleCount), 1, 3) as 1 | 2 | 3;
   return {
-    dailyNew: clamp(Number(input?.dailyNew ?? DEFAULT_SETTINGS.dailyNew), 1, 50),
-    dailyReview: clamp(Number(input?.dailyReview ?? DEFAULT_SETTINGS.dailyReview), 1, 100),
+    dailyNew: clamp(Number(input?.dailyNew ?? DEFAULT_SETTINGS.dailyNew), 1, 200),
+    dailyReview: clamp(Number(input?.dailyReview ?? DEFAULT_SETTINGS.dailyReview), 1, 400),
     exampleCount,
+    accent: input?.accent === 'us' ? 'us' : 'uk',
   };
 }
 

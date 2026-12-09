@@ -1,0 +1,148 @@
+import React, { useMemo } from 'react';
+import { Text, View } from '@tarojs/components';
+import Taro, { useRouter } from '@tarojs/taro';
+import classnames from 'classnames';
+import { WORDS } from '@/data/words';
+import { useLearningData } from '@/hooks/useLearningData';
+import { chunkKey, getExamples, getStatusLabel, getWordStatus } from '@/utils/learning';
+import { todayKey } from '@/utils/date';
+import type { ChunkProgress } from '@/types/progress';
+import ExampleList from '@/components/ExampleList';
+import ProgressBar from '@/components/ProgressBar';
+import AudioButton from '@/components/AudioButton';
+import styles from './index.module.scss';
+
+type ChunkTone = 'new' | 'learning' | 'due' | 'mastered';
+
+function getChunkMeta(record: ChunkProgress | undefined, today: string): { label: string; tone: ChunkTone } {
+  if (!record) {
+    return { label: '未学', tone: 'new' };
+  }
+  if (record.stage >= 4) {
+    return { label: '已掌握', tone: 'mastered' };
+  }
+  if (record.nextReview <= today) {
+    return { label: '待复习', tone: 'due' };
+  }
+  return { label: '学习中', tone: 'learning' };
+}
+
+const DetailPage: React.FC = () => {
+  const router = useRouter();
+  const keyword = (router.params.word || '').trim();
+  const { progress, settings } = useLearningData();
+
+  const word = useMemo(
+    () => WORDS.find((item) => item.word.toLowerCase() === keyword.toLowerCase()),
+    [keyword],
+  );
+
+  const today = todayKey();
+
+  if (!word) {
+    return (
+      <View className={styles.page}>
+        <View className={styles.empty}>
+          <Text className={styles.emptyTitle}>没有找到这个单词</Text>
+          <Text className={styles.emptyText}>它可能不在当前内置词库中。</Text>
+          <View className={styles.emptyBtn} onClick={() => Taro.switchTab({ url: '/pages/library/index' })}>
+            <Text className={styles.emptyBtnText}>返回词库</Text>
+          </View>
+        </View>
+      </View>
+    );
+  }
+
+  const status = getWordStatus(word, progress);
+  const statusClass =
+    status === 'mastered' ? styles.statusMastered : status === 'learning' ? styles.statusLearning : styles.statusNew;
+
+  const records = word.chunks.map((chunk) => progress[chunkKey(word.word, chunk.chunk)] as ChunkProgress | undefined);
+  const masteredCount = records.filter((record) => record && record.stage >= 4).length;
+  const nextReview = records
+    .filter((record): record is ChunkProgress => Boolean(record && record.stage < 4))
+    .map((record) => record.nextReview)
+    .sort()[0];
+
+  return (
+    <View className={styles.page}>
+      <Text className={styles.eyebrow}>WORD</Text>
+
+      <View className={styles.head}>
+        <View className={styles.wordRow}>
+          <Text className={styles.word}>{word.word}</Text>
+          <Text className={classnames(styles.status, statusClass)}>{getStatusLabel(status)}</Text>
+          <AudioButton text={word.word} accent={settings.accent} variant="icon" />
+        </View>
+        <Text className={styles.phonetic}>
+          UK {word.phonetic.uk} · US {word.phonetic.us}
+        </Text>
+      </View>
+
+      <View className={styles.senses}>
+        {word.senses.map((sense, index) => (
+          <View key={`${sense.pos}-${index}`} className={styles.sense}>
+            <Text className={styles.sensePos}>{sense.pos}</Text>
+            <Text className={styles.senseCn}>{sense.cn}</Text>
+          </View>
+        ))}
+      </View>
+
+      <View className={styles.progressCard}>
+        <View className={styles.progressHead}>
+          <Text className={styles.progressTitle}>词块进度</Text>
+          <Text className={styles.progressValue}>
+            {masteredCount} / {word.chunks.length}
+          </Text>
+        </View>
+        <ProgressBar current={masteredCount} total={word.chunks.length} />
+        <Text className={styles.progressHint}>
+          {nextReview
+            ? nextReview <= today
+              ? '今天有到期的词块待复习'
+              : `下次复习 ${nextReview.slice(5)}`
+            : '这个词的词块都已掌握'}
+        </Text>
+      </View>
+
+      <Text className={styles.sectionTitle}>词块与例句</Text>
+
+      {word.chunks.map((chunk) => {
+        const record = progress[chunkKey(word.word, chunk.chunk)] as ChunkProgress | undefined;
+        const meta = getChunkMeta(record, today);
+        const toneClass =
+          meta.tone === 'mastered'
+            ? styles.statusMastered
+            : meta.tone === 'due'
+              ? styles.statusDue
+              : meta.tone === 'learning'
+                ? styles.statusLearning
+                : styles.statusNew;
+
+        return (
+          <View key={chunk.chunk} className={styles.chunkCard}>
+            <View className={styles.chunkHead}>
+              <Text className={styles.chunkTag}>{chunk.core ? '核心词块' : '词块'}</Text>
+              <View className={styles.chunkRight}>
+                <AudioButton text={chunk.chunk} accent={settings.accent} variant="icon" />
+                <Text className={classnames(styles.chunkStatus, toneClass)}>{meta.label}</Text>
+              </View>
+            </View>
+            <Text className={styles.chunk}>{chunk.chunk}</Text>
+            <Text className={styles.chunkCn}>{chunk.cn}</Text>
+            {record && record.stage < 4 && meta.tone !== 'due' && (
+              <Text className={styles.chunkNext}>下次复习 {record.nextReview.slice(5)}</Text>
+            )}
+            <ExampleList examples={getExamples(chunk, settings.exampleCount)} compact />
+          </View>
+        );
+      })}
+
+      <Text className={styles.backLink} onClick={() => Taro.switchTab({ url: '/pages/library/index' })}>
+        返回词库
+      </Text>
+    </View>
+  );
+};
+
+export default DetailPage;

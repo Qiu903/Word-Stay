@@ -21,12 +21,6 @@ const WrongbookPage: React.FC = () => {
   );
   const sessionSize = Math.min(weak.length, settings.dailyReview);
 
-  const goBack = () => {
-    Taro.navigateBack({ delta: 1 }).catch(() => {
-      Taro.switchTab({ url: '/pages/home/index' });
-    });
-  };
-
   const startReview = () => {
     if (!weak.length) {
       Taro.showToast({ title: '错词本是空的', icon: 'none' });
@@ -37,14 +31,6 @@ const WrongbookPage: React.FC = () => {
 
   return (
     <View className={styles.page}>
-      <View className={styles.topbar}>
-        <View className={styles.back} onClick={goBack}>
-          <Text className={styles.backIcon}>‹</Text>
-        </View>
-        <Text className={styles.topTitle}>错词本</Text>
-        <View className={styles.backPlaceholder} />
-      </View>
-
       <Text className={styles.eyebrow}>REVIEW</Text>
       <Text className={styles.title}>错词本</Text>
       <Text className={styles.subtitle}>把忘记和模糊的词块集中再练一遍</Text>

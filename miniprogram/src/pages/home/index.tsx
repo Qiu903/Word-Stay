@@ -5,21 +5,29 @@ import classnames from 'classnames';
 import { WORDS } from '@/data/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
-import { getTodayLabel } from '@/utils/date';
+import { getTodayLabel, todayKey } from '@/utils/date';
+import ProgressBar from '@/components/ProgressBar';
 import styles from './index.module.scss';
 
 const HomePage: React.FC = () => {
   const { progress, settings, activity } = useLearningData();
   const stats = useMemo(() => getStats(WORDS, progress, activity), [progress, activity]);
 
-  const reviewTarget = Math.min(stats.dueChunks, settings.dailyReview);
+  const reviewTarget = Math.min(stats.reviewChunks, settings.dailyReview);
   const newTarget = Math.min(stats.newChunks, settings.dailyNew);
   const totalTarget = reviewTarget + newTarget;
+  const doneToday = Math.min(activity[todayKey()] || 0, totalTarget);
 
   const startStudy = (mode: 'learn' | 'review' | 'mix') => {
     const count = mode === 'review' ? reviewTarget : mode === 'learn' ? newTarget : totalTarget;
     if (count === 0) {
-      Taro.showToast({ title: '今天没有待学习的词块', icon: 'none' });
+      const emptyText =
+        mode === 'review'
+          ? '今天没有待复习的词块'
+          : mode === 'learn'
+            ? '今天没有待学习的新词块'
+            : '今天没有待学习的词块';
+      Taro.showToast({ title: emptyText, icon: 'none' });
       return;
     }
     console.log('[Home] 开始学习', mode, count);
@@ -50,6 +58,16 @@ const HomePage: React.FC = () => {
             <Text className={styles.planValue}>{newTarget}</Text>
             <Text className={styles.planLabel}>今日新学</Text>
           </View>
+        </View>
+
+        <View className={styles.todayProgress}>
+          <View className={styles.todayHead}>
+            <Text className={styles.todayLabel}>今日完成</Text>
+            <Text className={styles.todayValue}>
+              {doneToday} / {totalTarget}
+            </Text>
+          </View>
+          <ProgressBar current={doneToday} total={totalTarget} />
         </View>
 
         <View

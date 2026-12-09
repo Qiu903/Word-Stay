@@ -2,44 +2,8 @@
 
 .page {
   min-height: 100vh;
-  padding: 24rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
+  padding: 40rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 76rpx;
-  margin-bottom: 16rpx;
-}
-
-.back,
-.backPlaceholder {
-  width: 64rpx;
-  height: 64rpx;
-}
-
-.back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:active {
-    opacity: 0.6;
-  }
-}
-
-.backIcon {
-  color: $color-text-primary;
-  font-size: 52rpx;
-  line-height: 1;
-}
-
-.topTitle {
-  color: $color-text-primary;
-  font-size: 28rpx;
-  font-weight: $font-weight-medium;
 }
 
 .eyebrow {

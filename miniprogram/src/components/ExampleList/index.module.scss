@@ -41,6 +41,11 @@
   line-height: 1.65;
 }
 
+.highlight {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
 .translation {
   display: block;
   margin-top: 6rpx;

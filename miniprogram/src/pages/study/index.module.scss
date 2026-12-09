@@ -2,7 +2,7 @@
 
 .page {
   min-height: 100vh;
-  padding: 24rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
+  padding: 24rpx $page-padding calc(220rpx + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
 }
 
@@ -14,26 +14,9 @@
   margin-bottom: 16rpx;
 }
 
-.back,
 .backPlaceholder {
   width: 64rpx;
   height: 64rpx;
-}
-
-.back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:active {
-    opacity: 0.6;
-  }
-}
-
-.backIcon {
-  color: $color-text-primary;
-  font-size: 52rpx;
-  line-height: 1;
 }
 
 .modeBox {
@@ -62,9 +45,24 @@
   box-shadow: $shadow-card;
 }
 
+.cardIn {
+  animation: cardEnter 0.22s ease both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .wordRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 14rpx;
 }
@@ -114,6 +112,13 @@
   background: #f8efe6;
 }
 
+.chunkTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
 .chunkLabel {
   display: block;
   color: $color-primary;
@@ -130,19 +135,71 @@
   line-height: 1.4;
 }
 
-.revealArea {
-  margin-top: 34rpx;
-}
-
 .hint {
   display: block;
+  margin-top: 28rpx;
   color: $color-text-tertiary;
   font-size: 24rpx;
   text-align: center;
 }
 
+.gestureHint {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.actionBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 16rpx $page-padding calc(16rpx + env(safe-area-inset-bottom));
+  background: $color-bg-page;
+  border-top: 1rpx solid $color-border;
+  box-shadow: 0 -4rpx 16rpx rgba(44, 39, 35, 0.04);
+}
+
+.actionMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.prevBtn {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 36rpx;
+  background: $color-bg-card;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background $transition-fast;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.prevDisabled {
+  opacity: 0.35;
+}
+
+.prevIcon {
+  display: block;
+  width: 36rpx;
+  height: 36rpx;
+}
+
 .revealBtn {
-  margin-top: 18rpx;
   height: 88rpx;
   border-radius: 40rpx;
   background: $color-primary;
@@ -166,20 +223,31 @@
   margin-top: 26rpx;
   padding-top: 20rpx;
   border-top: 1rpx solid $color-divider;
+  animation: answerIn 0.2s ease both;
+}
+
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .chunkCn {
   display: block;
-  color: $color-text-primary;
-  font-size: 29rpx;
-  font-weight: $font-weight-medium;
+  margin-top: 8rpx;
+  color: $color-text-secondary;
+  font-size: 26rpx;
   line-height: 1.6;
 }
 
 .ratingRow {
   display: flex;
   gap: 12rpx;
-  margin-top: 28rpx;
 }
 
 .ratingBtn {
@@ -191,7 +259,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform $transition-fast;
+  transition: transform $transition-fast, background $transition-fast, border-color $transition-fast;
 
   &:active {
     transform: scale(0.98);
@@ -211,6 +279,12 @@
 .ratingGood {
   background: #edf4ef;
   border-color: #d6e4da;
+}
+
+// 已选中的评分档位：延迟翻页期间停留高亮，提示评分已生效
+.ratingActive {
+  transform: scale(0.97);
+  box-shadow: 0 0 0 2rpx rgba(44, 39, 35, 0.18);
 }
 
 .ratingTitle {
@@ -273,6 +347,17 @@
   color: $color-text-secondary;
   font-size: 25rpx;
   line-height: 1.8;
+}
+
+.summaryCard {
+  animation: cardEnter 0.24s ease both;
+}
+
+.summaryMeta {
+  display: block;
+  margin-top: 10rpx;
+  color: $color-primary;
+  font-size: 23rpx;
 }
 
 .summaryRow {

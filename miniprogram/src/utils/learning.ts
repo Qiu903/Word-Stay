@@ -60,6 +60,11 @@ export function getExamples(chunk: Chunk, count: number): DisplayExample[] {
   }));
 }
 
+/**
+ * 未学：还没有任何词块的学习记录
+ * 学习中：学过，但还没有把所有词块复习到掌握（stage >= 4）
+ * 已掌握：所有词块都已学过，且都复习到掌握
+ */
 export function getWordStatus(word: Word, progress: ProgressMap): WordStatus {
   const chunks = word.chunks.map((chunk) => progress[chunkKey(word.word, chunk.chunk)]).filter(Boolean);
   if (!chunks.length) {
@@ -106,6 +111,26 @@ export function getWeakChunks(words: Word[], progress: ProgressMap): SessionItem
     });
 }
 
+function getDueItems(all: SessionItem[], progress: ProgressMap, today: string): SessionItem[] {
+  return all
+    .filter((item) => {
+      const record = progress[item.key];
+      return Boolean(record && record.nextReview <= today);
+    })
+    .sort((a, b) => (progress[a.key]?.nextReview || '').localeCompare(progress[b.key]?.nextReview || ''));
+}
+
+// 今天刚学、还没在复习里再次巩固过的词块，用于当天巩固
+function getSameDayItems(all: SessionItem[], progress: ProgressMap, today: string): SessionItem[] {
+  return all.filter((item) => {
+    const record = progress[item.key];
+    if (!record || record.learnedAt !== today) {
+      return false;
+    }
+    return record.correct + record.fuzzy + record.wrong <= 1;
+  });
+}
+
 export function buildSession(
   mode: SessionMode,
   words: Word[],
@@ -114,16 +139,12 @@ export function buildSession(
 ): SessionItem[] {
   const all = flattenChunks(words);
   const today = todayKey();
-  const due = all
-    .filter((item) => {
-      const record = progress[item.key];
-      return Boolean(record && record.nextReview <= today);
-    })
-    .sort((a, b) => (progress[a.key]?.nextReview || '').localeCompare(progress[b.key]?.nextReview || ''));
+  const due = getDueItems(all, progress, today);
   const fresh = all.filter((item) => !progress[item.key]);
+  const reviewPool = due.length ? due : getSameDayItems(all, progress, today);
 
   if (mode === 'review') {
-    return due.slice(0, settings.dailyReview);
+    return reviewPool.slice(0, settings.dailyReview);
   }
   if (mode === 'learn') {
     return fresh.slice(0, settings.dailyNew);
@@ -131,7 +152,7 @@ export function buildSession(
   if (mode === 'weak') {
     return getWeakChunks(words, progress).slice(0, settings.dailyReview);
   }
-  return interleave(due.slice(0, settings.dailyReview), fresh.slice(0, settings.dailyNew));
+  return interleave(reviewPool.slice(0, settings.dailyReview), fresh.slice(0, settings.dailyNew));
 }
 
 export function rateChunk(progress: ProgressMap, item: SessionItem, rating: Rating): ProgressMap {
@@ -141,7 +162,7 @@ export function rateChunk(progress: ProgressMap, item: SessionItem, rating: Rati
   let stage = baseStage;
 
   if (rating === 'good') {
-    stage = Math.min(5, baseStage + 1);
+    stage = Math.min(6, baseStage + 1);
   } else if (rating === 'hard') {
     stage = Math.max(1, baseStage);
   } else {
@@ -192,13 +213,16 @@ export function getStats(words: Word[], progress: ProgressMap, activity: DailyAc
   const today = todayKey();
   const learned = all.filter((item) => Boolean(progress[item.key]));
   const mastered = learned.filter((item) => progress[item.key].stage >= 4);
-  const due = learned.filter((item) => progress[item.key].nextReview <= today);
+  const due = getDueItems(all, progress, today);
+  const sameDay = getSameDayItems(all, progress, today);
+  const reviewPool = due.length ? due : sameDay;
 
   return {
     totalChunks: all.length,
     learnedChunks: learned.length,
     masteredChunks: mastered.length,
     dueChunks: due.length,
+    reviewChunks: reviewPool.length,
     newChunks: all.length - learned.length,
     weakChunks: getWeakChunks(words, progress).length,
     todayNew: learned.filter((item) => progress[item.key].learnedAt === today).length,

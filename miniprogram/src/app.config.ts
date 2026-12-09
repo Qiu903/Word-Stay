@@ -4,6 +4,7 @@ export default defineAppConfig({
     'pages/library/index',
     'pages/mine/index',
     'pages/wrongbook/index',
+    'pages/detail/index',
     'pages/study/index',
   ],
   window: {
@@ -13,6 +14,8 @@ export default defineAppConfig({
     navigationBarTextStyle: 'black',
     backgroundColor: '#f4ede3',
   },
+  resizable: false,
+  pageOrientation: 'portrait',
   tabBar: {
     color: '#8a7f73',
     selectedColor: '#8c4a3c',

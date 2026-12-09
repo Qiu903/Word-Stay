@@ -82,9 +82,16 @@
   font-weight: $font-weight-medium;
 }
 
+.filterHint {
+  display: block;
+  margin: 18rpx 4rpx 0;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}
+
 .count {
   display: block;
-  margin: 24rpx 4rpx 0;
+  margin: 6rpx 4rpx 0;
   color: $color-text-tertiary;
   font-size: 23rpx;
 }
@@ -178,39 +185,6 @@
   margin-top: 6rpx;
   color: $color-text-secondary;
   font-size: 25rpx;
-}
-
-.detail {
-  margin-top: 20rpx;
-  padding-top: 16rpx;
-  border-top: 1rpx solid $color-divider;
-}
-
-.chunkList {
-  margin-top: 8rpx;
-}
-
-.chunkItem {
-  padding: 12rpx 0;
-  border-top: 1rpx solid $color-divider;
-
-  &:first-child {
-    border-top: none;
-  }
-}
-
-.chunkName {
-  display: block;
-  color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 27rpx;
-}
-
-.chunkCn {
-  display: block;
-  margin-top: 2rpx;
-  color: $color-text-tertiary;
-  font-size: 23rpx;
 }
 
 .loadMore {

@@ -5,18 +5,40 @@ import classnames from 'classnames';
 import { WORDS } from '@/data/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
+import { lastNDays } from '@/utils/date';
 import { clearLearning } from '@/utils/storage';
 import styles from './index.module.scss';
+
+function heatLevel(count: number, max: number): number {
+  if (count <= 0) {
+    return 0;
+  }
+  const ratio = count / max;
+  if (ratio > 0.66) {
+    return 3;
+  }
+  if (ratio > 0.33) {
+    return 2;
+  }
+  return 1;
+}
 
 const MinePage: React.FC = () => {
   const { progress, settings, activity, refresh, updateSettings } = useLearningData();
   const stats = useMemo(() => getStats(WORDS, progress, activity), [progress, activity]);
   const maxActivity = Math.max(1, ...stats.activity7.map((item) => item.count));
 
+  const heatDays = useMemo(
+    () => lastNDays(28).map(({ date }) => ({ date, count: activity[date] || 0 })),
+    [activity],
+  );
+  const heatMax = Math.max(1, ...heatDays.map((day) => day.count));
+  const heatTotal = heatDays.reduce((sum, day) => sum + day.count, 0);
+
   const adjust = (field: 'dailyNew' | 'dailyReview', delta: number) => {
-    const step = field === 'dailyNew' ? 5 : 10;
+    const step = field === 'dailyNew' ? 10 : 20;
     const min = field === 'dailyNew' ? 5 : 10;
-    const max = field === 'dailyNew' ? 50 : 100;
+    const max = field === 'dailyNew' ? 200 : 400;
     const current = settings[field];
     const next = Math.min(max, Math.max(min, current + delta * step));
 
@@ -29,11 +51,22 @@ const MinePage: React.FC = () => {
     } else {
       updateSettings({ dailyReview: next });
     }
-    Taro.showToast({ title: '已保存', icon: 'none' });
+
+    const tooMuch = field === 'dailyNew' ? next > 100 : next > 200;
+    Taro.showToast({
+      title: tooMuch ? '已保存，量大注意休息' : '已保存',
+      icon: 'none',
+      duration: tooMuch ? 2400 : 1500,
+    });
   };
 
   const setExampleCount = (count: 1 | 2 | 3) => {
     updateSettings({ exampleCount: count });
+    Taro.showToast({ title: '已保存', icon: 'none' });
+  };
+
+  const setAccent = (accent: 'uk' | 'us') => {
+    updateSettings({ accent });
     Taro.showToast({ title: '已保存', icon: 'none' });
   };
 
@@ -104,12 +137,39 @@ const MinePage: React.FC = () => {
       </View>
 
       <View className={styles.card}>
+        <View className={styles.cardHead}>
+          <Text className={styles.cardTitle}>近 28 天</Text>
+          <Text className={styles.cardMeta}>共 {heatTotal} 次</Text>
+        </View>
+        <View className={styles.heatmap}>
+          {heatDays.map((day) => (
+            <View
+              key={day.date}
+              className={classnames(styles.heatCell, styles[`heat${heatLevel(day.count, heatMax)}`])}
+            />
+          ))}
+        </View>
+        <View className={styles.heatLegend}>
+          <Text className={styles.heatLegendText}>少</Text>
+          <View className={classnames(styles.heatDot, styles.heat0)} />
+          <View className={classnames(styles.heatDot, styles.heat1)} />
+          <View className={classnames(styles.heatDot, styles.heat2)} />
+          <View className={classnames(styles.heatDot, styles.heat3)} />
+          <Text className={styles.heatLegendText}>多</Text>
+        </View>
+      </View>
+
+      <View className={styles.card}>
         <Text className={styles.cardTitle}>学习设置</Text>
 
         <View className={styles.settingRow}>
           <View className={styles.settingInfo}>
             <Text className={styles.settingLabel}>每日新学</Text>
-            <Text className={styles.settingHint}>每次最多学多少个新词块</Text>
+            <Text className={styles.settingHint}>
+              {settings.dailyNew > 100
+                ? '已超过建议量，注意休息，可分成多次完成'
+                : '每次最多学多少个新词块'}
+            </Text>
           </View>
           <View className={styles.stepper}>
             <View className={styles.stepBtn} onClick={() => adjust('dailyNew', -1)}>
@@ -125,7 +185,11 @@ const MinePage: React.FC = () => {
         <View className={styles.settingRow}>
           <View className={styles.settingInfo}>
             <Text className={styles.settingLabel}>每日复习</Text>
-            <Text className={styles.settingHint}>每次最多复习多少个到期词块</Text>
+            <Text className={styles.settingHint}>
+              {settings.dailyReview > 200
+                ? '已超过建议量，注意休息，可分成多次完成'
+                : '每次最多复习多少个到期词块'}
+            </Text>
           </View>
           <View className={styles.stepper}>
             <View className={styles.stepBtn} onClick={() => adjust('dailyReview', -1)}>
@@ -157,6 +221,31 @@ const MinePage: React.FC = () => {
                   )}
                 >
                   {count} 条
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        <View className={styles.settingRow}>
+          <View className={styles.settingInfo}>
+            <Text className={styles.settingLabel}>发音口音</Text>
+            <Text className={styles.settingHint}>点击发音按钮时使用的读音</Text>
+          </View>
+          <View className={styles.segment}>
+            {(['uk', 'us'] as const).map((accent) => (
+              <View
+                key={accent}
+                className={classnames(styles.segmentItem, settings.accent === accent && styles.segmentActive)}
+                onClick={() => setAccent(accent)}
+              >
+                <Text
+                  className={classnames(
+                    styles.segmentText,
+                    settings.accent === accent && styles.segmentTextActive,
+                  )}
+                >
+                  {accent === 'uk' ? '英音' : '美音'}
                 </Text>
               </View>
             ))}

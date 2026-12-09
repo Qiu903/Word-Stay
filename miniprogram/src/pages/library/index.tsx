@@ -1,16 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Input, Text, View } from '@tarojs/components';
+import Taro from '@tarojs/taro';
 import classnames from 'classnames';
 import { WORDS } from '@/data/words';
 import { useLearningData } from '@/hooks/useLearningData';
-import {
-  getCoreChunk,
-  getExamples,
-  getStatusLabel,
-  getWordStatus,
-  type WordStatus,
-} from '@/utils/learning';
-import ExampleList from '@/components/ExampleList';
+import { getCoreChunk, getStatusLabel, getWordStatus, type WordStatus } from '@/utils/learning';
 import styles from './index.module.scss';
 
 type FilterKey = 'all' | WordStatus;
@@ -22,6 +16,13 @@ const FILTERS: { key: FilterKey; label: string }[] = [
   { key: 'mastered', label: '已掌握' },
 ];
 
+const FILTER_HINTS: Record<FilterKey, string> = {
+  all: '词库中的全部单词',
+  new: '还没有学过任何词块',
+  learning: '学过，但还没把所有词块复习到掌握',
+  mastered: '所有词块都已复习到掌握',
+};
+
 const PAGE_SIZE = 30;
 
 const LibraryPage: React.FC = () => {
@@ -29,7 +30,10 @@ const LibraryPage: React.FC = () => {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [limit, setLimit] = useState(PAGE_SIZE);
-  const [expanded, setExpanded] = useState<string | null>(null);
+
+  const openDetail = (word: string) => {
+    Taro.navigateTo({ url: `/pages/detail/index?word=${encodeURIComponent(word)}` });
+  };
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase();
@@ -97,6 +101,7 @@ const LibraryPage: React.FC = () => {
         ))}
       </View>
 
+      <Text className={styles.filterHint}>{FILTER_HINTS[filter]}</Text>
       <Text className={styles.count}>共 {filtered.length} 个词</Text>
 
       {visible.length === 0 ? (
@@ -108,13 +113,8 @@ const LibraryPage: React.FC = () => {
         visible.map((word) => {
           const status = getWordStatus(word, progress);
           const core = getCoreChunk(word);
-          const isOpen = expanded === word.word;
           return (
-            <View
-              key={word.word}
-              className={styles.wordCard}
-              onClick={() => setExpanded(isOpen ? null : word.word)}
-            >
+            <View key={word.word} className={styles.wordCard} onClick={() => openDetail(word.word)}>
               <View className={styles.wordHead}>
                 <View className={styles.wordMain}>
                   <Text className={styles.word}>{word.word}</Text>
@@ -130,20 +130,6 @@ const LibraryPage: React.FC = () => {
                 <Text className={styles.coreChunk}>{core.chunk}</Text>
               </View>
               <Text className={styles.coreCn}>{core.cn}</Text>
-
-              {isOpen && (
-                <View className={styles.detail}>
-                  <ExampleList examples={getExamples(core, 1)} compact />
-                  <View className={styles.chunkList}>
-                    {word.chunks.map((chunk) => (
-                      <View key={chunk.chunk} className={styles.chunkItem}>
-                        <Text className={styles.chunkName}>{chunk.chunk}</Text>
-                        <Text className={styles.chunkCn}>{chunk.cn}</Text>
-                      </View>
-                    ))}
-                  </View>
-                </View>
-              )}
             </View>
           );
         })

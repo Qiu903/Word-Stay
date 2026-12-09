@@ -60,7 +60,29 @@
 .planNumbers {
   display: flex;
   align-items: center;
-  margin: 28rpx 0 32rpx;
+  margin: 28rpx 0 20rpx;
+}
+
+.todayProgress {
+  margin-bottom: 26rpx;
+}
+
+.todayHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+}
+
+.todayLabel {
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+}
+
+.todayValue {
+  color: $color-text-secondary;
+  font-family: $font-serif;
+  font-size: 24rpx;
 }
 
 .planItem {

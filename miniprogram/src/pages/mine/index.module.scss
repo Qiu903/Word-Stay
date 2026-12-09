@@ -137,6 +137,55 @@
   font-size: 21rpx;
 }
 
+.heatmap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 20rpx;
+}
+
+.heatCell {
+  width: calc((100% - 48rpx) / 7);
+  height: 40rpx;
+  border-radius: 6rpx;
+  background: $color-divider;
+}
+
+.heat0 {
+  background: $color-divider;
+}
+
+.heat1 {
+  background: #f0e2d8;
+}
+
+.heat2 {
+  background: #d9b6ab;
+}
+
+.heat3 {
+  background: $color-primary;
+}
+
+.heatLegend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6rpx;
+  margin-top: 12rpx;
+}
+
+.heatLegendText {
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+}
+
+.heatDot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+}
+
 .settingRow,
 .settingColumn,
 .resetCard {

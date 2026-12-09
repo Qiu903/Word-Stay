@@ -17,10 +17,13 @@ export type ProgressMap = Record<string, ChunkProgress>;
 
 export type DailyActivity = Record<string, number>;
 
+export type Accent = 'uk' | 'us';
+
 export interface Settings {
   dailyNew: number;
   dailyReview: number;
   exampleCount: 1 | 2 | 3;
+  accent: Accent;
 }
 
 export type SessionMode = 'learn' | 'review' | 'weak' | 'mix';
@@ -45,6 +48,7 @@ export interface LearningStats {
   learnedChunks: number;
   masteredChunks: number;
   dueChunks: number;
+  reviewChunks: number;
   newChunks: number;
   weakChunks: number;
   todayNew: number;
