@@ -2,9 +2,10 @@ import React, { useMemo, useState } from 'react';
 import { Input, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
-import { WORDS } from '@/data/words';
+import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getCoreChunk, getStatusLabel, getWordStatus, type WordStatus } from '@/utils/learning';
+import WordsLoading from '@/components/WordsLoading';
 import styles from './index.module.scss';
 
 type FilterKey = 'all' | WordStatus;
@@ -27,6 +28,7 @@ const PAGE_SIZE = 30;
 
 const LibraryPage: React.FC = () => {
   const { progress } = useLearningData();
+  const { words, loading } = useWords();
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [limit, setLimit] = useState(PAGE_SIZE);
@@ -37,7 +39,7 @@ const LibraryPage: React.FC = () => {
 
   const filtered = useMemo(() => {
     const keyword = query.trim().toLowerCase();
-    return WORDS.filter((word) => {
+    return words.filter((word) => {
       const status = getWordStatus(word, progress);
       if (filter !== 'all' && status !== filter) {
         return false;
@@ -51,7 +53,7 @@ const LibraryPage: React.FC = () => {
         word.chunks.some((chunk) => chunk.chunk.toLowerCase().includes(keyword) || chunk.cn.includes(keyword))
       );
     });
-  }, [query, filter, progress]);
+  }, [words, query, filter, progress]);
 
   const visible = filtered.slice(0, limit);
 
@@ -65,11 +67,15 @@ const LibraryPage: React.FC = () => {
     return styles.statusNew;
   };
 
+  if (loading) {
+    return <WordsLoading />;
+  }
+
   return (
     <View className={styles.page}>
       <Text className={styles.eyebrow}>LIBRARY</Text>
       <Text className={styles.title}>词库</Text>
-      <Text className={styles.subtitle}>{WORDS.length} 个词 · 内置首版词库</Text>
+      <Text className={styles.subtitle}>{words.length} 个词 · 内置首版词库</Text>
 
       <View className={styles.searchWrap}>
         <Input

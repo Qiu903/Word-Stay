@@ -2,14 +2,16 @@ import React, { useMemo } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
-import { WORDS } from '@/data/words';
+import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getWeakChunks } from '@/utils/learning';
+import WordsLoading from '@/components/WordsLoading';
 import styles from './index.module.scss';
 
 const WrongbookPage: React.FC = () => {
   const { progress, settings } = useLearningData();
-  const weak = useMemo(() => getWeakChunks(WORDS, progress), [progress]);
+  const { words, loading } = useWords();
+  const weak = useMemo(() => getWeakChunks(words, progress), [words, progress]);
 
   const wrongTotal = useMemo(
     () => weak.reduce((sum, item) => sum + (progress[item.key]?.wrong || 0), 0),
@@ -28,6 +30,10 @@ const WrongbookPage: React.FC = () => {
     }
     Taro.navigateTo({ url: '/pages/study/index?mode=weak' });
   };
+
+  if (loading) {
+    return <WordsLoading />;
+  }
 
   return (
     <View className={styles.page}>

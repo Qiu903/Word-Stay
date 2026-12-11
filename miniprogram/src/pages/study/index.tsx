@@ -3,10 +3,11 @@ import { Image, Text, View } from '@tarojs/components';
 import type { ITouchEvent } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
-import { WORDS } from '@/data/words';
+import { useWords } from '@/context/words';
 import ProgressBar from '@/components/ProgressBar';
 import ExampleList from '@/components/ExampleList';
 import AudioButton from '@/components/AudioButton';
+import WordsLoading from '@/components/WordsLoading';
 import backCardIcon from '@/assets/icons/back-card.png';
 import { buildSession, bumpActivity, getExamples, rateChunk } from '@/utils/learning';
 import { playPronunciation } from '@/utils/audio';
@@ -41,15 +42,15 @@ const StudyPage: React.FC = () => {
   const rawMode = router.params.mode;
   const mode: SessionMode =
     rawMode === 'learn' || rawMode === 'review' || rawMode === 'weak' ? rawMode : 'mix';
+  const { words, loading } = useWords();
   const [settings] = useState(() => loadSettings());
   const [progress, setProgress] = useState(() => loadProgress());
-  const [session, setSession] = useState<SessionItem[]>(() =>
-    buildSession(mode, WORDS, loadProgress(), loadSettings()),
-  );
+  // 会话在词库就绪后由下方 effect 构建；先放空，避免用种子词库生成错误的会话
+  const [session, setSession] = useState<SessionItem[]>([]);
   const [index, setIndex] = useState(0);
   // 记录「已揭示答案」的卡片索引：切换词卡后索引不再匹配，答案自动重新遮盖
   const [revealedIndex, setRevealedIndex] = useState(-1);
-  const [finished, setFinished] = useState(session.length === 0);
+  const [finished, setFinished] = useState(false);
   const [counts, setCounts] = useState({ again: 0, hard: 0, good: 0 });
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [ratedIndexes, setRatedIndexes] = useState<Record<number, boolean>>({});
@@ -91,6 +92,16 @@ const StudyPage: React.FC = () => {
     setRevealedIndex(-1);
     setPendingRating(null);
   }, [index]);
+
+  // 词库就绪后构建本组会话；已经开始（session 非空）后不再重建，避免打断正在进行的学习
+  useEffect(() => {
+    if (loading || session.length > 0) {
+      return;
+    }
+    const built = buildSession(mode, words, loadProgress(), settings);
+    setSession(built);
+    setFinished(built.length === 0);
+  }, [words, loading, mode, session.length]);
 
   // 页面卸载时清理未执行的延迟翻页
   useEffect(
@@ -266,7 +277,7 @@ const StudyPage: React.FC = () => {
   }, [finishGesture]);
 
   const restart = () => {
-    const next = buildSession(mode, WORDS, loadProgress(), settings);
+    const next = buildSession(mode, words, loadProgress(), settings);
     if (!next.length) {
       Taro.showToast({ title: '暂时没有更多词块', icon: 'none' });
       return;
@@ -289,6 +300,11 @@ const StudyPage: React.FC = () => {
     finished && session.length > 0
       ? Math.max(1, Math.round((Date.now() - startedAt) / 1000))
       : 0;
+
+  // 词库未就绪时不渲染学习界面，避免用种子/空会话显示错误内容
+  if (loading) {
+    return <WordsLoading />;
+  }
 
   return (
     <View className={styles.page}>

@@ -1,5 +1,6 @@
 import Taro from '@tarojs/taro';
 import type { DailyActivity, ProgressMap, Settings } from '@/types/progress';
+import type { Word } from '@/types/word';
 import { emitLocalChange } from './syncBus';
 
 const PREFIX = 'cizhuhui:mini:v1';
@@ -11,6 +12,9 @@ export const STORAGE_KEYS = {
   settingsUpdatedAt: `${PREFIX}:settingsUpdatedAt`,
   pendingClearAt: `${PREFIX}:pendingClearAt`,
   introSeen: `${PREFIX}:introSeen`,
+  // 词库本地缓存：微信单条 storage 上限约 1MB，全量词库按首字母拆成多个 key
+  wordCacheMeta: `${PREFIX}:wordCache:meta`,
+  wordCacheLetter: (letter: string) => `${PREFIX}:wordCache:${letter}`,
 };
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -146,5 +150,82 @@ export function markIntroSeen(): void {
     Taro.setStorageSync(STORAGE_KEYS.introSeen, Date.now());
   } catch (error) {
     console.error('[Storage] 写入介绍标记失败', error);
+  }
+}
+
+// 词库本地缓存 -----------------------------------------------------------------
+// 全量词库较大，按单词首字母拆分存储，避免单条 storage 超限。
+
+export interface CachedWordLibrary {
+  version: string;
+  words: Word[];
+  cachedAt: number;
+}
+
+interface WordCacheMeta {
+  version: string;
+  cachedAt: number;
+  letters: string[];
+}
+
+function firstLetter(word: string): string {
+  const ch = (word || '').trim().charAt(0).toLowerCase();
+  return ch >= 'a' && ch <= 'z' ? ch : '#';
+}
+
+export function loadWordCache(): CachedWordLibrary | null {
+  const meta = readJson<WordCacheMeta | null>(STORAGE_KEYS.wordCacheMeta, null);
+  if (!meta || !Array.isArray(meta.letters) || meta.letters.length === 0) {
+    return null;
+  }
+  const words: Word[] = [];
+  meta.letters.forEach((letter) => {
+    const part = readJson<Word[]>(STORAGE_KEYS.wordCacheLetter(letter), []);
+    if (Array.isArray(part)) {
+      words.push(...part);
+    }
+  });
+  if (words.length === 0) {
+    return null;
+  }
+  return { version: meta.version, words, cachedAt: meta.cachedAt };
+}
+
+export function saveWordCache(version: string, words: Word[]): void {
+  const groups = new Map<string, Word[]>();
+  words.forEach((word) => {
+    const letter = firstLetter(word.word);
+    if (!groups.has(letter)) {
+      groups.set(letter, []);
+    }
+    groups.get(letter)!.push(word);
+  });
+  const letters: string[] = [];
+  groups.forEach((list, letter) => {
+    writeJson(STORAGE_KEYS.wordCacheLetter(letter), list);
+    letters.push(letter);
+  });
+  writeJson<WordCacheMeta>(STORAGE_KEYS.wordCacheMeta, {
+    version,
+    cachedAt: Date.now(),
+    letters,
+  });
+}
+
+export function clearWordCache(): void {
+  const meta = readJson<WordCacheMeta | null>(STORAGE_KEYS.wordCacheMeta, null);
+  if (meta && Array.isArray(meta.letters)) {
+    meta.letters.forEach((letter) => {
+      try {
+        Taro.removeStorageSync(STORAGE_KEYS.wordCacheLetter(letter));
+      } catch (error) {
+        console.error('[Storage] 清除词库缓存分片失败', letter, error);
+      }
+    });
+  }
+  try {
+    Taro.removeStorageSync(STORAGE_KEYS.wordCacheMeta);
+  } catch (error) {
+    console.error('[Storage] 清除词库缓存元信息失败', error);
   }
 }

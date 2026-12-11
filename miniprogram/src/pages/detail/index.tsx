@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
-import { WORDS } from '@/data/words';
+import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { chunkKey, getExamples, getStatusLabel, getWordStatus } from '@/utils/learning';
 import { todayKey } from '@/utils/date';
@@ -10,6 +10,7 @@ import type { ChunkProgress } from '@/types/progress';
 import ExampleList from '@/components/ExampleList';
 import ProgressBar from '@/components/ProgressBar';
 import AudioButton from '@/components/AudioButton';
+import WordsLoading from '@/components/WordsLoading';
 import styles from './index.module.scss';
 
 type ChunkTone = 'new' | 'learning' | 'due' | 'mastered';
@@ -31,13 +32,19 @@ const DetailPage: React.FC = () => {
   const router = useRouter();
   const keyword = (router.params.word || '').trim();
   const { progress, settings } = useLearningData();
+  const { words, loading } = useWords();
 
   const word = useMemo(
-    () => WORDS.find((item) => item.word.toLowerCase() === keyword.toLowerCase()),
-    [keyword],
+    () => words.find((item) => item.word.toLowerCase() === keyword.toLowerCase()),
+    [words, keyword],
   );
 
   const today = todayKey();
+
+  // 词库未就绪时先不判定「找不到」，否则种子词库会把云端词误判为不存在
+  if (loading) {
+    return <WordsLoading />;
+  }
 
   if (!word) {
     return (

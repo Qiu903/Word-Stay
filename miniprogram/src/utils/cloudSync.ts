@@ -1,6 +1,6 @@
 import Taro from '@tarojs/taro';
 import type { ChunkProgress, DailyActivity, ProgressMap, Settings } from '@/types/progress';
-import { CLOUD_ENV_ID } from '@/config/cloud';
+import { CLOUD_ENV_ID, cloudReady } from '@/config/cloud';
 import {
   clearPendingClear,
   loadActivity,
@@ -68,13 +68,10 @@ export function subscribeSyncState(listener: StateListener): () => void {
   };
 }
 
-function cloudReady(): boolean {
-  return (
-    process.env.TARO_ENV === 'weapp' &&
-    Boolean(CLOUD_ENV_ID) &&
-    typeof wx !== 'undefined' &&
-    Boolean(wx.cloud)
-  );
+// 云开发是否已初始化并通过验证（可用于业务读写）。
+// 仅当环境已配置、SDK 可用且 init 未失败时为 true。
+export function isCloudVerified(): boolean {
+  return initialized && state.status !== 'disabled' && state.status !== 'error';
 }
 
 function db() {
@@ -298,9 +295,9 @@ export function syncOnShow(): void {
   void syncNow();
 }
 
-export function initCloudSync(): void {
+export function initCloudSync(): Promise<void> {
   if (initialized) {
-    return;
+    return Promise.resolve();
   }
   initialized = true;
 
@@ -308,11 +305,11 @@ export function initCloudSync(): void {
 
   if (!CLOUD_ENV_ID) {
     setState({ status: 'disabled', lastSyncedAt, message: '云环境未配置' });
-    return;
+    return Promise.resolve();
   }
   if (process.env.TARO_ENV !== 'weapp' || typeof wx === 'undefined' || !wx.cloud) {
     setState({ status: 'disabled', lastSyncedAt, message: '当前环境不支持云同步' });
-    return;
+    return Promise.resolve();
   }
 
   try {
@@ -320,7 +317,7 @@ export function initCloudSync(): void {
   } catch (error) {
     console.error('[Cloud] 初始化失败', error);
     setState({ status: 'error', lastSyncedAt, message: '云开发初始化失败' });
-    return;
+    return Promise.resolve();
   }
 
   setState({ status: 'idle', lastSyncedAt, message: '已连接微信云' });
@@ -332,5 +329,8 @@ export function initCloudSync(): void {
     schedulePush();
   });
 
-  void syncNow();
+  // 初始同步完成后再返回，方便外部（如词库）在云就绪后刷新数据
+  return syncNow()
+    .then(() => undefined)
+    .catch(() => undefined);
 }

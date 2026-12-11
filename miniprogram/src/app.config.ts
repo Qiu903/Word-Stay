@@ -15,7 +15,6 @@ export default defineAppConfig({
     backgroundColor: '#f4ede3',
   },
   resizable: false,
-  pageOrientation: 'portrait',
   tabBar: {
     color: '#8a7f73',
     selectedColor: '#8c4a3c',

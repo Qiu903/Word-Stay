@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
-import { WORDS } from '@/data/words';
+import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { lastNDays } from '@/utils/date';
 import { clearLearning } from '@/utils/storage';
 import { getSyncState, subscribeSyncState, syncNow } from '@/utils/cloudSync';
 import type { SyncState } from '@/utils/cloudSync';
+import WordsLoading from '@/components/WordsLoading';
 import styles from './index.module.scss';
 
 function heatLevel(count: number, max: number): number {
@@ -33,7 +34,8 @@ function formatSyncTime(timestamp: number): string {
 
 const MinePage: React.FC = () => {
   const { progress, settings, activity, refresh, updateSettings } = useLearningData();
-  const stats = useMemo(() => getStats(WORDS, progress, activity), [progress, activity]);
+  const { words, loading } = useWords();
+  const stats = useMemo(() => getStats(words, progress, activity), [words, progress, activity]);
   const maxActivity = Math.max(1, ...stats.activity7.map((item) => item.count));
 
   const [sync, setSync] = useState<SyncState>(() => getSyncState());
@@ -132,6 +134,10 @@ const MinePage: React.FC = () => {
         console.error('[Mine] 清空学习记录失败', error);
       });
   };
+
+  if (loading) {
+    return <WordsLoading />;
+  }
 
   return (
     <View className={styles.page}>

@@ -2,18 +2,20 @@ import React, { useMemo, useState } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
-import { WORDS } from '@/data/words';
+import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { getTodayLabel, todayKey } from '@/utils/date';
 import { loadIntroSeen, markIntroSeen } from '@/utils/storage';
 import ProgressBar from '@/components/ProgressBar';
 import IntroModal from '@/components/IntroModal';
+import WordsLoading from '@/components/WordsLoading';
 import styles from './index.module.scss';
 
 const HomePage: React.FC = () => {
   const { progress, settings, activity } = useLearningData();
-  const stats = useMemo(() => getStats(WORDS, progress, activity), [progress, activity]);
+  const { words, loading } = useWords();
+  const stats = useMemo(() => getStats(words, progress, activity), [words, progress, activity]);
   // 首次进入展示产品介绍；看过一次后写入标记，不再自动弹出
   const [showIntro, setShowIntro] = useState(() => !loadIntroSeen());
   const closeIntro = () => {
@@ -41,6 +43,10 @@ const HomePage: React.FC = () => {
     console.log('[Home] 开始学习', mode, count);
     Taro.navigateTo({ url: `/pages/study/index?mode=${mode}` });
   };
+
+  if (loading) {
+    return <WordsLoading />;
+  }
 
   return (
     <View className={styles.page}>

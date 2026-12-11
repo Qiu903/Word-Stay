@@ -1,0 +1,35 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $page-padding;
+  background: $color-bg-page;
+}
+
+.card {
+  width: 100%;
+  max-width: $max-content-width;
+  padding: 56rpx 40rpx;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-family: $font-serif;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.hint {
+  margin-top: 16rpx;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

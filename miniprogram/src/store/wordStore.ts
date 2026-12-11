@@ -1,0 +1,226 @@
+import { WORDS as SEED_WORDS } from '@/data/words';
+import { cloudReady, WORD_LIBRARY_COLLECTION } from '@/config/cloud';
+import { isCloudVerified } from '@/utils/cloudSync';
+import { loadWordCache, saveWordCache } from '@/utils/storage';
+import type { Word } from '@/types/word';
+
+// 微信原生云开发对象，仅在 weapp 且配置了云环境时可用
+declare const wx: any;
+
+export type WordSource = 'seed' | 'cache' | 'cloud';
+
+type WordListener = (words: Word[]) => void;
+type ReadyListener = () => void;
+
+// 内置首版词库：云未配置或首次启动尚未拉取时的兜底，保证 App 永远有内容可学
+let words: Word[] = SEED_WORDS;
+let source: WordSource = 'seed';
+let cachedVersion = '';
+let ready = false;
+let inflight: Promise<void> | null = null;
+let readyGuard: ReturnType<typeof setTimeout> | null = null;
+
+const wordListeners = new Set<WordListener>();
+const readyListeners = new Set<ReadyListener>();
+
+// 首次启动且没有本地缓存时，最多等云端这么久；超时先展示种子词库，云端到了再更新
+const READY_GUARD_MS = 3000;
+
+function emitWords(): void {
+  wordListeners.forEach((listener) => {
+    try {
+      listener(words);
+    } catch (error) {
+      console.error('[WordStore] 词库监听失败', error);
+    }
+  });
+}
+
+function setWords(next: Word[], nextSource: WordSource): void {
+  words = next;
+  source = nextSource;
+  emitWords();
+}
+
+function markReady(): void {
+  if (ready) {
+    return;
+  }
+  ready = true;
+  if (readyGuard) {
+    clearTimeout(readyGuard);
+    readyGuard = null;
+  }
+  readyListeners.forEach((listener) => {
+    try {
+      listener();
+    } catch (error) {
+      console.error('[WordStore] 就绪监听失败', error);
+    }
+  });
+}
+
+export function getWords(): Word[] {
+  return words;
+}
+
+export function isWordsReady(): boolean {
+  return ready;
+}
+
+export function getWordSource(): WordSource {
+  return source;
+}
+
+export function subscribeWords(listener: WordListener): () => void {
+  wordListeners.add(listener);
+  return () => {
+    wordListeners.delete(listener);
+  };
+}
+
+export function subscribeWordsReady(listener: ReadyListener): () => void {
+  readyListeners.add(listener);
+  if (ready) {
+    listener();
+  }
+  return () => {
+    readyListeners.delete(listener);
+  };
+}
+
+// 按 word 字段去重，保留首次出现
+function dedupe(list: Word[]): Word[] {
+  const seen = new Set<string>();
+  return list.filter((word) => {
+    const key = (word.word || '').toLowerCase();
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
+}
+
+// 从云端拉取词库并合并：集合里按首字母存了多个文档，需分页拉取
+// 客户端单次查询返回结果上限 1MB，全量一次取回会触发 -602001
+const CLOUD_PAGE_SIZE = 10;
+const CLOUD_MAX_PAGES = 60;
+
+async function refreshFromCloud(): Promise<void> {
+  if (!cloudReady() || !isCloudVerified()) {
+    return;
+  }
+  const db = wx.cloud.database();
+
+  const docs: any[] = [];
+  for (let page = 0; page < CLOUD_MAX_PAGES; page += 1) {
+    const { data } = await db
+      .collection(WORD_LIBRARY_COLLECTION)
+      .where({ kind: 'library' })
+      .orderBy('_id', 'asc')
+      .skip(page * CLOUD_PAGE_SIZE)
+      .limit(CLOUD_PAGE_SIZE)
+      .get();
+
+    if (!Array.isArray(data) || data.length === 0) {
+      break;
+    }
+    docs.push(...data);
+    if (data.length < CLOUD_PAGE_SIZE) {
+      break;
+    }
+  }
+
+  if (docs.length === 0) {
+    console.warn('[WordStore] 云端词库为空，请先导入数据到集合 word_library');
+    return;
+  }
+
+  let maxVersion = '';
+  const merged: Word[] = [];
+  docs.forEach((doc) => {
+    if (doc.version && String(doc.version) > maxVersion) {
+      maxVersion = String(doc.version);
+    }
+    if (Array.isArray(doc.words)) {
+      merged.push(...(doc.words as Word[]));
+    }
+  });
+
+  const unique = dedupe(merged);
+  if (unique.length === 0) {
+    return;
+  }
+
+  // 版本号没变化就不重复写缓存、不触发页面重渲染
+  if (cachedVersion && maxVersion && maxVersion <= cachedVersion) {
+    return;
+  }
+
+  cachedVersion = maxVersion || new Date().toISOString().slice(0, 10);
+  setWords(unique, 'cloud');
+  saveWordCache(cachedVersion, unique);
+}
+
+function runRefresh(): Promise<void> {
+  if (inflight) {
+    return inflight;
+  }
+  inflight = refreshFromCloud()
+    .catch((error) => {
+      console.error('[WordStore] 云端词库拉取失败', error);
+    })
+    .finally(() => {
+      inflight = null;
+    });
+  return inflight;
+}
+
+/**
+ * 启动时调用：先读本地缓存（命中则立即就绪），再视情况从云端刷新。
+ * 没有缓存时给云端最多 READY_GUARD_MS，超时先用种子词库兜底。
+ */
+export function ensureWords(): Promise<void> {
+  if (ready) {
+    return Promise.resolve();
+  }
+  if (inflight) {
+    return inflight;
+  }
+
+  inflight = (async () => {
+    const cached = loadWordCache();
+    if (cached && cached.words.length > 0) {
+      cachedVersion = cached.version;
+      setWords(cached.words, 'cache');
+      markReady();
+    } else {
+      // 没有本地缓存：先等云端，超时再展示种子词库
+      readyGuard = setTimeout(() => {
+        readyGuard = null;
+        markReady();
+      }, READY_GUARD_MS);
+    }
+
+    // 云已验证就立即拉取；否则等 app 在 initCloudSync 完成后调用 refreshWords()
+    if (isCloudVerified()) {
+      await runRefresh();
+    }
+    markReady();
+  })();
+
+  return inflight.finally(() => {
+    inflight = null;
+  });
+}
+
+/**
+ * 云初始化完成后由 app 调用，主动从云端刷新一次词库。
+ * 幂等：已在拉取时复用同一次请求。
+ */
+export function refreshWords(): Promise<void> {
+  return runRefresh().finally(() => {
+    markReady();
+  });
+}
