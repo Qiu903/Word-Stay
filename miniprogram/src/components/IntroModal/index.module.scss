@@ -1,0 +1,133 @@
+@use '@/styles/variables.scss' as *;
+
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 48rpx;
+  background: rgba(44, 39, 35, 0.5);
+}
+
+.card {
+  width: 100%;
+  max-width: 620rpx;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  padding: 44rpx 40rpx 36rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  box-shadow: $shadow-popup;
+}
+
+.eyebrow {
+  display: block;
+  color: $color-primary;
+  font-size: 22rpx;
+  letter-spacing: 6rpx;
+  font-weight: $font-weight-medium;
+}
+
+.title {
+  display: block;
+  margin-top: 14rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 44rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.35;
+}
+
+.lead {
+  display: block;
+  margin-top: 10rpx;
+  color: $color-text-tertiary;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.featureScroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: 28rpx;
+}
+
+.featureList {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+  padding-right: 8rpx;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+}
+
+.featureDot {
+  margin-right: 14rpx;
+  color: $color-primary;
+  font-size: 36rpx;
+  line-height: 1.2;
+}
+
+.featureBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.featureTitle {
+  display: block;
+  color: $color-text-primary;
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.4;
+}
+
+.featureDesc {
+  display: block;
+  margin-top: 6rpx;
+  color: $color-text-secondary;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.footer {
+  display: block;
+  margin-top: 28rpx;
+  padding: 20rpx 22rpx;
+  border-radius: $radius-md;
+  background: rgba(140, 74, 60, 0.06);
+  color: $color-text-secondary;
+  font-size: 23rpx;
+  line-height: 1.75;
+}
+
+.confirmBtn {
+  margin-top: 28rpx;
+  height: 92rpx;
+  border-radius: 40rpx;
+  background: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-fast;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.99);
+  }
+}
+
+.confirmText {
+  color: $color-text-white;
+  font-size: 30rpx;
+  font-weight: $font-weight-medium;
+}

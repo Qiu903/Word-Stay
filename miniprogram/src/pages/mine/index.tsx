@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
@@ -7,6 +7,8 @@ import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { lastNDays } from '@/utils/date';
 import { clearLearning } from '@/utils/storage';
+import { getSyncState, subscribeSyncState, syncNow } from '@/utils/cloudSync';
+import type { SyncState } from '@/utils/cloudSync';
 import styles from './index.module.scss';
 
 function heatLevel(count: number, max: number): number {
@@ -23,10 +25,51 @@ function heatLevel(count: number, max: number): number {
   return 1;
 }
 
+function formatSyncTime(timestamp: number): string {
+  const date = new Date(timestamp);
+  const pad = (value: number) => (value < 10 ? `0${value}` : `${value}`);
+  return `${date.getMonth() + 1}/${date.getDate()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
 const MinePage: React.FC = () => {
   const { progress, settings, activity, refresh, updateSettings } = useLearningData();
   const stats = useMemo(() => getStats(WORDS, progress, activity), [progress, activity]);
   const maxActivity = Math.max(1, ...stats.activity7.map((item) => item.count));
+
+  const [sync, setSync] = useState<SyncState>(() => getSyncState());
+  useEffect(() => subscribeSyncState(setSync), []);
+
+  const syncStatusText = useMemo(() => {
+    if (sync.status === 'disabled') {
+      return sync.message;
+    }
+    if (sync.status === 'error' || sync.status === 'syncing') {
+      return sync.message;
+    }
+    if (sync.lastSyncedAt) {
+      return `上次同步 ${formatSyncTime(sync.lastSyncedAt)}`;
+    }
+    return '尚未同步';
+  }, [sync]);
+
+  const handleManualSync = () => {
+    if (sync.status === 'disabled' || sync.status === 'syncing') {
+      return;
+    }
+    Taro.showToast({ title: '开始同步', icon: 'none' });
+    syncNow()
+      .then(() => {
+        refresh();
+        const next = getSyncState();
+        Taro.showToast({
+          title: next.status === 'success' ? '同步完成' : next.message,
+          icon: 'none',
+        });
+      })
+      .catch(() => {
+        Taro.showToast({ title: '同步失败，请稍后再试', icon: 'none' });
+      });
+  };
 
   const heatDays = useMemo(
     () => lastNDays(28).map(({ date }) => ({ date, count: activity[date] || 0 })),
@@ -94,7 +137,7 @@ const MinePage: React.FC = () => {
     <View className={styles.page}>
       <Text className={styles.eyebrow}>MINE</Text>
       <Text className={styles.title}>我的</Text>
-      <Text className={styles.subtitle}>把学习留在本地，不需要账号</Text>
+      <Text className={styles.subtitle}>学习进度保存在本地，云端自动备份</Text>
 
       <View className={styles.statsGrid}>
         <View className={styles.statTile}>
@@ -112,6 +155,28 @@ const MinePage: React.FC = () => {
         <View className={styles.statTile}>
           <Text className={styles.statValue}>{stats.todayReviewed}</Text>
           <Text className={styles.statLabel}>今日复习</Text>
+        </View>
+      </View>
+
+      <View className={styles.card}>
+        <View className={styles.cardHead}>
+          <Text className={styles.cardTitle}>账号与同步</Text>
+          <Text className={styles.cardMeta}>{sync.status === 'disabled' ? '本地模式' : '微信云'}</Text>
+        </View>
+        <Text className={styles.settingHint}>
+          {sync.status === 'disabled'
+            ? '进度只保存在这台手机上。配置云环境后，会自动开启多端同步和备份。'
+            : '用微信身份自动识别账号，换手机打开同一微信即可恢复进度。'}
+        </Text>
+        <View className={styles.syncRow}>
+          <Text className={styles.syncMeta}>{syncStatusText}</Text>
+          {sync.status !== 'disabled' && (
+            <View className={styles.syncBtn} onClick={handleManualSync}>
+              <Text className={styles.syncText}>
+                {sync.status === 'syncing' ? '同步中…' : '立即同步'}
+              </Text>
+            </View>
+          )}
         </View>
       </View>
 

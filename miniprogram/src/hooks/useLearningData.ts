@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useDidShow } from '@tarojs/taro';
 import type { DailyActivity, ProgressMap, Settings } from '@/types/progress';
 import {
@@ -7,6 +7,7 @@ import {
   loadSettings,
   saveSettings,
 } from '@/utils/storage';
+import { onLocalChange } from '@/utils/syncBus';
 
 export function useLearningData() {
   const [progress, setProgress] = useState<ProgressMap>(loadProgress);
@@ -20,6 +21,9 @@ export function useLearningData() {
   }, []);
 
   useDidShow(refresh);
+
+  // 本地写入或云端合并后自动刷新页面数据
+  useEffect(() => onLocalChange(refresh), [refresh]);
 
   const updateSettings = useCallback(
     (patch: Partial<Settings>) => {

@@ -30,3 +30,5 @@ miniprogram/node_modules/
 miniprogram/dist/
 miniprogram/.pai/
 miniprogram/.auth/
+# 微信开发者工具本地私有配置，不要提交
+miniprogram/project.private.config.json

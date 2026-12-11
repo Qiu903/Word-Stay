@@ -88,6 +88,38 @@
   font-size: 22rpx;
 }
 
+.syncRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.syncMeta {
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}
+
+.syncBtn {
+  flex-shrink: 0;
+  padding: 10rpx 28rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 28rpx;
+  background: $color-bg-card;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.syncText {
+  color: $color-primary;
+  font-size: 24rpx;
+}
+
 .chart {
   display: flex;
   align-items: flex-end;

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
@@ -6,12 +6,20 @@ import { WORDS } from '@/data/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { getTodayLabel, todayKey } from '@/utils/date';
+import { loadIntroSeen, markIntroSeen } from '@/utils/storage';
 import ProgressBar from '@/components/ProgressBar';
+import IntroModal from '@/components/IntroModal';
 import styles from './index.module.scss';
 
 const HomePage: React.FC = () => {
   const { progress, settings, activity } = useLearningData();
   const stats = useMemo(() => getStats(WORDS, progress, activity), [progress, activity]);
+  // 首次进入展示产品介绍；看过一次后写入标记，不再自动弹出
+  const [showIntro, setShowIntro] = useState(() => !loadIntroSeen());
+  const closeIntro = () => {
+    markIntroSeen();
+    setShowIntro(false);
+  };
 
   const reviewTarget = Math.min(stats.reviewChunks, settings.dailyReview);
   const newTarget = Math.min(stats.newChunks, settings.dailyNew);
@@ -129,6 +137,8 @@ const HomePage: React.FC = () => {
       <Text className={styles.link} onClick={() => Taro.switchTab({ url: '/pages/library/index' })}>
         查看完整词库
       </Text>
+
+      <IntroModal visible={showIntro} onClose={closeIntro} />
     </View>
   );
 };

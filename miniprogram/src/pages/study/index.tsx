@@ -63,9 +63,9 @@ const StudyPage: React.FC = () => {
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const current = session[index];
-  // 仅纯新学模式的新词直接展示答案；复习/错词强化/今日学习每张卡都必须先点「查看答案」
-  const isNewItem = Boolean(current && !progress[current.key]);
-  const autoReveal = isNewItem && mode === 'learn';
+  // 新学 / 今日学习：词块释义直接展示（今日学习里交错的复习卡也不遮盖）；
+  // 只有专门的复习 / 错词强化模式，才需要先主动回想再点「查看答案」
+  const autoReveal = mode === 'learn' || mode === 'mix';
   // 只有当前这张卡被揭示过才显示答案，换卡后索引不匹配，答案自动遮盖
   const showAnswer = revealedIndex === index || autoReveal;
   const examples = useMemo(
@@ -331,7 +331,7 @@ const StudyPage: React.FC = () => {
       ) : finished ? (
         <View className={styles.summaryCard}>
           <Text className={styles.summaryKicker}>SESSION COMPLETE</Text>
-          <Text className={styles.summaryTitle}>这一组完成了</Text>
+          <Text className={styles.summaryTitle}>恭喜你，又完成了一组！</Text>
           <Text className={styles.summaryText}>
             共 {session.length} 个词块。记住多少不重要，明天还会再见到它们。
           </Text>
