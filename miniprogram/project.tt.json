@@ -1,7 +1,7 @@
 {
   "miniprogramRoot": "./",
-  "projectname": "taro_template",
-  "description": "taro_template",
+  "projectname": "词住会",
+  "description": "词住会小程序",
   "appid": "touristappid",
   "setting": {
     "urlCheck": true,

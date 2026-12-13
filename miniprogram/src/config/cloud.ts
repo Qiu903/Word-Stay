@@ -6,7 +6,8 @@
  * 2. 微信开发者工具 → 云开发 → 创建环境，复制环境 ID
  * 3. 把环境 ID 填到下面的 CLOUD_ENV_ID
  * 4. 在云数据库新建集合 user_state，权限设为「仅创建者可读写」
- * 5. 词库走云端：新建集合 word_library，权限设为「所有用户可读，仅创建者可写」，
+ * 5. 新建集合 user_profile，权限同样设为「仅创建者可读写」（资料按 openid 隔离）
+ * 6. 词库走云端：新建集合 word_library，权限设为「所有用户可读，仅创建者可写」，
  *    再用 tools/export_cloud_words.py 生成的 JSON 导入数据
  */
 export const CLOUD_ENV_ID = 'cloud1-d4gda1doc74a9ff54';

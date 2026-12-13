@@ -188,6 +188,18 @@ interface WordCacheMeta {
   letters: string[];
 }
 
+// 单个缓存分片的目标体积（UTF-8 字节）：微信单条 storage 约 1MB，这里留足余量
+const WORD_CACHE_SHARD_BYTES = 400 * 1024;
+
+function utf8Size(text: string): number {
+  let size = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    const code = text.charCodeAt(index);
+    size += code < 0x80 ? 1 : code < 0x800 ? 2 : 3;
+  }
+  return size;
+}
+
 function firstLetter(word: string): string {
   const ch = (word || '').trim().charAt(0).toLowerCase();
   return ch >= 'a' && ch <= 'z' ? ch : '#';
@@ -222,8 +234,30 @@ export function saveWordCache(version: string, words: Word[]): void {
   });
   const letters: string[] = [];
   groups.forEach((list, letter) => {
-    writeJson(STORAGE_KEYS.wordCacheLetter(letter), list);
-    letters.push(letter);
+    // 单个字母超过 400KB 时再按体积拆分，key 记为 a、a#2、a#3……，避免撞上单 key 1MB 上限
+    let current: Word[] = [];
+    let currentBytes = 0;
+    let shardIndex = 0;
+    const flush = () => {
+      if (!current.length) {
+        return;
+      }
+      const token = shardIndex === 0 ? letter : `${letter}#${shardIndex + 1}`;
+      writeJson(STORAGE_KEYS.wordCacheLetter(token), current);
+      letters.push(token);
+      shardIndex += 1;
+      current = [];
+      currentBytes = 0;
+    };
+    list.forEach((word) => {
+      const size = utf8Size(JSON.stringify(word)) + 2;
+      if (current.length && currentBytes + size > WORD_CACHE_SHARD_BYTES) {
+        flush();
+      }
+      current.push(word);
+      currentBytes += size;
+    });
+    flush();
   });
   writeJson<WordCacheMeta>(STORAGE_KEYS.wordCacheMeta, {
     version,

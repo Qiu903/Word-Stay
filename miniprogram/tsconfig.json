@@ -12,6 +12,9 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "strictNullChecks": true,
+    // 跳过 node_modules 里的 .d.ts 检查：Taro 的类型声明依赖 RN/Vue 等未安装包，
+    // 不跳过会让 typecheck 被第三方类型错误淹没，无法反映项目自身问题
+    "skipLibCheck": true,
     "sourceMap": true,
     "baseUrl": "",
     "rootDir": "",

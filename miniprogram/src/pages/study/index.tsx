@@ -166,7 +166,7 @@ const StudyPage: React.FC = () => {
       return;
     }
     playPronunciation(current.word.word, settings.accent, settings.speakRepeatWord);
-  }, [index, session, settings.autoSpeak, settings.accent]);
+  }, [index, session, settings.autoSpeak, settings.accent, settings.speakRepeatWord]);
 
   // 每切换一张词卡都重置揭示状态，保证每张卡都要重新点「查看答案」
   useEffect(() => {

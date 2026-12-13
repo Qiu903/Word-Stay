@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDidShow, useDidHide } from '@tarojs/taro';
 import { initCloudSync, syncOnShow } from '@/utils/cloudSync';
 import { refreshWords } from '@/store/wordStore';

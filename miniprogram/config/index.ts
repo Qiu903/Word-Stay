@@ -2,12 +2,11 @@ import { defineConfig, type UserConfigExport } from '@tarojs/cli';
 import TsconfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
 import devConfig from './dev';
 import prodConfig from './prod';
-import vitePluginImp from 'vite-plugin-imp';
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
   const baseConfig: UserConfigExport<'webpack5'> = {
-    projectName: 'taro_template',
-    date: '2025-12-10',
+    projectName: 'cizhuhui-miniapp',
+    date: '2026-12-13',
     designWidth: 375,
     deviceRatio: {
       640: 2.34 / 2,
@@ -53,6 +52,10 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
       },
       webpackChain(chain) {
         chain.resolve.plugin('tsconfig-paths').use(TsconfigPathsPlugin);
+      },
+      // 组件样式引入顺序不同会触发 CSS 排序告警，这里忽略顺序冲突
+      miniCssExtractPluginOption: {
+        ignoreOrder: true,
       },
     },
     h5: {

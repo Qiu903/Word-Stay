@@ -18,12 +18,16 @@
     ... tools\\export_cloud_words.py --force                 # 有错误也强行导出（不建议）
 
 产物：
-    data/cloud_words_library.jsonl  —— 每行一个文档，云开发控制台「导入」选这个
-    data/cloud_words_library.json   —— 同样内容的数组，方便人工查看/备份
+    data/cloud_words_library.json        —— JSON Lines（每行一个文档），控制台「导入」选这个
+    data/cloud_words_library.partN.json  —— 文件过大时的分片，按顺序逐个导入
+    data/cloud_words_library.array.json  —— 数组备份，仅供查看，不要导入
+
+  注意：控制台只接受 .json / .csv 扩展名，所以这里用 .json 承载 JSON Lines 内容。
 
 导入步骤（在微信开发者工具里）：
-    云开发 -> 数据库 -> 集合 word_library -> 导入 -> 选 cloud_words_library.jsonl
+    云开发 -> 数据库 -> 集合 word_library -> 导入 -> 选 cloud_words_library*.json
     冲突处理选「插入」即可（首次导入集合为空）。
+    文件超过 1.5MB 时会拆成 part1、part2……，按顺序逐个导入。
 
 退出码：0 = 成功；1 = 校验失败或写文件失败。
 """
@@ -42,13 +46,27 @@ import chunklib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_INPUT = ROOT / "data" / "words.json"
-DEFAULT_OUTPUT_JSONL = ROOT / "data" / "cloud_words_library.jsonl"
-DEFAULT_OUTPUT_JSON = ROOT / "data" / "cloud_words_library.json"
+DEFAULT_OUTPUT_JSONL = ROOT / "data" / "cloud_words_library.json"
+DEFAULT_OUTPUT_JSON = ROOT / "data" / "cloud_words_library.array.json"
 
 KIND = "library"
 # 微信云数据库单文档上限约 16MB；这里按首字母拆，远低于上限，同时一次查询能取回
 LETTERS = tuple("abcdefghijklmnopqrstuvwxyz")
 FALLBACK_LETTER = "#"
+
+# 单个文档目标体积：≤80KB（按 UTF-8 字节计，不是字符数）。
+# 小程序端一次查询最多返回 1MB，且单条记录写入/导入有约 100KB 的上限；
+# 词库涨到 3000 词后 a/c/p/s 这类大字母若不拆，单文档会超过 100KB 导致导入失败。
+MAX_DOC_BYTES = 80 * 1024
+
+# 控制台单次导入的文件体积有实际上限：4.7MB 的 jsonl 会导入到一半报「格式不正确」，
+# 超过该体积时额外拆成多个分片文件，按 part1 → partN 依次导入。
+MAX_IMPORT_FILE_BYTES = 1500 * 1024
+
+
+def json_bytes(value: object) -> int:
+    """JSON 序列化后的真实体积（UTF-8 字节数），中文按 3 字节计算。"""
+    return len(json.dumps(value, ensure_ascii=False).encode("utf-8"))
 
 
 def force_utf8_stdout() -> None:
@@ -140,6 +158,66 @@ def letter_of(head: str) -> str:
     return FALLBACK_LETTER
 
 
+def split_bucket(letter: str, words: list[dict], version: str) -> list[dict]:
+    """把一个大字母桶按体积拆成若干文档，label 记为 a、a2、a3……"""
+    base = json_bytes({"kind": KIND, "letter": letter, "version": version, "words": []})
+    limit = MAX_DOC_BYTES - base
+    chunks: list[list[dict]] = []
+    current: list[dict] = []
+    current_bytes = 0
+    for word in words:
+        size = json_bytes(word) + 2  # 逗号与空格
+        if current and current_bytes + size > limit:
+            chunks.append(current)
+            current = []
+            current_bytes = 0
+        current.append(word)
+        current_bytes += size
+    if current:
+        chunks.append(current)
+
+    documents = []
+    for index, chunk in enumerate(chunks):
+        documents.append(
+            {
+                "kind": KIND,
+                "letter": letter if index == 0 else "%s%d" % (letter, index + 1),
+                "version": version,
+                "words": chunk,
+            }
+        )
+    return documents
+
+
+def split_payloads(payloads: list[str], output_jsonl: Path) -> list[tuple[Path, int]]:
+    """文件超过控制台可导入体积时，按行拆成多个分片文件。"""
+    total = sum(len(payload.encode("utf-8")) + 1 for payload in payloads)
+    if total <= MAX_IMPORT_FILE_BYTES:
+        return []
+
+    groups: list[list[str]] = []
+    current: list[str] = []
+    current_bytes = 0
+    for payload in payloads:
+        size = len(payload.encode("utf-8")) + 1
+        if current and current_bytes + size > MAX_IMPORT_FILE_BYTES:
+            groups.append(current)
+            current = []
+            current_bytes = 0
+        current.append(payload)
+        current_bytes += size
+    if current:
+        groups.append(current)
+
+    results = []
+    for index, group in enumerate(groups, 1):
+        path = output_jsonl.with_name("%s.part%d%s" % (output_jsonl.stem, index, output_jsonl.suffix))
+        with path.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write("\n".join(group) + "\n")
+        results.append((path, len(group)))
+    return results
+
+
 def build_documents(raw: dict, version: str) -> list[dict]:
     exams = raw.get("exams") or chunklib.DEFAULT_EXAMS
     words_by_exam = raw.get("words") or {}
@@ -168,11 +246,11 @@ def build_documents(raw: dict, version: str) -> list[dict]:
     for letter in LETTERS:
         bucket = grouped.get(letter)
         if bucket:
-            documents.append({"kind": KIND, "letter": letter, "version": version, "words": bucket})
+            documents.extend(split_bucket(letter, bucket, version))
     # 非字母开头（数字 / 符号）统一归到 #，放在最后
     rest = grouped.get(FALLBACK_LETTER)
     if rest:
-        documents.append({"kind": KIND, "letter": FALLBACK_LETTER, "version": version, "words": rest})
+        documents.extend(split_bucket(FALLBACK_LETTER, rest, version))
     return documents
 
 
@@ -223,11 +301,16 @@ def main(argv: list[str] | None = None) -> int:
     total_words = sum(len(doc["words"]) for doc in documents)
 
     # JSONL：每行一个文档，云开发控制台导入多记录的推荐格式
+    # newline="\n"：强制 LF，避免 Windows 下写成 CRLF 导致导入解析异常
+    payloads = [json.dumps(doc, ensure_ascii=False) for doc in documents]
     output_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    with output_jsonl.open("w", encoding="utf-8") as handle:
-        for doc in documents:
-            handle.write(json.dumps(doc, ensure_ascii=False))
-            handle.write("\n")
+    with output_jsonl.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write("\n".join(payloads) + "\n")
+
+    # 清掉上次遗留的分片，避免导入时选错旧文件
+    for stale in output_jsonl.parent.glob(output_jsonl.stem + ".part*"):
+        stale.unlink()
+    part_files = split_payloads(payloads, output_jsonl)
 
     # 数组 JSON：同样内容，方便人工查看 / 留底
     with output_json.open("w", encoding="utf-8") as handle:
@@ -238,8 +321,17 @@ def main(argv: list[str] | None = None) -> int:
     print("  %s（%.1f KB，%d 个文档，%d 个词）" % (output_jsonl, jsonl_size, len(documents), total_words))
     print("  %s（数组备份）" % output_json)
     print("  版本号 %s" % args.version)
-    print("\n下一步：微信开发者工具 -> 云开发 -> 数据库 -> 集合 word_library -> 导入 ->")
-    print("       选上面的 .jsonl 文件，冲突处理选「插入」。")
+    if part_files:
+        print(
+            "\n文件超过 %.1f MB，已拆成多个分片（控制台单次导入大文件会中途失败）："
+            % (MAX_IMPORT_FILE_BYTES / 1024 / 1024)
+        )
+        for path, count in part_files:
+            print("  %s（%d 个文档，%.1f KB）" % (path, count, path.stat().st_size / 1024))
+        print("\n导入方式：清空集合后，依次导入 part1 → part%d，冲突处理都选「插入」。" % len(part_files))
+    else:
+        print("\n下一步：微信开发者工具 -> 云开发 -> 数据库 -> 集合 word_library -> 导入 ->")
+        print("       选上面的 .jsonl 文件，冲突处理选「插入」。")
     return 0
 
 

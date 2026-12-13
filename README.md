@@ -1,92 +1,141 @@
 # 词住会
 
-以「词块」为最小单位的英语学习工具。纯前端，无后端、无账号，学习记录保存在浏览器本地。
+以「词块」为最小单位、按间隔复习推进的英语学习微信小程序。学习进度、设置与收藏存储在微信云开发（按用户 openid 隔离），没有自建账号体系；未配置云环境时自动降级为纯本地模式。
 
-当前内容：
+## 当前状态（2026-12-13）
 
-- **340 个词卡**（统一归入考研词库）
-- **682 个词组**、**2046 条例句**
-- 9 个页面：今日、词库、学习卡片、检测、写作、混淆快判、训练、我的、反馈
-- 只保留「考研」一个考试，不再区分四级 / 六级
+- **词库**：3060 个单词 / 5718 个词组 / 17154 条例句，每个词组都有简单 / 正常 / 高级三档例句
+- **端**：微信小程序（主）、H5 预览
+- **页面（7 个）**：今日、词库、我的（TabBar）+ 学习 / 复习、单词详情、收藏本、错词本
+- **能力**：
+  - Leitner 6 阶间隔复习（1→1→2→4→7→15→30 天）
+  - 每日新学 / 复习上限，可自定义本次词块数量
+  - 复习四选一选择题、错词强化、收藏本
+  - 单词与词组独立朗读遍数（1–5 遍），词组优先有道 TTS
+  - 5 套主题、学习统计与连续天数
+  - 云同步、头像昵称、账号注销
+- **技术栈**：Taro 4.1.9 + React 18 + TypeScript + SCSS Modules（Webpack5）
 
-> PWA 离线能力暂时关闭。开发期 Service Worker 会主动注销，避免旧缓存把页面内容顶回旧版本。
+## 目录结构
 
-## 一分钟跑起来
+```text
+词住会/
+├─ miniprogram/                  # 小程序工程（Taro）
+│  ├─ src/                       # 源码：pages / components / utils / store / types
+│  ├─ cloudfunctions/            # 云函数：deleteAccount
+│  ├─ config/                    # Taro 构建配置（dev / prod / index）
+│  ├─ dist/                      # 小程序构建产物（不提交）
+│  ├─ project.config.json        # 子目录配置（appid 为 touristappid，仅供构建使用）
+│  └─ package.json               # 依赖与脚本
+├─ data/                         # 词库工作区
+│  ├─ words.db                   # SQLite 工作库（draft / generated / published）
+│  ├─ words.json                 # 发布快照（只含三档例句齐全的词）
+│  ├─ batches/                   # CSV / TSV 生成批次
+│  └─ cloud_words_library*.json  # 云端导入产物（JSON Lines / 分片 / 数组备份）
+├─ tools/                        # 词库工具链（Python 标准库 + Node）
+├─ prototype/                    # 旧版网页原型，仅作历史参考，已停止维护
+├─ project.config.json           # 微信开发者工具导入配置（miniprogramRoot 指向 miniprogram/dist）
+└─ README.md / 交接工作.md / 词库导入指南.md / 设计文档
+```
+
+## 快速开始
+
+### 环境要求
+
+- Node.js 18+（Taro 4 要求）
+- 微信开发者工具（稳定版）
+- Python 3.11（仅词库工具需要，本项目使用 `D:\Miniconda2\envs\Word_env\python.exe`）
+
+### 小程序端
+
+```powershell
+cd "d:\Trae all documents\MyTryNow\词住会\miniprogram"
+npm install
+npm run typecheck        # tsc --noEmit，0 错误才继续
+npm run build:weapp      # 产物输出到 miniprogram/dist
+```
+
+微信开发者工具导入**仓库根目录**（根 `project.config.json` 的 `miniprogramRoot` 已指向 `miniprogram/dist`）。
+
+> ⚠️ 不要单独导入 `miniprogram/` 目录：它的 `project.config.json` 里 appid 是 `touristappid`，云开发、预览、上传都不可用。
+
+### H5 预览
+
+```powershell
+npm run build:h5         # 产物输出到 miniprogram/dist-h5
+```
+
+## 云开发配置
+
+环境 ID 写在 [miniprogram/src/config/cloud.ts](miniprogram/src/config/cloud.ts)。三个集合与权限：
+
+| 集合 | 权限 | 用途 |
+| --- | --- | --- |
+| `user_state` | 仅创建者可读写 | 学习进度、设置、每日活跃（按分片存储） |
+| `user_profile` | 仅创建者可读写 | 昵称、头像 fileID |
+| `word_library` | 所有用户可读、仅创建者可写 | 云端词库（按首字母 + 体积拆成多个文档） |
+
+云函数：`cloudfunctions/deleteAccount`（注销账号，先删头像文件再删文档）。
+
+未配置云环境或初始化失败时，应用自动退回本地缓存，不阻塞学习功能。
+
+## 词库数据流
+
+```text
+CSV / TSV 批次
+      ↓ csv_to_words.py --merge
+data/words.json（发布快照）
+      ↓ words_db.py import-json
+data/words.db（SQLite 工作库）
+      ↓ export_cloud_words.py
+data/cloud_words_library*.json
+      ↓ 云开发控制台导入
+云数据库 word_library → 小程序端按需拉取并本地缓存
+```
+
+`prototype/data.js` 由 `build_data.py` 生成，只服务旧版网页原型，小程序不依赖它。
+
+### 校验与导入命令
 
 ```powershell
 $PY = "D:\Miniconda2\envs\Word_env\python.exe"
 cd "d:\Trae all documents\MyTryNow\词住会"
 
-& $PY tools\serve_nocache.py
+& $PY tools\validate_words.py                          # 校验 words.json
+& $PY tools\words_db.py check-json data\words.json     # 工作库与发布快照是否一致
+& $PY tools\csv_to_words.py --input data\batches\ai-batch-XX.tsv --output data\words.json --merge
+& $PY tools\export_cloud_words.py                       # 生成云端导入文件
 ```
 
-浏览器打开 <http://127.0.0.1:8090/index.html?build=20>。
+云端导入注意：
 
-`serve_nocache.py` 会让所有响应都禁用缓存，改完代码刷新即可，不需要清浏览器缓存。
+- 控制台**只接受 `.json` / `.csv`**，`.jsonl` 会被拒绝；
+- 单文档 ≤ 80KB、单文件超过 1.5MB 会自动拆成 `part1.json`、`part2.json`…，按顺序逐个导入；
+- 导入前先清空 `word_library` 集合，避免新旧文档并存；
+- 客户端只在云端 `version` 变大时刷新缓存，**同一天重复导入需用 `--version` 递增**（例如 `2026-12-13-2`）。
 
-## 页面
+## 常用命令
 
-| 页面 | 作用 |
+| 命令 | 作用 |
 | --- | --- |
-| `index.html` | 今日计划：待复习、今日新学、开始学习 |
-| `library.html` | 词库：按词块搜索、筛选、查看状态 |
-| `card.html` | 学习/复习卡片；复习时先点底部「查看答案」，再评分 |
-| `detect.html` | 检测：选意思、选词块填空 |
-| `write.html` | 用目标词块写句子 |
-| `confuse.html` | 同一词不同词块的二选一辨析 |
-| `train.html` | 检测、写作、辨析三个训练入口 |
-| `stats.html` | 我的：统计、最近 7 天、设置、反馈入口 |
-| `feedback.html` | 反馈页，目前是占位 |
-
-## 设置
-
-- **学习设置**（学习/复习页右上角）：本次词块数量、例句数量（1–3 条）、进入卡片自动朗读。
-- **系统设置**（首页/「我的」右上角或设置栏）：每日计划数量、主题、数据备份、清空记录。
-- 发音口音选项已移除，统一使用 `en-US`；`sb` / `sth` 在朗读前会替换为 `somebody` / `something`。
-- 每日新学和复习数量支持固定档位与自定义（1–999）。
-
-## 数据流
-
-```text
-CSV 批次 / ECDICT
-        ↓
-data/words.db（SQLite 工作库，含 draft / published）
-        ↓ export-json
-data/words.json（发布快照，只含三档例句齐全的词）
-        ↓ build_data.py
-prototype/data.js（页面实际加载的生成物）
-```
-
-- `words.db` 是工作库，负责大批量词条、状态和去重。
-- `words.json` 是发布快照，`data.js` 由它生成，不要手改 `data.js`。
-- 词卡批次放在 `data/batches/`，`bulk-merged.csv` 是最近 200 词的合并批次。
-- 词库只有一个考试 `kaoyan`：四级、六级、考研词条在 `data/words.db` 中已去重合并，页面不再提供考试切换或层级合并。
-
-## 校验与测试
-
-```powershell
-$PY = "D:\Miniconda2\envs\Word_env\python.exe"
-
-& $PY tools\validate_words.py          # 校验 words.json
-& $PY tools\selftest.py                # 校验器自测
-& $PY tools\build_data.py              # 生成 prototype\data.js
-& $PY tools\words_db.py status         # 工作库进度
-& $PY tools\words_db.py check-json data\words.json   # 工作库与发布快照是否一致
-node tools\check_drift.mjs             # data.js 与 words.json 是否一致
-node tools\exam_test.mjs              # 单考试（考研）数据完整性
-pwsh -NoProfile -File tools\smoke.ps1  # 页面 + 资源 + 渲染冒烟
-```
+| `npm run typecheck` | TypeScript 类型检查（忽略 node_modules 类型） |
+| `npm run build:weapp` | 构建微信小程序 |
+| `npm run dev:weapp` | 监听构建微信小程序 |
+| `npm run build:h5` | 构建 H5 预览 |
+| `& $PY tools\validate_words.py` | 词库结构校验 |
+| `& $PY tools\export_cloud_words.py` | 导出云端词库 |
+| `& $PY tools\serve_nocache.py` | 旧版原型的本地服务器（仅历史参考） |
 
 ## 已知限制
 
-- **单包加载**：所有词打在一个 `data.js` 里，当前 340 词约 0.9 MB。到 1000 词左右需要按首字母拆分。
-- **内容质量**：校验器能保证结构、长度、词组形式，判断不了「这个词块是否值得背」；批量生成的批次仍建议抽查。
-- **词库构建**：`data/words.db` 是二进制文件，每次加词都会变；如果仓库流量敏感，后续可以考虑 Git LFS 或改为从批次重新建库。
-- **PWA**：离线能力暂停，manifest 仍在，`start_url` 带 `build=20` 以避免旧缓存首页；恢复离线前需要重新设计缓存策略。
-- **无后端**：没有账号、云同步，跨设备需要手动导出/导入备份。
-- **发音**：依赖浏览器 Web Speech API，不是真人录音。
+- **种子词库**：`src/data/words.ts` 内置 24 个示例词，仅在云端尚未就绪的 3 秒内兜底展示；正式数据始终以云端为准。
+- **分页拉取**：云端词库当前拆成 74 个文档，客户端每页取 8 个，冷启动约 10 次查询；有本地缓存时不再重复拉取。
+- **本地缓存**：按首字母存储，单个字母超过 400KB 会再按体积拆成 `a`、`a#2` 等分片，避免撞上微信单 key 1MB 上限。
+- **朗读**：有道为主源，百度为备用源；百度在开发者工具中常返回 HTML，代码会识别并跳过。
+- **内容质量**：校验器只能保证结构、长度、词组形式，判断不了「这个词块是否值得背」，AI 批量生成的批次仍建议抽查。
+- **旧原型**：`prototype/` 是 Taro 改造前的网页版，数字与页面均已过时，仅供历史对照。
 
-## 数据来源
+## 数据来源与许可
 
-- 词表：ECDICT（MIT License，© skywind3000），合并四级、六级、考研标签后统一归入考研词库。
-- 例句与词块：当前以自制/批量生成内容为主；如果以后引入 Tatoeba 等公开语料，需要按对应许可署名。
+- 词表：ECDICT（MIT License，© skywind3000）。
+- 例句与词块：自制 + 批量生成，使用时建议抽查；外部语料需按对应许可署名。

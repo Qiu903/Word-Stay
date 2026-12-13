@@ -12,7 +12,7 @@ export type WordSource = 'seed' | 'cache' | 'cloud';
 type WordListener = (words: Word[]) => void;
 type ReadyListener = () => void;
 
-// 内置首版词库：云未配置或首次启动尚未拉取时的兜底，保证 App 永远有内容可学
+// 云端就绪前的占位词库（12 个示例词），正式数据始终以云端 word_library 为准
 let words: Word[] = SEED_WORDS;
 let source: WordSource = 'seed';
 let cachedVersion = '';
@@ -102,10 +102,11 @@ function dedupe(list: Word[]): Word[] {
   });
 }
 
-// 从云端拉取词库并合并：集合里按首字母存了多个文档，需分页拉取
-// 客户端单次查询返回结果上限 1MB，全量一次取回会触发 -602001
-const CLOUD_PAGE_SIZE = 10;
-const CLOUD_MAX_PAGES = 60;
+// 从云端拉取词库并合并：集合里按首字母（大字母再按体积）存了多个文档，需分页拉取
+// 客户端单次查询返回结果上限 1MB；导出端把单文档控制在 80KB 内，
+// 这里一页取 8 个（约 640KB），既留足余量又把冷启动请求数压到最少
+const CLOUD_PAGE_SIZE = 8;
+const CLOUD_MAX_PAGES = 200;
 
 async function refreshFromCloud(): Promise<void> {
   if (!cloudReady() || !isCloudVerified()) {
