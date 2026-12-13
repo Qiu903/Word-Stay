@@ -1,15 +1,28 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Text, View } from '@tarojs/components';
-import Taro from '@tarojs/taro';
+import { Button, Image, Input, ScrollView, Text, View } from '@tarojs/components';
+import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { lastNDays } from '@/utils/date';
 import { clearLearning } from '@/utils/storage';
-import { getSyncState, subscribeSyncState, syncNow } from '@/utils/cloudSync';
+import { getSyncState, isCloudVerified, subscribeSyncState, syncNow } from '@/utils/cloudSync';
+import { cloudReady } from '@/config/cloud';
 import type { SyncState } from '@/utils/cloudSync';
+import {
+  deleteAccount,
+  loadLocalProfile,
+  loadProfile,
+  saveProfile,
+  uploadAvatar,
+} from '@/utils/userProfile';
+import type { UserProfile } from '@/utils/userProfile';
 import WordsLoading from '@/components/WordsLoading';
+import gearIcon from '@/assets/icons/gear.png';
+import starEntryIcon from '@/assets/icons/star-entry.png';
+import { loadFavorites } from '@/utils/favorites';
+import type { FavoriteItem } from '@/utils/favorites';
 import styles from './index.module.scss';
 
 function heatLevel(count: number, max: number): number {
@@ -40,6 +53,39 @@ const MinePage: React.FC = () => {
 
   const [sync, setSync] = useState<SyncState>(() => getSyncState());
   useEffect(() => subscribeSyncState(setSync), []);
+
+  const [profile, setProfile] = useState<UserProfile>(() => loadLocalProfile());
+  const [nickname, setNickname] = useState('');
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [favorites, setFavorites] = useState<FavoriteItem[]>(() => loadFavorites());
+  useDidShow(() => setFavorites(loadFavorites()));
+  useEffect(() => {
+    let alive = true;
+    loadProfile()
+      .then((next) => {
+        if (!alive) {
+          return;
+        }
+        setProfile(next);
+        setNickname(next.nickname);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const openSettings = () => {
+    setSettingsOpen(true);
+    Taro.hideTabBar({ animation: false }).catch(() => undefined);
+  };
+
+  const closeSettings = () => {
+    setSettingsOpen(false);
+    Taro.showTabBar({ animation: false }).catch(() => undefined);
+  };
 
   const syncStatusText = useMemo(() => {
     if (sync.status === 'disabled') {
@@ -120,7 +166,7 @@ const MinePage: React.FC = () => {
       title: '清空学习记录',
       content: '会删除所有词块的学习进度和连续天数，词库本身不受影响。确定清空吗？',
       confirmText: '清空',
-      confirmColor: '#a34a3a',
+      confirmColor: '#a23b2e',
     })
       .then((result) => {
         if (!result.confirm) {
@@ -135,15 +181,84 @@ const MinePage: React.FC = () => {
       });
   };
 
+  const handleChooseAvatar = (event: any) => {
+    const avatarUrl = event?.detail?.avatarUrl;
+    if (!avatarUrl) {
+      return;
+    }
+    if (!cloudReady() || !isCloudVerified()) {
+      setProfile((prev) => ({ ...prev, avatarFileId: avatarUrl }));
+      return;
+    }
+    setSavingProfile(true);
+    uploadAvatar(avatarUrl)
+      .then((fileId) => setProfile((prev) => ({ ...prev, avatarFileId: fileId })))
+      .catch(() => setProfile((prev) => ({ ...prev, avatarFileId: avatarUrl })))
+      .finally(() => setSavingProfile(false));
+  };
+
+  const handleSaveProfile = () => {
+    if (savingProfile) {
+      return;
+    }
+    setSavingProfile(true);
+    saveProfile({ ...profile, nickname: nickname.trim() })
+      .then((next) => {
+        setProfile(next);
+        setNickname(next.nickname);
+        Taro.showToast({ title: '已保存', icon: 'success' });
+      })
+      .catch(() => Taro.showToast({ title: '保存失败', icon: 'none' }))
+      .finally(() => setSavingProfile(false));
+  };
+
+  const handleDeleteAccount = () => {
+    Taro.showModal({
+      title: '注销账号',
+      content: '会永久删除云端的全部学习进度和资料，并清空本机数据，无法恢复。确定注销吗？',
+      confirmText: '注销',
+      confirmColor: '#a23b2e',
+    })
+      .then((result) => {
+        if (!result.confirm) {
+          return;
+        }
+        if (!cloudReady() || !isCloudVerified()) {
+          Taro.showToast({ title: '云环境未就绪', icon: 'none' });
+          return;
+        }
+        setDeleting(true);
+        return deleteAccount()
+          .then(() => {
+            Taro.showToast({ title: '已注销', icon: 'success' });
+            setTimeout(() => {
+              Taro.showTabBar({ animation: false }).catch(() => undefined);
+              Taro.clearStorageSync();
+              Taro.reLaunch({ url: '/pages/home/index' });
+            }, 600);
+          })
+          .catch(() => Taro.showToast({ title: '注销失败，请稍后再试', icon: 'none' }))
+          .finally(() => setDeleting(false));
+      })
+      .catch((error) => console.error('[Mine] 注销账号失败', error));
+  };
+
   if (loading) {
     return <WordsLoading />;
   }
 
   return (
     <View className={styles.page}>
-      <Text className={styles.eyebrow}>MINE</Text>
-      <Text className={styles.title}>我的</Text>
-      <Text className={styles.subtitle}>学习进度保存在本地，云端自动备份</Text>
+      <View className={styles.masthead}>
+        <Text className={styles.brand}>我的</Text>
+        <View className={styles.mastRule} />
+        <Text className={styles.mastLabel}>Mine</Text>
+      </View>
+
+      <View className={styles.head}>
+        <Text className={styles.title}>学习档案</Text>
+        <Text className={styles.subtitle}>进度保存在本机，云端自动备份</Text>
+      </View>
 
       <View className={styles.statsGrid}>
         <View className={styles.statTile}>
@@ -161,28 +276,6 @@ const MinePage: React.FC = () => {
         <View className={styles.statTile}>
           <Text className={styles.statValue}>{stats.todayReviewed}</Text>
           <Text className={styles.statLabel}>今日复习</Text>
-        </View>
-      </View>
-
-      <View className={styles.card}>
-        <View className={styles.cardHead}>
-          <Text className={styles.cardTitle}>账号与同步</Text>
-          <Text className={styles.cardMeta}>{sync.status === 'disabled' ? '本地模式' : '微信云'}</Text>
-        </View>
-        <Text className={styles.settingHint}>
-          {sync.status === 'disabled'
-            ? '进度只保存在这台手机上。配置云环境后，会自动开启多端同步和备份。'
-            : '用微信身份自动识别账号，换手机打开同一微信即可恢复进度。'}
-        </Text>
-        <View className={styles.syncRow}>
-          <Text className={styles.syncMeta}>{syncStatusText}</Text>
-          {sync.status !== 'disabled' && (
-            <View className={styles.syncBtn} onClick={handleManualSync}>
-              <Text className={styles.syncText}>
-                {sync.status === 'syncing' ? '同步中…' : '立即同步'}
-              </Text>
-            </View>
-          )}
         </View>
       </View>
 
@@ -230,108 +323,38 @@ const MinePage: React.FC = () => {
         </View>
       </View>
 
-      <View className={styles.card}>
-        <Text className={styles.cardTitle}>学习设置</Text>
+      <Text className={styles.groupLabel}>收藏与设置</Text>
 
-        <View className={styles.settingRow}>
-          <View className={styles.settingInfo}>
-            <Text className={styles.settingLabel}>每日新学</Text>
-            <Text className={styles.settingHint}>
-              {settings.dailyNew > 100
-                ? '已超过建议量，注意休息，可分成多次完成'
-                : '每次最多学多少个新词块'}
+      <View
+        className={styles.settingsEntry}
+        onClick={() => Taro.navigateTo({ url: '/pages/favorites/index' })}
+      >
+        <View className={styles.settingsEntryMain}>
+          <Image
+            className={styles.settingsIcon}
+            style={{ width: '44rpx', height: '44rpx' }}
+            src={starEntryIcon}
+            mode="aspectFit"
+          />
+          <View className={styles.settingsEntryText}>
+            <Text className={styles.settingsEntryLabel}>收藏本</Text>
+            <Text className={styles.settingsEntryHint}>
+              {favorites.length ? `已收藏 ${favorites.length} 个词块` : '还没有收藏的词块'}
             </Text>
           </View>
-          <View className={styles.stepper}>
-            <View className={styles.stepBtn} onClick={() => adjust('dailyNew', -1)}>
-              <Text className={styles.stepSymbol}>−</Text>
-            </View>
-            <Text className={styles.stepValue}>{settings.dailyNew}</Text>
-            <View className={styles.stepBtn} onClick={() => adjust('dailyNew', 1)}>
-              <Text className={styles.stepSymbol}>+</Text>
-            </View>
-          </View>
         </View>
-
-        <View className={styles.settingRow}>
-          <View className={styles.settingInfo}>
-            <Text className={styles.settingLabel}>每日复习</Text>
-            <Text className={styles.settingHint}>
-              {settings.dailyReview > 200
-                ? '已超过建议量，注意休息，可分成多次完成'
-                : '每次最多复习多少个到期词块'}
-            </Text>
-          </View>
-          <View className={styles.stepper}>
-            <View className={styles.stepBtn} onClick={() => adjust('dailyReview', -1)}>
-              <Text className={styles.stepSymbol}>−</Text>
-            </View>
-            <Text className={styles.stepValue}>{settings.dailyReview}</Text>
-            <View className={styles.stepBtn} onClick={() => adjust('dailyReview', 1)}>
-              <Text className={styles.stepSymbol}>+</Text>
-            </View>
-          </View>
-        </View>
-
-        <View className={styles.settingColumn}>
-          <View className={styles.settingInfo}>
-            <Text className={styles.settingLabel}>例句数量</Text>
-            <Text className={styles.settingHint}>从简单到难依次显示</Text>
-          </View>
-          <View className={styles.segment}>
-            {[1, 2, 3].map((count) => (
-              <View
-                key={count}
-                className={classnames(styles.segmentItem, settings.exampleCount === count && styles.segmentActive)}
-                onClick={() => setExampleCount(count as 1 | 2 | 3)}
-              >
-                <Text
-                  className={classnames(
-                    styles.segmentText,
-                    settings.exampleCount === count && styles.segmentTextActive,
-                  )}
-                >
-                  {count} 条
-                </Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        <View className={styles.settingRow}>
-          <View className={styles.settingInfo}>
-            <Text className={styles.settingLabel}>发音口音</Text>
-            <Text className={styles.settingHint}>点击发音按钮时使用的读音</Text>
-          </View>
-          <View className={styles.segment}>
-            {(['uk', 'us'] as const).map((accent) => (
-              <View
-                key={accent}
-                className={classnames(styles.segmentItem, settings.accent === accent && styles.segmentActive)}
-                onClick={() => setAccent(accent)}
-              >
-                <Text
-                  className={classnames(
-                    styles.segmentText,
-                    settings.accent === accent && styles.segmentTextActive,
-                  )}
-                >
-                  {accent === 'uk' ? '英音' : '美音'}
-                </Text>
-              </View>
-            ))}
-          </View>
-        </View>
+        <Text className={styles.settingsEntryArrow}>›</Text>
       </View>
 
-      <View className={styles.resetCard}>
-        <View className={styles.settingInfo}>
-          <Text className={styles.settingLabel}>清空学习记录</Text>
-          <Text className={styles.settingHint}>只删除进度，词库和设置保留</Text>
+      <View className={styles.settingsEntry} onClick={openSettings}>
+        <View className={styles.settingsEntryMain}>
+          <Image className={styles.settingsIcon} src={gearIcon} mode="aspectFit" />
+          <View className={styles.settingsEntryText}>
+            <Text className={styles.settingsEntryLabel}>设置</Text>
+            <Text className={styles.settingsEntryHint}>头像昵称 · 账号同步 · 学习偏好</Text>
+          </View>
         </View>
-        <View className={styles.resetBtn} onClick={handleReset}>
-          <Text className={styles.resetText}>清空</Text>
-        </View>
+        <Text className={styles.settingsEntryArrow}>›</Text>
       </View>
 
       <View className={styles.about}>
@@ -339,6 +362,265 @@ const MinePage: React.FC = () => {
         <Text className={styles.aboutText}>一个只做词块的背单词工具</Text>
         <Text className={styles.aboutText}>版本 0.1.0</Text>
       </View>
+
+      {settingsOpen && (
+        <View className={styles.overlay} catchMove>
+          <View className={styles.mask} onClick={closeSettings} />
+          <View className={styles.sheet}>
+            <View className={styles.sheetHead}>
+              <Text className={styles.sheetTitle}>设置</Text>
+              <View className={styles.sheetClose} onClick={closeSettings}>
+                <Text className={styles.sheetCloseText}>关闭</Text>
+              </View>
+            </View>
+
+            <ScrollView scrollY className={styles.sheetBody}>
+              <View className={styles.sheetContent}>
+                <View className={styles.card}>
+                  <View className={styles.cardHead}>
+                    <Text className={styles.cardTitle}>头像与昵称</Text>
+                    <Text className={styles.cardMeta}>
+                      {sync.status === 'disabled' ? '仅本机' : '云端备份'}
+                    </Text>
+                  </View>
+                  <View className={styles.profileRow}>
+                    <Button
+                      className={styles.avatarBtn}
+                      openType="chooseAvatar"
+                      onChooseAvatar={handleChooseAvatar}
+                    >
+                      {profile.avatarFileId ? (
+                        <Image className={styles.avatar} src={profile.avatarFileId} mode="aspectFill" />
+                      ) : (
+                        <View className={styles.avatarFallback}>
+                          <Text className={styles.avatarFallbackText}>选择头像</Text>
+                        </View>
+                      )}
+                    </Button>
+                    <Input
+                      className={styles.nicknameInput}
+                      type="nickname"
+                      value={nickname}
+                      placeholder="输入昵称"
+                      onInput={(event) => setNickname(event.detail.value)}
+                    />
+                  </View>
+                  <View className={styles.profileActions}>
+                    <Text className={styles.settingHint}>
+                      {sync.status === 'disabled'
+                        ? '未开启云同步，头像昵称只保存在本机'
+                        : '头像昵称会随微信账号备份到云端'}
+                    </Text>
+                    <View className={styles.saveBtn} onClick={handleSaveProfile}>
+                      <Text className={styles.saveText}>{savingProfile ? '保存中…' : '保存'}</Text>
+                    </View>
+                  </View>
+                </View>
+
+                <View className={styles.card}>
+                  <View className={styles.cardHead}>
+                    <Text className={styles.cardTitle}>账号与同步</Text>
+                    <Text className={styles.cardMeta}>
+                      {sync.status === 'disabled' ? '本地模式' : '微信云'}
+                    </Text>
+                  </View>
+                  <Text className={styles.settingHint}>
+                    {sync.status === 'disabled'
+                      ? '进度只保存在这台手机上。配置云环境后，会自动开启多端同步和备份。'
+                      : '用微信身份自动识别账号，换手机打开同一微信即可恢复进度。'}
+                  </Text>
+                  <View className={styles.syncRow}>
+                    <Text className={styles.syncMeta}>{syncStatusText}</Text>
+                    {sync.status !== 'disabled' && (
+                      <View className={styles.syncBtn} onClick={handleManualSync}>
+                        <Text className={styles.syncText}>
+                          {sync.status === 'syncing' ? '同步中…' : '立即同步'}
+                        </Text>
+                      </View>
+                    )}
+                  </View>
+                </View>
+
+                <View className={styles.card}>
+                  <Text className={styles.cardTitle}>学习设置</Text>
+
+                  <View className={styles.settingRow}>
+                    <View className={styles.settingInfo}>
+                      <Text className={styles.settingLabel}>每日新学</Text>
+                      <Text className={styles.settingHint}>
+                        {settings.dailyNew > 100
+                          ? '已超过建议量，注意休息，可分成多次完成'
+                          : '每次最多学多少个新词块'}
+                      </Text>
+                    </View>
+                    <View className={styles.stepper}>
+                      <View className={styles.stepBtn} onClick={() => adjust('dailyNew', -1)}>
+                        <Text className={styles.stepSymbol}>−</Text>
+                      </View>
+                      <Text className={styles.stepValue}>{settings.dailyNew}</Text>
+                      <View className={styles.stepBtn} onClick={() => adjust('dailyNew', 1)}>
+                        <Text className={styles.stepSymbol}>+</Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  <View className={styles.settingRow}>
+                    <View className={styles.settingInfo}>
+                      <Text className={styles.settingLabel}>每日复习</Text>
+                      <Text className={styles.settingHint}>
+                        {settings.dailyReview > 200
+                          ? '已超过建议量，注意休息，可分成多次完成'
+                          : '每次最多复习多少个到期词块'}
+                      </Text>
+                    </View>
+                    <View className={styles.stepper}>
+                      <View className={styles.stepBtn} onClick={() => adjust('dailyReview', -1)}>
+                        <Text className={styles.stepSymbol}>−</Text>
+                      </View>
+                      <Text className={styles.stepValue}>{settings.dailyReview}</Text>
+                      <View className={styles.stepBtn} onClick={() => adjust('dailyReview', 1)}>
+                        <Text className={styles.stepSymbol}>+</Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  <View className={styles.settingColumn}>
+                    <View className={styles.settingInfo}>
+                      <Text className={styles.settingLabel}>例句数量</Text>
+                      <Text className={styles.settingHint}>从简单到难依次显示</Text>
+                    </View>
+                    <View className={styles.segment}>
+                      {[1, 2, 3].map((count) => (
+                        <View
+                          key={count}
+                          className={classnames(
+                            styles.segmentItem,
+                            settings.exampleCount === count && styles.segmentActive,
+                          )}
+                          onClick={() => setExampleCount(count as 1 | 2 | 3)}
+                        >
+                          <Text
+                            className={classnames(
+                              styles.segmentText,
+                              settings.exampleCount === count && styles.segmentTextActive,
+                            )}
+                          >
+                            {count} 条
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+
+                  <View className={styles.settingRow}>
+                    <View className={styles.settingInfo}>
+                      <Text className={styles.settingLabel}>发音口音</Text>
+                      <Text className={styles.settingHint}>点击发音按钮时使用的读音</Text>
+                    </View>
+                    <View className={styles.segment}>
+                      {(['uk', 'us'] as const).map((accent) => (
+                        <View
+                          key={accent}
+                          className={classnames(
+                            styles.segmentItem,
+                            settings.accent === accent && styles.segmentActive,
+                          )}
+                          onClick={() => setAccent(accent)}
+                        >
+                          <Text
+                            className={classnames(
+                              styles.segmentText,
+                              settings.accent === accent && styles.segmentTextActive,
+                            )}
+                          >
+                            {accent === 'uk' ? '英音' : '美音'}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+
+                  <View className={styles.settingRow}>
+                    <View className={styles.settingInfo}>
+                      <Text className={styles.settingLabel}>单词朗读遍数</Text>
+                      <Text className={styles.settingHint}>点击单词发音时朗读几遍</Text>
+                    </View>
+                    <View className={styles.segment}>
+                      {[1, 2, 3, 4, 5].map((count) => (
+                        <View
+                          key={count}
+                          className={classnames(
+                            styles.segmentItem,
+                            settings.speakRepeatWord === count && styles.segmentActive,
+                          )}
+                          onClick={() => updateSettings({ speakRepeatWord: count })}
+                        >
+                          <Text
+                            className={classnames(
+                              styles.segmentText,
+                              settings.speakRepeatWord === count && styles.segmentTextActive,
+                            )}
+                          >
+                            {count} 遍
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+
+                  <View className={styles.settingRow}>
+                    <View className={styles.settingInfo}>
+                      <Text className={styles.settingLabel}>词组朗读遍数</Text>
+                      <Text className={styles.settingHint}>点击词块发音时朗读几遍</Text>
+                    </View>
+                    <View className={styles.segment}>
+                      {[1, 2, 3, 4, 5].map((count) => (
+                        <View
+                          key={count}
+                          className={classnames(
+                            styles.segmentItem,
+                            settings.speakRepeatChunk === count && styles.segmentActive,
+                          )}
+                          onClick={() => updateSettings({ speakRepeatChunk: count })}
+                        >
+                          <Text
+                            className={classnames(
+                              styles.segmentText,
+                              settings.speakRepeatChunk === count && styles.segmentTextActive,
+                            )}
+                          >
+                            {count} 遍
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                  </View>
+                </View>
+
+                <View className={styles.resetCard}>
+                  <View className={styles.settingInfo}>
+                    <Text className={styles.settingLabel}>清空学习记录</Text>
+                    <Text className={styles.settingHint}>只删除进度，词库和设置保留</Text>
+                  </View>
+                  <View className={styles.resetBtn} onClick={handleReset}>
+                    <Text className={styles.resetText}>清空</Text>
+                  </View>
+                </View>
+
+                <View className={styles.resetCard}>
+                  <View className={styles.settingInfo}>
+                    <Text className={styles.settingLabel}>注销账号</Text>
+                    <Text className={styles.settingHint}>删除云端进度与资料，并清空本机数据</Text>
+                  </View>
+                  <View className={styles.resetBtn} onClick={handleDeleteAccount}>
+                    <Text className={styles.resetText}>{deleting ? '处理中…' : '注销'}</Text>
+                  </View>
+                </View>
+              </View>
+            </ScrollView>
+          </View>
+        </View>
+      )}
     </View>
   );
 };

@@ -3,33 +3,49 @@
 .page {
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: $page-padding;
-  background: $color-bg-page;
 }
 
-.card {
-  width: 100%;
-  max-width: $max-content-width;
-  padding: 56rpx 40rpx;
-  border-radius: $radius-card;
-  background: $color-bg-card;
-  box-shadow: $shadow-card;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.kicker {
+  @include micro-label(17rpx, 4rpx);
+  color: $color-primary;
 }
 
 .title {
-  font-family: $font-serif;
-  font-size: $font-size-xl;
-  font-weight: $font-weight-semibold;
+  margin-top: 20rpx;
   color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 36rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
 }
 
 .hint {
-  margin-top: 16rpx;
-  font-size: $font-size-sm;
+  margin-top: 12rpx;
   color: $color-text-tertiary;
+  font-size: 22rpx;
+}
+
+// 一条来回移动的细线，代替转圈加载
+.line {
+  width: 160rpx;
+  height: 2rpx;
+  margin-top: 36rpx;
+  background: $color-primary;
+  animation: sweep 1.4s $ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%,
+  100% {
+    transform: scaleX(0.2);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
 }

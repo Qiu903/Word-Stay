@@ -1,30 +1,38 @@
 // ============================================
-// 主题配色变量（第二阶段模型可修改此文件）
+// 词住会 · 主题 —— 暖纸活字（Warm Letterpress）
+// 暖米纸底 + 墨黑字 + 朱砂红点缀。
+// 颜色只承担层级，不承担装饰；结构靠细线、留白与衬线大字。
+// 单一主题，不做多套切换。
 // ============================================
 
-// 品牌主题色：暖纸 + 墨色 + 赭石
-$color-primary: #8c4a3c;
-$color-primary-light: #a9604f;
-$color-primary-dark: #6f372c;
+// 品牌强调：朱砂红（cinnabar）—— 仅用于重点、进度、关键 CTA、微标、链接、激活态
+$color-primary: #b04a2f;
+$color-primary-light: #c96a4d;
+$color-primary-dark: #8a3822;
 
-// 功能色
-$color-success: #4f6b57;
-$color-warning: #9a6b2f;
-$color-error: #a34a3a;
-$color-info: #8c4a3c;
+// 功能色（全部收在低饱和暖调里，避免跳出整体）
+$color-success: #3f6b4a; // 沉森林绿
+$color-warning: #9a7b2e; // 赭石
+$color-error: #a23b2e; // 暖砖红（破坏性，比朱砂略暗以区分）
+$color-info: #b04a2f;
 
-// 背景色
-$color-bg-page: #f4ede3;
-$color-bg-card: #fffdf8;
-$color-bg-hover: #efe6da;
+// 背景
+$color-bg-page: #f4efe4; // 暖米纸：页面底色
+$color-bg-card: #fbf7ee; // 暖白卡：比页面略亮，形成纸块层次
+$color-bg-hover: #ece4d2; // 按压 / 悬浮暖底
+$color-bg-ink: #1f1b16; // 墨黑块：主按钮、数据条、深色面
+$color-bg-ink-active: #2c251e; // 墨黑按压态
+$color-bg-tint: #f3e9d8; // 暖染块面：词块框、高亮行
+$color-bg-accent-soft: rgba(176, 74, 47, 0.08); // 朱砂软底
 
-// 文本色
-$color-text-primary: #2c2723;
-$color-text-secondary: #5f564c;
-$color-text-tertiary: #8a7f73;
-$color-text-disabled: #b9ad9f;
-$color-text-white: #ffffff;
+// 文本
+$color-text-primary: #1f1b16; // 墨黑
+$color-text-secondary: #5a5048; // 暖灰棕（次要）
+$color-text-tertiary: #8c8175; // 暖灰（弱化）
+$color-text-disabled: #b8ae9f; // 禁用
+$color-text-white: #fbf7ee; // 深色底上的暖白字（比纯白更协调）
 
-// 边框色
-$color-border: #e3d8cb;
-$color-divider: #efe7dc;
+// 线（这套设计里，线比阴影重要）
+$color-border: #e2d9c8; // 卡片边框 / 结构线
+$color-divider: #ece4d4; // 列表行细分隔
+$color-rule-strong: #1f1b16; // 墨线压顶

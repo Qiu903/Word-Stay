@@ -6,30 +6,74 @@
   align-items: center;
   justify-content: center;
   padding: 4rpx 16rpx;
-  border: 1rpx solid $color-border;
   border-radius: $radius-round;
-  background: rgba(255, 253, 248, 0.6);
-  transition: background $transition-fast, opacity $transition-fast;
+  transition: background $transition-fast, transform $transition-fast;
 
   &:active {
-    background: $color-bg-hover;
-    opacity: 0.9;
+    background: rgba(176, 74, 47, 0.1);
+    transform: scale(0.92);
   }
 }
 
-.label {
-  color: $color-primary;
-  font-size: 20rpx;
-  line-height: 1.4;
-  white-space: nowrap;
+.iconBtn {
+  width: 56rpx;
+  height: 56rpx;
+  padding: 0;
+  overflow: visible;
 }
 
-.iconBtn {
-  padding: 8rpx 12rpx;
+.iconWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .icon {
   display: block;
-  width: 36rpx;
-  height: 36rpx;
+  width: 34rpx;
+  height: 34rpx;
+}
+
+.iconPulse {
+  animation: speakerPulse 0.5s $ease-out;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40rpx;
+  height: 40rpx;
+  margin: -20rpx 0 0 -20rpx;
+  border: 1rpx solid rgba(176, 74, 47, 0.4);
+  border-radius: 50%;
+  animation: soundRipple 0.75s $ease-out forwards;
+}
+
+.ringB {
+  animation-delay: 0.16s;
+}
+
+@keyframes speakerPulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes soundRipple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }

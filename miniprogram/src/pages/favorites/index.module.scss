@@ -1,0 +1,178 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 20rpx $page-padding calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 12rpx 0 0;
+}
+
+.brand {
+  flex-shrink: 0;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 6rpx;
+}
+
+.mastRule {
+  flex: 1;
+  height: 1rpx;
+  background: $color-text-primary;
+  opacity: 0.22;
+}
+
+.mastLabel {
+  flex-shrink: 0;
+  @include micro-label(19rpx, 3rpx);
+  color: $color-text-tertiary;
+}
+
+.head {
+  margin-top: 44rpx;
+  padding-bottom: 22rpx;
+  border-bottom: 2rpx solid $color-rule-strong;
+}
+
+.title {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 48rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 2rpx;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 12rpx;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid $color-border;
+  transition: background $transition-fast;
+
+  &:active {
+    background: rgba(176, 74, 47, 0.05);
+  }
+}
+
+.itemMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.itemTop {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.itemWord {
+  color: $color-text-primary;
+  font-family: $font-word;
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+}
+
+.itemChunk {
+  color: $color-primary;
+  font-family: $font-serif;
+  font-size: 26rpx;
+}
+
+.itemCn {
+  display: block;
+  margin-top: 8rpx;
+  @include text-ellipsis-multi(2);
+  color: $color-text-secondary;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.starBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: $radius-sm;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    background: rgba(176, 74, 47, 0.1);
+    transform: scale(0.88);
+  }
+}
+
+.star {
+  display: block;
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 96rpx;
+  padding: 48rpx 0;
+  border-top: 1rpx solid $color-border;
+  border-bottom: 1rpx solid $color-border;
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 56rpx;
+  height: 56rpx;
+  opacity: 0.4;
+}
+
+.emptyTitle {
+  margin-top: 22rpx;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
+}
+
+.emptyText {
+  max-width: 480rpx;
+  margin-top: 14rpx;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+  line-height: 1.8;
+}
+
+.emptyBtn {
+  margin-top: 30rpx;
+  width: 300rpx;
+  height: 84rpx;
+  @include ink-button;
+}
+
+.emptyBtnText {
+  color: $color-text-white;
+  font-size: 24rpx;
+  letter-spacing: 3rpx;
+}

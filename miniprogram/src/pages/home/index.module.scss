@@ -2,214 +2,235 @@
 
 .page {
   min-height: 100vh;
-  padding: 40rpx $page-padding calc(48rpx + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+  padding: 20rpx $page-padding calc(56rpx + env(safe-area-inset-bottom));
 }
 
-.eyebrow {
-  display: block;
-  color: $color-primary;
-  font-size: 22rpx;
-  letter-spacing: 6rpx;
-  font-weight: $font-weight-medium;
+// 页眉：刊名 + 细线 + 拉丁小标，建立“词典页面”的第一印象
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 12rpx 0 0;
 }
 
-.title {
-  display: block;
-  margin-top: 16rpx;
+.brand {
+  flex-shrink: 0;
   color: $color-text-primary;
   font-family: $font-serif;
-  font-size: 48rpx;
-  font-weight: $font-weight-semibold;
-  line-height: 1.35;
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 6rpx;
 }
 
-.subtitle {
-  display: block;
-  margin-top: 12rpx;
+.mastRule {
+  flex: 1;
+  height: 1rpx;
+  background: $color-text-primary;
+  opacity: 0.22;
+}
+
+.mastLabel {
+  flex-shrink: 0;
+  @include micro-label(19rpx, 3rpx);
   color: $color-text-tertiary;
-  font-size: 26rpx;
 }
 
-.planCard {
-  margin-top: 36rpx;
-  padding: 32rpx;
-  border: 1rpx solid $color-border;
-  border-radius: $radius-card;
-  background: $color-bg-card;
-  box-shadow: $shadow-card;
+.hero {
+  margin-top: 60rpx;
+}
+
+.heroDate {
+  display: block;
+  margin-bottom: 18rpx;
+  @include micro-label(19rpx, 2rpx);
+  color: $color-primary;
+}
+
+.heroTitle {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 56rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 1rpx;
+  line-height: 1.34;
+}
+
+.plan {
+  margin-top: 48rpx;
+  padding-top: 22rpx;
+  border-top: 3rpx solid $color-rule-strong;
 }
 
 .planHead {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
 }
 
-.planTitle {
+.planKicker {
   color: $color-text-primary;
-  font-size: 30rpx;
+  font-size: 24rpx;
   font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
 }
 
-.planMeta {
+.planCount {
+  @include micro-label(19rpx, 1rpx);
   color: $color-text-tertiary;
-  font-size: 24rpx;
 }
 
 .planNumbers {
   display: flex;
-  align-items: center;
-  margin: 28rpx 0 20rpx;
+  margin-top: 22rpx;
+  margin-bottom: 22rpx;
 }
 
-.todayProgress {
-  margin-bottom: 26rpx;
-}
-
-.todayHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 12rpx;
-}
-
-.todayLabel {
-  color: $color-text-tertiary;
-  font-size: 23rpx;
-}
-
-.todayValue {
-  color: $color-text-secondary;
-  font-family: $font-serif;
-  font-size: 24rpx;
-}
-
-.planItem {
+.planCell {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
+
+  & + & {
+    padding-left: 32rpx;
+    border-left: 1rpx solid $color-border;
+  }
 }
 
 .planValue {
+  @include serif-figure(84rpx);
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 60rpx;
-  font-weight: $font-weight-semibold;
-  line-height: 1.1;
 }
 
 .planLabel {
-  margin-top: 8rpx;
+  margin-top: 10rpx;
   color: $color-text-tertiary;
-  font-size: 24rpx;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
 }
 
-.planDivider {
-  width: 1rpx;
-  height: 64rpx;
-  background: $color-divider;
+.cta {
+  @include ink-button;
+  margin-top: 40rpx;
+  height: 100rpx;
+  padding: 0 32rpx;
+  justify-content: space-between;
 }
 
-.primaryBtn {
-  height: 96rpx;
-  border-radius: 40rpx;
-  background: $color-primary;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all $transition-fast;
-
-  &:active {
-    opacity: 0.9;
-    transform: scale(0.99);
-  }
-}
-
-.primaryText {
+.ctaText {
   color: $color-text-white;
-  font-size: 30rpx;
+  font-size: 29rpx;
   font-weight: $font-weight-medium;
+  letter-spacing: 3rpx;
 }
 
-.secondaryRow {
+.ctaArrow {
+  color: rgba(255, 255, 255, 0.7);
+  font-family: $font-mono;
+  font-size: 30rpx;
+}
+
+.quickRow {
   display: flex;
-  gap: 16rpx;
-  margin-top: 16rpx;
+  margin-top: 18rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid $color-divider;
 }
 
-.secondaryBtn {
+.quickBtn {
   flex: 1;
-  height: 80rpx;
-  border: 1rpx solid $color-border;
-  border-radius: 36rpx;
-  background: transparent;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background $transition-fast;
+  flex-direction: column;
+  gap: 4rpx;
+  padding: 8rpx 0;
+  transition: opacity $transition-fast;
+
+  & + & {
+    padding-left: 32rpx;
+    border-left: 1rpx solid $color-border;
+  }
 
   &:active {
-    background: $color-bg-hover;
+    opacity: 0.55;
   }
 }
 
-.secondaryText {
-  color: $color-text-secondary;
-  font-size: 26rpx;
-}
-
-.btnDisabled {
-  opacity: 0.45;
-}
-
-.statsRow {
-  display: flex;
-  gap: 16rpx;
-  margin-top: 24rpx;
-}
-
-.statTile {
-  flex: 1;
-  padding: 24rpx 20rpx;
-  border: 1rpx solid $color-border;
-  border-radius: $radius-lg;
-  background: rgba(255, 253, 248, 0.72);
-}
-
-.statValue {
-  display: block;
+.quickLabel {
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 40rpx;
-  font-weight: $font-weight-semibold;
-  line-height: 1.2;
+  font-size: 25rpx;
+  letter-spacing: 1rpx;
 }
 
-.statLabel {
-  display: block;
+.quickMeta {
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+}
+
+// 不可用时不要整块幽灵化，只把文字压到禁用色，保持版面稳定
+.btnDisabled {
+  .quickLabel,
+  .quickMeta {
+    color: $color-text-disabled;
+  }
+}
+
+.ctaDisabled {
+  background: transparent;
+  border: 1rpx solid $color-border;
+
+  .ctaText {
+    color: $color-text-tertiary;
+  }
+
+  .ctaArrow {
+    color: $color-text-tertiary;
+  }
+}
+
+.figures {
+  display: flex;
+  margin-top: 52rpx;
+  padding: 26rpx 0;
+  border-top: 1rpx solid $color-border;
+  border-bottom: 1rpx solid $color-border;
+}
+
+.figureCell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  & + & {
+    padding-left: 20rpx;
+    border-left: 1rpx solid $color-divider;
+  }
+}
+
+.figureValue {
+  @include serif-figure(42rpx);
+  color: $color-text-primary;
+}
+
+.figureLabel {
   margin-top: 6rpx;
   color: $color-text-tertiary;
-  font-size: 22rpx;
+  font-size: 20rpx;
 }
 
-.weakCard {
+.weakRow {
   display: flex;
   align-items: center;
-  margin-top: 24rpx;
-  padding: 26rpx 32rpx;
-  border: 1rpx solid $color-border;
-  border-radius: $radius-card;
-  background: rgba(255, 253, 248, 0.72);
-  transition: background $transition-fast;
+  gap: 20rpx;
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid $color-border;
+  transition: opacity $transition-fast;
 
   &:active {
-    background: $color-bg-hover;
+    opacity: 0.6;
   }
 }
 
-.weakInfo {
+.weakMain {
   flex: 1;
   min-width: 0;
 }
@@ -217,60 +238,45 @@
 .weakTitle {
   display: block;
   color: $color-text-primary;
-  font-size: 27rpx;
-  font-weight: $font-weight-medium;
+  font-family: $font-serif;
+  font-size: 31rpx;
+  font-weight: $font-weight-semibold;
 }
 
 .weakHint {
   display: block;
-  margin-top: 4rpx;
+  margin-top: 6rpx;
   color: $color-text-tertiary;
-  font-size: 23rpx;
+  font-size: 22rpx;
 }
 
 .weakCount {
-  margin-left: 16rpx;
+  @include serif-figure(44rpx);
   color: $color-primary;
-  font-family: $font-serif;
-  font-size: 36rpx;
-  font-weight: $font-weight-semibold;
-  line-height: 1;
 }
 
 .weakArrow {
-  margin-left: 10rpx;
   color: $color-text-tertiary;
-  font-size: 32rpx;
+  font-size: 30rpx;
   line-height: 1;
 }
 
-.noteCard {
-  margin-top: 24rpx;
-  padding: 28rpx 32rpx;
-  border-left: 6rpx solid $color-primary;
-  border-radius: $radius-md;
-  background: rgba(255, 253, 248, 0.65);
-}
-
-.noteTitle {
-  display: block;
-  color: $color-text-primary;
-  font-size: 26rpx;
-  font-weight: $font-weight-medium;
+.note {
+  margin-top: 40rpx;
+  padding-left: 20rpx;
+  border-left: 2rpx solid $color-primary;
 }
 
 .noteText {
-  display: block;
-  margin-top: 8rpx;
-  color: $color-text-secondary;
-  font-size: 25rpx;
-  line-height: 1.75;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
+  line-height: $line-height-loose;
 }
 
 .link {
   display: block;
-  margin-top: 28rpx;
+  margin-top: 44rpx;
   color: $color-primary;
-  font-size: 26rpx;
-  text-align: center;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
 }

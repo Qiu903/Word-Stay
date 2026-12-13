@@ -2,20 +2,42 @@
 
 .page {
   min-height: 100vh;
-  padding: 40rpx $page-padding calc(60rpx + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+  padding: 20rpx $page-padding calc(64rpx + env(safe-area-inset-bottom));
 }
 
-.eyebrow {
-  display: block;
-  color: $color-primary;
-  font-size: 22rpx;
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 12rpx 0 0;
+}
+
+.brand {
+  flex-shrink: 0;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
   letter-spacing: 6rpx;
-  font-weight: $font-weight-medium;
+}
+
+.mastRule {
+  flex: 1;
+  height: 1rpx;
+  background: $color-text-primary;
+  opacity: 0.22;
+}
+
+.mastLabel {
+  flex-shrink: 0;
+  @include micro-label(19rpx, 3rpx);
+  color: $color-text-tertiary;
 }
 
 .head {
-  margin-top: 12rpx;
+  margin-top: 44rpx;
+  padding-bottom: 22rpx;
+  border-bottom: 2rpx solid $color-rule-strong;
 }
 
 .wordRow {
@@ -27,77 +49,78 @@
 
 .word {
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 56rpx;
-  font-weight: $font-weight-semibold;
-  line-height: 1.2;
+  font-family: $font-word;
+  font-size: 68rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: -1rpx;
+  line-height: 1.1;
   word-break: break-word;
 }
 
 .status {
   flex-shrink: 0;
-  padding: 4rpx 14rpx;
+  padding: 4rpx 10rpx;
+  border: 1rpx solid currentColor;
   border-radius: $radius-xs;
-  font-size: 21rpx;
+  font-size: 18rpx;
+  letter-spacing: 1rpx;
+  opacity: 0.85;
 }
 
 .statusNew {
-  background: $color-bg-hover;
   color: $color-text-tertiary;
 }
 
 .statusLearning {
-  background: #f5ead6;
   color: $color-warning;
 }
 
 .statusMastered {
-  background: #e6efe8;
   color: $color-success;
 }
 
 .statusDue {
-  background: #fdf1ee;
   color: $color-error;
 }
 
 .phonetic {
   display: block;
-  margin-top: 10rpx;
+  margin-top: 14rpx;
   color: $color-text-tertiary;
-  font-size: 24rpx;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
 }
 
 .senses {
-  margin-top: 20rpx;
+  margin-top: 22rpx;
 }
 
 .sense {
   display: flex;
   align-items: baseline;
-  gap: 12rpx;
-  margin-top: 6rpx;
+  gap: 14rpx;
+  margin-top: 8rpx;
 }
 
 .sensePos {
   flex-shrink: 0;
+  min-width: 52rpx;
   color: $color-primary;
-  font-size: 22rpx;
+  font-family: $font-serif;
+  font-size: 20rpx;
+  font-style: italic;
 }
 
 .senseCn {
   color: $color-text-secondary;
-  font-size: 27rpx;
+  font-size: 26rpx;
   line-height: 1.6;
 }
 
-.progressCard {
-  margin-top: 26rpx;
-  padding: 26rpx 28rpx;
-  border: 1rpx solid $color-border;
-  border-radius: $radius-card;
-  background: $color-bg-card;
-  box-shadow: $shadow-card;
+.progressBlock {
+  margin-top: 34rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid $color-border;
 }
 
 .progressHead {
@@ -109,104 +132,128 @@
 
 .progressTitle {
   color: $color-text-primary;
-  font-size: 27rpx;
-  font-weight: $font-weight-medium;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
 }
 
 .progressValue {
-  color: $color-text-secondary;
-  font-family: $font-serif;
-  font-size: 28rpx;
+  @include micro-label(22rpx, 1rpx);
+  color: $color-primary;
 }
 
 .progressHint {
   display: block;
   margin-top: 14rpx;
   color: $color-text-tertiary;
-  font-size: 22rpx;
+  font-size: 21rpx;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 52rpx;
+  padding-bottom: 14rpx;
+  border-bottom: 1rpx solid $color-rule-strong;
 }
 
 .sectionTitle {
-  display: block;
-  margin-top: 34rpx;
   color: $color-text-primary;
   font-family: $font-serif;
-  font-size: 32rpx;
+  font-size: 34rpx;
   font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
 }
 
-.chunkCard {
-  margin-top: 18rpx;
-  padding: 26rpx 28rpx;
-  border: 1rpx solid $color-border;
-  border-radius: $radius-card;
-  background: $color-bg-card;
-  box-shadow: $shadow-card;
+.sectionCount {
+  @include micro-label(19rpx, 1rpx);
+  color: $color-text-tertiary;
+}
+
+.chunkBlock {
+  padding: 26rpx 0 6rpx;
+  border-bottom: 1rpx solid $color-border;
 }
 
 .chunkHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16rpx;
+}
+
+.chunkLead {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.chunkIndex {
+  @include micro-label(19rpx, 1rpx);
+  color: $color-text-tertiary;
 }
 
 .chunkTag {
-  padding: 2rpx 10rpx;
+  padding: 2rpx 8rpx;
+  border: 1rpx solid rgba(176, 74, 47, 0.25);
   border-radius: $radius-xs;
-  background: #f0e2d8;
   color: $color-primary;
-  font-size: 20rpx;
-}
-
-.chunkStatus {
-  padding: 3rpx 12rpx;
-  border-radius: $radius-xs;
-  font-size: 20rpx;
+  font-size: 17rpx;
+  line-height: 1.4;
 }
 
 .chunkRight {
   display: flex;
   align-items: center;
-  gap: 8rpx;
+  gap: 10rpx;
+}
+
+.chunkStatus {
+  padding: 3rpx 8rpx;
+  border: 1rpx solid currentColor;
+  border-radius: $radius-xs;
+  font-size: 17rpx;
+  line-height: 1.4;
+  opacity: 0.85;
 }
 
 .chunk {
   display: block;
   margin-top: 14rpx;
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 32rpx;
-  line-height: 1.4;
+  font-family: $font-word;
+  font-size: 36rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.35;
 }
 
 .chunkCn {
   display: block;
-  margin-top: 4rpx;
+  margin-top: 6rpx;
   color: $color-text-secondary;
-  font-size: 25rpx;
+  font-size: 24rpx;
 }
 
 .chunkNext {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 8rpx;
+  @include micro-label(18rpx, 1rpx);
   color: $color-text-tertiary;
-  font-size: 21rpx;
 }
 
 .backLink {
   display: block;
-  margin-top: 36rpx;
+  margin-top: 44rpx;
   color: $color-primary;
-  font-size: 26rpx;
-  text-align: center;
+  font-size: 23rpx;
+  letter-spacing: 1rpx;
 }
 
 .empty {
-  margin-top: 80rpx;
-  padding: 64rpx 32rpx;
-  border: 1rpx dashed $color-border;
-  border-radius: $radius-card;
-  background: rgba(255, 253, 248, 0.55);
+  margin-top: 120rpx;
+  padding: 56rpx 0;
+  border-top: 1rpx solid $color-border;
+  border-bottom: 1rpx solid $color-border;
   text-align: center;
 }
 
@@ -214,29 +261,25 @@
   display: block;
   color: $color-text-primary;
   font-family: $font-serif;
-  font-size: 32rpx;
+  font-size: 34rpx;
 }
 
 .emptyText {
   display: block;
-  margin-top: 10rpx;
+  margin-top: 12rpx;
   color: $color-text-tertiary;
-  font-size: 24rpx;
-  line-height: 1.7;
+  font-size: 23rpx;
 }
 
 .emptyBtn {
-  margin-top: 28rpx;
+  margin: 32rpx auto 0;
+  width: 320rpx;
   height: 80rpx;
-  border-radius: 40rpx;
-  background: $color-primary;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  @include ink-button;
 }
 
 .emptyBtnText {
   color: $color-text-white;
-  font-size: 26rpx;
-  font-weight: $font-weight-medium;
+  font-size: 25rpx;
+  letter-spacing: 2rpx;
 }

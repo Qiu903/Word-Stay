@@ -50,80 +50,86 @@ const HomePage: React.FC = () => {
 
   return (
     <View className={styles.page}>
-      <Text className={styles.eyebrow}>WORDS STAY</Text>
-      <Text className={styles.title}>今天，先记住一个词块</Text>
-      <Text className={styles.subtitle}>
-        {getTodayLabel()} · 已连续学习 {stats.streak} 天
-      </Text>
+      <View className={styles.masthead}>
+        <Text className={styles.brand}>词住会</Text>
+        <View className={styles.mastRule} />
+        <Text className={styles.mastLabel}>Words Stay</Text>
+      </View>
 
-      <View className={styles.planCard}>
+      <View className={styles.hero}>
+        <Text className={styles.heroDate}>{getTodayLabel()}</Text>
+        <Text className={styles.heroTitle}>今天，</Text>
+        <Text className={styles.heroTitle}>先记住一个词块。</Text>
+      </View>
+
+      <View className={styles.plan}>
         <View className={styles.planHead}>
-          <Text className={styles.planTitle}>今日计划</Text>
-          <Text className={styles.planMeta}>{totalTarget} 个词块</Text>
+          <Text className={styles.planKicker}>今日计划</Text>
+          <Text className={styles.planCount}>
+            {doneToday} / {totalTarget}
+          </Text>
         </View>
 
         <View className={styles.planNumbers}>
-          <View className={styles.planItem}>
+          <View className={styles.planCell}>
             <Text className={styles.planValue}>{reviewTarget}</Text>
             <Text className={styles.planLabel}>待复习</Text>
           </View>
-          <View className={styles.planDivider} />
-          <View className={styles.planItem}>
+          <View className={styles.planCell}>
             <Text className={styles.planValue}>{newTarget}</Text>
             <Text className={styles.planLabel}>今日新学</Text>
           </View>
         </View>
 
-        <View className={styles.todayProgress}>
-          <View className={styles.todayHead}>
-            <Text className={styles.todayLabel}>今日完成</Text>
-            <Text className={styles.todayValue}>
-              {doneToday} / {totalTarget}
-            </Text>
-          </View>
-          <ProgressBar current={doneToday} total={totalTarget} />
-        </View>
+        <ProgressBar current={doneToday} total={totalTarget} />
+      </View>
 
+      <View
+        className={classnames(styles.cta, totalTarget === 0 && styles.ctaDisabled)}
+        onClick={() => startStudy('mix')}
+      >
+        <Text className={styles.ctaText}>开始今日学习</Text>
+        <Text className={styles.ctaArrow}>→</Text>
+      </View>
+
+      <View className={styles.quickRow}>
         <View
-          className={classnames(styles.primaryBtn, totalTarget === 0 && styles.btnDisabled)}
-          onClick={() => startStudy('mix')}
+          className={classnames(styles.quickBtn, reviewTarget === 0 && styles.btnDisabled)}
+          onClick={() => startStudy('review')}
         >
-          <Text className={styles.primaryText}>开始今日学习</Text>
+          <Text className={styles.quickLabel}>只复习</Text>
+          <Text className={styles.quickMeta}>{reviewTarget} 个词块</Text>
         </View>
-
-        <View className={styles.secondaryRow}>
-          <View
-            className={classnames(styles.secondaryBtn, reviewTarget === 0 && styles.btnDisabled)}
-            onClick={() => startStudy('review')}
-          >
-            <Text className={styles.secondaryText}>复习 {reviewTarget}</Text>
-          </View>
-          <View
-            className={classnames(styles.secondaryBtn, newTarget === 0 && styles.btnDisabled)}
-            onClick={() => startStudy('learn')}
-          >
-            <Text className={styles.secondaryText}>新学 {newTarget}</Text>
-          </View>
+        <View
+          className={classnames(styles.quickBtn, newTarget === 0 && styles.btnDisabled)}
+          onClick={() => startStudy('learn')}
+        >
+          <Text className={styles.quickLabel}>只学新词</Text>
+          <Text className={styles.quickMeta}>{newTarget} 个词块</Text>
         </View>
       </View>
 
-      <View className={styles.statsRow}>
-        <View className={styles.statTile}>
-          <Text className={styles.statValue}>{stats.masteredChunks}</Text>
-          <Text className={styles.statLabel}>已掌握</Text>
+      <View className={styles.figures}>
+        <View className={styles.figureCell}>
+          <Text className={styles.figureValue}>{stats.masteredChunks}</Text>
+          <Text className={styles.figureLabel}>已掌握</Text>
         </View>
-        <View className={styles.statTile}>
-          <Text className={styles.statValue}>{stats.learnedChunks}</Text>
-          <Text className={styles.statLabel}>已学词块</Text>
+        <View className={styles.figureCell}>
+          <Text className={styles.figureValue}>{stats.learnedChunks}</Text>
+          <Text className={styles.figureLabel}>已学词块</Text>
         </View>
-        <View className={styles.statTile}>
-          <Text className={styles.statValue}>{stats.todayReviewed}</Text>
-          <Text className={styles.statLabel}>今日复习</Text>
+        <View className={styles.figureCell}>
+          <Text className={styles.figureValue}>{stats.todayReviewed}</Text>
+          <Text className={styles.figureLabel}>今日复习</Text>
+        </View>
+        <View className={styles.figureCell}>
+          <Text className={styles.figureValue}>{stats.streak}</Text>
+          <Text className={styles.figureLabel}>连续天数</Text>
         </View>
       </View>
 
-      <View className={styles.weakCard} onClick={() => Taro.navigateTo({ url: '/pages/wrongbook/index' })}>
-        <View className={styles.weakInfo}>
+      <View className={styles.weakRow} onClick={() => Taro.navigateTo({ url: '/pages/wrongbook/index' })}>
+        <View className={styles.weakMain}>
           <Text className={styles.weakTitle}>错词本</Text>
           <Text className={styles.weakHint}>
             {stats.weakChunks > 0 ? '把忘记和模糊的词块再练一遍' : '暂时没有需要强化的词块'}
@@ -133,15 +139,14 @@ const HomePage: React.FC = () => {
         <Text className={styles.weakArrow}>›</Text>
       </View>
 
-      <View className={styles.noteCard}>
-        <Text className={styles.noteTitle}>学习提示</Text>
+      <View className={styles.note}>
         <Text className={styles.noteText}>
           先看单词和词块，回想它的意思，再点“查看答案”。想不起来不丢人，明天它会再来一次。
         </Text>
       </View>
 
       <Text className={styles.link} onClick={() => Taro.switchTab({ url: '/pages/library/index' })}>
-        查看完整词库
+        浏览完整词库 →
       </Text>
 
       <IntroModal visible={showIntro} onClose={closeIntro} />

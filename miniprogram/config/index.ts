@@ -16,7 +16,9 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
       828: 1.81 / 2,
     },
     sourceRoot: 'src',
-    outputRoot: process.env.TARO_OUTPUT_DIR || 'dist',
+    // 小程序产物固定输出到 dist（project.config.json 的 miniprogramRoot 指向它）；
+    // H5 预览输出到 dist-h5，避免覆盖正在调试的小程序包
+    outputRoot: process.env.TARO_OUTPUT_DIR || (process.env.TARO_ENV === 'h5' ? 'dist-h5' : 'dist'),
     plugins: ['@tarojs/plugin-html'],
     defineConstants: {},
     copy: {

@@ -1,5 +1,6 @@
 {
   "miniprogramRoot": "miniprogram/dist/",
+  "cloudfunctionRoot": "miniprogram/cloudfunctions/",
   "setting": {
     "es6": false,
     "postcss": false,

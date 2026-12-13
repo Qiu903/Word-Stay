@@ -15,6 +15,8 @@ import styles from './index.module.scss';
 
 type ChunkTone = 'new' | 'learning' | 'due' | 'mastered';
 
+const pad2 = (value: number) => (value < 10 ? `0${value}` : `${value}`);
+
 function getChunkMeta(record: ChunkProgress | undefined, today: string): { label: string; tone: ChunkTone } {
   if (!record) {
     return { label: '未学', tone: 'new' };
@@ -73,16 +75,20 @@ const DetailPage: React.FC = () => {
 
   return (
     <View className={styles.page}>
-      <Text className={styles.eyebrow}>WORD</Text>
+      <View className={styles.masthead}>
+        <Text className={styles.brand}>词库</Text>
+        <View className={styles.mastRule} />
+        <Text className={styles.mastLabel}>Entry</Text>
+      </View>
 
       <View className={styles.head}>
         <View className={styles.wordRow}>
           <Text className={styles.word}>{word.word}</Text>
+          <AudioButton text={word.word} accent={settings.accent} repeat={settings.speakRepeatWord} />
           <Text className={classnames(styles.status, statusClass)}>{getStatusLabel(status)}</Text>
-          <AudioButton text={word.word} accent={settings.accent} variant="icon" />
         </View>
         <Text className={styles.phonetic}>
-          UK {word.phonetic.uk} · US {word.phonetic.us}
+          UK {word.phonetic.uk} &nbsp;/&nbsp; US {word.phonetic.us}
         </Text>
       </View>
 
@@ -95,26 +101,31 @@ const DetailPage: React.FC = () => {
         ))}
       </View>
 
-      <View className={styles.progressCard}>
+      <View className={styles.progressBlock}>
         <View className={styles.progressHead}>
-          <Text className={styles.progressTitle}>词块进度</Text>
+          <Text className={styles.progressTitle}>词块掌握</Text>
           <Text className={styles.progressValue}>
             {masteredCount} / {word.chunks.length}
           </Text>
         </View>
         <ProgressBar current={masteredCount} total={word.chunks.length} />
         <Text className={styles.progressHint}>
-          {nextReview
-            ? nextReview <= today
-              ? '今天有到期的词块待复习'
-              : `下次复习 ${nextReview.slice(5)}`
-            : '这个词的词块都已掌握'}
+          {!records.some(Boolean)
+            ? '还没开始学这个词'
+            : nextReview
+              ? nextReview <= today
+                ? '今天有到期的词块待复习'
+                : `下次复习 ${nextReview.slice(5)}`
+              : '这个词的词块都已掌握'}
         </Text>
       </View>
 
-      <Text className={styles.sectionTitle}>词块与例句</Text>
+      <View className={styles.sectionHead}>
+        <Text className={styles.sectionTitle}>词块与例句</Text>
+        <Text className={styles.sectionCount}>{pad2(word.chunks.length)}</Text>
+      </View>
 
-      {word.chunks.map((chunk) => {
+      {word.chunks.map((chunk, chunkIndex) => {
         const record = progress[chunkKey(word.word, chunk.chunk)] as ChunkProgress | undefined;
         const meta = getChunkMeta(record, today);
         const toneClass =
@@ -127,11 +138,18 @@ const DetailPage: React.FC = () => {
                 : styles.statusNew;
 
         return (
-          <View key={chunk.chunk} className={styles.chunkCard}>
+          <View key={chunk.chunk} className={styles.chunkBlock}>
             <View className={styles.chunkHead}>
-              <Text className={styles.chunkTag}>{chunk.core ? '核心词块' : '词块'}</Text>
+              <View className={styles.chunkLead}>
+                <Text className={styles.chunkIndex}>{pad2(chunkIndex + 1)}</Text>
+                <Text className={styles.chunkTag}>{chunk.core ? '核心词块' : '词块'}</Text>
+              </View>
               <View className={styles.chunkRight}>
-                <AudioButton text={chunk.chunk} accent={settings.accent} variant="icon" />
+                <AudioButton
+                  text={chunk.chunk}
+                  accent={settings.accent}
+                  repeat={settings.speakRepeatChunk}
+                />
                 <Text className={classnames(styles.chunkStatus, toneClass)}>{meta.label}</Text>
               </View>
             </View>
@@ -146,7 +164,7 @@ const DetailPage: React.FC = () => {
       })}
 
       <Text className={styles.backLink} onClick={() => Taro.switchTab({ url: '/pages/library/index' })}>
-        返回词库
+        ← 返回词库
       </Text>
     </View>
   );

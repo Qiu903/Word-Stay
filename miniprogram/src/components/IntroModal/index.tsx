@@ -73,9 +73,9 @@ const IntroModal: React.FC<IntroModalProps> = ({ visible, onClose }) => {
 
         <ScrollView scrollY className={styles.featureScroll}>
           <View className={styles.featureList}>
-            {FEATURES.map((item) => (
+            {FEATURES.map((item, index) => (
               <View className={styles.featureItem} key={item.title}>
-                <Text className={styles.featureDot}>·</Text>
+                <Text className={styles.featureDot}>{`0${index + 1}`}</Text>
                 <View className={styles.featureBody}>
                   <Text className={styles.featureTitle}>{item.title}</Text>
                   <Text className={styles.featureDesc}>{item.desc}</Text>

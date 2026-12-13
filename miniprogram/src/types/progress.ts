@@ -24,6 +24,10 @@ export interface Settings {
   dailyReview: number;
   exampleCount: 1 | 2 | 3;
   accent: Accent;
+  autoSpeak: boolean;
+  // 点击发音时的朗读遍数：单词 / 词组分开配置，范围 1~5
+  speakRepeatWord: number;
+  speakRepeatChunk: number;
 }
 
 export type SessionMode = 'learn' | 'review' | 'weak' | 'mix';

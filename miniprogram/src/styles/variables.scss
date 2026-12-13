@@ -8,9 +8,9 @@
 
 // 屏幕适配（设计稿基准 750rpx）
 $screen-width: 750rpx;
-$page-padding: 32rpx; // 页面左右安全边距
+$page-padding: 40rpx; // 页面左右安全边距
 $page-spacing: 32rpx;
-$max-content-width: 686rpx; // 750 - 32*2，内容最大宽度
+$max-content-width: 670rpx; // 750 - 40*2，内容最大宽度
 
 // 间距（8px 网格系统）
 $spacing-xs: 8rpx;
@@ -19,26 +19,26 @@ $spacing-md: 24rpx;
 $spacing-lg: 32rpx;
 $spacing-xl: 48rpx;
 
-// 圆角（语义化）
-$radius-xs: 4rpx; // 小元素：标签、徽章
-$radius-sm: 8rpx; // 卡片内小元素
-$radius-md: 12rpx; // 常规卡片
-$radius-lg: 16rpx; // 大卡片
-$radius-xl: 20rpx; // 特大卡片
-$radius-card: 24rpx; // 内容卡片
-$radius-button: 48rpx; // 按钮专用（全圆角，符合主流小程序）
-$radius-round: 999rpx; // 完全圆形
+// 圆角（编辑体：几乎全是直角，只给极小元素一点弧度）
+$radius-xs: 2rpx; // 标签、徽章
+$radius-sm: 3rpx; // 卡片内小元素
+$radius-md: 4rpx; // 常规块面
+$radius-lg: 6rpx; // 大块面、按钮
+$radius-xl: 8rpx; // 抽屉
+$radius-card: 6rpx; // 内容块
+$radius-button: 6rpx; // 按钮
+$radius-round: 999rpx; // 仅头像、圆点
 
-// 按钮高度（新增）
+// 按钮高度
 $button-height-sm: 64rpx; // 小按钮（次要操作）
-$button-height-md: 80rpx; // 常规按钮（主流标准）
+$button-height-md: 80rpx; // 常规按钮
 $button-height-lg: 96rpx; // 大按钮（主要操作、底部固定）
 
-// 阴影（语义化）
-$shadow-card: 0 2rpx 12rpx rgba(0, 0, 0, 0.08); // 卡片阴影
-$shadow-card-hover: 0 4rpx 20rpx rgba(0, 0, 0, 0.12); // 卡片悬浮
-$shadow-float: 0 4rpx 16rpx rgba(0, 0, 0, 0.1); // 浮层阴影（如筛选栏、底部操作栏）
-$shadow-popup: 0 8rpx 32rpx rgba(0, 0, 0, 0.15); // 弹窗阴影
+// 阴影（只保留极轻的一层，主要靠 1rpx 细线分隔；统一暖墨色）
+$shadow-card: 0 1rpx 2rpx rgba(31, 27, 22, 0.04);
+$shadow-card-hover: 0 4rpx 16rpx rgba(31, 27, 22, 0.07);
+$shadow-float: 0 -1rpx 0 rgba(31, 27, 22, 0.06);
+$shadow-popup: 0 18rpx 48rpx rgba(31, 27, 22, 0.18);
 
 // 字体大小
 $font-size-xs: 22rpx;
@@ -48,13 +48,22 @@ $font-size-lg: 32rpx;
 $font-size-xl: 36rpx;
 $font-size-xxl: 40rpx;
 
-// 宋体衬线：标题与英文例句
-$font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', Georgia, serif;
+// 宋体衬线：标题、数据与英文例句；补 SimSun 兜底 Windows
+$font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', Georgia, 'Times New Roman', serif;
+
+// 单词卡英文：经典衬线优先，Times 字形更端庄，逐级回退保证各端可读
+$font-word: 'Times New Roman', 'Times', 'Songti SC', 'Noto Serif SC', Georgia, serif;
+
+// 正文无衬线：只用在界面文字上，标题一律走衬线
+$font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+// 等宽：只给拉丁小标签（WORDS STAY、01 / 18）用，制造印刷索引感
+$font-mono: 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
 
 // 行高
-$line-height-tight: 1.3;
-$line-height-normal: 1.5;
-$line-height-loose: 1.8;
+$line-height-tight: 1.2;
+$line-height-normal: 1.55;
+$line-height-loose: 1.85;
 
 // 字重
 $font-weight-normal: 400;
@@ -62,14 +71,72 @@ $font-weight-medium: 500;
 $font-weight-semibold: 600;
 $font-weight-bold: 700;
 
+// 缓动曲线（统一动效手感）
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1); // 减速：入场、抽屉、按压回弹
+$ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); // 标准：状态切换
+
 // 过渡动画
-$transition-fast: 0.15s ease;
-$transition-base: 0.25s ease;
-$transition-slow: 0.35s ease;
+$transition-fast: 0.15s $ease-out; // 按压反馈
+$transition-base: 0.24s $ease-out; // 微交互 / 卡片入场
+$transition-slow: 0.32s $ease-out; // 抽屉 / 面板
 
 // ============================================
 // 常用 Mixin
 // ============================================
+// 微标签：大写拉丁、疏排，像词典页眉
+@mixin micro-label($size: 20rpx, $tracking: 4rpx) {
+  font-family: $font-mono;
+  font-size: $size;
+  font-weight: $font-weight-medium;
+  letter-spacing: $tracking;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+// 细分隔线（编辑体的主要结构手段）
+@mixin rule-top($color: $color-border) {
+  border-top: 1rpx solid $color;
+}
+
+@mixin rule-bottom($color: $color-border) {
+  border-bottom: 1rpx solid $color;
+}
+
+// 数据数字：衬线、紧行高、等宽数字，避免跳动
+@mixin serif-figure($size: 56rpx) {
+  font-family: $font-serif;
+  font-size: $size;
+  font-weight: $font-weight-semibold;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1rpx;
+  line-height: 1.05;
+}
+
+// 主按钮：墨色实底方块
+@mixin ink-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-ink;
+  border-radius: $radius-lg;
+  transition: transform $transition-fast, background $transition-fast;
+
+  &:active {
+    background: $color-bg-ink-active;
+    transform: scale(0.99);
+  }
+}
+
+// 统一按压反馈：缩放 + 暖底，所有可点击元素复用
+@mixin press-feedback($scale: 0.96, $bg: $color-bg-hover) {
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    transform: scale($scale);
+    background-color: $bg;
+  }
+}
+
 // 单行文本省略
 @mixin text-ellipsis {
   overflow: hidden;

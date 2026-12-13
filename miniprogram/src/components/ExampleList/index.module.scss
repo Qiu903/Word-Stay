@@ -11,26 +11,26 @@
 
   &:first-child {
     border-top: none;
-    padding-top: 8rpx;
+    padding-top: 12rpx;
   }
 }
 
 .itemCompact {
   padding: 14rpx 0;
+
+  &:first-child {
+    padding-top: 8rpx;
+  }
 }
 
 .head {
-  margin-bottom: 6rpx;
+  margin-bottom: 4rpx;
 }
 
 .level {
   display: inline-block;
-  padding: 2rpx 10rpx;
-  border-radius: $radius-xs;
-  background: $color-bg-hover;
+  @include micro-label(19rpx, 2rpx);
   color: $color-text-tertiary;
-  font-size: $font-size-xs;
-  line-height: 1.5;
 }
 
 .sentence {
@@ -38,7 +38,7 @@
   color: $color-text-primary;
   font-family: $font-serif;
   font-size: 30rpx;
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 .highlight {
@@ -48,8 +48,8 @@
 
 .translation {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 4rpx;
   color: $color-text-tertiary;
-  font-size: 24rpx;
-  line-height: 1.6;
+  font-size: 23rpx;
+  line-height: 1.65;
 }

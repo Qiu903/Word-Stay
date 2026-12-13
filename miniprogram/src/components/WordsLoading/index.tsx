@@ -6,10 +6,10 @@ import styles from './index.module.scss';
 const WordsLoading: React.FC = () => {
   return (
     <View className={styles.page}>
-      <View className={styles.card}>
-        <Text className={styles.title}>正在准备词库</Text>
-        <Text className={styles.hint}>第一次加载会稍慢一点，请稍候…</Text>
-      </View>
+      <Text className={styles.kicker}>Words Stay</Text>
+      <Text className={styles.title}>正在准备词库</Text>
+      <Text className={styles.hint}>第一次加载会稍慢一点，请稍候…</Text>
+      <View className={styles.line} />
     </View>
   );
 };

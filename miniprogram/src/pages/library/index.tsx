@@ -73,21 +73,42 @@ const LibraryPage: React.FC = () => {
 
   return (
     <View className={styles.page}>
-      <Text className={styles.eyebrow}>LIBRARY</Text>
-      <Text className={styles.title}>词库</Text>
-      <Text className={styles.subtitle}>{words.length} 个词 · 内置首版词库</Text>
+      <View className={styles.masthead}>
+        <Text className={styles.brand}>词库</Text>
+        <View className={styles.mastRule} />
+        <Text className={styles.mastLabel}>Library</Text>
+      </View>
+
+      <View className={styles.head}>
+        <Text className={styles.title}>全部单词</Text>
+        <Text className={styles.subtitle}>
+          <Text className={styles.subtitleNum}>{words.length}</Text> 个词 · 每个词拆成若干词块
+        </Text>
+      </View>
 
       <View className={styles.searchWrap}>
+        <Text className={styles.searchSign}>搜索</Text>
         <Input
           className={styles.search}
           value={query}
-          placeholder="搜索单词、词块或释义"
+          placeholder="单词、词块或释义"
           placeholderClass={styles.placeholder}
           onInput={(event) => {
             setQuery(event.detail.value);
             setLimit(PAGE_SIZE);
           }}
         />
+        {query.length > 0 && (
+          <Text
+            className={styles.searchClear}
+            onClick={() => {
+              setQuery('');
+              setLimit(PAGE_SIZE);
+            }}
+          >
+            ×
+          </Text>
+        )}
       </View>
 
       <View className={styles.filters}>
@@ -107,8 +128,10 @@ const LibraryPage: React.FC = () => {
         ))}
       </View>
 
-      <Text className={styles.filterHint}>{FILTER_HINTS[filter]}</Text>
-      <Text className={styles.count}>共 {filtered.length} 个词</Text>
+      <View className={styles.listMeta}>
+        <Text className={styles.filterHint}>{FILTER_HINTS[filter]}</Text>
+        <Text className={styles.count}>{filtered.length}</Text>
+      </View>
 
       {visible.length === 0 ? (
         <View className={styles.empty}>
@@ -120,22 +143,22 @@ const LibraryPage: React.FC = () => {
           const status = getWordStatus(word, progress);
           const core = getCoreChunk(word);
           return (
-            <View key={word.word} className={styles.wordCard} onClick={() => openDetail(word.word)}>
-              <View className={styles.wordHead}>
-                <View className={styles.wordMain}>
+            <View key={word.word} className={styles.row} onClick={() => openDetail(word.word)}>
+              <View className={styles.rowMain}>
+                <View className={styles.wordLine}>
                   <Text className={styles.word}>{word.word}</Text>
                   <Text className={styles.phonetic}>{word.phonetic.uk}</Text>
                 </View>
-                <Text className={classnames(styles.status, statusClass(status))}>
-                  {getStatusLabel(status)}
-                </Text>
+                <View className={styles.chunkLine}>
+                  <Text className={styles.coreTag}>{core.core ? '核心' : '词块'}</Text>
+                  <Text className={styles.coreChunk}>{core.chunk}</Text>
+                </View>
+                <Text className={styles.coreCn}>{core.cn}</Text>
               </View>
-
-              <View className={styles.coreRow}>
-                <Text className={styles.coreTag}>{core.core ? '核心词块' : '词块'}</Text>
-                <Text className={styles.coreChunk}>{core.chunk}</Text>
+              <View className={styles.statusCell}>
+                <View className={classnames(styles.statusDot, statusClass(status))} />
+                <Text className={classnames(styles.status, statusClass(status))}>{getStatusLabel(status)}</Text>
               </View>
-              <Text className={styles.coreCn}>{core.cn}</Text>
             </View>
           );
         })
@@ -143,7 +166,7 @@ const LibraryPage: React.FC = () => {
 
       {visible.length < filtered.length && (
         <View className={styles.loadMore} onClick={() => setLimit(limit + PAGE_SIZE)}>
-          <Text className={styles.loadMoreText}>加载更多</Text>
+          <Text className={styles.loadMoreText}>继续加载</Text>
         </View>
       )}
     </View>

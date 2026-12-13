@@ -5,6 +5,10 @@ import { emitLocalChange } from './syncBus';
 
 const PREFIX = 'cizhuhui:mini:v1';
 
+// 朗读遍数的上下限：storage 归一与 audio 消费端共用，保证两处边界一致
+export const SPEAK_REPEAT_MIN = 1;
+export const SPEAK_REPEAT_MAX = 5;
+
 export const STORAGE_KEYS = {
   progress: `${PREFIX}:progress`,
   settings: `${PREFIX}:settings`,
@@ -12,6 +16,8 @@ export const STORAGE_KEYS = {
   settingsUpdatedAt: `${PREFIX}:settingsUpdatedAt`,
   pendingClearAt: `${PREFIX}:pendingClearAt`,
   introSeen: `${PREFIX}:introSeen`,
+  userProfile: `${PREFIX}:userProfile`,
+  favorites: `${PREFIX}:favorites`,
   // 词库本地缓存：微信单条 storage 上限约 1MB，全量词库按首字母拆成多个 key
   wordCacheMeta: `${PREFIX}:wordCache:meta`,
   wordCacheLetter: (letter: string) => `${PREFIX}:wordCache:${letter}`,
@@ -22,6 +28,9 @@ export const DEFAULT_SETTINGS: Settings = {
   dailyReview: 20,
   exampleCount: 2,
   accent: 'uk',
+  autoSpeak: true,
+  speakRepeatWord: 1,
+  speakRepeatChunk: 1,
 };
 
 function readJson<T>(key: string, fallback: T): T {
@@ -59,6 +68,17 @@ export function normalizeSettings(input?: Partial<Settings>): Settings {
     dailyReview: clamp(Number(input?.dailyReview ?? DEFAULT_SETTINGS.dailyReview), 1, 400),
     exampleCount,
     accent: input?.accent === 'us' ? 'us' : 'uk',
+    autoSpeak: input?.autoSpeak !== false,
+    speakRepeatWord: clamp(
+      Number(input?.speakRepeatWord ?? DEFAULT_SETTINGS.speakRepeatWord),
+      SPEAK_REPEAT_MIN,
+      SPEAK_REPEAT_MAX,
+    ),
+    speakRepeatChunk: clamp(
+      Number(input?.speakRepeatChunk ?? DEFAULT_SETTINGS.speakRepeatChunk),
+      SPEAK_REPEAT_MIN,
+      SPEAK_REPEAT_MAX,
+    ),
   };
 }
 

@@ -94,6 +94,31 @@ function interleave(first: SessionItem[], second: SessionItem[]): SessionItem[] 
   return result;
 }
 
+// 用字符串（日期）生成洗牌种子：同一天多次进入得到同一组词，隔天自动换一批
+function seedFrom(text: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+// 确定性洗牌（mulberry32）：避免新词永远按 a→z 顺序取前 N 个
+function shuffleWithSeed<T>(items: T[], seed: string): T[] {
+  const result = items.slice();
+  let state = seedFrom(seed);
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    state = (state + 0x6d2b79f5) | 0;
+    let value = Math.imul(state ^ (state >>> 15), 1 | state);
+    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+    const random = ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    const target = Math.floor(random * (index + 1));
+    [result[index], result[target]] = [result[target], result[index]];
+  }
+  return result;
+}
+
 export function getWeakChunks(words: Word[], progress: ProgressMap): SessionItem[] {
   return flattenChunks(words)
     .filter((item) => {
@@ -140,8 +165,14 @@ export function buildSession(
   const all = flattenChunks(words);
   const today = todayKey();
   const due = getDueItems(all, progress, today);
-  const fresh = all.filter((item) => !progress[item.key]);
-  const reviewPool = due.length ? due : getSameDayItems(all, progress, today);
+  // 未学词池按日期洗牌，否则每天取前 N 个永远是 abandon、absorb 这些 a 开头的词
+  const fresh = shuffleWithSeed(
+    all.filter((item) => !progress[item.key]),
+    `fresh:${today}`,
+  );
+  const reviewPool = due.length
+    ? due
+    : shuffleWithSeed(getSameDayItems(all, progress, today), `same-day:${today}`);
 
   if (mode === 'review') {
     return reviewPool.slice(0, settings.dailyReview);

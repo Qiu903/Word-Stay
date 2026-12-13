@@ -5,20 +5,21 @@ export default defineAppConfig({
     'pages/mine/index',
     'pages/wrongbook/index',
     'pages/detail/index',
+    'pages/favorites/index',
     'pages/study/index',
   ],
   window: {
     backgroundTextStyle: 'light',
-    navigationBarBackgroundColor: '#f4ede3',
+    navigationBarBackgroundColor: '#f4efe4',
     navigationBarTitleText: '词住会',
     navigationBarTextStyle: 'black',
-    backgroundColor: '#f4ede3',
+    backgroundColor: '#f4efe4',
   },
   resizable: false,
   tabBar: {
-    color: '#8a7f73',
-    selectedColor: '#8c4a3c',
-    backgroundColor: '#fffdf8',
+    color: '#8c8175',
+    selectedColor: '#b04a2f',
+    backgroundColor: '#fbf7ee',
     borderStyle: 'white',
     list: [
       {

@@ -1,8 +1,8 @@
 {
-  "libVersion": "3.18.2",
+  "libVersion": "3.10.3",
   "projectname": "%E8%AF%8D%E4%BD%8F%E4%BC%9A",
   "setting": {
-    "urlCheck": true,
+    "urlCheck": false,
     "coverView": true,
     "lazyloadPlaceholderEnable": false,
     "skylineRenderEnable": false,

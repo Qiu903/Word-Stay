@@ -37,9 +37,16 @@ const WrongbookPage: React.FC = () => {
 
   return (
     <View className={styles.page}>
-      <Text className={styles.eyebrow}>REVIEW</Text>
-      <Text className={styles.title}>错词本</Text>
-      <Text className={styles.subtitle}>把忘记和模糊的词块集中再练一遍</Text>
+      <View className={styles.masthead}>
+        <Text className={styles.brand}>错词本</Text>
+        <View className={styles.mastRule} />
+        <Text className={styles.mastLabel}>Review</Text>
+      </View>
+
+      <View className={styles.head}>
+        <Text className={styles.title}>还没记牢的词块</Text>
+        <Text className={styles.subtitle}>把忘记和模糊的词块集中再练一遍</Text>
+      </View>
 
       <View className={styles.summaryCard}>
         <View className={styles.summaryItem}>

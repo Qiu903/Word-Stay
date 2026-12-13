@@ -13,6 +13,8 @@ import {
   saveSettings,
 } from './storage';
 import { emitLocalChange, onLocalChange } from './syncBus';
+import { loadFavorites, saveFavorites } from './favorites';
+import type { FavoriteItem } from './favorites';
 
 // 微信原生云开发对象，仅在 weapp 且配置了云环境时可用
 declare const wx: any;
@@ -179,6 +181,35 @@ async function pullAndMerge(): Promise<void> {
       saveActivity(merged);
     }
   }
+  if (!pendingClear) {
+    const localFavorites = loadFavorites();
+    const remoteFavorites: FavoriteItem[] = Array.isArray(meta.favorites) ? meta.favorites : [];
+    const favoriteMap = new Map<string, FavoriteItem>();
+    localFavorites.forEach((item) => favoriteMap.set(item.key, item));
+    remoteFavorites.forEach((item) => {
+      if (!item || !item.key) {
+        return;
+      }
+      const existing = favoriteMap.get(item.key);
+      if (!existing || Number(item.addedAt) > existing.addedAt) {
+        favoriteMap.set(item.key, {
+          key: item.key,
+          word: item.word || '',
+          chunk: item.chunk || '',
+          cn: item.cn || '',
+          addedAt: Number(item.addedAt) || 0,
+        });
+      }
+    });
+    const mergedFavorites = Array.from(favoriteMap.values()).sort((a, b) => b.addedAt - a.addedAt);
+    const favoritesChanged =
+      mergedFavorites.length !== localFavorites.length ||
+      mergedFavorites.some((item, index) => item.key !== localFavorites[index]?.key);
+    if (favoritesChanged) {
+      saveFavorites(mergedFavorites);
+    }
+  }
+
   const remoteSettingsAt = Number(meta.settingsUpdatedAt) || 0;
   if (meta.settings && remoteSettingsAt > loadSettingsUpdatedAt()) {
     saveSettings(meta.settings as Settings);
@@ -198,6 +229,7 @@ async function doPush(): Promise<void> {
     kind: 'meta',
     settings: loadSettings(),
     activity: loadActivity(),
+    favorites: loadFavorites(),
     settingsUpdatedAt: loadSettingsUpdatedAt(),
     updatedAt: now,
   };

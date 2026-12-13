@@ -2,57 +2,131 @@
 
 .page {
   min-height: 100vh;
-  padding: 24rpx $page-padding calc(220rpx + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #f8f2e9 0%, $color-bg-page 100%);
+  padding: 0 0 calc(210rpx + env(safe-area-inset-bottom));
 }
 
-.topbar {
+.content {
+  padding: 0 $page-padding;
+}
+
+// 顶部导航：纸色底，只用图标，不抢词卡的视觉重心
+.navBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  background: $color-bg-page;
+}
+
+.navInner {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 76rpx;
-  margin-bottom: 16rpx;
+  padding: 0 20rpx;
 }
 
-.backPlaceholder {
-  width: 64rpx;
-  height: 64rpx;
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 2rpx;
 }
 
-.modeBox {
+.navBack,
+.navPrev,
+.starBtn,
+.menuBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 6rpx;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    background: rgba(176, 74, 47, 0.1);
+    transform: scale(0.88);
+  }
+}
+
+.navBackIcon {
+  display: block;
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.navPrevIcon {
+  display: block;
+  width: 32rpx;
+  height: 32rpx;
+}
+
+.navPrevDisabled {
+  opacity: 0.25;
+
+  &:active {
+    background: transparent;
+    transform: none;
+  }
+}
+
+.starIcon {
+  display: block;
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.menuWrap {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  width: 60rpx;
+  height: 60rpx;
+}
+
+.menuIcon {
+  width: 42rpx;
+  height: 42rpx;
+}
+
+// 进度行：左模式、右序号，像书页页码
+.topbar {
   display: flex;
   align-items: baseline;
-  gap: 12rpx;
+  justify-content: space-between;
+  margin-top: 14rpx;
+  padding-bottom: 12rpx;
 }
 
 .modeLabel {
-  color: $color-text-primary;
-  font-size: 28rpx;
-  font-weight: $font-weight-medium;
+  @include micro-label(19rpx, 3rpx);
+  color: $color-primary;
 }
 
 .counter {
+  @include micro-label(21rpx, 2rpx);
   color: $color-text-tertiary;
-  font-size: 23rpx;
 }
 
+// 词卡：白色纸块 + 3rpx 墨线压顶，直角、无阴影
 .card {
-  margin-top: 28rpx;
-  padding: 36rpx 32rpx;
+  margin-top: 22rpx;
+  padding: 38rpx 32rpx 34rpx;
   border: 1rpx solid $color-border;
-  border-radius: $radius-card;
+  border-top: 3rpx solid $color-rule-strong;
+  border-radius: $radius-xs;
   background: $color-bg-card;
-  box-shadow: $shadow-card;
 }
 
 .cardIn {
-  animation: cardEnter 0.22s ease both;
+  animation: cardEnter 0.24s $ease-out both;
 }
 
 @keyframes cardEnter {
   from {
     opacity: 0;
-    transform: translateY(16rpx);
+    transform: translateY(12rpx);
   }
   to {
     opacity: 1;
@@ -64,52 +138,58 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14rpx;
+  gap: 12rpx;
 }
 
 .word {
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 64rpx;
-  font-weight: $font-weight-semibold;
-  line-height: 1.15;
+  font-family: $font-word;
+  font-size: 74rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: -1rpx;
+  line-height: 1.12;
   word-break: break-word;
 }
 
 .phonetic {
   color: $color-text-tertiary;
-  font-size: 24rpx;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
 }
 
 .senses {
-  margin-top: 20rpx;
+  margin-top: 18rpx;
+  padding-bottom: 22rpx;
+  border-bottom: 1rpx solid $color-divider;
 }
 
 .sense {
   display: flex;
   align-items: baseline;
-  gap: 12rpx;
+  gap: 14rpx;
   margin-top: 6rpx;
 }
 
 .sensePos {
   flex-shrink: 0;
+  min-width: 54rpx;
   color: $color-primary;
-  font-size: 22rpx;
+  font-family: $font-serif;
+  font-size: 20rpx;
+  font-style: italic;
 }
 
 .senseCn {
   color: $color-text-secondary;
-  font-size: 27rpx;
+  font-size: 25rpx;
   line-height: 1.6;
 }
 
 .chunkBox {
   margin-top: 26rpx;
-  padding: 22rpx 24rpx;
-  border-left: 6rpx solid $color-primary;
-  border-radius: $radius-md;
-  background: #f8efe6;
+  padding: 20rpx 24rpx 22rpx;
+  border-left: 4rpx solid $color-primary;
+  background: $color-bg-tint;
 }
 
 .chunkTop {
@@ -121,37 +201,144 @@
 
 .chunkLabel {
   display: block;
+  @include micro-label(17rpx, 3rpx);
   color: $color-primary;
-  font-size: 21rpx;
-  letter-spacing: 1rpx;
 }
 
 .chunk {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 10rpx;
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 36rpx;
-  line-height: 1.4;
+  font-family: $font-word;
+  font-size: 40rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 1.38;
+}
+
+.chunkCn {
+  display: block;
+  margin-top: 10rpx;
+  padding-top: 10rpx;
+  border-top: 1rpx solid rgba(176, 74, 47, 0.14);
+  color: $color-text-secondary;
+  font-size: 25rpx;
+  line-height: 1.7;
 }
 
 .hint {
   display: block;
-  margin-top: 28rpx;
+  margin-top: 34rpx;
   color: $color-text-tertiary;
-  font-size: 24rpx;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
   text-align: center;
 }
 
 .gestureHint {
   display: block;
-  margin-top: 6rpx;
+  margin-top: 8rpx;
   color: $color-text-tertiary;
-  font-size: 20rpx;
+  font-size: 19rpx;
+  letter-spacing: 2rpx;
   text-align: center;
-  opacity: 0.75;
+  opacity: 0.6;
 }
 
+// 复习选择题：选项做成词典索引行
+.quiz {
+  margin-top: 24rpx;
+}
+
+.quizHint {
+  display: block;
+  margin-bottom: 6rpx;
+  @include micro-label(17rpx, 2rpx);
+  color: $color-text-tertiary;
+}
+
+.quizOption {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  padding: 26rpx 6rpx;
+  border-bottom: 1rpx solid $color-divider;
+  transition: background $transition-fast;
+
+  &:active {
+    background: rgba(176, 74, 47, 0.06);
+  }
+}
+
+.quizIndex {
+  flex-shrink: 0;
+  width: 40rpx;
+  height: 40rpx;
+  border: 1rpx solid rgba(176, 74, 47, 0.3);
+  border-radius: $radius-xs;
+  color: $color-primary;
+  font-family: $font-mono;
+  font-size: 21rpx;
+  line-height: 38rpx;
+  text-align: center;
+}
+
+.quizText {
+  flex: 1;
+  min-width: 0;
+  color: $color-text-primary;
+  font-size: 29rpx;
+  line-height: 1.5;
+}
+
+.quizOptionCorrect {
+  border-bottom-color: rgba(63, 107, 74, 0.35);
+  background: rgba(63, 107, 74, 0.06);
+
+  .quizIndex {
+    border-color: $color-success;
+    background: $color-success;
+    color: $color-text-white;
+  }
+
+  .quizText {
+    color: $color-success;
+  }
+}
+
+.quizOptionWrong {
+  border-bottom-color: rgba(162, 59, 46, 0.3);
+  background: rgba(162, 59, 46, 0.05);
+
+  .quizIndex {
+    border-color: $color-error;
+    background: $color-error;
+    color: $color-text-white;
+  }
+
+  .quizText {
+    color: $color-error;
+  }
+}
+
+.answerArea {
+  margin-top: 28rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid $color-divider;
+  animation: answerIn 0.2s $ease-out both;
+}
+
+@keyframes answerIn {
+  from {
+    opacity: 0;
+    transform: translateY(8rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 底部操作区
 .actionBar {
   position: fixed;
   left: 0;
@@ -161,10 +348,9 @@
   display: flex;
   align-items: center;
   gap: 14rpx;
-  padding: 16rpx $page-padding calc(16rpx + env(safe-area-inset-bottom));
-  background: $color-bg-page;
+  padding: 18rpx $page-padding calc(18rpx + env(safe-area-inset-bottom));
   border-top: 1rpx solid $color-border;
-  box-shadow: 0 -4rpx 16rpx rgba(44, 39, 35, 0.04);
+  background: $color-bg-page;
 }
 
 .actionMain {
@@ -172,77 +358,16 @@
   min-width: 0;
 }
 
-.prevBtn {
-  flex-shrink: 0;
-  width: 72rpx;
-  height: 72rpx;
-  border: 1rpx solid $color-border;
-  border-radius: 36rpx;
-  background: $color-bg-card;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background $transition-fast;
-
-  &:active {
-    background: $color-bg-hover;
-  }
-}
-
-.prevDisabled {
-  opacity: 0.35;
-}
-
-.prevIcon {
-  display: block;
-  width: 36rpx;
-  height: 36rpx;
-}
-
 .revealBtn {
-  height: 88rpx;
-  border-radius: 40rpx;
-  background: $color-primary;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:active {
-    opacity: 0.9;
-    transform: scale(0.99);
-  }
+  height: 96rpx;
+  @include ink-button;
 }
 
 .revealText {
   color: $color-text-white;
-  font-size: 29rpx;
+  font-size: 27rpx;
   font-weight: $font-weight-medium;
-}
-
-.answerArea {
-  margin-top: 26rpx;
-  padding-top: 20rpx;
-  border-top: 1rpx solid $color-divider;
-  animation: answerIn 0.2s ease both;
-}
-
-@keyframes answerIn {
-  from {
-    opacity: 0;
-    transform: translateY(10rpx);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.chunkCn {
-  display: block;
-  margin-top: 8rpx;
-  color: $color-text-secondary;
-  font-size: 26rpx;
-  line-height: 1.6;
+  letter-spacing: 4rpx;
 }
 
 .ratingRow {
@@ -253,167 +378,155 @@
 .ratingBtn {
   flex: 1;
   min-width: 0;
-  padding: 18rpx 8rpx;
-  border: 1rpx solid transparent;
-  border-radius: $radius-md;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 2rpx;
+  padding: 14rpx 22rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg-card;
   transition: transform $transition-fast, background $transition-fast, border-color $transition-fast;
 
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 }
 
 .ratingAgain {
-  background: #fdf1ee;
-  border-color: #ead6cf;
-}
+  border-color: rgba(162, 59, 46, 0.35);
 
-.ratingHard {
-  background: #fbf4e6;
-  border-color: #eadcc0;
+  .ratingTitle {
+    color: $color-error;
+  }
 }
 
 .ratingGood {
-  background: #edf4ef;
-  border-color: #d6e4da;
+  background: $color-bg-ink;
+  border-color: $color-bg-ink;
+
+  .ratingTitle {
+    color: $color-text-white;
+  }
+
+  .ratingHint {
+    color: rgba(255, 255, 255, 0.5);
+  }
 }
 
 // 已选中的评分档位：延迟翻页期间停留高亮，提示评分已生效
 .ratingActive {
   transform: scale(0.97);
-  box-shadow: 0 0 0 2rpx rgba(44, 39, 35, 0.18);
+  box-shadow: 0 0 0 2rpx rgba(31, 27, 22, 0.2);
 }
 
 .ratingTitle {
-  font-family: $font-serif;
-  font-size: 30rpx;
+  font-size: 27rpx;
   font-weight: $font-weight-semibold;
-}
-
-.ratingAgain .ratingTitle {
-  color: $color-error;
-}
-
-.ratingHard .ratingTitle {
-  color: $color-warning;
-}
-
-.ratingGood .ratingTitle {
-  color: $color-success;
+  letter-spacing: 2rpx;
 }
 
 .ratingHint {
-  margin-top: 4rpx;
   color: $color-text-tertiary;
-  font-size: 21rpx;
+  font-size: 19rpx;
+  letter-spacing: 1rpx;
   white-space: nowrap;
 }
 
+// 结束 / 空态
 .summaryCard,
 .empty {
-  margin-top: 40rpx;
-  padding: 44rpx 32rpx;
+  margin-top: 34rpx;
+  padding: 40rpx 32rpx 34rpx;
   border: 1rpx solid $color-border;
-  border-radius: $radius-card;
+  border-top: 3rpx solid $color-rule-strong;
+  border-radius: $radius-xs;
   background: $color-bg-card;
-  box-shadow: $shadow-card;
-  text-align: center;
+}
+
+.summaryCard {
+  animation: cardEnter 0.24s $ease-out both;
 }
 
 .summaryKicker {
   display: block;
+  @include micro-label(17rpx, 4rpx);
   color: $color-primary;
-  font-size: 20rpx;
-  letter-spacing: 4rpx;
 }
 
 .summaryTitle,
 .emptyTitle {
   display: block;
-  margin-top: 14rpx;
+  margin-top: 16rpx;
   color: $color-text-primary;
   font-family: $font-serif;
-  font-size: 40rpx;
-  font-weight: $font-weight-semibold;
+  font-size: 42rpx;
+  font-weight: $font-weight-bold;
+  line-height: 1.35;
 }
 
 .summaryText,
 .emptyText {
   display: block;
   margin-top: 12rpx;
-  color: $color-text-secondary;
-  font-size: 25rpx;
+  color: $color-text-tertiary;
+  font-size: 23rpx;
   line-height: 1.8;
-}
-
-.summaryCard {
-  animation: cardEnter 0.24s ease both;
 }
 
 .summaryMeta {
   display: block;
-  margin-top: 10rpx;
+  margin-top: 12rpx;
+  @include micro-label(18rpx, 1rpx);
   color: $color-primary;
-  font-size: 23rpx;
 }
 
 .summaryRow {
   display: flex;
-  gap: 12rpx;
-  margin: 28rpx 0;
+  margin: 30rpx 0;
+  border-top: 1rpx solid $color-border;
+  border-bottom: 1rpx solid $color-border;
 }
 
 .summaryTile {
   flex: 1;
-  padding: 18rpx 8rpx;
-  border-radius: $radius-md;
-  background: $color-bg-hover;
+  padding: 22rpx 0;
+
+  & + & {
+    padding-left: 26rpx;
+    border-left: 1rpx solid $color-divider;
+  }
 }
 
 .summaryValue {
   display: block;
+  @include serif-figure(46rpx);
   color: $color-text-primary;
-  font-family: $font-serif;
-  font-size: 38rpx;
-  font-weight: $font-weight-semibold;
 }
 
 .summaryLabel {
   display: block;
-  margin-top: 4rpx;
+  margin-top: 6rpx;
   color: $color-text-tertiary;
-  font-size: 21rpx;
+  font-size: 20rpx;
 }
 
-.primaryBtn,
-.emptyBtn {
-  height: 88rpx;
-  border-radius: 40rpx;
-  background: $color-primary;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  &:active {
-    opacity: 0.9;
-  }
+.primaryBtn {
+  height: 92rpx;
+  @include ink-button;
 }
 
-.primaryText,
-.emptyBtnText {
+.primaryText {
   color: $color-text-white;
-  font-size: 28rpx;
+  font-size: 26rpx;
   font-weight: $font-weight-medium;
+  letter-spacing: 3rpx;
 }
 
 .secondaryBtn {
   margin-top: 14rpx;
-  height: 80rpx;
+  height: 84rpx;
   border: 1rpx solid $color-border;
-  border-radius: 40rpx;
+  border-radius: $radius-lg;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -425,9 +538,305 @@
 
 .secondaryText {
   color: $color-text-secondary;
-  font-size: 26rpx;
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
 }
 
 .emptyBtn {
+  margin-top: 30rpx;
+  height: 88rpx;
+  @include ink-button;
+}
+
+.emptyBtnText {
+  color: $color-text-white;
+  font-size: 25rpx;
+  letter-spacing: 3rpx;
+}
+
+// 右上角菜单
+.menuMask {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.menu {
+  position: absolute;
+  top: 72rpx;
+  left: 0;
+  z-index: 1001;
+  min-width: 208rpx;
+  padding: 6rpx 0;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-md;
+  background: $color-bg-card;
+  box-shadow: $shadow-popup;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  padding: 20rpx 24rpx;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.menuItemIcon {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.menuItemText {
+  color: $color-text-primary;
+  font-size: 25rpx;
+  letter-spacing: 1rpx;
+}
+
+// 设置抽屉
+.sheetOverlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1100;
+}
+
+.sheetMask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(31, 27, 22, 0.42);
+}
+
+.sheet {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 0 32rpx calc(40rpx + env(safe-area-inset-bottom));
+  border-radius: $radius-xl $radius-xl 0 0;
+  background: $color-bg-card;
+  animation: sheetEnter 0.22s $ease-out both;
+
+  &::before {
+    content: '';
+    display: block;
+    width: 56rpx;
+    height: 4rpx;
+    margin: 14rpx auto 0;
+    border-radius: 2rpx;
+    background: $color-border;
+  }
+}
+
+@keyframes sheetEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 4rpx 18rpx;
+}
+
+.sheetTitle {
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 34rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 2rpx;
+}
+
+.sheetClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 6rpx;
+
+  &:active {
+    background: rgba(176, 74, 47, 0.1);
+  }
+}
+
+.sheetCloseIcon {
+  display: block;
+  width: 28rpx;
+  height: 28rpx;
+}
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 26rpx 0;
+  border-top: 1rpx solid $color-divider;
+}
+
+.settingColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+  padding: 26rpx 0 26rpx;
+  border-top: 1rpx solid $color-divider;
+}
+
+.settingInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.settingLabel {
+  color: $color-text-primary;
+  font-size: 27rpx;
+  letter-spacing: 1rpx;
+}
+
+.settingHint {
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.helpDot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  border: 1rpx solid $color-border;
+  border-radius: 50%;
+
+  &:active {
+    background: $color-bg-page;
+  }
+}
+
+.helpDotText {
+  color: $color-text-tertiary;
+  font-family: $font-mono;
+  font-size: 19rpx;
+}
+
+.segment {
+  display: flex;
+  gap: 10rpx;
+}
+
+.segmentItem {
+  flex: 1;
+  padding: 14rpx 0;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  text-align: center;
+
+  &:active {
+    background: $color-bg-hover;
+  }
+}
+
+.segmentActive {
+  border-color: $color-primary;
+  background: rgba(176, 74, 47, 0.08);
+}
+
+.segmentText {
+  color: $color-text-secondary;
+  font-size: 23rpx;
+}
+
+.segmentTextActive {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+// 说明弹窗
+.helpOverlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.helpMask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(31, 27, 22, 0.36);
+}
+
+.helpCard {
+  position: relative;
+  width: 570rpx;
+  padding: 36rpx 32rpx 28rpx;
+  border: 1rpx solid $color-border;
+  border-top: 3rpx solid $color-rule-strong;
+  border-radius: $radius-xs;
+  background: $color-bg-card;
+  box-shadow: $shadow-popup;
+}
+
+.helpTitle {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 32rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 2rpx;
+}
+
+.helpText {
+  display: block;
+  margin-top: 14rpx;
+  color: $color-text-secondary;
+  font-size: 23rpx;
+  line-height: 1.85;
+}
+
+.helpBtn {
   margin-top: 28rpx;
+  height: 84rpx;
+  @include ink-button;
+}
+
+.helpBtnText {
+  color: $color-text-white;
+  font-size: 25rpx;
+  letter-spacing: 3rpx;
 }
