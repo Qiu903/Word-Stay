@@ -224,6 +224,7 @@ export function loadWordCache(): CachedWordLibrary | null {
 }
 
 export function saveWordCache(version: string, words: Word[]): void {
+  const previous = readJson<WordCacheMeta | null>(STORAGE_KEYS.wordCacheMeta, null);
   const groups = new Map<string, Word[]>();
   words.forEach((word) => {
     const letter = firstLetter(word.word);
@@ -234,7 +235,8 @@ export function saveWordCache(version: string, words: Word[]): void {
   });
   const letters: string[] = [];
   groups.forEach((list, letter) => {
-    // 单个字母超过 400KB 时再按体积拆分，key 记为 a、a#2、a#3……，避免撞上单 key 1MB 上限
+    // 单个字母超过 400KB 时再按体积拆分，key 记为 a、a2、a3……，
+    // 与 tools/export_cloud_words.py 的云端分片命名保持一致
     let current: Word[] = [];
     let currentBytes = 0;
     let shardIndex = 0;
@@ -242,7 +244,7 @@ export function saveWordCache(version: string, words: Word[]): void {
       if (!current.length) {
         return;
       }
-      const token = shardIndex === 0 ? letter : `${letter}#${shardIndex + 1}`;
+      const token = shardIndex === 0 ? letter : `${letter}${shardIndex + 1}`;
       writeJson(STORAGE_KEYS.wordCacheLetter(token), current);
       letters.push(token);
       shardIndex += 1;
@@ -264,6 +266,19 @@ export function saveWordCache(version: string, words: Word[]): void {
     cachedAt: Date.now(),
     letters,
   });
+  // 清理旧版本遗留的分片 key（例如早期用 a#2 命名），避免本地缓存越积越大
+  if (previous && Array.isArray(previous.letters)) {
+    previous.letters.forEach((token) => {
+      if (letters.includes(token)) {
+        return;
+      }
+      try {
+        Taro.removeStorageSync(STORAGE_KEYS.wordCacheLetter(token));
+      } catch (error) {
+        console.error('[Storage] 清理旧词库缓存分片失败', token, error);
+      }
+    });
+  }
 }
 
 export function clearWordCache(): void {

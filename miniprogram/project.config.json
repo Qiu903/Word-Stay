@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "dist/",
   "cloudfunctionRoot": "cloudfunctions/",
-  "projectname": "词住会",
-  "description": "词住会 · 小程序端",
+  "projectname": "词住会（仅构建目录）",
+  "description": "仅构建配置：请用微信开发者工具导入仓库根目录，appid 与 miniprogramRoot 以根目录 project.config.json 为准",
   "appid": "touristappid",
   "setting": {
     "urlCheck": true,

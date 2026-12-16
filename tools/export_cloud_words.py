@@ -159,7 +159,10 @@ def letter_of(head: str) -> str:
 
 
 def split_bucket(letter: str, words: list[dict], version: str) -> list[dict]:
-    """把一个大字母桶按体积拆成若干文档，label 记为 a、a2、a3……"""
+    """把一个大字母桶按体积拆成若干文档，label 记为 a、a2、a3……
+
+    与小程序本地缓存的分片命名保持一致（a、a2、a3），避免两端排查时混淆。
+    """
     base = json_bytes({"kind": KIND, "letter": letter, "version": version, "words": []})
     limit = MAX_DOC_BYTES - base
     chunks: list[list[dict]] = []
