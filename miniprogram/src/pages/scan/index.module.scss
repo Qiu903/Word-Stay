@@ -1,0 +1,748 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  padding: 20rpx $page-padding calc(210rpx + env(safe-area-inset-bottom));
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 12rpx 0 0;
+}
+
+.brand {
+  flex-shrink: 0;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 28rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 6rpx;
+}
+
+.mastRule {
+  flex: 1;
+  height: 1rpx;
+  background: $color-text-primary;
+  opacity: 0.22;
+}
+
+.mastLabel {
+  flex-shrink: 0;
+  @include micro-label(19rpx, 3rpx);
+  color: $color-text-tertiary;
+}
+
+.head {
+  margin-top: 44rpx;
+}
+
+.title {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 52rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 2rpx;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 10rpx;
+  color: $color-text-tertiary;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+// 服务状态：小圆点 + 一行说明，方便本地调试时确认服务是否启动
+.serviceLine {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.serviceDot {
+  flex-shrink: 0;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: $radius-round;
+}
+
+.serviceDotOn {
+  background: $color-success;
+}
+
+.serviceDotOff {
+  background: $color-error;
+}
+
+.serviceDotIdle {
+  background: $color-text-disabled;
+}
+
+.serviceText {
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
+// 生词本入口：细线分隔的一行
+.notebookEntry {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 26rpx;
+  padding: 22rpx 0;
+  border-top: 1rpx solid $color-border;
+  border-bottom: 1rpx solid $color-border;
+  transition: opacity $transition-fast;
+
+  &:active {
+    opacity: 0.55;
+  }
+}
+
+.notebookEntryLabel {
+  flex-shrink: 0;
+  color: $color-text-primary;
+  font-size: 27rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 1rpx;
+}
+
+.notebookEntryHint {
+  flex: 1;
+  min-width: 0;
+  @include text-ellipsis;
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  text-align: right;
+}
+
+.notebookEntryArrow {
+  flex-shrink: 0;
+  color: $color-text-tertiary;
+  font-size: 30rpx;
+  line-height: 1;
+}
+
+// 版面模式
+.layoutBlock {
+  margin-top: 32rpx;
+}
+
+.layoutHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.layoutLabel {
+  flex-shrink: 0;
+  color: $color-text-primary;
+  font-size: 25rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 1rpx;
+}
+
+.layoutHint {
+  flex: 1;
+  min-width: 0;
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.segment {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.segmentItem {
+  flex: 1;
+  height: 68rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  transition: transform $transition-fast, background-color $transition-fast, border-color $transition-fast;
+
+  &:active {
+    transform: scale(0.96);
+    background: $color-bg-hover;
+  }
+}
+
+.segmentActive {
+  border-color: $color-primary;
+  background: $color-bg-accent-soft;
+}
+
+.segmentText {
+  color: $color-text-tertiary;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+}
+
+.segmentTextActive {
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+}
+
+// 上传区
+.uploadCard {
+  margin-top: 32rpx;
+  padding: 44rpx 32rpx 32rpx;
+  border: 1rpx dashed $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+  text-align: center;
+}
+
+.uploadTitle {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
+}
+
+.uploadHint {
+  display: block;
+  margin-top: 14rpx;
+  color: $color-text-secondary;
+  font-size: 22rpx;
+  line-height: 1.8;
+}
+
+.uploadActions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 32rpx;
+}
+
+.primaryBtn {
+  flex: 1;
+  height: 88rpx;
+  @include ink-button;
+}
+
+.primaryBtnText {
+  color: $color-text-white;
+  font-size: 25rpx;
+  letter-spacing: 3rpx;
+}
+
+.ghostBtn {
+  flex: 1;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-lg;
+  background: transparent;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    transform: scale(0.96);
+    background: $color-bg-hover;
+  }
+}
+
+.ghostBtnText {
+  color: $color-primary;
+  font-size: 25rpx;
+  letter-spacing: 2rpx;
+}
+
+.uploadFoot {
+  display: block;
+  margin-top: 26rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid $color-divider;
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+  line-height: 1.7;
+}
+
+// 已选照片预览
+.previewBlock {
+  margin-top: 32rpx;
+}
+
+.previewHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.previewLabel {
+  @include micro-label(19rpx, 2rpx);
+  color: $color-text-tertiary;
+}
+
+.previewChange {
+  padding: 6rpx 12rpx;
+  color: $color-primary;
+  font-size: 22rpx;
+  letter-spacing: 1rpx;
+  transition: opacity $transition-fast;
+
+  &:active {
+    opacity: 0.55;
+  }
+}
+
+.previewFrame {
+  margin-top: 12rpx;
+  padding: 10rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-card;
+  background: $color-bg-card;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: 440rpx;
+  background: $color-bg-page;
+}
+
+.recognizeRow {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.recognizeBtn {
+  flex: 1;
+}
+
+.btnDisabled {
+  opacity: 0.55;
+}
+
+// 识别中 / 错误提示
+.loadingCard {
+  margin-top: 28rpx;
+  padding: 26rpx 28rpx;
+  border-top: 2rpx solid $color-rule-strong;
+  background: $color-bg-card;
+}
+
+.loadingTitle {
+  display: block;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 28rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 1rpx;
+  animation: loadingPulse 1.4s ease-in-out infinite;
+}
+
+.loadingText {
+  display: block;
+  margin-top: 8rpx;
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  line-height: 1.7;
+}
+
+@keyframes loadingPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.errorBox {
+  margin-top: 28rpx;
+  padding: 20rpx 24rpx;
+  border: 1rpx solid rgba(162, 59, 46, 0.35);
+  border-radius: $radius-sm;
+  background: rgba(162, 59, 46, 0.06);
+}
+
+.errorText {
+  color: $color-error;
+  font-size: 22rpx;
+  line-height: 1.7;
+}
+
+// 识别结果
+.results {
+  margin-top: 44rpx;
+}
+
+.resultsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding-bottom: 14rpx;
+  border-bottom: 2rpx solid $color-rule-strong;
+}
+
+.resultsTitle {
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 34rpx;
+  font-weight: $font-weight-bold;
+  letter-spacing: 2rpx;
+}
+
+.resultsMeta {
+  @include micro-label(18rpx, 1rpx);
+  color: $color-text-tertiary;
+}
+
+.resultsHint {
+  display: block;
+  margin-top: 14rpx;
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.filteredNote {
+  display: block;
+  margin-top: 8rpx;
+  color: $color-warning;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.savedNote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 18rpx;
+  padding: 18rpx 22rpx;
+  background: $color-bg-tint;
+  border-radius: $radius-sm;
+}
+
+.savedNoteText {
+  color: $color-text-secondary;
+  font-size: 22rpx;
+}
+
+.savedNoteLink {
+  flex-shrink: 0;
+  color: $color-primary;
+  font-size: 22rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 1rpx;
+
+  &:active {
+    opacity: 0.6;
+  }
+}
+
+.resultItem {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid $color-border;
+}
+
+.resultTop {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.resultIndex {
+  flex-shrink: 0;
+  width: 44rpx;
+  @include micro-label(19rpx, 1rpx);
+  color: $color-text-tertiary;
+}
+
+.wordInput {
+  flex: 1;
+  min-width: 0;
+  height: 64rpx;
+  padding: 0 8rpx;
+  border-bottom: 1rpx solid $color-border;
+  background: transparent;
+  color: $color-text-primary;
+  font-family: $font-word;
+  font-size: 34rpx;
+  font-weight: $font-weight-semibold;
+  line-height: 64rpx;
+}
+
+.inputPlaceholder {
+  color: $color-text-disabled;
+  font-size: 26rpx;
+  font-weight: $font-weight-normal;
+}
+
+.confTag {
+  flex-shrink: 0;
+  padding: 4rpx 10rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-xs;
+  color: $color-text-tertiary;
+  font-family: $font-mono;
+  font-size: 18rpx;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.confLow {
+  border-color: rgba(154, 123, 46, 0.45);
+  background: rgba(154, 123, 46, 0.08);
+  color: $color-warning;
+}
+
+.removeBtn {
+  flex-shrink: 0;
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-round;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    transform: scale(0.86);
+    background: rgba(176, 74, 47, 0.1);
+  }
+}
+
+.removeIcon {
+  color: $color-text-tertiary;
+  font-size: 34rpx;
+  line-height: 1;
+}
+
+.resultMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 12rpx;
+  padding-left: 56rpx;
+}
+
+.tagLib,
+.tagOut {
+  flex-shrink: 0;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-xs;
+  font-size: 19rpx;
+  line-height: 1.5;
+}
+
+.tagLib {
+  border: 1rpx solid rgba(63, 107, 74, 0.4);
+  color: $color-success;
+}
+
+.tagOut {
+  border: 1rpx solid rgba(154, 123, 46, 0.4);
+  color: $color-warning;
+}
+
+.metaText {
+  color: $color-text-secondary;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.metaMuted {
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+}
+
+.metaCorrected {
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+}
+
+.candidates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 14rpx;
+  padding-left: 56rpx;
+}
+
+.candLabel {
+  @include micro-label(18rpx, 1rpx);
+  color: $color-text-tertiary;
+}
+
+.candChip {
+  padding: 8rpx 18rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    transform: scale(0.94);
+    background: $color-bg-hover;
+  }
+}
+
+.candChipRaw {
+  border-style: dashed;
+}
+
+.candText {
+  color: $color-text-primary;
+  font-family: $font-word;
+  font-size: 26rpx;
+  line-height: 1.3;
+}
+
+.candRawText {
+  color: $color-text-secondary;
+  font-family: $font-sans;
+  font-size: 22rpx;
+}
+
+// 手动添加没识别上的单词/词组
+.manualBlock {
+  margin-top: 44rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid $color-border;
+}
+
+.manualHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.manualTitle {
+  flex-shrink: 0;
+  color: $color-text-primary;
+  font-family: $font-serif;
+  font-size: 30rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
+}
+
+.manualHint {
+  flex: 1;
+  min-width: 0;
+  color: $color-text-tertiary;
+  font-size: 20rpx;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.manualRow {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.manualInput {
+  flex: 1;
+  min-width: 0;
+  height: 80rpx;
+  padding: 0 20rpx;
+  border: 1rpx solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  color: $color-text-primary;
+  font-family: $font-word;
+  font-size: 30rpx;
+  line-height: 80rpx;
+}
+
+.manualBtn {
+  flex-shrink: 0;
+  height: 80rpx;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid $color-primary;
+  border-radius: $radius-sm;
+  background: $color-bg-accent-soft;
+  transition: transform $transition-fast, background-color $transition-fast;
+
+  &:active {
+    transform: scale(0.92);
+    background: rgba(176, 74, 47, 0.16);
+  }
+}
+
+.manualBtnText {
+  color: $color-primary;
+  font-size: 25rpx;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 2rpx;
+}
+
+// 底部固定保存栏
+.actionBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 18rpx $page-padding calc(18rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid $color-border;
+  background: $color-bg-page;
+}
+
+.actionInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+}
+
+.actionCount {
+  @include serif-figure(40rpx);
+  color: $color-primary;
+}
+
+.actionHint {
+  color: $color-text-tertiary;
+  font-size: 21rpx;
+}
+
+.saveBtn {
+  flex-shrink: 0;
+  height: 88rpx;
+  padding: 0 40rpx;
+  @include ink-button;
+}
+
+.saveBtnDisabled {
+  opacity: 0.45;
+}
+
+.saveBtnText {
+  color: $color-text-white;
+  font-size: 25rpx;
+  letter-spacing: 2rpx;
+}

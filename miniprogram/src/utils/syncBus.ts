@@ -1,5 +1,12 @@
 // 本地数据变更总线：storage 写入后广播，云同步据此安排上传
-export type LocalChangeKind = 'progress' | 'settings' | 'activity' | 'favorites' | 'clear' | 'cloud';
+export type LocalChangeKind =
+  | 'progress'
+  | 'settings'
+  | 'activity'
+  | 'favorites'
+  | 'notebook'
+  | 'clear'
+  | 'cloud';
 
 type LocalChangeListener = (kind: LocalChangeKind) => void;
 

@@ -18,6 +18,7 @@ export const STORAGE_KEYS = {
   introSeen: `${PREFIX}:introSeen`,
   userProfile: `${PREFIX}:userProfile`,
   favorites: `${PREFIX}:favorites`,
+  notebook: `${PREFIX}:notebook`,
   // 词库本地缓存：微信单条 storage 上限约 1MB，全量词库按首字母拆成多个 key
   wordCacheMeta: `${PREFIX}:wordCache:meta`,
   wordCacheLetter: (letter: string) => `${PREFIX}:wordCache:${letter}`,

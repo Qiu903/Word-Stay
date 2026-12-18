@@ -21,8 +21,11 @@ import type { UserProfile } from '@/utils/userProfile';
 import WordsLoading from '@/components/WordsLoading';
 import gearIcon from '@/assets/icons/gear.png';
 import starEntryIcon from '@/assets/icons/star-entry.png';
+import editIcon from '@/assets/icons/edit.png';
 import { loadFavorites } from '@/utils/favorites';
 import type { FavoriteItem } from '@/utils/favorites';
+import { loadNotebook } from '@/utils/notebook';
+import type { NotebookWord } from '@/utils/notebook';
 import styles from './index.module.scss';
 
 function heatLevel(count: number, max: number): number {
@@ -60,7 +63,11 @@ const MinePage: React.FC = () => {
   const [deleting, setDeleting] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [favorites, setFavorites] = useState<FavoriteItem[]>(() => loadFavorites());
-  useDidShow(() => setFavorites(loadFavorites()));
+  const [notebook, setNotebook] = useState<NotebookWord[]>(() => loadNotebook());
+  useDidShow(() => {
+    setFavorites(loadFavorites());
+    setNotebook(loadNotebook());
+  });
   useEffect(() => {
     let alive = true;
     loadProfile()
@@ -321,6 +328,26 @@ const MinePage: React.FC = () => {
           <View className={classnames(styles.heatDot, styles.heat3)} />
           <Text className={styles.heatLegendText}>多</Text>
         </View>
+      </View>
+
+      <Text className={styles.groupLabel}>手写识词</Text>
+
+      <View
+        className={styles.settingsEntry}
+        onClick={() => Taro.navigateTo({ url: '/pages/scan/index' })}
+      >
+        <View className={styles.settingsEntryMain}>
+          <Image className={styles.settingsIcon} src={editIcon} mode="aspectFit" />
+          <View className={styles.settingsEntryText}>
+            <Text className={styles.settingsEntryLabel}>拍照识词</Text>
+            <Text className={styles.settingsEntryHint}>
+              {notebook.length
+                ? `生词本已存 ${notebook.length} 张卡片 · 上传单词本照片识别`
+                : '上传手写单词本照片，识别成单词卡'}
+            </Text>
+          </View>
+        </View>
+        <Text className={styles.settingsEntryArrow}>›</Text>
       </View>
 
       <Text className={styles.groupLabel}>收藏与设置</Text>

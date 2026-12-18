@@ -1,0 +1,302 @@
+[
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-000.png",
+    "line": 0,
+    "box": [
+      135,
+      306,
+      482,
+      416
+    ],
+    "truth": "deliberate"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-001.png",
+    "line": 1,
+    "box": [
+      157,
+      464,
+      358,
+      555
+    ],
+    "truth": "uphold"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-002.png",
+    "line": 2,
+    "box": [
+      176,
+      605,
+      462,
+      712
+    ],
+    "truth": "handicap"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-003.png",
+    "line": 3,
+    "box": [
+      193,
+      750,
+      377,
+      837
+    ],
+    "truth": "dealer"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-004.png",
+    "line": 4,
+    "box": [
+      214,
+      885,
+      463,
+      979
+    ],
+    "truth": "dazzle"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-005.png",
+    "line": 5,
+    "box": [
+      223,
+      1029,
+      469,
+      1098
+    ],
+    "truth": "hamper"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-006.png",
+    "line": 6,
+    "box": [
+      248,
+      1159,
+      571,
+      1244
+    ],
+    "truth": "fabricate"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-007.png",
+    "line": 7,
+    "box": [
+      243,
+      1286,
+      400,
+      1375
+    ],
+    "truth": "abide"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-008.png",
+    "line": 8,
+    "box": [
+      261,
+      1427,
+      466,
+      1502
+    ],
+    "truth": "gamble"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-009.png",
+    "line": 9,
+    "box": [
+      257,
+      1555,
+      537,
+      1628
+    ],
+    "truth": "manifest"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-010.png",
+    "line": 10,
+    "box": [
+      269,
+      1687,
+      665,
+      1752
+    ],
+    "truth": "manifest"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-011.png",
+    "line": 11,
+    "box": [
+      288,
+      1806,
+      685,
+      1874
+    ],
+    "truth": "manipulate"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-012.png",
+    "line": 12,
+    "box": [
+      286,
+      1926,
+      607,
+      1996
+    ],
+    "truth": "massacre"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-013.png",
+    "line": 13,
+    "box": [
+      318,
+      2045,
+      507,
+      2101
+    ],
+    "truth": "spare"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-014.png",
+    "line": 14,
+    "box": [
+      329,
+      2176,
+      558,
+      2233
+    ],
+    "truth": "glamour"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-015.png",
+    "line": 15,
+    "box": [
+      309,
+      2291,
+      600,
+      2376
+    ],
+    "truth": "offspring"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-016.png",
+    "line": 16,
+    "box": [
+      317,
+      2405,
+      455,
+      2455
+    ],
+    "truth": "levy"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-017.png",
+    "line": 17,
+    "box": [
+      319,
+      2534,
+      492,
+      2587
+    ],
+    "truth": "harsh"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-018.png",
+    "line": 18,
+    "box": [
+      327,
+      2644,
+      524,
+      2703
+    ],
+    "truth": "offset"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-019.png",
+    "line": 19,
+    "box": [
+      298,
+      2754,
+      572,
+      2839
+    ],
+    "truth": "paralyse"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-020.png",
+    "line": 20,
+    "box": [
+      315,
+      2866,
+      576,
+      2947
+    ],
+    "truth": "gigantic"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-021.png",
+    "line": 21,
+    "box": [
+      290,
+      2992,
+      593,
+      3050
+    ],
+    "truth": "mandate"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-022.png",
+    "line": 22,
+    "box": [
+      287,
+      3104,
+      496,
+      3161
+    ],
+    "truth": "patch"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-023.png",
+    "line": 23,
+    "box": [
+      326,
+      3220,
+      605,
+      3276
+    ],
+    "truth": "perceive"
+  },
+  {
+    "page": "4ae78f8a301e",
+    "file": "test/4ae78f8a301e/4ae78f8a301e-024.png",
+    "line": 24,
+    "box": [
+      330,
+      3334,
+      525,
+      3386
+    ],
+    "truth": "scorn"
+  }
+]

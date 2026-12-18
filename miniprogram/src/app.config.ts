@@ -7,6 +7,8 @@ export default defineAppConfig({
     'pages/detail/index',
     'pages/favorites/index',
     'pages/study/index',
+    'pages/scan/index',
+    'pages/notebook/index',
   ],
   window: {
     backgroundTextStyle: 'light',

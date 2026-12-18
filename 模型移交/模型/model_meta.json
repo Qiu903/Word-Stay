@@ -1,0 +1,157 @@
+{
+  "model_name": "word_ctc_tuned",
+  "task": "handwritten English word recognition (word-level, CNN + CTC)",
+  "source_checkpoint": "checkpoints/iam_full/tuned_synth/best.pt",
+  "files": {
+    "pytorch_checkpoint": {
+      "path": "word_ctc.pt",
+      "size": 5298618,
+      "sha256": "6fcf2c9978d232b5607f01217dfed41afee0ae4ea6dc2070a64e8474bac7997d"
+    },
+    "onnx_fp32": {
+      "path": "word_ctc.onnx",
+      "size": 5274554,
+      "sha256": "b7e0b02326ddcf1ea175ce68dd9d85660481b49f9c64055127110693841af768"
+    },
+    "onnx_int8_experimental": {
+      "path": "word_ctc.int8.onnx",
+      "size": 1345487,
+      "sha256": "afad38ad053666838295896524d168863c14f5a6db1bb970a4944be458a8be8c"
+    }
+  },
+  "input": {
+    "name": "input",
+    "dtype": "float32",
+    "shape": [
+      1,
+      1,
+      32,
+      128
+    ],
+    "format": "single-channel grayscale word image",
+    "resize_pad_rule": "保持宽高比缩放到高 32，宽度取 min(128, round(w * 32 / h))，右侧补白 255 到 128 宽",
+    "normalization": "(pixel / 255.0 - 0.5) / 0.5，范围 [-1, 1]"
+  },
+  "output": {
+    "name": "logits",
+    "dtype": "float32",
+    "shape": [
+      1,
+      32,
+      55
+    ],
+    "meaning": "CTC 字符 logits，时间步 T=32，类别数 C=55；索引 0 为 blank，索引 i+1 对应 charset[i]"
+  },
+  "charset": [
+    "'",
+    "-",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z",
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+  ],
+  "charset_size": 54,
+  "blank_index": 0,
+  "num_classes": 55,
+  "training": {
+    "checkpoint_epoch": 12,
+    "checkpoint_val_wra": 0.534506640593172,
+    "checkpoint_val_cer": 0.1647769738411386,
+    "data_pipeline": "完整 IAM 正版词级数据 + 强干扰合成手写数据微调（tuned_synth）",
+    "iac": "IAM 仅限非商业研究用途"
+  },
+  "onnx": {
+    "opset": [
+      [
+        "ai.onnx",
+        11
+      ]
+    ],
+    "ops": [
+      "Conv",
+      "MaxPool",
+      "Relu",
+      "Squeeze",
+      "Transpose",
+      "Unsqueeze"
+    ],
+    "fp32_max_abs_diff_vs_pytorch_random": 1.1444e-05,
+    "int8_note": "int8 为动态量化实验产物；当前环境 onnxruntime CPUExecutionProvider 加载时报 ConvInteger NOT_IMPLEMENTED，端侧未验证，优先使用 fp32"
+  },
+  "evaluation_on_real_page_test_clean_182_words": {
+    "note": "182 个真实手写词图（已切好，data/real_page_test_clean/test.txt），两套纠错口径结果不同，原因是 evaluate.py 会把词统一小写后比较，而 src/lexicon.py 会保留原识别结果的大小写模式",
+    "raw_onnx_fp32": {
+      "wra": 0.3516,
+      "cer": 0.1943
+    },
+    "production_lexicon_corrected_src_lexicon_py": {
+      "wra": 0.6703,
+      "cer": 0.116,
+      "lexicon_words": 160
+    },
+    "evaluate_py_lowercase_comparison": {
+      "raw_wra": 0.352,
+      "raw_cer": 0.194,
+      "corrected_wra": 0.786,
+      "corrected_cer": 0.098,
+      "lexicon_words": 160
+    },
+    "fp32_onnx_vs_pytorch_same_predictions": true
+  },
+  "javascript_reference_check": {
+    "file": "代码/miniapp_reference/word_infer.js",
+    "tested_on": "验证样例/词图/4ae78f8a301e-000.png",
+    "raw_text_js": "deliberate",
+    "raw_text_python": "deliberate",
+    "preprocess_tensor_max_abs_diff": 0.0078432,
+    "note": "RGB 灰度化与双线性缩放按 Pillow 规则实现，误差约 1 个灰度级；CTC 解码与词表纠错结果与 Python 一致"
+  }
+}

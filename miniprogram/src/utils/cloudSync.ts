@@ -15,6 +15,7 @@ import {
 import { emitLocalChange, onLocalChange } from './syncBus';
 import { loadFavorites, saveFavorites } from './favorites';
 import type { FavoriteItem } from './favorites';
+import { loadNotebook, mergeNotebook, saveNotebook } from './notebook';
 
 // 微信原生云开发对象，仅在 weapp 且配置了云环境时可用
 declare const wx: any;
@@ -208,6 +209,12 @@ async function pullAndMerge(): Promise<void> {
     if (favoritesChanged) {
       saveFavorites(mergedFavorites);
     }
+
+    const localNotebook = loadNotebook();
+    const { merged: mergedNotebook, changed: notebookChanged } = mergeNotebook(localNotebook, meta.notebook);
+    if (notebookChanged) {
+      saveNotebook(mergedNotebook);
+    }
   }
 
   const remoteSettingsAt = Number(meta.settingsUpdatedAt) || 0;
@@ -230,6 +237,7 @@ async function doPush(): Promise<void> {
     settings: loadSettings(),
     activity: loadActivity(),
     favorites: loadFavorites(),
+    notebook: loadNotebook(),
     settingsUpdatedAt: loadSettingsUpdatedAt(),
     updatedAt: now,
   };
