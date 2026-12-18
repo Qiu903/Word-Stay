@@ -9,9 +9,12 @@
  *
  * 真机预览：
  *   1. 电脑与手机连同一 Wi-Fi，服务改为 serve.py --host 0.0.0.0
- *   2. 把下面的地址改成电脑局域网 IP（启动服务时会打印），如 http://192.168.1.20:8765
+ *   2. 把下面的地址临时改成电脑局域网 IP（启动服务时会打印），如 http://192.168.1.20:8765
+ *
+ * 部署到云端后：
+ *   把下面的地址改成云托管的 HTTPS 域名，并在小程序后台配置 request / uploadFile 合法域名
  */
-// 当前电脑（vivo S19 热点）的局域网 IP，真机预览时使用；回到仅本机调试可改回 127.0.0.1
-export const OCR_API_BASE = 'http://10.239.12.89:8765';
+// 默认本机地址，不要把个人局域网 IP 提交到仓库
+export const OCR_API_BASE = 'http://127.0.0.1:8765';
 export const OCR_PAGE_ENDPOINT = `${OCR_API_BASE}/api/page-ocr`;
 export const OCR_HEALTH_ENDPOINT = `${OCR_API_BASE}/api/health`;

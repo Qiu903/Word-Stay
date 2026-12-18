@@ -33,12 +33,18 @@ data/*.bak[0-9]*
 # 编辑器本地配置
 .vscode/
 
+# 本地 Agent / 技能缓存与规格文档（仅本地保留，不随仓库公开）
+.trae/
+.agents/
+
 # 小程序构建与本地预览产物
 miniprogram/node_modules/
 miniprogram/dist/
 miniprogram/dist-h5/
 miniprogram/.pai/
 miniprogram/.auth/
+# 微信开发者工具自动生成的本地凭证（含代码上传私钥 private.key），绝对不要提交
+miniprogram/.miniapp/
 # 微信开发者工具本地私有配置，不要提交
 miniprogram/project.private.config.json
 project.private.config.json
