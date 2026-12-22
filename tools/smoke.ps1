@@ -1,4 +1,4 @@
-# 词住会 · 冒烟测试（Windows PowerShell）
+# 词块随身记 · 冒烟测试（Windows PowerShell）
 # 用法：powershell -ExecutionPolicy Bypass -File tools\smoke.ps1
 # 前置：本地服务已启动（推荐 tools\serve_nocache.py）
 

@@ -1,12 +1,50 @@
-# Python
-__pycache__/
-*.pyc
+# ============================================
+# 词块随身记 · Git 忽略规则
+# 入库：源码、词库数据、模型权重、品牌物料、文档
+# 不入库：依赖、构建产物、本地凭证、缓存、可重建的大文件
+# ============================================
 
-# 临时文件
+# ---------- 系统与编辑器 ----------
+Thumbs.db
+Desktop.ini
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# ---------- Node / Taro 依赖、构建产物与缓存 ----------
+node_modules/
+miniprogram/dist/
+miniprogram/dist-h5/
+miniprogram/.swc/
+miniprogram/.temp/
+miniprogram/.cache/
+*.tsbuildinfo
+.eslintcache
+
+# ---------- 临时文件与日志 ----------
 tmp_*
 *.log
+*.tmp
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# 环境变量与密钥文件（避免 API Key / 证书误提交）
+# ---------- 环境变量与密钥文件（避免 API Key / 证书误提交） ----------
 .env
 .env.*
 *.key
@@ -14,40 +52,37 @@ tmp_*
 *.p12
 *.pfx
 
-# SQLite 运行时副产物
-*.db-wal
-*.db-shm
+# ---------- 微信开发者工具本地凭证与私有配置 ----------
+# .miniapp 内含代码上传私钥 private.key、credentials 与本地编译产物，绝对不要提交
+.miniapp/
+miniprogram/.auth/
+# 微信开发者工具本地私有配置（含不校验域名等本机设置），不要提交
+project.private.config.json
 
-# ECDICT 原始数据（体积大，按《词库导入指南》重新下载）
-data/_ecdict/
-
-# 工具生成的分享包与截图
+# ---------- 本地 Agent / 技能 / 截图缓存（仅本地保留，不随仓库公开） ----------
+.trae/
+.agents/
+.pai/
 .trae-html-share-packages/
 .screenshots/
+.shots/
+.uploads/
 
+# ---------- SQLite 运行时副产物 ----------
+*.db-wal
+*.db-shm
+*.db-journal
+
+# ---------- 词库工作区：体积大 / 可重建数据 ----------
+# ECDICT 原始数据（体积大，按《词库导入指南》重新下载）
+data/_ecdict/
+# 云端词库导出物（体积大，按需重新生成）
+data/cloud_words_library*.json
 # 词库备份与迁移快照（体积大，本地保留即可）
 data/_legacy/
 data/*.bak
 data/*.bak[0-9]*
 
-# 编辑器本地配置
-.vscode/
-
-# 本地 Agent / 技能缓存与规格文档（仅本地保留，不随仓库公开）
-.trae/
-.agents/
-
-# 小程序构建与本地预览产物
-miniprogram/node_modules/
-miniprogram/dist/
-miniprogram/dist-h5/
-miniprogram/.pai/
-miniprogram/.auth/
-# 微信开发者工具自动生成的本地凭证（含代码上传私钥 private.key），绝对不要提交
-miniprogram/.miniapp/
-# 微信开发者工具本地私有配置，不要提交
-miniprogram/project.private.config.json
-project.private.config.json
-
-# 云端词库导出物（体积大，按需重新生成）
-data/cloud_words_library*.json
+# ---------- 模型移交：可重新打包的部署产物 ----------
+# 部署包由 Dockerfile + 代码 + 模型 + 词表打包而来，本地保留即可
+模型移交/cizhuhui-ocr-deploy.zip

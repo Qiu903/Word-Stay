@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>词块随身记 · 微信搜一搜海报</title>
+<style>
+  :root {
+    --primary: #b04a2f;
+    --primary-light: #c96a4d;
+    --primary-dark: #8a3822;
+    --paper: #f4efe4;
+    --card: #fbf7ee;
+    --tint: #f3e9d8;
+    --ink: #1f1b16;
+    --ink-2: #5a5048;
+    --ink-3: #8c8175;
+    --line: #e2d9c8;
+    --divider: #ece4d4;
+    --serif: 'Noto Serif SC', 'Songti SC', 'STZhongsong', 'Source Han Serif SC', 'SimSun', serif;
+    --sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --word: 'Times New Roman', 'Georgia', serif;
+    --mono: 'Consolas', 'SF Mono', 'Menlo', 'Courier New', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #cfc7b6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .poster {
+    position: relative;
+    width: 1080px;
+    height: 1440px;
+    overflow: hidden;
+    color: var(--ink);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(880px 620px at 12% 4%, rgba(255, 252, 244, 0.92), rgba(255, 252, 244, 0) 62%),
+      radial-gradient(760px 660px at 98% 46%, rgba(224, 209, 184, 0.42), rgba(224, 209, 184, 0) 66%),
+      radial-gradient(600px 420px at 6% 86%, rgba(226, 213, 190, 0.38), rgba(226, 213, 190, 0) 70%),
+      linear-gradient(180deg, #f5f0e5 0%, #f2ecdf 58%, #efe8d9 100%);
+  }
+
+  /* 纸张颗粒 */
+  .grain {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 272px;
+    z-index: 8;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.16;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+  }
+
+  /* 印刷双线边框（止于底部墨色色带） */
+  .frame {
+    position: absolute;
+    left: 26px; right: 26px; top: 26px; bottom: 272px;
+    border: 1.5px solid rgba(31, 27, 22, 0.68);
+    z-index: 3;
+    pointer-events: none;
+  }
+  .frame::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(31, 27, 22, 0.2);
+  }
+
+  .page {
+    position: relative;
+    z-index: 4;
+    padding: 62px 72px 0;
+  }
+
+  /* ============ 页眉 ============ */
+  .masthead {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 48px;
+  }
+  .mast-seal {
+    width: 46px;
+    height: 46px;
+    display: block;
+  }
+  .mast-brand {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: var(--ink);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .mast-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.28;
+    margin: 0 4px;
+  }
+  .mast-en {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .mast-tag {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    color: var(--ink-2);
+    border: 1px solid rgba(31, 27, 22, 0.38);
+    border-radius: 2px;
+    padding: 5px 10px 5px 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* ============ 主标题区 ============ */
+  .hero {
+    margin-top: 38px;
+  }
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .k-line {
+    width: 44px;
+    height: 2px;
+    background: var(--primary);
+  }
+  .k-cn {
+    font-family: var(--sans);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .k-en {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 3.5px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .headline {
+    margin-top: 16px;
+    font-family: var(--serif);
+    font-size: 104px;
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: 2px;
+    color: var(--ink);
+  }
+  .hl-line {
+    display: block;
+    white-space: nowrap;
+  }
+  .hl-red {
+    font-style: normal;
+    color: var(--primary);
+  }
+  .lead {
+    margin-top: 18px;
+    font-family: var(--sans);
+    font-size: 22px;
+    line-height: 1.72;
+    letter-spacing: 0.6px;
+    color: var(--ink-2);
+  }
+
+  /* ============ 词卡 + 亮点栏 ============ */
+  .stage {
+    margin-top: 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 34px;
+  }
+  .stage-left {
+    width: 598px;
+    flex-shrink: 0;
+  }
+  .card-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    height: 20px;
+  }
+  .cm-mode {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--primary);
+  }
+  .cm-count {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--ink-3);
+  }
+
+  /* 词卡：暖白纸块 + 墨线压顶，直角、极轻阴影 */
+  .card {
+    position: relative;
+    margin-top: 12px;
+    padding: 24px 30px 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ink);
+    border-radius: 3px;
+    box-shadow: 0 24px 36px -30px rgba(31, 27, 22, 0.42);
+  }
+  .wc-wordrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .wc-word {
+    font-family: var(--word);
+    font-size: 74px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: var(--ink);
+  }
+  .wc-phon {
+    font-size: 20px;
+    color: var(--ink-3);
+    letter-spacing: 0.5px;
+    margin-top: 14px;
+  }
+  .wc-audio {
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    background: var(--card);
+  }
+  .wc-audio svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .wc-senses {
+    margin-top: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--divider);
+  }
+  .sense {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    line-height: 1.62;
+  }
+  .sense + .sense { margin-top: 2px; }
+  .pos {
+    flex-shrink: 0;
+    width: 36px;
+    font-family: var(--word);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--primary);
+  }
+  .sense-cn {
+    font-size: 22px;
+    color: var(--ink-2);
+    letter-spacing: 0.5px;
+  }
+
+  .wc-chunk {
+    margin-top: 14px;
+    padding: 13px 20px 15px;
+    background: var(--tint);
+    border-left: 4px solid var(--primary);
+  }
+  .chunk-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chunk-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--primary);
+  }
+  .chunk-kind {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--ink-3);
+  }
+  .chunk-en {
+    margin-top: 6px;
+    font-family: var(--word);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .chunk-cn {
+    margin-top: 2px;
+    font-size: 20px;
+    color: var(--ink-2);
+    letter-spacing: 0.5px;
+  }
+
+  .wc-ex {
+    margin-top: 14px;
+  }
+  .ex-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .tab {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink-3);
+    background: var(--card);
+  }
+  .tab.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--card);
+  }
+  .ex-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: var(--ink-3);
+  }
+  .ex-en {
+    margin-top: 11px;
+    font-family: var(--word);
+    font-size: 24px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+  .ex-en mark {
+    background: rgba(176, 74, 47, 0.13);
+    color: inherit;
+    padding: 1px 2px;
+    border-radius: 2px;
+  }
+  .ex-cn {
+    margin-top: 5px;
+    font-size: 18px;
+    line-height: 1.55;
+    letter-spacing: 0.5px;
+    color: var(--ink-2);
+  }
+
+  .wc-foot {
+    margin-top: 12px;
+    padding-top: 11px;
+    border-top: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .foot-hint {
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: var(--ink-3);
+  }
+  .rate {
+    display: flex;
+    gap: 6px;
+  }
+  .rate span {
+    font-size: 13px;
+    line-height: 1;
+    letter-spacing: 1px;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink-2);
+    background: var(--card);
+  }
+  .rate span:last-child {
+    border-color: rgba(31, 27, 22, 0.55);
+    color: var(--ink);
+  }
+
+  /* 右侧亮点栏 */
+  .rail {
+    flex: 1;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .rail-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 20px;
+  }
+  .rail-head-cn {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .rail-head-line {
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+    opacity: 0.25;
+  }
+  .rail-head-en {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .rail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 18px;
+  }
+  .feat {
+    display: flex;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+  }
+  .feat-no {
+    flex-shrink: 0;
+    width: 26px;
+    padding-top: 5px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--primary);
+  }
+  .feat-body { flex: 1; min-width: 0; }
+  .feat-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+  .feat-desc {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 1.72;
+    letter-spacing: 0.3px;
+    color: var(--ink-2);
+  }
+
+  /* Leitner 阶梯 */
+  .ladder {
+    margin-top: 11px;
+  }
+  .ladder-cells {
+    display: flex;
+    gap: 5px;
+  }
+  .ladder-cells span {
+    flex: 1;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    border: 1px solid rgba(176, 74, 47, 0.28);
+    border-radius: 2px;
+    color: var(--ink);
+  }
+  .ladder-cells span:nth-child(1) { background: rgba(176, 74, 47, 0.06); }
+  .ladder-cells span:nth-child(2) { background: rgba(176, 74, 47, 0.09); }
+  .ladder-cells span:nth-child(3) { background: rgba(176, 74, 47, 0.13); }
+  .ladder-cells span:nth-child(4) { background: rgba(176, 74, 47, 0.19); }
+  .ladder-cells span:nth-child(5) { background: rgba(176, 74, 47, 0.27); }
+  .ladder-cells span:nth-child(6) { background: rgba(176, 74, 47, 0.4); }
+  .ladder-cells span:nth-child(7) {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--card);
+  }
+  .ladder-note {
+    margin-top: 6px;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    color: var(--ink-3);
+  }
+
+  /* ============ 右上印章 ============ */
+  .seal-stamp {
+    position: absolute;
+    top: 168px;
+    right: 66px;
+    width: 138px;
+    height: 138px;
+    z-index: 5;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 8px 12px rgba(31, 27, 22, 0.16));
+  }
+
+  /* 侧边竖排小字 */
+  .side-note {
+    position: absolute;
+    top: 420px;
+    right: 38px;
+    z-index: 5;
+    writing-mode: vertical-rl;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 5px;
+    color: rgba(31, 27, 22, 0.36);
+    white-space: nowrap;
+  }
+
+  /* ============ 底部墨色 CTA 区 ============ */
+  .band {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 272px;
+    z-index: 9;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 0 60px 0 66px;
+    color: var(--card);
+    background-color: var(--ink);
+    background-image: linear-gradient(118deg, #262019 0%, #1f1b16 52%, #17130f 100%);
+  }
+  .band-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .band-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #d9957e;
+    line-height: 1;
+  }
+  .band-kicker::before {
+    content: '';
+    width: 26px;
+    height: 2px;
+    background: var(--primary-light);
+  }
+  .band-title {
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: 3px;
+    color: var(--card);
+    white-space: nowrap;
+  }
+  .band-sub {
+    margin-top: 14px;
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.5;
+    letter-spacing: 1.2px;
+    color: rgba(251, 247, 238, 0.62);
+    white-space: nowrap;
+  }
+  .promo {
+    display: block;
+    align-self: center;
+    width: 600px;
+    height: auto;
+    flex-shrink: 0;
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.42));
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="grain"></div>
+  <div class="frame"></div>
+
+  <img class="seal-stamp" src="./词块随身记-logo-seal-512.png" alt="词块随身记印章">
+  <div class="side-note">WORDS STAY · 词块随身记 · 微信小程序</div>
+
+  <div class="page">
+    <header class="masthead">
+      <img class="mast-seal" src="./词块随身记-logo-seal-512.png" alt="">
+      <span class="mast-brand">词块随身记</span>
+      <span class="mast-rule"></span>
+      <span class="mast-en">WORDS STAY</span>
+      <span class="mast-tag">微信小程序</span>
+    </header>
+
+    <section class="hero">
+      <div class="kicker">
+        <span class="k-line"></span>
+        <span class="k-cn">微信搜一搜 · 英语词块学习</span>
+        <span class="k-en">SEARCH · LEARN · REVIEW</span>
+      </div>
+      <h1 class="headline">
+        <span class="hl-line">今天，先记住</span>
+        <span class="hl-line">一个<em class="hl-red">词块</em>。</span>
+      </h1>
+      <p class="lead">
+        以「词块」为最小单位、按间隔复习推进的英语学习小程序。<br>
+        把单词放回语境里，每天一点，记得更久。
+      </p>
+    </section>
+
+    <section class="stage">
+      <div class="stage-left">
+        <div class="card-meta">
+          <span class="cm-mode">今日学习 · STUDY</span>
+          <span class="cm-count">04 / 18</span>
+        </div>
+
+        <article class="card">
+          <div class="wc-wordrow">
+            <span class="wc-word">absorb</span>
+            <span class="wc-phon">/əbˈzɔːb/</span>
+            <span class="wc-audio" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#1f1b16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9.5v5h3.2l4.3 3.5V6L7.2 9.5H4z"/>
+                <path d="M15 9.2a4 4 0 0 1 0 5.6"/>
+                <path d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="wc-senses">
+            <div class="sense"><span class="pos">vt.</span><span class="sense-cn">吸收；使全神贯注</span></div>
+            <div class="sense"><span class="pos">vt.</span><span class="sense-cn">理解；掌握</span></div>
+          </div>
+
+          <div class="wc-chunk">
+            <div class="chunk-head">
+              <span class="chunk-label">CORE CHUNK · 核心词块</span>
+              <span class="chunk-kind">词组</span>
+            </div>
+            <div class="chunk-en">be absorbed in</div>
+            <div class="chunk-cn">全神贯注于；专注于</div>
+          </div>
+
+          <div class="wc-ex">
+            <div class="ex-head">
+              <div class="tabs">
+                <span class="tab active">简单</span>
+                <span class="tab">正常</span>
+                <span class="tab">高级</span>
+              </div>
+              <span class="ex-label">EXAMPLES · 三档例句</span>
+            </div>
+            <p class="ex-en">She was <mark>absorbed in</mark> her book.</p>
+            <p class="ex-cn">她全神贯注地读着书。</p>
+          </div>
+
+          <div class="wc-foot">
+            <span class="foot-hint">回想它的意思，你记得如何？</span>
+            <div class="rate">
+              <span>忘记</span>
+              <span>模糊</span>
+              <span>记得</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="rail">
+        <div class="rail-head">
+          <span class="rail-head-cn">为什么是词块</span>
+          <span class="rail-head-line"></span>
+          <span class="rail-head-en">04 REASONS</span>
+        </div>
+
+        <div class="rail-list">
+          <div class="feat">
+            <span class="feat-no">01</span>
+            <div class="feat-body">
+              <div class="feat-title">以词块为单位</div>
+              <div class="feat-desc">不孤立背单词，记住常用词块，开口、写作直接用得上。</div>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-no">02</span>
+            <div class="feat-body">
+              <div class="feat-title">三档例句带语境</div>
+              <div class="feat-desc">每个词组都配简单、正常、高级例句，看懂真实用法。</div>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-no">03</span>
+            <div class="feat-body">
+              <div class="feat-title">拍照识词</div>
+              <div class="feat-desc">拍下手写单词本，自动识别、校对，收进生词本随时复习。</div>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-no">04</span>
+            <div class="feat-body">
+              <div class="feat-title">间隔复习</div>
+              <div class="feat-desc">按遗忘曲线排好节奏，想不起来的词块明天再来一次。</div>
+              <div class="ladder">
+                <div class="ladder-cells">
+                  <span>1</span><span>1</span><span>2</span><span>4</span><span>7</span><span>15</span><span>30</span>
+                </div>
+                <div class="ladder-note">天 · Leitner 六阶间隔复习</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <footer class="band">
+    <div class="band-left">
+      <div class="band-kicker">微信扫一扫 · 或搜一搜</div>
+      <div class="band-title">词块随身记</div>
+      <div class="band-sub">扫码或搜一搜，今天先记住一个词块。</div>
+    </div>
+    <img class="promo" src="./词块随身记-扫码搜一搜联合素材.png" alt="扫码或微信搜一搜：词块随身记">
+  </footer>
+</div>
+</body>
+</html>

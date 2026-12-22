@@ -9,6 +9,12 @@
   padding: $page-padding;
 }
 
+.logo {
+  width: 120rpx;
+  height: 120rpx;
+  margin-bottom: 28rpx;
+}
+
 .kicker {
   @include micro-label(17rpx, 4rpx);
   color: $color-primary;

@@ -2,6 +2,7 @@ import { WORDS as SEED_WORDS } from '@/data/words';
 import { cloudReady, WORD_LIBRARY_COLLECTION } from '@/config/cloud';
 import { isCloudVerified } from '@/utils/cloudSync';
 import { loadWordCache, saveWordCache } from '@/utils/storage';
+import { compareVersion } from '@/utils/version';
 import type { Word } from '@/types/word';
 
 // 微信原生云开发对象，仅在 weapp 且配置了云环境时可用
@@ -12,7 +13,7 @@ export type WordSource = 'seed' | 'cache' | 'cloud';
 type WordListener = (words: Word[]) => void;
 type ReadyListener = () => void;
 
-// 云端就绪前的占位词库（12 个示例词），正式数据始终以云端 word_library 为准
+// 云端就绪前的占位词库（24 个示例词），正式数据始终以云端 word_library 为准
 let words: Word[] = SEED_WORDS;
 let source: WordSource = 'seed';
 let cachedVersion = '';
@@ -106,13 +107,60 @@ function dedupe(list: Word[]): Word[] {
 // 客户端单次查询返回结果上限 1MB；导出端把单文档控制在 80KB 内，
 // 这里一页取 8 个（约 640KB），既留足余量又把冷启动请求数压到最少
 const CLOUD_PAGE_SIZE = 8;
+const CLOUD_META_PAGE_SIZE = 20;
 const CLOUD_MAX_PAGES = 200;
+
+interface LibraryMetaDoc {
+  version?: string;
+  letter?: string;
+}
+
+// 只取版本号/分片名的轻量元数据：版本没变就不必每次启动都下载几 MB 的单词正文
+async function fetchLibraryMeta(db: any): Promise<{ version: string; docs: LibraryMetaDoc[] }> {
+  const docs: LibraryMetaDoc[] = [];
+  for (let page = 0; page < CLOUD_MAX_PAGES; page += 1) {
+    const { data } = await db
+      .collection(WORD_LIBRARY_COLLECTION)
+      .where({ kind: 'library' })
+      .field({ version: true, letter: true })
+      .orderBy('_id', 'asc')
+      .skip(page * CLOUD_META_PAGE_SIZE)
+      .limit(CLOUD_META_PAGE_SIZE)
+      .get();
+    if (!Array.isArray(data) || data.length === 0) {
+      break;
+    }
+    docs.push(...(data as LibraryMetaDoc[]));
+    if (data.length < CLOUD_META_PAGE_SIZE) {
+      break;
+    }
+  }
+  let version = '';
+  docs.forEach((doc) => {
+    if (doc.version && compareVersion(String(doc.version), version) > 0) {
+      version = String(doc.version);
+    }
+  });
+  return { version, docs };
+}
 
 async function refreshFromCloud(): Promise<void> {
   if (!cloudReady() || !isCloudVerified()) {
     return;
   }
   const db = wx.cloud.database();
+
+  // 第一步：只取版本号（几十条元数据，体积很小）；本地缓存版本已经是最新就结束
+  const meta = await fetchLibraryMeta(db);
+  const maxVersion = meta.version;
+  if (
+    meta.docs.length > 0 &&
+    cachedVersion &&
+    maxVersion &&
+    compareVersion(maxVersion, cachedVersion) <= 0
+  ) {
+    return;
+  }
 
   const docs: any[] = [];
   for (let page = 0; page < CLOUD_MAX_PAGES; page += 1) {
@@ -138,11 +186,25 @@ async function refreshFromCloud(): Promise<void> {
     return;
   }
 
-  let maxVersion = '';
+  // 云端可能残留旧版本文档：只合并当前最新版本的文档，避免旧词条一直留着。
+  // 同时用元数据条数校验新版本是否导入完整（控制台分片导入到一半时不写入本地缓存）。
+  if (maxVersion) {
+    const expected = meta.docs.filter((doc) => String(doc.version || '') === maxVersion).length;
+    const got = docs.filter((doc) => String(doc.version || '') === maxVersion).length;
+    if (expected === 0 || got !== expected) {
+      console.warn('[WordStore] 新版本词库尚未导入完整，跳过本次刷新', got, expected);
+      return;
+    }
+  }
+
+  let foundVersion = '';
   const merged: Word[] = [];
   docs.forEach((doc) => {
-    if (doc.version && String(doc.version) > maxVersion) {
-      maxVersion = String(doc.version);
+    if (maxVersion && String(doc.version || '') !== maxVersion) {
+      return;
+    }
+    if (doc.version && compareVersion(String(doc.version), foundVersion) > 0) {
+      foundVersion = String(doc.version);
     }
     if (Array.isArray(doc.words)) {
       merged.push(...(doc.words as Word[]));
@@ -154,12 +216,8 @@ async function refreshFromCloud(): Promise<void> {
     return;
   }
 
-  // 版本号没变化就不重复写缓存、不触发页面重渲染
-  if (cachedVersion && maxVersion && maxVersion <= cachedVersion) {
-    return;
-  }
-
-  cachedVersion = maxVersion || new Date().toISOString().slice(0, 10);
+  const version = maxVersion || foundVersion || new Date().toISOString().slice(0, 10);
+  cachedVersion = version;
   setWords(unique, 'cloud');
   saveWordCache(cachedVersion, unique);
 }

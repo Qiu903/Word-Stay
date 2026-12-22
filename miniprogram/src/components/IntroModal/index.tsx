@@ -68,7 +68,7 @@ const IntroModal: React.FC<IntroModalProps> = ({ visible, onClose }) => {
     <View className={styles.mask} onClick={onClose}>
       <View className={styles.card} onClick={stop}>
         <Text className={styles.eyebrow}>WELCOME</Text>
-        <Text className={styles.title}>欢迎来到词住会</Text>
+        <Text className={styles.title}>欢迎来到词块随身记</Text>
         <Text className={styles.lead}>先花一分钟，认识一下这个帮你记单词的小工具。</Text>
 
         <ScrollView scrollY className={styles.featureScroll}>

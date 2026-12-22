@@ -50,7 +50,7 @@ const FavoritesPage: React.FC = () => {
           <Image className={styles.emptyIcon} src={starOutlineIcon} mode="aspectFit" />
           <Text className={styles.emptyTitle}>还没有收藏</Text>
           <Text className={styles.emptyText}>
-            在学习和复习页面，点右上角的星星就能把当前词块收进这里。
+            在学习和复习页面，点左上角的星星就能把当前词块收进这里。
           </Text>
           <View className={styles.emptyBtn} onClick={goStudy}>
             <Text className={styles.emptyBtnText}>去学习</Text>

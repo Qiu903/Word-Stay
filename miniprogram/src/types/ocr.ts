@@ -27,3 +27,17 @@ export interface PageOcrResponse {
   lexicon_id: string;
   lexicon_size: number;
 }
+
+// 与 /api/word-lookup 返回保持一致：单词合法性、音标与中文释义
+export interface OcrWordLookupItem {
+  word: string;
+  valid: boolean;
+  phonetic: string;
+  translation: string;
+}
+
+export interface WordLookupResponse {
+  ok: boolean;
+  error?: string;
+  items?: OcrWordLookupItem[];
+}

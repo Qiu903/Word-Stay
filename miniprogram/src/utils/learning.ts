@@ -136,6 +136,8 @@ export function getWeakChunks(words: Word[], progress: ProgressMap): SessionItem
     });
 }
 
+// 到期的词块（包含已到复习日的 stage>=4 词块：仍按 7/15/30 天间隔做保持性复习，
+// 「已掌握」是学习阶段标记，不代表此后永不复习）。
 function getDueItems(all: SessionItem[], progress: ProgressMap, today: string): SessionItem[] {
   return all
     .filter((item) => {
@@ -212,6 +214,7 @@ export function rateChunk(progress: ProgressMap, item: SessionItem, rating: Rati
     correct: (existing ? existing.correct : 0) + (rating === 'good' ? 1 : 0),
     fuzzy: (existing ? existing.fuzzy : 0) + (rating === 'hard' ? 1 : 0),
     wrong: (existing ? existing.wrong : 0) + (rating === 'again' ? 1 : 0),
+    updatedAt: Date.now(),
   };
 
   return {

@@ -1,30 +1,56 @@
-"""手写识词本地 HTTP 服务：把本目录的整页识别链路暴露给词住会小程序。
+"""手写识词本地 HTTP 服务：把本目录的整页识别链路暴露给词块随身记小程序。
 
 用法（在 模型移交/代码 目录）：
     D:\\Miniconda2\\envs\\skl_env\\python.exe serve.py
     D:\\Miniconda2\\envs\\skl_env\\python.exe serve.py --host 0.0.0.0 --port 8765   # 真机预览
 
 接口：
-    GET  /api/health     服务与模型状态
-    POST /api/page-ocr   整页照片识别（multipart/form-data）
-         image       必填，页面照片
+    GET  /api/health     探活（只返回 {ok, service}，不暴露模型信息）
+    POST /api/page-ocr   整页照片识别（multipart/form-data 或 application/json）
+         image       必填，页面照片（JSON 上传时用 image_base64）
          layout      wordbook（默认，行首英文 + 右侧中文释义）/ general（每行多个词）
-         lexicon_id  cizhuhui（默认，词住会词库 + 通用词表）/ general / none
+         lexicon_id  cizhuhui（默认，词块随身记词库 + 通用词表）/ general / none
     POST /api/word-ocr   单张词图识别（multipart/form-data，image + lexicon_id）
 
+    JSON 上传（供小程序 wx.cloud.callContainer 免域名调用）：
+         { "image_base64": "...", "layout": "wordbook", "lexicon_id": "cizhuhui", "filename": "page.jpg" }
+
+    分片异步识别（callContainer 单次请求上限 100KB、网关超时上限 15 秒）：
+         POST /api/page-ocr-chunk   JSON: upload_id / chunk_index / chunk_total / chunk_base64 / layout / lexicon_id
+                                    收齐前返回 {received, chunk_total}，收齐后返回 {job_id}
+         GET  /api/page-ocr-result/<job_id>   返回 {status: pending} 或 {status: done, result} 或 {status: error, error}
+         POST /api/word-lookup      JSON: { "words": ["abide", ...] }（最多 30 个）
+                                    返回每个词的 {word, valid, phonetic, translation}，用于给词库未收录的词补释义
+
 只依赖标准库与 requirements.txt 里已有的 torch / pillow / numpy，无需额外装包。
+
+云端部署（环境变量，命令行参数优先级更高）：
+    PORT / OCR_PORT       监听端口，云托管一般注入 PORT
+    OCR_HOST              监听地址，容器内用 0.0.0.0
+    OCR_MODEL             模型路径（默认 模型/word_ctc.pt）
+    OCR_LEXICON_DIR       词表目录（默认 词表）
+    OCR_DEVICE            cpu / cuda（默认自动）
+    OCR_DEV_ALLOW_ANONYMOUS  仅本地开发设为 1：放行没有 X-WX-OPENID 的请求（按 IP 限流）。
+                          线上不要设置：服务只信任云托管网关注入的微信身份请求头。
+    OCR_CORS_ORIGIN       允许跨域的来源（默认不开启 CORS，例：http://127.0.0.1:5173）
+
+安全说明：客户端不再携带任何共享密钥；身份由微信云托管网关在 callContainer 请求中注入
+X-WX-OPENID / X-WX-FROM-OPENID。请勿给该服务绑定公网域名，只允许小程序通过 callContainer 访问。
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import json
+import os
 import socket
 import sys
 import tempfile
 import threading
 import time
 import traceback
+import uuid
 from email.parser import BytesParser
 from email.policy import default as email_policy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -42,9 +68,99 @@ if str(BASE_DIR) not in sys.path:
 from src.lexicon import Lexicon, load_lexicon  # noqa: E402
 from src.page_ocr import load_model, page_to_words, recognize_batch  # noqa: E402
 
-MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+MAX_UPLOAD_BYTES = 8 * 1024 * 1024
+MAX_IMAGE_PIXELS = 24_000_000
+ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP", "BMP", "GIF", "MPO"}
 
-# 默认词表：lexicon_cizhuhui.txt = 词住会词库 3060 词 + 通用词表 10742 词的并集
+# 分片上传与异步识别任务状态（单进程内存态，带 TTL 自动清理）。
+# 小程序 wx.cloud.callContainer 单次请求包上限 100KB、网关超时上限 15 秒，
+# 所以图片按 base64 字符分片上传，云端拼好后放进后台线程识别，客户端轮询结果。
+UPLOAD_STATE: dict[str, dict] = {}
+JOB_STATE: dict[str, dict] = {}
+RATE_STATE: dict[str, list[float]] = {}
+STATE_LOCK = threading.Lock()
+UPLOAD_TTL_SECONDS = 600
+JOB_TTL_SECONDS = 900
+PENDING_JOB_TIMEOUT_SECONDS = 120
+# 限流与并发上限：防止脚本刷接口时占满 CPU/内存
+MAX_CHUNK_CHARS = 100_000
+MAX_CHUNK_COUNT = 100
+# 内存态分片上限：每个未完成上传最多约 10MB base64 字符，8 个并发上传约 80MB 封顶，
+# 避免 1GB 实例被大量未完成上传占满内存；同一用户再限制为 2 个（新上传淘汰本人最旧的）。
+MAX_ACTIVE_UPLOADS = 8
+MAX_ACTIVE_UPLOADS_PER_OWNER = 2
+MAX_PENDING_JOBS = 4
+RATE_LIMIT_JOBS_PER_MIN = 6
+RATE_LIMIT_CHUNKS_PER_MIN = 120
+RATE_LIMIT_RESULTS_PER_MIN = 180
+RATE_LIMIT_LOOKUPS_PER_MIN = 120
+# 单请求同步识别接口（/api/page-ocr、/api/word-ocr）同样按用户限流
+RATE_LIMIT_OCR_PER_MIN = 6
+# 单实例同时在处理的 POST 请求数上限（线程数不会随请求无限增长）
+MAX_CONCURRENT_REQUESTS = 4
+REQUEST_SLOTS = threading.BoundedSemaphore(MAX_CONCURRENT_REQUESTS)
+
+
+class RateLimitError(Exception):
+    """触发频率限制或并发上限，返回 429。"""
+
+
+class JobNotFoundError(Exception):
+    """任务不存在，或不属于当前调用者：统一返回 404，不泄露任务是否存在。"""
+
+
+def rate_limit_allow(key: str, limit: int, window_seconds: float = 60.0) -> bool:
+    """滑动窗口限流：window_seconds 内最多允许 limit 次。"""
+    now = time.time()
+    with STATE_LOCK:
+        hits = [stamp for stamp in RATE_STATE.get(key, []) if now - stamp < window_seconds]
+        if len(hits) >= limit:
+            RATE_STATE[key] = hits
+            return False
+        hits.append(now)
+        RATE_STATE[key] = hits
+        return True
+
+
+def cleanup_stale_state() -> None:
+    now = time.time()
+    with STATE_LOCK:
+        stale_uploads = [
+            key
+            for key, value in UPLOAD_STATE.items()
+            if now - value.get("updated_at", 0) > UPLOAD_TTL_SECONDS
+        ]
+        for key in stale_uploads:
+            UPLOAD_STATE.pop(key, None)
+        for key, value in JOB_STATE.items():
+            if (
+                value.get("status") == "pending"
+                and now - value.get("created_at", now) > PENDING_JOB_TIMEOUT_SECONDS
+            ):
+                value.update(
+                    {
+                        "ok": False,
+                        "status": "error",
+                        "error": "识别超时，请重试",
+                        "finished_at": now,
+                    }
+                )
+        stale_jobs = [
+            key
+            for key, value in JOB_STATE.items()
+            if value.get("finished_at") and now - value["finished_at"] > JOB_TTL_SECONDS
+        ]
+        for key in stale_jobs:
+            JOB_STATE.pop(key, None)
+        stale_rate = [
+            key
+            for key, hits in RATE_STATE.items()
+            if not hits or now - hits[-1] > 3600
+        ]
+        for key in stale_rate:
+            RATE_STATE.pop(key, None)
+
+# 默认词表：lexicon_cizhuhui.txt = 词块随身记词库 3060 词 + 通用词表 10742 词的并集
 LEXICON_FILES = {
     "cizhuhui": "lexicon_cizhuhui.txt",
     "general": "lexicon_general.txt",
@@ -163,6 +279,22 @@ class OcrEngine:
             else:
                 print(f"[警告] 词表不存在，已跳过: {path}", file=sys.stderr)
         self.validator = WordValidator.load(lexicon_dir, self.lexicons)
+        # 离线英汉释义词典（来自 ECDICT，MIT）：给词库未收录的真实单词补上音标和释义
+        self.dict_entries: dict[str, object] = {}
+        dict_path = Path(
+            os.environ.get("OCR_DICT_PATH") or str(lexicon_dir / "dict_compact.json")
+        )
+        if dict_path.exists():
+            try:
+                with dict_path.open(encoding="utf-8") as handle:
+                    loaded = json.load(handle)
+                if isinstance(loaded, dict):
+                    self.dict_entries = loaded
+                    print(f"[词典] 已加载 {len(loaded)} 条释义: {dict_path.name}", flush=True)
+            except Exception as exc:  # noqa: BLE001
+                print(f"[警告] 释义词典加载失败: {dict_path}: {exc}", file=sys.stderr)
+        else:
+            print(f"[警告] 未找到释义词典，未收录词将没有释义: {dict_path}", file=sys.stderr)
 
     def resolve_lexicon(self, lexicon_id: str) -> Lexicon | None:
         if lexicon_id == "none":
@@ -219,13 +351,135 @@ class OcrEngine:
         }
 
 
+def lookup_word_info(engine: OcrEngine, text: str) -> dict:
+    """查询单个词的合法性、音标与中文释义（词典来自 ECDICT）。"""
+    word = (text or "").strip()
+    low = word.lower()
+    entry = engine.dict_entries.get(low)
+    phonetic = ""
+    translation = ""
+    if isinstance(entry, list) and len(entry) >= 2:
+        phonetic = str(entry[0] or "")
+        translation = str(entry[1] or "")
+    elif isinstance(entry, dict):
+        phonetic = str(entry.get("phonetic") or "")
+        translation = str(entry.get("translation") or "")
+    if " " in word:
+        parts = [part for part in word.replace("'", " ").split() if part]
+        valid = bool(parts) and all(engine.validator.is_valid(part) for part in parts)
+    else:
+        valid = engine.validator.is_valid(word)
+    if translation and not valid:
+        valid = True
+    return {
+        "word": word,
+        "valid": bool(valid),
+        "phonetic": phonetic,
+        "translation": translation,
+    }
+
+
+def validate_image_file(path: Path) -> None:
+    """拒绝超大分辨率或非图片格式的输入（只读图片头，避免解压炸弹占满内存）。"""
+    try:
+        with Image.open(path) as image:
+            image_format = (image.format or "").upper()
+            pixels = image.width * image.height
+    except Exception:  # noqa: BLE001
+        raise ValueError("图片无法解析，请换一张照片")
+    if image_format not in ALLOWED_IMAGE_FORMATS:
+        raise ValueError("仅支持 JPG / PNG / WEBP / BMP 图片")
+    if pixels > MAX_IMAGE_PIXELS:
+        raise ValueError("图片分辨率过大，请压缩后再试")
+
+
+def process_page_ocr(
+    engine: OcrEngine, fields: dict[str, str], image: tuple[str, bytes]
+) -> dict:
+    """整页识别主流程（同步接口与异步任务共用）。"""
+    layout = fields.get("layout", "wordbook").lower()
+    if layout not in ("wordbook", "general"):
+        raise ValueError("layout 只支持 wordbook 或 general")
+    lexicon_id = fields.get("lexicon_id", "cizhuhui").lower()
+    lexicon = engine.resolve_lexicon(lexicon_id)
+
+    filename, data = image
+    tmp = tempfile.NamedTemporaryFile(
+        prefix="page_ocr_", suffix=image_suffix(filename, ""), delete=False
+    )
+    tmp_path = Path(tmp.name)
+    try:
+        tmp.write(data)
+        tmp.close()
+        validate_image_file(tmp_path)
+        started = time.perf_counter()
+        boxes, gray_image = engine.recognize_page(tmp_path, layout, lexicon)
+        elapsed_ms = int((time.perf_counter() - started) * 1000)
+    finally:
+        try:
+            tmp.close()
+        except OSError:
+            pass
+        tmp_path.unlink(missing_ok=True)
+
+    # 过滤掉不像真实英文单词的乱码（如 dDu、dNB、hawdlicqff），不呈现给用户
+    kept: list[dict] = []
+    dropped = 0
+    for box in boxes:
+        text = str(box.get("text") or "")
+        if engine.validator.is_valid(text):
+            kept.append(box)
+        else:
+            dropped += 1
+    if dropped:
+        # 只记录数量，不把用户手写内容写进服务端日志
+        print(f"[过滤] 略去 {dropped} 个疑似无效词", flush=True)
+
+    return {
+        "ok": True,
+        "layout": layout,
+        "width": int(gray_image.width),
+        "height": int(gray_image.height),
+        "words": kept,
+        "filtered_count": dropped,
+        "elapsed_ms": elapsed_ms,
+        "lexicon_id": lexicon_id,
+        "lexicon_size": len(lexicon) if lexicon is not None else 0,
+    }
+
+
+def page_job_worker(
+    engine: OcrEngine, job_id: str, fields: dict[str, str], image: tuple[str, bytes]
+) -> None:
+    """后台线程执行整页识别，并把结果写回任务表供客户端轮询。"""
+    try:
+        payload = process_page_ocr(engine, fields, image)
+        result = {"ok": True, "status": "done", "result": payload}
+    except Exception:  # noqa: BLE001
+        # 详细异常只写服务端日志，返回给客户端的统一是通用提示
+        traceback.print_exc()
+        result = {"ok": False, "status": "error", "error": "识别失败，请稍后重试"}
+    with STATE_LOCK:
+        job = JOB_STATE.get(job_id)
+        if job is not None:
+            job.update(result)
+            job["finished_at"] = time.time()
+
+
 class OcrHandler(BaseHTTPRequestHandler):
     server_version = "CizhuhuiOCR/1.0"
+    # 单连接读请求超时（秒）：防止 slowloris / 半开连接长期占用线程
+    timeout = 30
 
     def _cors_headers(self) -> None:
-        self.send_header("Access-Control-Allow-Origin", "*")
+        # 默认不开启 CORS；只有显式配置 OCR_CORS_ORIGIN 时才放行指定来源
+        origin = getattr(self.server, "cors_origin", "")
+        if not origin:
+            return
+        self.send_header("Access-Control-Allow-Origin", origin)
+        self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-WX-SERVICE")
 
     def _send_json(self, status: int, payload: dict) -> None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -233,6 +487,8 @@ class OcrHandler(BaseHTTPRequestHandler):
         self._cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         try:
             self.wfile.write(data)
@@ -245,29 +501,66 @@ class OcrHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", "0")
         self.end_headers()
 
+    def _openid(self) -> str:
+        """微信 callContainer 会注入 X-WX-OPENID（资源复用时为 X-WX-FROM-OPENID）。"""
+        return (
+            self.headers.get("X-WX-OPENID") or self.headers.get("X-WX-FROM-OPENID") or ""
+        ).strip()
+
+    def _client_identity(self) -> str:
+        return self._openid() or f"ip:{self.client_address[0]}"
+
+    def _identity_allowed(self) -> bool:
+        """只接受云托管网关注入的微信身份；本地开发可用 OCR_DEV_ALLOW_ANONYMOUS=1 放行。"""
+        if self._openid():
+            return True
+        return bool(getattr(self.server, "allow_anonymous", False))
+
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path.rstrip("/") or "/"
-        if path != "/api/health":
+        if path.startswith("/api/page-ocr-result/"):
+            if not self._identity_allowed():
+                self._send_json(401, {"ok": False, "error": "缺少微信身份信息，请从小程序内调用"})
+                return
+            job_id = path.rsplit("/", 1)[-1]
+            try:
+                payload = self._get_page_result(job_id, self._client_identity())
+            except RateLimitError as exc:
+                self._send_json(429, {"ok": False, "error": str(exc)})
+                return
+            except JobNotFoundError as exc:
+                self._send_json(404, {"ok": False, "error": str(exc)})
+                return
+            except ValueError as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+                return
+            self._send_json(200, payload)
+            return
+        # / 与 /api/health 都返回健康信息，方便云托管探活
+        if path not in ("/", "/api/health"):
             self._send_json(404, {"ok": False, "error": "接口不存在"})
             return
-        engine: OcrEngine = self.server.engine  # type: ignore[attr-defined]
-        self._send_json(
-            200,
-            {
-                "ok": True,
-                "service": "cizhuhui-ocr",
-                "device": str(engine.device),
-                "model": engine.model_path.name,
-                "charset_size": len(engine.charset.chars),
-                "num_classes": len(engine.charset),
-                "lexicons": {key: len(value) for key, value in engine.lexicons.items()},
-                "valid_words": len(engine.validator),
-            },
-        )
+        # 探活接口不需要鉴权，但不暴露模型、设备、词表规模等内部信息
+        self._send_json(200, {"ok": True, "service": "cizhuhui-ocr"})
 
     def do_POST(self) -> None:  # noqa: N802
-        path = urlparse(self.path).path.rstrip("/")
-        if path not in ("/api/page-ocr", "/api/word-ocr"):
+        # 单实例同时处理的 POST 数量有上限：慢请求/刷接口不会无限开线程占满 CPU
+        if not REQUEST_SLOTS.acquire(blocking=False):
+            self._send_json(429, {"ok": False, "error": "服务繁忙，请稍后再试"})
+            return
+        try:
+            path = urlparse(self.path).path.rstrip("/")
+            self._handle_post(path)
+        finally:
+            REQUEST_SLOTS.release()
+
+    def _handle_post(self, path: str) -> None:
+        if path not in (
+            "/api/page-ocr",
+            "/api/word-ocr",
+            "/api/page-ocr-chunk",
+            "/api/word-lookup",
+        ):
             self._send_json(404, {"ok": False, "error": "接口不存在"})
             return
         try:
@@ -287,16 +580,65 @@ class OcrHandler(BaseHTTPRequestHandler):
             )
             return
         content_type = self.headers.get("Content-Type", "")
-        if not content_type.lower().startswith("multipart/form-data"):
-            self._send_json(400, {"ok": False, "error": "请使用 multipart/form-data 上传"})
+        lowered = content_type.lower()
+        is_json = lowered.startswith("application/json")
+        if not (is_json or lowered.startswith("multipart/form-data")):
+            self._send_json(
+                400, {"ok": False, "error": "请使用 multipart/form-data 或 application/json 上传"}
+            )
             return
+        # 身份校验放在读取请求体之前：未通过校验的请求不消耗读 body / 解析资源
+        if not self._identity_allowed():
+            self._send_json(401, {"ok": False, "error": "缺少微信身份信息，请从小程序内调用"})
+            return
+        owner = self._client_identity()
+        if path in ("/api/page-ocr", "/api/word-ocr"):
+            # 同步识别接口会直接占用推理线程，按用户限制频率
+            if not rate_limit_allow(f"ocr:{owner}", RATE_LIMIT_OCR_PER_MIN):
+                self._send_json(429, {"ok": False, "error": "识别过于频繁，请稍后再试"})
+                return
         body = self.rfile.read(content_length)
-        try:
-            fields, files = parse_multipart(content_type, body)
-        except Exception as exc:  # noqa: BLE001
-            self._send_json(400, {"ok": False, "error": f"表单解析失败: {exc}"})
+        if path == "/api/word-lookup":
+            if not is_json:
+                self._send_json(400, {"ok": False, "error": "查询单词请使用 application/json"})
+                return
+            try:
+                payload = self._handle_word_lookup(body, owner)
+            except RateLimitError as exc:
+                self._send_json(429, {"ok": False, "error": str(exc)})
+                return
+            except ValueError as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+                return
+            self._send_json(200, payload)
             return
-        image = files.get("image")
+        if path == "/api/page-ocr-chunk":
+            if not is_json:
+                self._send_json(400, {"ok": False, "error": "分片上传请使用 application/json"})
+                return
+            try:
+                payload = self._handle_page_chunk(body, owner)
+            except RateLimitError as exc:
+                self._send_json(429, {"ok": False, "error": str(exc)})
+                return
+            except ValueError as exc:
+                self._send_json(400, {"ok": False, "error": str(exc)})
+                return
+            self._send_json(200, payload)
+            return
+        try:
+            if is_json:
+                fields, image = self._parse_json_request(body)
+            else:
+                fields, files = parse_multipart(content_type, body)
+                image = files.get("image")
+        except ValueError as exc:
+            self._send_json(400, {"ok": False, "error": str(exc)})
+            return
+        except Exception:  # noqa: BLE001
+            traceback.print_exc()
+            self._send_json(400, {"ok": False, "error": "请求解析失败，请检查上传格式"})
+            return
         if image is None or not image[1]:
             self._send_json(400, {"ok": False, "error": "缺少 image 字段"})
             return
@@ -305,68 +647,261 @@ class OcrHandler(BaseHTTPRequestHandler):
                 payload = self._handle_page_ocr(fields, image)
             else:
                 payload = self._handle_word_ocr(fields, image)
+        except RateLimitError as exc:
+            self._send_json(429, {"ok": False, "error": str(exc)})
+            return
         except ValueError as exc:
             self._send_json(400, {"ok": False, "error": str(exc)})
             return
-        except Exception as exc:  # noqa: BLE001
+        except Exception:  # noqa: BLE001
             traceback.print_exc()
-            self._send_json(500, {"ok": False, "error": f"识别失败: {exc}"})
+            self._send_json(500, {"ok": False, "error": "识别失败，请稍后重试"})
             return
         self._send_json(200, payload)
+
+    def _parse_json_request(
+        self, body: bytes
+    ) -> tuple[dict[str, str], tuple[str, bytes]]:
+        """解析 JSON 上传请求，字段与 multipart 保持一致。"""
+        try:
+            data = json.loads(body.decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            raise ValueError("请求不是合法的 JSON")
+        if not isinstance(data, dict):
+            raise ValueError("JSON 请求体必须是对象")
+        fields = {
+            key: str(data[key])
+            for key in ("layout", "lexicon_id")
+            if data.get(key) is not None
+        }
+        raw = data.get("image_base64")
+        if not isinstance(raw, str) or not raw.strip():
+            raise ValueError("缺少 image_base64 字段")
+        raw = raw.strip()
+        if raw.startswith("data:"):
+            comma = raw.find(",")
+            if comma >= 0:
+                raw = raw[comma + 1 :]
+        try:
+            content = base64.b64decode(raw, validate=True)
+        except Exception:  # noqa: BLE001
+            raise ValueError("image_base64 不是合法的 base64 编码")
+        if not content:
+            raise ValueError("image_base64 内容为空")
+        if len(content) > MAX_UPLOAD_BYTES:
+            raise ValueError(f"图片超过上限（{MAX_UPLOAD_BYTES // (1024 * 1024)}MB）")
+        filename = str(data.get("filename") or "page.jpg")
+        return fields, (filename, content)
+
+    def _handle_word_lookup(self, body: bytes, owner: str) -> dict:
+        """批量查询单词的合法性、音标与中文释义，供生词本/识别结果展示。"""
+        if not rate_limit_allow(f"lookup:{owner}", RATE_LIMIT_LOOKUPS_PER_MIN):
+            raise RateLimitError("请求过于频繁，请稍后再试")
+        try:
+            data = json.loads(body.decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            raise ValueError("请求不是合法的 JSON")
+        if not isinstance(data, dict):
+            raise ValueError("JSON 请求体必须是对象")
+        raw_words = data.get("words")
+        if not isinstance(raw_words, list):
+            raise ValueError("words 必须是数组")
+        words = [
+            str(item).strip()
+            for item in raw_words
+            if isinstance(item, (str, int, float)) and str(item).strip()
+        ]
+        if not words:
+            raise ValueError("words 不能为空")
+        if len(words) > 30:
+            raise ValueError("一次最多查询 30 个词")
+        if any(len(word) > 60 for word in words):
+            raise ValueError("单词过长")
+        engine: OcrEngine = self.server.engine  # type: ignore[attr-defined]
+        return {"ok": True, "items": [lookup_word_info(engine, word) for word in words]}
+
+    def _handle_page_chunk(self, body: bytes, owner: str) -> dict:
+        """接收小程序分片上传的 base64 片段；收齐后启动后台识别任务。"""
+        if not rate_limit_allow(f"chunk:{owner}", RATE_LIMIT_CHUNKS_PER_MIN):
+            raise RateLimitError("请求过于频繁，请稍后再试")
+        try:
+            data = json.loads(body.decode("utf-8"))
+        except Exception:  # noqa: BLE001
+            raise ValueError("请求不是合法的 JSON")
+        if not isinstance(data, dict):
+            raise ValueError("JSON 请求体必须是对象")
+        upload_id = str(data.get("upload_id") or "").strip()
+        if not upload_id or len(upload_id) > 64:
+            raise ValueError("upload_id 非法")
+        try:
+            index = int(data.get("chunk_index"))
+            total = int(data.get("chunk_total"))
+        except (TypeError, ValueError):
+            raise ValueError("chunk_index / chunk_total 必须是整数")
+        chunk = data.get("chunk_base64")
+        if not isinstance(chunk, str):
+            raise ValueError("缺少 chunk_base64")
+        if len(chunk) > MAX_CHUNK_CHARS:
+            raise ValueError("分片内容过大")
+        if total <= 0 or total > MAX_CHUNK_COUNT or index < 0 or index >= total:
+            raise ValueError("分片序号非法")
+        layout = str(data.get("layout") or "wordbook").lower()
+        if layout not in ("wordbook", "general"):
+            raise ValueError("layout 只支持 wordbook 或 general")
+        lexicon_id = str(data.get("lexicon_id") or "cizhuhui").lower()
+        engine: OcrEngine = self.server.engine  # type: ignore[attr-defined]
+        engine.resolve_lexicon(lexicon_id)
+        filename = str(data.get("filename") or "page.jpg")
+
+        cleanup_stale_state()
+        full_base64 = ""
+        received = 0
+        with STATE_LOCK:
+            state = UPLOAD_STATE.get(upload_id)
+            if state is not None:
+                if state.get("owner") != owner:
+                    raise ValueError("upload_id 冲突，请重新上传")
+                if state.get("total") != total:
+                    raise ValueError("分片总数不一致")
+                existing_job = state.get("job_id")
+                if existing_job:
+                    # 这个 upload_id 已经收齐并创建了任务：再次收到分片通常是客户端重发了
+                    # 最后一个分片（上一次响应在路上丢了）。返回同一个任务，不重复识别。
+                    return {
+                        "ok": True,
+                        "job_id": existing_job,
+                        "status": "pending",
+                        "received": total,
+                        "chunk_total": total,
+                    }
+            if state is None:
+                # 同一用户同时只保留少量未完成上传：超出时淘汰本人最旧的一份，
+                # 避免旧请求遗留的分片长期占内存，也避免新一次重试被旧任务卡住。
+                owner_uploads = sorted(
+                    (
+                        (item.get("updated_at", 0), key)
+                        for key, item in UPLOAD_STATE.items()
+                        if item.get("owner") == owner and not item.get("job_id")
+                    ),
+                    key=lambda pair: pair[0],
+                )
+                for _, stale_key in owner_uploads[
+                    : max(0, len(owner_uploads) - MAX_ACTIVE_UPLOADS_PER_OWNER + 1)
+                ]:
+                    UPLOAD_STATE.pop(stale_key, None)
+                active = sum(1 for item in UPLOAD_STATE.values() if not item.get("job_id"))
+                if active >= MAX_ACTIVE_UPLOADS:
+                    raise RateLimitError("当前上传任务过多，请稍后再试")
+                state = {
+                    "chunks": {},
+                    "total": total,
+                    "layout": layout,
+                    "lexicon_id": lexicon_id,
+                    "filename": filename,
+                    "owner": owner,
+                    "updated_at": time.time(),
+                }
+                UPLOAD_STATE[upload_id] = state
+            state["chunks"][index] = chunk
+            state["updated_at"] = time.time()
+            received = len(state["chunks"])
+            if received >= total:
+                ordered = []
+                for i in range(total):
+                    if i not in state["chunks"]:
+                        raise ValueError("分片不连续，请重传")
+                    ordered.append(state["chunks"][i])
+                full_base64 = "".join(ordered)
+                layout = state["layout"]
+                lexicon_id = state["lexicon_id"]
+                filename = state["filename"]
+        if not full_base64:
+            return {"ok": True, "received": received, "chunk_total": total}
+
+        try:
+            content = base64.b64decode(full_base64, validate=True)
+        except Exception:  # noqa: BLE001
+            raise ValueError("图片 base64 解码失败")
+        if not content:
+            raise ValueError("图片内容为空")
+        if len(content) > MAX_UPLOAD_BYTES:
+            raise ValueError(f"图片超过上限（{MAX_UPLOAD_BYTES // (1024 * 1024)}MB）")
+        if not rate_limit_allow(f"job:{owner}", RATE_LIMIT_JOBS_PER_MIN):
+            raise RateLimitError("识别过于频繁，请稍后再试")
+
+        job_id = ""
+        with STATE_LOCK:
+            # 同一个 upload_id 的重复分片线程可能同时走到这里：只有第一个能创建任务
+            state = UPLOAD_STATE.get(upload_id)
+            if state is not None and state.get("job_id"):
+                return {
+                    "ok": True,
+                    "job_id": state["job_id"],
+                    "status": "pending",
+                    "received": total,
+                    "chunk_total": total,
+                }
+            pending = sum(
+                1 for job in JOB_STATE.values() if job.get("status") == "pending"
+            )
+            if pending >= MAX_PENDING_JOBS:
+                raise RateLimitError("服务繁忙，请稍后再试")
+            job_id = uuid.uuid4().hex
+            JOB_STATE[job_id] = {
+                "status": "pending",
+                "created_at": time.time(),
+                "owner": owner,
+            }
+            if state is not None:
+                # 只保留 job_id 供重试幂等；分片原始数据立刻释放
+                state["job_id"] = job_id
+                state["chunks"] = {}
+                state["layout"] = layout
+                state["lexicon_id"] = lexicon_id
+                state["filename"] = filename
+                state["updated_at"] = time.time()
+        thread = threading.Thread(
+            target=page_job_worker,
+            args=(
+                engine,
+                job_id,
+                {"layout": layout, "lexicon_id": lexicon_id},
+                (filename, content),
+            ),
+            daemon=True,
+        )
+        thread.start()
+        return {
+            "ok": True,
+            "job_id": job_id,
+            "status": "pending",
+            "received": total,
+            "chunk_total": total,
+        }
+
+    def _get_page_result(self, job_id: str, owner: str) -> dict:
+        if not job_id or len(job_id) > 64:
+            raise ValueError("任务 id 非法")
+        if not rate_limit_allow(f"result:{owner}", RATE_LIMIT_RESULTS_PER_MIN):
+            raise RateLimitError("请求过于频繁，请稍后再试")
+        cleanup_stale_state()
+        with STATE_LOCK:
+            job = JOB_STATE.get(job_id)
+            if job is None:
+                raise JobNotFoundError("任务不存在或已过期")
+            if job.get("owner") and job["owner"] != owner:
+                raise JobNotFoundError("任务不存在或已过期")
+            snapshot = dict(job)
+        snapshot.pop("owner", None)
+        if snapshot.get("status") == "pending":
+            return {"ok": True, "status": "pending"}
+        return snapshot
 
     def _handle_page_ocr(
         self, fields: dict[str, str], image: tuple[str, bytes]
     ) -> dict:
         engine: OcrEngine = self.server.engine  # type: ignore[attr-defined]
-        layout = fields.get("layout", "wordbook").lower()
-        if layout not in ("wordbook", "general"):
-            raise ValueError("layout 只支持 wordbook 或 general")
-        lexicon_id = fields.get("lexicon_id", "cizhuhui").lower()
-        lexicon = engine.resolve_lexicon(lexicon_id)
-
-        filename, data = image
-        tmp = tempfile.NamedTemporaryFile(
-            prefix="page_ocr_", suffix=image_suffix(filename, ""), delete=False
-        )
-        tmp_path = Path(tmp.name)
-        try:
-            tmp.write(data)
-            tmp.close()
-            started = time.perf_counter()
-            boxes, gray_image = engine.recognize_page(tmp_path, layout, lexicon)
-            elapsed_ms = int((time.perf_counter() - started) * 1000)
-        finally:
-            try:
-                tmp.close()
-            except OSError:
-                pass
-            tmp_path.unlink(missing_ok=True)
-
-        # 过滤掉不像真实英文单词的乱码（如 dDu、dNB、hawdlicqff），不呈现给用户
-        kept: list[dict] = []
-        dropped: list[str] = []
-        for box in boxes:
-            text = str(box.get("text") or "")
-            if engine.validator.is_valid(text):
-                kept.append(box)
-            else:
-                dropped.append(text or str(box.get("text_raw") or ""))
-        if dropped:
-            preview = "、".join(dropped[:8])
-            more = f" 等 {len(dropped)} 个" if len(dropped) > 8 else ""
-            print(f"[过滤] 略去疑似无效词: {preview}{more}", flush=True)
-
-        return {
-            "ok": True,
-            "layout": layout,
-            "width": int(gray_image.width),
-            "height": int(gray_image.height),
-            "words": kept,
-            "filtered_count": len(dropped),
-            "elapsed_ms": elapsed_ms,
-            "lexicon_id": lexicon_id,
-            "lexicon_size": len(lexicon) if lexicon is not None else 0,
-        }
+        return process_page_ocr(engine, fields, image)
 
     def _handle_word_ocr(
         self, fields: dict[str, str], image: tuple[str, bytes]
@@ -383,6 +918,7 @@ class OcrHandler(BaseHTTPRequestHandler):
         try:
             tmp.write(data)
             tmp.close()
+            validate_image_file(tmp_path)
             started = time.perf_counter()
             result = engine.recognize_word(tmp_path, lexicon)
             elapsed_ms = int((time.perf_counter() - started) * 1000)
@@ -403,30 +939,61 @@ class OcrHandler(BaseHTTPRequestHandler):
         }
 
 
+def env_port(default: int) -> int:
+    raw = (os.environ.get("PORT") or os.environ.get("OCR_PORT") or "").strip()
+    if not raw:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        raise SystemExit(f"环境变量 PORT / OCR_PORT 必须是整数，当前值: {raw}")
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-    parser = argparse.ArgumentParser(description="词住会手写识词本地服务")
-    parser.add_argument("--host", default="127.0.0.1", help="监听地址，真机预览用 0.0.0.0")
-    parser.add_argument("--port", type=int, default=8765, help="监听端口")
+    default_device = os.environ.get("OCR_DEVICE", "").strip() or (
+        "cuda" if torch.cuda.is_available() else "cpu"
+    )
+    parser = argparse.ArgumentParser(description="词块随身记手写识词服务")
+    parser.add_argument(
+        "--host",
+        default=os.environ.get("OCR_HOST", "127.0.0.1"),
+        help="监听地址，真机预览或容器内用 0.0.0.0",
+    )
+    parser.add_argument("--port", type=int, default=env_port(8765), help="监听端口")
     parser.add_argument(
         "--model",
-        default=str(BASE_DIR.parent / "模型" / "word_ctc.pt"),
+        default=os.environ.get("OCR_MODEL") or str(BASE_DIR.parent / "模型" / "word_ctc.pt"),
         help="PyTorch checkpoint 路径",
     )
     parser.add_argument(
         "--lexicon-dir",
-        default=str(BASE_DIR.parent / "词表"),
+        default=os.environ.get("OCR_LEXICON_DIR") or str(BASE_DIR.parent / "词表"),
         help="词表目录",
     )
     parser.add_argument(
         "--device",
-        default="cuda" if torch.cuda.is_available() else "cpu",
+        default=default_device,
         help="cpu 或 cuda",
     )
     args = parser.parse_args(argv)
+    cors_origin = os.environ.get("OCR_CORS_ORIGIN", "").strip()
+    # 本地开发/H5 自测可显式开启匿名模式（按 IP 限流）；生产必须保持关闭，
+    # 身份只信任微信云托管网关注入的 X-WX-OPENID 请求头。
+    allow_anonymous = os.environ.get("OCR_DEV_ALLOW_ANONYMOUS", "").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+    )
+    if allow_anonymous and args.host not in ("127.0.0.1", "localhost", "::1"):
+        print(
+            "[错误] OCR_DEV_ALLOW_ANONYMOUS 仅允许监听本机回环地址，已拒绝启动",
+            file=sys.stderr,
+        )
+        return 2
 
     engine = OcrEngine(Path(args.model), Path(args.lexicon_dir), args.device)
     try:
@@ -434,7 +1001,11 @@ def main(argv: list[str] | None = None) -> int:
     except OSError as exc:
         print(f"启动失败：{exc}（端口 {args.port} 可能已被占用）", file=sys.stderr)
         return 1
+    server.daemon_threads = True  # type: ignore[attr-defined]
+    server.request_queue_size = 64  # type: ignore[attr-defined]
     server.engine = engine  # type: ignore[attr-defined]
+    server.cors_origin = cors_origin  # type: ignore[attr-defined]
+    server.allow_anonymous = allow_anonymous  # type: ignore[attr-defined]
 
     print("手写识词服务已启动", flush=True)
     print(
@@ -446,13 +1017,26 @@ def main(argv: list[str] | None = None) -> int:
         summary = "，".join(f"{key}={len(value)}" for key, value in engine.lexicons.items())
         print(f"  词表: {summary}", flush=True)
     print(f"  有效单词词典: {len(engine.validator)} 词（用于过滤乱码）", flush=True)
+    print(
+        f"  监听: {args.host}:{args.port} | 微信身份: "
+        f"{'本地匿名开发模式' if allow_anonymous else '必需（云托管 X-WX-OPENID）'} | "
+        f"CORS: {cors_origin or '关闭'}",
+        flush=True,
+    )
+    if allow_anonymous:
+        print(
+            "  [警告] OCR_DEV_ALLOW_ANONYMOUS 已开启：接口不做用户身份校验（按 IP 限流），"
+            "仅限本地开发，请勿在云托管环境设置",
+            file=sys.stderr,
+            flush=True,
+        )
     print(f"  本机接口: http://127.0.0.1:{args.port}/api/page-ocr", flush=True)
     if args.host == "0.0.0.0":
-        for address in lan_addresses():
-            print(f"  局域网接口: http://{address}:{args.port}/api/page-ocr", flush=True)
+        print("  云端/容器模式：只接受来自微信云托管 callContainer 的请求", flush=True)
     else:
         print(
-            "  真机预览请加 --host 0.0.0.0，并把小程序 src/config/ocr.ts 改成电脑局域网 IP",
+            "  本地调试：H5/开发者工具可用 OCR_DEV_ALLOW_ANONYMOUS=1 启动后自测；"
+            "真机与线上只走微信云托管通道",
             flush=True,
         )
     print("  按 Ctrl+C 停止服务", flush=True)

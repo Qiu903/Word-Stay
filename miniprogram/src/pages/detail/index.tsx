@@ -4,8 +4,8 @@ import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
+import { useToday } from '@/hooks/useToday';
 import { chunkKey, getExamples, getStatusLabel, getWordStatus } from '@/utils/learning';
-import { todayKey } from '@/utils/date';
 import type { ChunkProgress } from '@/types/progress';
 import ExampleList from '@/components/ExampleList';
 import ProgressBar from '@/components/ProgressBar';
@@ -41,7 +41,7 @@ const DetailPage: React.FC = () => {
     [words, keyword],
   );
 
-  const today = todayKey();
+  const today = useToday();
 
   // 词库未就绪时先不判定「找不到」，否则种子词库会把云端词误判为不存在
   if (loading) {

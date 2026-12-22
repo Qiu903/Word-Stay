@@ -1,14 +1,20 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Image, Input, Text, View } from '@tarojs/components';
-import Taro, { useDidShow } from '@tarojs/taro';
+import Taro, { useDidShow, useUnload } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useWords } from '@/context/words';
-import { OCR_API_BASE, OCR_HEALTH_ENDPOINT, OCR_PAGE_ENDPOINT } from '@/config/ocr';
+import {
+  OCR_CLOUD_ENV,
+  OCR_CLOUD_SERVICE,
+} from '@/config/ocr';
 import { getCoreChunk } from '@/utils/learning';
-import { addNotebookWords, loadNotebook } from '@/utils/notebook';
-import type { OcrCandidate, PageOcrResponse } from '@/types/ocr';
+import { addNotebookWords } from '@/utils/notebook';
+import { lookupWords } from '@/utils/ocrLookup';
+import type { OcrCandidate, OcrWordLookupItem, PageOcrResponse } from '@/types/ocr';
 import type { Word } from '@/types/word';
 import styles from './index.module.scss';
+
+declare const wx: any;
 
 type LayoutMode = 'wordbook' | 'general';
 
@@ -25,6 +31,10 @@ interface ResultItem {
   corrected: boolean;
   confidence: number;
   candidates: OcrCandidate[];
+  // 词典补全的信息（词库未收录时用来展示释义/校验拼写）
+  phonetic?: string;
+  translation?: string;
+  valid?: boolean;
   // 用户手动补加的单词/词组（没被识别上的）
   manual?: boolean;
 }
@@ -33,6 +43,319 @@ interface CandidateChip {
   label: string;
   value: string;
   raw?: boolean;
+}
+
+interface ContainerResponse {
+  statusCode: number;
+  data: unknown;
+}
+
+// 微信云托管免域名通道：仅小程序且云环境、服务名都配置时启用
+const canUseCloudContainer = (): boolean =>
+  Boolean(
+    OCR_CLOUD_ENV &&
+      OCR_CLOUD_SERVICE &&
+      process.env.TARO_ENV === 'weapp' &&
+      typeof wx !== 'undefined' &&
+      wx.cloud &&
+      typeof (wx.cloud as { callContainer?: unknown }).callContainer === 'function',
+  );
+
+function callOcrContainer(options: {
+  path: string;
+  method: 'GET' | 'POST';
+  data?: Record<string, unknown>;
+  timeout?: number;
+}): Promise<ContainerResponse> {
+  // callContainer 网关超时上限 15 秒，设更大也不会生效
+  const timeout = options.timeout ?? 15000;
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      reject(new Error('callContainer:fail timeout'));
+    }, timeout);
+    const finish = (action: () => void) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearTimeout(timer);
+      action();
+    };
+    // 身份由云托管网关注入的 X-WX-OPENID 提供，客户端不再携带任何共享密钥
+    const header: Record<string, string> = { 'X-WX-SERVICE': OCR_CLOUD_SERVICE };
+    if (options.data) {
+      header['content-type'] = 'application/json';
+    }
+    try {
+      const cloud = wx.cloud as {
+        callContainer: (params: Record<string, unknown>) => void;
+      };
+      cloud.callContainer({
+        config: { env: OCR_CLOUD_ENV },
+        path: options.path,
+        method: options.method,
+        data: options.data,
+        header,
+        success: (res: ContainerResponse) => finish(() => resolve(res)),
+        fail: (err: { errMsg?: string }) =>
+          finish(() => reject(new Error((err && err.errMsg) || 'callContainer:fail'))),
+      });
+    } catch (err) {
+      finish(() => reject(err instanceof Error ? err : new Error(String(err))));
+    }
+  });
+}
+
+function parseContainerPayload(data: unknown): PageOcrResponse | null {
+  if (typeof data === 'string') {
+    try {
+      return JSON.parse(data) as PageOcrResponse;
+    } catch {
+      return null;
+    }
+  }
+  if (data && typeof data === 'object') {
+    return data as PageOcrResponse;
+  }
+  return null;
+}
+
+// 拍照原图动辄几 MB、宽度 2000px 以上，转 base64 后请求体会过大被网关拦下；
+// 统一压到 1600px 宽的 JPEG 再转 base64（实测一页约 0.5MB），仍然过大时再降一档
+async function compressImageTo(imagePath: string, quality: number, width: number): Promise<string> {
+  const wxCtx = wx as {
+    compressImage?: (params: Record<string, unknown>) => void;
+  };
+  if (typeof wxCtx.compressImage !== 'function') {
+    return imagePath;
+  }
+  try {
+    const compressed = await new Promise<{ tempFilePath?: string }>((resolve, reject) => {
+      wxCtx.compressImage!({
+        src: imagePath,
+        quality,
+        compressedWidth: width,
+        success: (res: { tempFilePath?: string }) => resolve(res || {}),
+        fail: (err: { errMsg?: string }) =>
+          reject(new Error((err && err.errMsg) || 'compressImage:fail')),
+      });
+    });
+    return compressed.tempFilePath || imagePath;
+  } catch {
+    // 压缩失败时退回原图
+    return imagePath;
+  }
+}
+
+async function readFileBase64(filePath: string): Promise<string> {
+  const wxCtx = wx as {
+    getFileSystemManager: () => {
+      readFile: (params: Record<string, unknown>) => void;
+    };
+  };
+  return new Promise<string>((resolve, reject) => {
+    wxCtx.getFileSystemManager().readFile({
+      filePath,
+      encoding: 'base64',
+      success: (res: { data?: string }) => resolve(String((res && res.data) || '')),
+      fail: (err: { errMsg?: string }) =>
+        reject(new Error((err && err.errMsg) || 'readFile:fail')),
+    });
+  });
+}
+
+async function readImageBase64(imagePath: string): Promise<string> {
+  const normalPath = await compressImageTo(imagePath, 80, 1600);
+  let base64 = await readFileBase64(normalPath);
+  if (base64.length > 1200000) {
+    const smallerPath = await compressImageTo(imagePath, 70, 1200);
+    const smallerBase64 = await readFileBase64(smallerPath);
+    if (smallerBase64 && smallerBase64.length < base64.length) {
+      base64 = smallerBase64;
+    }
+  }
+  if (!base64) {
+    throw new Error('图片读取失败，请重新选择照片');
+  }
+  return base64;
+}
+
+// 云托管冷启动时首次调用可能超时或返回 502/503/504，对传输层错误和瞬时状态码做几次重试
+async function callOcrContainerWithRetry(
+  options: {
+    path: string;
+    method: 'GET' | 'POST';
+    data?: Record<string, unknown>;
+    timeout?: number;
+  },
+  retries = 2,
+): Promise<ContainerResponse> {
+  let lastError: unknown;
+  let lastResponse: ContainerResponse | null = null;
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    try {
+      const res = await callOcrContainer(options);
+      if (!isTransientStatus(res.statusCode) || attempt === retries) {
+        return res;
+      }
+      lastResponse = res;
+    } catch (err) {
+      lastError = err;
+    }
+    if (attempt < retries) {
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+    }
+  }
+  if (lastResponse) {
+    return lastResponse;
+  }
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+// callContainer 单次请求包上限 100KB，整图 base64 必须分片上传（单片约 80KB 字符）
+const OCR_CHUNK_SIZE = 80000;
+const OCR_MAX_CHUNK_COUNT = 100;
+// 服务端把 pending 任务超时设为 120 秒，这里再多等一点以便读到服务端的失败原因
+const OCR_POLL_DEADLINE_MS = 150000;
+// 云托管最小实例为 0 时会缩容到零：空闲后首个请求触发冷启动（实测约 10~15 秒），
+// 期间网关直接返回 502/503/504。识别前先轮询探活接口等服务就绪，并把 5xx 当作可重试。
+const OCR_TRANSIENT_STATUS = new Set([502, 503, 504]);
+const OCR_WARMUP_DEADLINE_MS = 45000;
+const OCR_WARMUP_INTERVAL_MS = 1500;
+
+class RecognitionCancelled extends Error {}
+
+function ensureActive(shouldContinue?: () => boolean): void {
+  if (shouldContinue && !shouldContinue()) {
+    throw new RecognitionCancelled('cancelled');
+  }
+}
+
+function isTransientStatus(statusCode: number): boolean {
+  return OCR_TRANSIENT_STATUS.has(statusCode);
+}
+
+// 等待云托管实例就绪：冷启动期间网关的 502/503/504 与探活超时都继续等，
+// 直到 /api/health 返回 200 再开始上传分片，避免用户看到「识别服务返回 503」。
+async function waitForOcrService(shouldContinue?: () => boolean): Promise<void> {
+  const deadline = Date.now() + OCR_WARMUP_DEADLINE_MS;
+  while (true) {
+    ensureActive(shouldContinue);
+    let fatalError: Error | null = null;
+    try {
+      const res = await callOcrContainer({ path: '/api/health', method: 'GET', timeout: 8000 });
+      const data = parseContainerPayload(res.data) as { ok?: boolean; error?: string } | null;
+      if (res.statusCode === 200 && data && data.ok) {
+        return;
+      }
+      if (!isTransientStatus(res.statusCode)) {
+        fatalError = new Error((data && data.error) || `识别服务返回 ${res.statusCode}`);
+      }
+    } catch (err) {
+      if (err instanceof RecognitionCancelled) {
+        throw err;
+      }
+      // 探活超时/网络异常：可能是实例仍在启动，继续重试到截止时间
+    }
+    if (fatalError) {
+      throw fatalError;
+    }
+    if (Date.now() >= deadline) {
+      throw new Error('识别服务启动超时，请稍后重试');
+    }
+    await new Promise((resolve) => setTimeout(resolve, OCR_WARMUP_INTERVAL_MS));
+  }
+}
+
+async function recognizePageByCloud(
+  imagePath: string,
+  layout: LayoutMode,
+  shouldContinue?: () => boolean,
+): Promise<PageOcrResponse> {
+  const base64 = await readImageBase64(imagePath);
+  ensureActive(shouldContinue);
+  await waitForOcrService(shouldContinue);
+  const uploadId = `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  const total = Math.max(1, Math.ceil(base64.length / OCR_CHUNK_SIZE));
+  if (total > OCR_MAX_CHUNK_COUNT) {
+    // 服务端分片上限 100 片（约 8MB base64）。走到这里通常是压缩失败退回了原图。
+    throw new Error('图片过大，请靠近一些或裁剪后再拍');
+  }
+  let jobId = '';
+  for (let index = 0; index < total; index += 1) {
+    ensureActive(shouldContinue);
+    const chunk = base64.slice(index * OCR_CHUNK_SIZE, (index + 1) * OCR_CHUNK_SIZE);
+    const res = await callOcrContainerWithRetry({
+      path: '/api/page-ocr-chunk',
+      method: 'POST',
+      data: {
+        upload_id: uploadId,
+        chunk_index: index,
+        chunk_total: total,
+        chunk_base64: chunk,
+        layout,
+        lexicon_id: 'cizhuhui',
+        filename: 'page.jpg',
+      },
+      timeout: 15000,
+    });
+    const data = parseContainerPayload(res.data) as
+      | { ok?: boolean; error?: string; job_id?: string; received?: number }
+      | null;
+    if (res.statusCode !== 200 || !data || !data.ok) {
+      throw new Error((data && data.error) || `识别服务返回 ${res.statusCode}`);
+    }
+    if (data.job_id) {
+      jobId = data.job_id;
+    }
+  }
+  ensureActive(shouldContinue);
+  if (!jobId) {
+    throw new Error('图片上传未完成，请重试');
+  }
+  // 识别在云端后台线程执行，这里轮询结果（每次请求都很小，不受 15 秒限制）
+  const deadline = Date.now() + OCR_POLL_DEADLINE_MS;
+  let attempts = 0;
+  while (Date.now() < deadline) {
+    await new Promise((resolve) => setTimeout(resolve, attempts === 0 ? 800 : 1200));
+    attempts += 1;
+    ensureActive(shouldContinue);
+    let res: ContainerResponse;
+    try {
+      res = await callOcrContainer({
+        path: `/api/page-ocr-result/${jobId}`,
+        method: 'GET',
+        timeout: 15000,
+      });
+    } catch {
+      continue;
+    }
+    const data = parseContainerPayload(res.data) as
+      | { ok?: boolean; status?: string; result?: PageOcrResponse; error?: string }
+      | null;
+    // 任务不存在/已过期属于确定性失败，没必要继续轮询；429 与 5xx 则继续等
+    if (res.statusCode === 400 || res.statusCode === 404) {
+      throw new Error((data && data.error) || '识别任务不存在或已过期，请重试');
+    }
+    if (res.statusCode === 401 || res.statusCode === 403) {
+      throw new Error((data && data.error) || '识别服务鉴权失败，请从小程序内重试');
+    }
+    if (res.statusCode !== 200 || !data) {
+      continue;
+    }
+    if (data.status === 'done' && data.result) {
+      return data.result;
+    }
+    if (data.status === 'error' || data.ok === false) {
+      throw new Error(data.error || '识别失败，请重试');
+    }
+  }
+  throw new Error('识别超时，请稍后重试');
 }
 
 const ScanPage: React.FC = () => {
@@ -49,21 +372,47 @@ const ScanPage: React.FC = () => {
   const [results, setResults] = useState<ResultItem[]>([]);
   const [error, setError] = useState('');
   const [serviceOnline, setServiceOnline] = useState<boolean | null>(null);
-  const [notebookCount, setNotebookCount] = useState(0);
   const [savedCount, setSavedCount] = useState(0);
   const [filteredCount, setFilteredCount] = useState(0);
   const [manualText, setManualText] = useState('');
+  // 每次识别/页面卸载都会自增：用于丢弃过期请求的 setState，避免旧图结果覆盖新状态
+  const requestIdRef = useRef(0);
 
-  const refreshNotebookCount = () => setNotebookCount(loadNotebook().length);
+  const refreshServiceStatus = async () => {
+    if (!canUseCloudContainer()) {
+      setServiceOnline(false);
+      return;
+    }
+    // 页面打开时的探活同时起到预热作用；冷启动期间多试几次，避免误显示「未连接」
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const res = await callOcrContainer({ path: '/api/health', method: 'GET', timeout: 8000 });
+        const data = parseContainerPayload(res.data) as { ok?: boolean } | null;
+        if (res.statusCode === 200 && data && data.ok) {
+          setServiceOnline(true);
+          return;
+        }
+        if (!isTransientStatus(res.statusCode)) {
+          setServiceOnline(false);
+          return;
+        }
+      } catch {
+        // 冷启动或网络异常：稍后重试
+      }
+      if (attempt < 2) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+      }
+    }
+    setServiceOnline(false);
+  };
 
   useDidShow(() => {
-    refreshNotebookCount();
-    Taro.request({ url: OCR_HEALTH_ENDPOINT, method: 'GET', timeout: 3000 })
-      .then((res) => {
-        const data = res.data as { ok?: boolean } | undefined;
-        setServiceOnline(res.statusCode === 200 && Boolean(data && data.ok));
-      })
-      .catch(() => setServiceOnline(false));
+    void refreshServiceStatus();
+  });
+
+  useUnload(() => {
+    // 页面卸载后不再接受任何识别结果
+    requestIdRef.current += 1;
   });
 
   const goNotebook = () => {
@@ -71,6 +420,10 @@ const ScanPage: React.FC = () => {
   };
 
   const pickImage = async (source: 'camera' | 'album') => {
+    if (recognizing) {
+      Taro.showToast({ title: '正在识别，请稍候', icon: 'none' });
+      return;
+    }
     try {
       const res = await Taro.chooseMedia({
         count: 1,
@@ -110,31 +463,82 @@ const ScanPage: React.FC = () => {
     }
   };
 
+  // 识别/手动添加/切换候选词后用离线词典补全释义与合法性；带按词缓存，来回切换时即时恢复
+  const lookupCacheRef = useRef<Record<string, OcrWordLookupItem>>({});
+  const enrichLookups = async (targets: { key: string; text: string }[]) => {
+    const clean = targets
+      .map((item) => ({ key: item.key, text: item.text.trim() }))
+      .filter((item) => item.text);
+    if (!clean.length) {
+      return;
+    }
+    const applyInfo = (infoMap: Record<string, OcrWordLookupItem>) => {
+      setResults((prev) =>
+        prev.map((item) => {
+          const target = clean.find((entry) => entry.key === item.key);
+          if (!target || target.text !== item.text.trim()) {
+            return item;
+          }
+          const info = infoMap[item.text.trim().toLowerCase()];
+          if (!info) {
+            return item;
+          }
+          return {
+            ...item,
+            phonetic: info.phonetic || undefined,
+            translation: info.translation || undefined,
+            valid: info.valid,
+          };
+        }),
+      );
+    };
+    const cached: Record<string, OcrWordLookupItem> = {};
+    const missing: string[] = [];
+    clean.forEach((item) => {
+      const key = item.text.toLowerCase();
+      const hit = lookupCacheRef.current[key];
+      if (hit) {
+        cached[key] = hit;
+      } else if (!missing.includes(item.text)) {
+        missing.push(item.text);
+      }
+    });
+    if (Object.keys(cached).length) {
+      applyInfo(cached);
+    }
+    if (!missing.length) {
+      return;
+    }
+    const { items: fetched, failed } = await lookupWords(missing);
+    if (!failed) {
+      Object.keys(fetched).forEach((key) => {
+        lookupCacheRef.current[key] = fetched[key];
+      });
+    }
+    if (Object.keys(fetched).length) {
+      applyInfo(fetched);
+    }
+  };
+
   const handleRecognize = async () => {
     if (!imagePath || recognizing) {
       return;
     }
+    if (!canUseCloudContainer()) {
+      setError('当前环境无法调用识别服务，请在小程序内使用。');
+      return;
+    }
+    const requestId = ++requestIdRef.current;
+    const isCurrent = () => requestIdRef.current === requestId;
     setRecognizing(true);
     setError('');
     setResults([]);
     setSavedCount(0);
     setFilteredCount(0);
     try {
-      const res = await Taro.uploadFile({
-        url: OCR_PAGE_ENDPOINT,
-        filePath: imagePath,
-        name: 'image',
-        formData: { layout, lexicon_id: 'cizhuhui' },
-        timeout: 120000,
-      });
-      let payload: PageOcrResponse | null = null;
-      try {
-        payload = JSON.parse(res.data || '{}') as PageOcrResponse;
-      } catch {
-        payload = null;
-      }
-      if (res.statusCode !== 200 || !payload || !payload.ok) {
-        throw new Error((payload && payload.error) || `识别服务返回 ${res.statusCode}`);
+      const payload = await recognizePageByCloud(imagePath, layout, isCurrent);
+      if (!isCurrent()) {
+        return;
       }
       const items: ResultItem[] = (payload.words || []).map((word, index) => ({
         key: `${word.line}-${index}`,
@@ -148,6 +552,7 @@ const ScanPage: React.FC = () => {
       const filtered = Number(payload.filtered_count) || 0;
       setResults(items);
       setFilteredCount(filtered);
+      void enrichLookups(items.map((item) => ({ key: item.key, text: item.text })));
       if (items.length === 0) {
         setError(
           filtered > 0
@@ -156,37 +561,85 @@ const ScanPage: React.FC = () => {
         );
       }
     } catch (err) {
+      if (!isCurrent() || err instanceof RecognitionCancelled) {
+        return;
+      }
       const rawMessage = String(
         (err as { message?: string })?.message || (err as { errMsg?: string })?.errMsg || '',
       );
       if (
+        rawMessage.includes('识别服务返回 50') ||
+        rawMessage.includes('识别服务启动超时')
+      ) {
+        setError('识别服务正在启动中，请稍候几秒后再试一次。');
+      } else if (
+        rawMessage.includes('服务繁忙') ||
+        rawMessage.includes('过于频繁') ||
+        rawMessage.includes('上传任务过多')
+      ) {
+        setError('当前识别人数较多，请稍后片刻再试一次。');
+      } else if (
         rawMessage.includes('uploadFile:fail') ||
+        rawMessage.includes('callContainer') ||
         rawMessage.includes('timeout') ||
-        rawMessage.includes('network')
+        rawMessage.includes('network') ||
+        rawMessage.includes('readFile')
       ) {
         setError(
-          `无法连接识别服务（${OCR_API_BASE}）。请先在电脑上启动 模型移交/代码/serve.py，并确认开发者工具已关闭域名校验。`,
+          `无法连接识别服务，请检查网络后重试。${rawMessage ? `（${rawMessage}）` : ''}`,
         );
       } else {
         setError(rawMessage || '识别失败，请稍后重试');
       }
     } finally {
-      setRecognizing(false);
+      if (isCurrent()) {
+        setRecognizing(false);
+      }
     }
   };
 
   const updateText = (key: string, text: string) => {
     setResults((prev) =>
-      prev.map((item) => (item.key === key ? { ...item, text, corrected: false } : item)),
+      prev.map((item) =>
+        item.key === key
+          ? {
+              ...item,
+              text,
+              corrected: false,
+              phonetic: undefined,
+              translation: undefined,
+              valid: undefined,
+            }
+          : item,
+      ),
     );
   };
 
   const applyText = (key: string, text: string) => {
     setResults((prev) =>
       prev.map((item) =>
-        item.key === key ? { ...item, text, corrected: text !== item.textRaw } : item,
+        item.key === key
+          ? {
+              ...item,
+              text,
+              corrected: text !== item.textRaw,
+              phonetic: undefined,
+              translation: undefined,
+              valid: undefined,
+            }
+          : item,
       ),
     );
+    // 切换候选词/原识别后重新取词典释义与合法性（命中缓存时立即恢复）
+    void enrichLookups([{ key, text }]);
+  };
+
+  const handleWordBlur = (key: string, text: string) => {
+    const word = text.trim();
+    if (!word) {
+      return;
+    }
+    void enrichLookups([{ key, text: word }]);
   };
 
   const removeResult = (key: string) => {
@@ -216,6 +669,7 @@ const ScanPage: React.FC = () => {
     };
     setResults((prev) => [...prev, item]);
     setManualText('');
+    void enrichLookups([{ key: item.key, text: item.text }]);
     Taro.showToast({ title: '已添加到列表', icon: 'none' });
   };
 
@@ -229,14 +683,20 @@ const ScanPage: React.FC = () => {
         raw: item.manual ? undefined : item.textRaw,
         corrected: !item.manual && item.corrected && item.text.trim() !== item.textRaw,
         confidence: item.manual ? undefined : item.confidence,
+        phonetic: item.phonetic || undefined,
+        translation: item.translation || undefined,
+        valid: item.valid,
       }))
       .filter((item) => item.word);
     if (!inputs.length) {
       Taro.showToast({ title: '没有可保存的词', icon: 'none' });
       return;
     }
-    const { added, skipped } = addNotebookWords(inputs);
-    refreshNotebookCount();
+    const { added, skipped, saved } = addNotebookWords(inputs);
+    if (!saved) {
+      // 写入失败时 writeJson 已提示用户，不能把未落盘的结果显示成已保存
+      return;
+    }
     if (added > 0) {
       setSavedCount(added);
       Taro.showToast({
@@ -249,7 +709,10 @@ const ScanPage: React.FC = () => {
     }
   };
 
-  const serviceHost = OCR_API_BASE.replace(/^https?:\/\//, '');
+  const cloudContainerMode = canUseCloudContainer();
+  const serviceHost = cloudContainerMode
+    ? `云托管 ${OCR_CLOUD_SERVICE}`
+    : '云托管服务未配置';
 
   return (
     <View className={styles.page}>
@@ -279,17 +742,9 @@ const ScanPage: React.FC = () => {
           {serviceOnline === true
             ? `识别服务在线 · ${serviceHost}`
             : serviceOnline === false
-              ? `识别服务未连接 · 请先启动本地服务 ${serviceHost}`
+              ? `识别服务未连接 · ${serviceHost}`
               : '正在检查识别服务…'}
         </Text>
-      </View>
-
-      <View className={styles.notebookEntry} onClick={goNotebook}>
-        <Text className={styles.notebookEntryLabel}>我的生词本</Text>
-        <Text className={styles.notebookEntryHint}>
-          {notebookCount > 0 ? `已保存 ${notebookCount} 张生词卡` : '还没有保存的生词卡'}
-        </Text>
-        <Text className={styles.notebookEntryArrow}>›</Text>
       </View>
 
       <View className={styles.layoutBlock}>
@@ -331,10 +786,16 @@ const ScanPage: React.FC = () => {
             一页约 25–27 行；行首写英文单词或词组，右侧写中文释义。横线本、蓝黑笔都可以，尽量拍正、拍清晰。
           </Text>
           <View className={styles.uploadActions}>
-            <View className={styles.primaryBtn} onClick={() => pickImage('camera')}>
+            <View
+              className={classnames(styles.primaryBtn, recognizing && styles.btnDisabled)}
+              onClick={() => pickImage('camera')}
+            >
               <Text className={styles.primaryBtnText}>拍照</Text>
             </View>
-            <View className={styles.ghostBtn} onClick={() => pickImage('album')}>
+            <View
+              className={classnames(styles.ghostBtn, recognizing && styles.btnDisabled)}
+              onClick={() => pickImage('album')}
+            >
               <Text className={styles.ghostBtnText}>从相册选</Text>
             </View>
           </View>
@@ -346,7 +807,10 @@ const ScanPage: React.FC = () => {
         <View className={styles.previewBlock}>
           <View className={styles.previewHead}>
             <Text className={styles.previewLabel}>已选照片</Text>
-            <Text className={styles.previewChange} onClick={() => pickImage('album')}>
+            <Text
+              className={classnames(styles.previewChange, recognizing && styles.btnDisabled)}
+              onClick={() => pickImage('album')}
+            >
               换一张
             </Text>
           </View>
@@ -354,7 +818,10 @@ const ScanPage: React.FC = () => {
             <Image className={styles.previewImage} src={imagePath} mode="aspectFit" />
           </View>
           <View className={styles.recognizeRow}>
-            <View className={styles.ghostBtn} onClick={() => pickImage('camera')}>
+            <View
+              className={classnames(styles.ghostBtn, recognizing && styles.btnDisabled)}
+              onClick={() => pickImage('camera')}
+            >
               <Text className={styles.ghostBtnText}>重拍</Text>
             </View>
             <View
@@ -448,6 +915,7 @@ const ScanPage: React.FC = () => {
                     placeholder="输入单词或词组"
                     placeholderClass={styles.inputPlaceholder}
                     onInput={(event) => updateText(item.key, event.detail.value)}
+                    onBlur={() => handleWordBlur(item.key, item.text)}
                   />
                   <Text
                     className={classnames(
@@ -474,12 +942,28 @@ const ScanPage: React.FC = () => {
                         </Text>
                       )}
                     </>
+                  ) : item.valid === false ? (
+                    <>
+                      <Text className={styles.tagWarn}>疑似拼写错误</Text>
+                      <Text className={styles.metaText}>
+                        英文词典里没有找到这个词，请检查拼写或点候选切换
+                      </Text>
+                    </>
                   ) : (
                     <>
-                      <Text className={styles.tagOut}>{isPhrase ? '词组' : '词库未收录'}</Text>
-                      <Text className={styles.metaText}>
-                        {isPhrase ? '保存为词组生词卡' : '保存为生词卡，可继续修改'}
+                      <Text className={styles.tagOut}>
+                        {isPhrase ? '词组卡片' : item.valid ? '真实单词 · 词库未收录' : '词库未收录'}
                       </Text>
+                      {item.phonetic && (
+                        <Text className={styles.metaCorrected}>/{item.phonetic}/</Text>
+                      )}
+                      {item.translation ? (
+                        <Text className={styles.metaText}>释义：{item.translation}</Text>
+                      ) : (
+                        <Text className={styles.metaText}>
+                          {isPhrase ? '保存为词组生词卡' : '保存为生词卡，可继续修改'}
+                        </Text>
+                      )}
                     </>
                   )}
                   {item.corrected && item.textRaw && item.text !== item.textRaw && (

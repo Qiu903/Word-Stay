@@ -11,6 +11,8 @@ export interface ChunkProgress {
   correct: number;
   fuzzy: number;
   wrong: number;
+  // 最近一次评分的时间戳（毫秒）：云同步在同日多设备冲突时用它决定排期归属
+  updatedAt?: number;
 }
 
 export type ProgressMap = Record<string, ChunkProgress>;

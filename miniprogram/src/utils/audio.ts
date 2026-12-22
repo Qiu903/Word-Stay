@@ -57,6 +57,9 @@ function stopActivePlayer(): void {
 // 先落到本地临时文件再播放可以绕开这条路径，重复播放也不必再次联网。
 const localAudioCache = new Map<string, string>();
 const localAudioDownloading = new Map<string, Promise<string | null>>();
+// 内存里只留少量最常复用的音频临时文件；超出后淘汰最早的一条，
+// 防止长时间学习后缓存无限增长（临时文件由小程序框架回收）。
+const MAX_LOCAL_AUDIO_CACHE = 24;
 // 已确认下载到网页（反爬 / 错误页）的地址：直接换下一个音源，
 // 不要再用远程地址播放，否则会触发基础库 WebAudio 解码失败并抛内部异常
 const rejectedAudioUrls = new Set<string>();
@@ -69,10 +72,23 @@ function isHtmlLikeResponse(res: { header?: Record<string, string> }): boolean {
   return contentType.includes('text/html') || contentType.includes('application/json');
 }
 
+// 临时文件可能被系统清理：缓存命中前先确认文件还能读，不能读就重新下载
+function isUsableLocalFile(path: string): boolean {
+  try {
+    Taro.getFileSystemManager().accessSync(path);
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 function fetchLocalAudio(url: string): Promise<string | null> {
   const cached = localAudioCache.get(url);
   if (cached) {
-    return Promise.resolve(cached);
+    if (isUsableLocalFile(cached)) {
+      return Promise.resolve(cached);
+    }
+    localAudioCache.delete(url);
   }
   const inflight = localAudioDownloading.get(url);
   if (inflight) {
@@ -80,7 +96,7 @@ function fetchLocalAudio(url: string): Promise<string | null> {
   }
   const task = Taro.downloadFile({ url })
     .then((res) => {
-      if (!res.tempFilePath || (res.statusCode && res.statusCode !== 200)) {
+      if (!res.tempFilePath || res.statusCode !== 200) {
         console.warn('[Audio] 下载失败', { url, statusCode: res.statusCode });
         return null;
       }
@@ -91,6 +107,12 @@ function fetchLocalAudio(url: string): Promise<string | null> {
           contentType: res.header?.['content-type'] || res.header?.['Content-Type'],
         });
         return null;
+      }
+      if (!localAudioCache.has(url) && localAudioCache.size >= MAX_LOCAL_AUDIO_CACHE) {
+        const oldest = localAudioCache.keys().next();
+        if (!oldest.done) {
+          localAudioCache.delete(oldest.value);
+        }
       }
       localAudioCache.set(url, res.tempFilePath);
       return res.tempFilePath;

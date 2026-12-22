@@ -1,20 +1,20 @@
 /**
- * 手写识词服务地址
+ * 手写识词服务配置
  *
- * 本地开发：
- *   1. 在 模型移交/代码 目录启动服务：
- *      D:\Miniconda2\envs\skl_env\python.exe serve.py
- *   2. 微信开发者工具「详情 → 本地设置」勾选「不校验合法域名…」
- *      （本机已写入 project.private.config.json，换电脑需重新勾选）
+ * 只保留一条通道：微信云托管免域名调用（wx.cloud.callContainer）。
+ *   - 属于微信官方能力，不需要在小程序后台配置服务器域名；
+ *   - 云托管网关会注入调用者身份（X-WX-OPENID），服务端据此做用户级限流与任务归属校验；
+ *   - 要求云托管服务建在与 CLOUD_ENV_ID 相同的云开发环境里。
  *
- * 真机预览：
- *   1. 电脑与手机连同一 Wi-Fi，服务改为 serve.py --host 0.0.0.0
- *   2. 把下面的地址临时改成电脑局域网 IP（启动服务时会打印），如 http://192.168.1.20:8765
+ * 安全约定：小程序端不再保存任何共享密钥。以前写在这里的 OCR_API_TOKEN 已经随代码包
+ * 公开，必须在云托管控制台轮换（换成一个新值、仅放在服务端环境变量里），
+ * 新版本小程序不会再发送这个请求头。
  *
- * 部署到云端后：
- *   把下面的地址改成云托管的 HTTPS 域名，并在小程序后台配置 request / uploadFile 合法域名
+ * 本地开发：服务端用 OCR_DEV_ALLOW_ANONYMOUS=1 启动后，可在 H5/开发者工具通过
+ * http://127.0.0.1:8765 自测；小程序正式构建只走云托管通道。
  */
-// 默认本机地址，不要把个人局域网 IP 提交到仓库
-export const OCR_API_BASE = 'http://127.0.0.1:8765';
-export const OCR_PAGE_ENDPOINT = `${OCR_API_BASE}/api/page-ocr`;
-export const OCR_HEALTH_ENDPOINT = `${OCR_API_BASE}/api/health`;
+import { CLOUD_ENV_ID } from './cloud';
+
+// 微信云托管调用配置：环境 ID 复用云开发环境，服务名与控制台创建的服务一致
+export const OCR_CLOUD_ENV = CLOUD_ENV_ID;
+export const OCR_CLOUD_SERVICE = 'cizhuhui-ocr';

@@ -614,6 +614,13 @@
   text-align: center;
 }
 
+.aboutLogo {
+  display: block;
+  width: 128rpx;
+  height: 128rpx;
+  margin: 0 auto 20rpx;
+}
+
 .aboutBrand {
   display: block;
   color: $color-text-secondary;

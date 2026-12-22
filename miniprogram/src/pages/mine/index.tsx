@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Image, Input, ScrollView, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
@@ -7,11 +7,12 @@ import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { lastNDays } from '@/utils/date';
 import { clearLearning } from '@/utils/storage';
-import { getSyncState, isCloudVerified, subscribeSyncState, syncNow } from '@/utils/cloudSync';
+import { getSyncState, isCloudVerified, resumeSync, subscribeSyncState, syncNow } from '@/utils/cloudSync';
 import { cloudReady } from '@/config/cloud';
 import type { SyncState } from '@/utils/cloudSync';
 import {
   deleteAccount,
+  discardUploadedAvatar,
   loadLocalProfile,
   loadProfile,
   saveProfile,
@@ -22,6 +23,9 @@ import WordsLoading from '@/components/WordsLoading';
 import gearIcon from '@/assets/icons/gear.png';
 import starEntryIcon from '@/assets/icons/star-entry.png';
 import editIcon from '@/assets/icons/edit.png';
+import cameraIcon from '@/assets/icons/camera.png';
+import messageIcon from '@/assets/icons/message.png';
+import brandLogo from '@/assets/brand/logo.png';
 import { loadFavorites } from '@/utils/favorites';
 import type { FavoriteItem } from '@/utils/favorites';
 import { loadNotebook } from '@/utils/notebook';
@@ -59,6 +63,8 @@ const MinePage: React.FC = () => {
 
   const [profile, setProfile] = useState<UserProfile>(() => loadLocalProfile());
   const [nickname, setNickname] = useState('');
+  // 用户已经手动改过昵称时，迟到的云端资料加载不能把输入框覆盖掉
+  const nicknameEditedRef = useRef(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -76,7 +82,9 @@ const MinePage: React.FC = () => {
           return;
         }
         setProfile(next);
-        setNickname(next.nickname);
+        if (!nicknameEditedRef.current) {
+          setNickname(next.nickname);
+        }
       })
       .catch(() => undefined);
     return () => {
@@ -190,17 +198,38 @@ const MinePage: React.FC = () => {
 
   const handleChooseAvatar = (event: any) => {
     const avatarUrl = event?.detail?.avatarUrl;
-    if (!avatarUrl) {
+    if (!avatarUrl || savingProfile) {
       return;
     }
     if (!cloudReady() || !isCloudVerified()) {
-      setProfile((prev) => ({ ...prev, avatarFileId: avatarUrl }));
+      Taro.showToast({ title: '云环境未就绪，请稍后再试', icon: 'none' });
       return;
     }
+    let uploadedFileId = '';
     setSavingProfile(true);
     uploadAvatar(avatarUrl)
-      .then((fileId) => setProfile((prev) => ({ ...prev, avatarFileId: fileId })))
-      .catch(() => setProfile((prev) => ({ ...prev, avatarFileId: avatarUrl })))
+      .then((fileId) => {
+        uploadedFileId = fileId;
+        // 头像上传后立即保存资料，避免“只选了头像没点保存”导致文件白传、页面退出后丢失
+        return saveProfile({ ...profile, nickname: nickname.trim(), avatarFileId: fileId });
+      })
+      .then((next) => {
+        nicknameEditedRef.current = false;
+        setProfile(next);
+        setNickname(next.nickname);
+        Taro.showToast({ title: '头像已保存', icon: 'success' });
+      })
+      .catch((error: any) => {
+        if (uploadedFileId) {
+          void discardUploadedAvatar(uploadedFileId);
+        }
+        if (error && error.remoteProfile) {
+          nicknameEditedRef.current = false;
+          setProfile(error.remoteProfile);
+          setNickname(error.remoteProfile.nickname);
+        }
+        Taro.showToast({ title: (error && error.message) || '头像保存失败，请重试', icon: 'none' });
+      })
       .finally(() => setSavingProfile(false));
   };
 
@@ -211,11 +240,23 @@ const MinePage: React.FC = () => {
     setSavingProfile(true);
     saveProfile({ ...profile, nickname: nickname.trim() })
       .then((next) => {
+        nicknameEditedRef.current = false;
         setProfile(next);
         setNickname(next.nickname);
         Taro.showToast({ title: '已保存', icon: 'success' });
       })
-      .catch(() => Taro.showToast({ title: '保存失败', icon: 'none' }))
+      .catch((error: any) => {
+        if (error && error.remoteProfile) {
+          nicknameEditedRef.current = false;
+          setProfile(error.remoteProfile);
+          setNickname(error.remoteProfile.nickname);
+        }
+        Taro.showToast({
+          title: (error && error.message) || '保存失败，请稍后重试',
+          icon: 'none',
+          duration: 2500,
+        });
+      })
       .finally(() => setSavingProfile(false));
   };
 
@@ -241,10 +282,20 @@ const MinePage: React.FC = () => {
             setTimeout(() => {
               Taro.showTabBar({ animation: false }).catch(() => undefined);
               Taro.clearStorageSync();
+              // 删除成功后本地已是全新状态，恢复云同步（用新的空档案重建云端记录）；
+              // 否则模块里的 suspended 会一直保留到小程序冷启动，新进度无法备份。
+              resumeSync();
               Taro.reLaunch({ url: '/pages/home/index' });
             }, 600);
           })
-          .catch(() => Taro.showToast({ title: '注销失败，请稍后再试', icon: 'none' }))
+          .catch((error: any) =>
+            Taro.showModal({
+              title: '注销未完成',
+              content: (error && error.message) || '请稍后再试，本机数据已保留。',
+              showCancel: false,
+              confirmText: '知道了',
+            }).catch(() => undefined),
+          )
           .finally(() => setDeleting(false));
       })
       .catch((error) => console.error('[Mine] 注销账号失败', error));
@@ -274,7 +325,7 @@ const MinePage: React.FC = () => {
         </View>
         <View className={styles.statTile}>
           <Text className={styles.statValue}>{stats.masteredChunks}</Text>
-          <Text className={styles.statLabel}>已掌握</Text>
+              <Text className={styles.statLabel}>已掌握词块</Text>
         </View>
         <View className={styles.statTile}>
           <Text className={styles.statValue}>{stats.streak}</Text>
@@ -337,13 +388,27 @@ const MinePage: React.FC = () => {
         onClick={() => Taro.navigateTo({ url: '/pages/scan/index' })}
       >
         <View className={styles.settingsEntryMain}>
-          <Image className={styles.settingsIcon} src={editIcon} mode="aspectFit" />
+          <Image className={styles.settingsIcon} src={cameraIcon} mode="aspectFit" />
           <View className={styles.settingsEntryText}>
             <Text className={styles.settingsEntryLabel}>拍照识词</Text>
+            <Text className={styles.settingsEntryHint}>上传手写单词本照片，识别成单词卡</Text>
+          </View>
+        </View>
+        <Text className={styles.settingsEntryArrow}>›</Text>
+      </View>
+
+      <View
+        className={styles.settingsEntry}
+        onClick={() => Taro.navigateTo({ url: '/pages/notebook/index' })}
+      >
+        <View className={styles.settingsEntryMain}>
+          <Image className={styles.settingsIcon} src={editIcon} mode="aspectFit" />
+          <View className={styles.settingsEntryText}>
+            <Text className={styles.settingsEntryLabel}>我的生词本</Text>
             <Text className={styles.settingsEntryHint}>
               {notebook.length
-                ? `生词本已存 ${notebook.length} 张卡片 · 上传单词本照片识别`
-                : '上传手写单词本照片，识别成单词卡'}
+                ? `已保存 ${notebook.length} 张生词卡 · 来自拍照识词`
+                : '拍照识词保存的单词和词组会出现在这里'}
             </Text>
           </View>
         </View>
@@ -384,8 +449,39 @@ const MinePage: React.FC = () => {
         <Text className={styles.settingsEntryArrow}>›</Text>
       </View>
 
+      <Text className={styles.groupLabel}>帮助与反馈</Text>
+
+      <View
+        className={styles.settingsEntry}
+        onClick={() => Taro.navigateTo({ url: '/pages/report/index' })}
+      >
+        <View className={styles.settingsEntryMain}>
+          <Image className={styles.settingsIcon} src={editIcon} mode="aspectFit" />
+          <View className={styles.settingsEntryText}>
+            <Text className={styles.settingsEntryLabel}>纠错反馈</Text>
+            <Text className={styles.settingsEntryHint}>发现单词、词块或例句有误？告诉作者</Text>
+          </View>
+        </View>
+        <Text className={styles.settingsEntryArrow}>›</Text>
+      </View>
+
+      <View
+        className={styles.settingsEntry}
+        onClick={() => Taro.navigateTo({ url: '/pages/feedback/index' })}
+      >
+        <View className={styles.settingsEntryMain}>
+          <Image className={styles.settingsIcon} src={messageIcon} mode="aspectFit" />
+          <View className={styles.settingsEntryText}>
+            <Text className={styles.settingsEntryLabel}>体验反馈</Text>
+            <Text className={styles.settingsEntryHint}>功能建议、界面体验都可以告诉作者</Text>
+          </View>
+        </View>
+        <Text className={styles.settingsEntryArrow}>›</Text>
+      </View>
+
       <View className={styles.about}>
-        <Text className={styles.aboutBrand}>词住会 · Words Stay</Text>
+        <Image className={styles.aboutLogo} src={brandLogo} mode="aspectFit" />
+        <Text className={styles.aboutBrand}>词块随身记 · Words Stay</Text>
         <Text className={styles.aboutText}>一个只做词块的背单词工具</Text>
         <Text className={styles.aboutText}>版本 0.1.0</Text>
       </View>
@@ -429,7 +525,11 @@ const MinePage: React.FC = () => {
                       type="nickname"
                       value={nickname}
                       placeholder="输入昵称"
-                      onInput={(event) => setNickname(event.detail.value)}
+                      maxlength={24}
+                      onInput={(event) => {
+                        nicknameEditedRef.current = true;
+                        setNickname(event.detail.value);
+                      }}
                     />
                   </View>
                   <View className={styles.profileActions}>

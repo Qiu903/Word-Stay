@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Input, Text, View } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import classnames from 'classnames';
@@ -29,9 +29,24 @@ const PAGE_SIZE = 30;
 const LibraryPage: React.FC = () => {
   const { progress } = useLearningData();
   const { words, loading } = useWords();
+  // 输入框即时回显（searchText），真正的过滤查询经过短暂防抖（query），
+  // 避免每敲一个字都对三千多条词库做全量匹配。
+  const [searchText, setSearchText] = useState('');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [limit, setLimit] = useState(PAGE_SIZE);
+
+  useEffect(() => {
+    const keyword = searchText.trim();
+    if (keyword === query) {
+      return undefined;
+    }
+    const timer = setTimeout(() => {
+      setQuery(keyword);
+      setLimit(PAGE_SIZE);
+    }, 200);
+    return () => clearTimeout(timer);
+  }, [searchText, query]);
 
   const openDetail = (word: string) => {
     Taro.navigateTo({ url: `/pages/detail/index?word=${encodeURIComponent(word)}` });
@@ -90,18 +105,18 @@ const LibraryPage: React.FC = () => {
         <Text className={styles.searchSign}>搜索</Text>
         <Input
           className={styles.search}
-          value={query}
+          value={searchText}
           placeholder="单词、词块或释义"
           placeholderClass={styles.placeholder}
           onInput={(event) => {
-            setQuery(event.detail.value);
-            setLimit(PAGE_SIZE);
+            setSearchText(event.detail.value);
           }}
         />
-        {query.length > 0 && (
+        {searchText.length > 0 && (
           <Text
             className={styles.searchClear}
             onClick={() => {
+              setSearchText('');
               setQuery('');
               setLimit(PAGE_SIZE);
             }}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.md
+代码/miniapp_reference/
+验证样例/
+模型/*.onnx
+模型/*.pt
+!模型/word_ctc.pt
+模型/model_meta.json
+词表/lexicon_target_sample.txt
+.env
+.env.*

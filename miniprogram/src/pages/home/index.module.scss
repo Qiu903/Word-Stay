@@ -13,6 +13,12 @@
   padding: 12rpx 0 0;
 }
 
+.mastSeal {
+  flex-shrink: 0;
+  width: 72rpx;
+  height: 72rpx;
+}
+
 .brand {
   flex-shrink: 0;
   color: $color-text-primary;

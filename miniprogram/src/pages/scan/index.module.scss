@@ -88,46 +88,6 @@
   line-height: 1.5;
 }
 
-// 生词本入口：细线分隔的一行
-.notebookEntry {
-  display: flex;
-  align-items: center;
-  gap: 16rpx;
-  margin-top: 26rpx;
-  padding: 22rpx 0;
-  border-top: 1rpx solid $color-border;
-  border-bottom: 1rpx solid $color-border;
-  transition: opacity $transition-fast;
-
-  &:active {
-    opacity: 0.55;
-  }
-}
-
-.notebookEntryLabel {
-  flex-shrink: 0;
-  color: $color-text-primary;
-  font-size: 27rpx;
-  font-weight: $font-weight-semibold;
-  letter-spacing: 1rpx;
-}
-
-.notebookEntryHint {
-  flex: 1;
-  min-width: 0;
-  @include text-ellipsis;
-  color: $color-text-tertiary;
-  font-size: 21rpx;
-  text-align: right;
-}
-
-.notebookEntryArrow {
-  flex-shrink: 0;
-  color: $color-text-tertiary;
-  font-size: 30rpx;
-  line-height: 1;
-}
-
 // 版面模式
 .layoutBlock {
   margin-top: 32rpx;
@@ -557,6 +517,16 @@
 .tagOut {
   border: 1rpx solid rgba(154, 123, 46, 0.4);
   color: $color-warning;
+}
+
+.tagWarn {
+  flex-shrink: 0;
+  padding: 2rpx 10rpx;
+  border-radius: $radius-xs;
+  border: 1rpx solid rgba(176, 74, 47, 0.45);
+  color: $color-primary;
+  font-size: 19rpx;
+  line-height: 1.5;
 }
 
 .metaText {

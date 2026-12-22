@@ -4,28 +4,55 @@ import { CLOUD_ENV_ID, cloudReady } from '@/config/cloud';
 import {
   clearPendingClear,
   loadActivity,
+  loadClearedAt,
   loadPendingClearAt,
   loadProgress,
   loadSettings,
   loadSettingsUpdatedAt,
+  normalizeSettings,
   saveActivity,
+  saveClearedAt,
   saveProgress,
   saveSettings,
 } from './storage';
 import { emitLocalChange, onLocalChange } from './syncBus';
-import { loadFavorites, saveFavorites } from './favorites';
+import {
+  loadFavoriteTombstones,
+  loadFavorites,
+  saveFavoriteTombstones,
+  saveFavorites,
+} from './favorites';
 import type { FavoriteItem } from './favorites';
-import { loadNotebook, mergeNotebook, saveNotebook } from './notebook';
+import {
+  loadNotebook,
+  loadNotebookTombstones,
+  saveNotebook,
+  saveNotebookTombstones,
+} from './notebook';
+import type { NotebookWord } from './notebook';
+import {
+  mergeActivityStates,
+  mergeChunkRecords,
+  mergeFavoriteStates,
+  mergeNotebookStates,
+  mergeProgressStates,
+  pruneTombstones,
+  type TombstoneMap,
+} from './syncMerge';
 
-// 微信原生云开发对象，仅在 weapp 且配置了云环境时可用
 declare const wx: any;
 
 const COLLECTION = 'user_state';
-// 进度按分片存储：单个集合文档有大小上限，1 万词块拆成 8 片更安全
 const SHARD_COUNT = 8;
 const DEBOUNCE_MS = 5000;
-const MIN_SHOW_SYNC_MS = 120 * 1000;
+const MIN_SHOW_SYNC_MS = 120000;
 const LAST_SYNC_KEY = 'cizhuhui:mini:v1:lastSyncedAt';
+// 本地写入后延迟合并并上传；遇到其他设备并发写入时用 CAS 冲突重试
+const REMOTE_PAGE_SIZE = 20;
+const MAX_REMOTE_PAGES = 50;
+const MAX_CONFLICT_ROUNDS = 4;
+const RETRY_BASE_MS = 10000;
+const RETRY_MAX_MS = 120000;
 
 export type SyncStatus = 'disabled' | 'idle' | 'syncing' | 'success' | 'error';
 
@@ -35,69 +62,93 @@ export interface SyncState {
   message: string;
 }
 
-type StateListener = (state: SyncState) => void;
+type CloudDoc = Record<string, any> & { _id: string; rev?: number };
 
-const stateListeners = new Set<StateListener>();
-
-let state: SyncState = {
-  status: 'disabled',
-  lastSyncedAt: 0,
-  message: '云同步未开启',
-};
 let initialized = false;
 let syncing = false;
+let rerunRequested = false;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let retryDelay = RETRY_BASE_MS;
+let listenerBound = false;
+let internalWriteDepth = 0;
 let lastShowSyncAt = 0;
-
-function setState(patch: Partial<SyncState>): void {
-  state = { ...state, ...patch };
-  stateListeners.forEach((listener) => {
-    try {
-      listener(state);
-    } catch (error) {
-      console.error('[Cloud] 状态监听失败', error);
-    }
-  });
-}
-
-export function getSyncState(): SyncState {
-  return state;
-}
-
-export function subscribeSyncState(listener: StateListener): () => void {
-  stateListeners.add(listener);
-  return () => {
-    stateListeners.delete(listener);
-  };
-}
-
-// 云开发是否已初始化并通过验证（可用于业务读写）。
-// 仅当环境已配置、SDK 可用且 init 未失败时为 true。
-export function isCloudVerified(): boolean {
-  return initialized && state.status !== 'disabled' && state.status !== 'error';
-}
-
-function db() {
-  return wx.cloud.database();
-}
+// 注销账号后同步必须彻底停下，否则清空本地后定时器会把旧数据重新推回云端
+let suspended = false;
+let activePumpPromise: Promise<void> | null = null;
 
 function readLastSyncedAt(): number {
   try {
     return Number(Taro.getStorageSync(LAST_SYNC_KEY)) || 0;
-  } catch (error) {
+  } catch {
     return 0;
   }
 }
 
-function writeLastSyncedAt(timestamp: number): void {
+let state: SyncState = {
+  status: 'disabled',
+  lastSyncedAt: readLastSyncedAt(),
+  message: '云同步未启用',
+};
+
+const listeners = new Set<(next: SyncState) => void>();
+
+export function getSyncState(): SyncState {
+  return { ...state };
+}
+
+export function subscribeSyncState(listener: (next: SyncState) => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function setState(next: SyncState): void {
+  state = next;
+  listeners.forEach((listener) => {
+    try {
+      listener(next);
+    } catch (error) {
+      console.error('[Sync] 状态监听失败', error);
+    }
+  });
+}
+
+// 「云可用」只代表 wx.cloud 已初始化成功：同步暂时失败（例如断网）不影响资料、
+// 注销等依赖云能力的入口；它们会自己捕获网络错误并提示。
+export function isCloudVerified(): boolean {
+  return initialized;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
+function isRecord(value: unknown): value is Record<string, any> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+// 同步内部合并写入本地时，不应再触发「本地变更 → 待上传」的调度
+function withInternalWrite(action: () => void): void {
+  internalWriteDepth += 1;
   try {
-    Taro.setStorageSync(LAST_SYNC_KEY, timestamp);
-  } catch (error) {
-    console.error('[Cloud] 写入同步时间失败', error);
+    action();
+  } finally {
+    internalWriteDepth -= 1;
   }
 }
 
-// 按词块 key 稳定分片，保证同一词块每次落到同一片
+function database(): any {
+  return wx.cloud.database();
+}
+
+function stateCollection(): any {
+  return database().collection(COLLECTION);
+}
+
 function shardOf(key: string): number {
   let hash = 0;
   for (let index = 0; index < key.length; index += 1) {
@@ -106,211 +157,447 @@ function shardOf(key: string): number {
   return hash % SHARD_COUNT;
 }
 
-function pickNewer(
-  local: ChunkProgress | undefined,
-  remote: ChunkProgress | undefined,
-): ChunkProgress | undefined {
-  if (!local) {
-    return remote;
-  }
-  if (!remote) {
-    return local;
-  }
-  if (remote.lastReview !== local.lastReview) {
-    return remote.lastReview > local.lastReview ? remote : local;
-  }
-  // 同一天都有复习记录：保留练习次数更多的一方
-  const localTotal = local.correct + local.fuzzy + local.wrong;
-  const remoteTotal = remote.correct + remote.fuzzy + remote.wrong;
-  return remoteTotal > localTotal ? remote : local;
+function revOf(doc: CloudDoc | null | undefined): number {
+  const value = Number(doc?.rev);
+  return Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
 }
 
-function mergeProgress(local: ProgressMap, remote: ProgressMap) {
-  const merged: ProgressMap = { ...local };
-  let changed = false;
-  Object.keys(remote).forEach((key) => {
-    const next = pickNewer(local[key], remote[key]);
-    if (next && next !== local[key]) {
-      merged[key] = next;
-      changed = true;
+function hasStoredRev(doc: CloudDoc): boolean {
+  return typeof doc.rev === 'number' && Number.isFinite(doc.rev);
+}
+
+// 同一逻辑分片出现重复文档时（多端首次并发创建），选 rev 最大、_id 字典序最小的一份
+// 作为规范文档，其余在成功写入后按 rev 条件清理。
+function pickCanonical(docs: CloudDoc[]): CloudDoc | null {
+  let best: CloudDoc | null = null;
+  docs.forEach((doc) => {
+    if (!best) {
+      best = doc;
+      return;
+    }
+    const currentRev = revOf(doc);
+    const bestRev = revOf(best);
+    if (currentRev > bestRev || (currentRev === bestRev && String(doc._id) < String(best._id))) {
+      best = doc;
     }
   });
-  return { merged, changed };
+  return best;
 }
 
-function mergeActivity(local: DailyActivity, remote: DailyActivity) {
-  const merged: DailyActivity = { ...local };
-  let changed = false;
-  Object.keys(remote).forEach((date) => {
-    const count = Number(remote[date]) || 0;
-    if (count > (merged[date] || 0)) {
-      merged[date] = count;
-      changed = true;
+async function fetchKindDocs(collection: any, kind: 'meta' | 'progress'): Promise<CloudDoc[]> {
+  const docs: CloudDoc[] = [];
+  for (let page = 0; page < MAX_REMOTE_PAGES; page += 1) {
+    const result: any = await collection
+      .where({ kind })
+      .skip(page * REMOTE_PAGE_SIZE)
+      .limit(REMOTE_PAGE_SIZE)
+      .get();
+    const batch = Array.isArray(result?.data) ? (result.data as CloudDoc[]) : [];
+    docs.push(...batch);
+    if (batch.length < REMOTE_PAGE_SIZE) {
+      break;
     }
-  });
-  return { merged, changed };
+  }
+  return docs;
 }
 
-// 拉取云端数据并与本地合并：进度按词块取较新记录，活跃度按天取较大值，设置按更新时间取较新
-async function pullAndMerge(): Promise<void> {
-  const collection = db().collection(COLLECTION);
-  const [metaRes, progressRes] = await Promise.all([
-    collection.where({ kind: 'meta' }).get(),
-    collection.where({ kind: 'progress' }).get(),
+interface RemoteState {
+  metaDocs: CloudDoc[];
+  progressDocs: CloudDoc[];
+}
+
+async function fetchRemoteState(): Promise<RemoteState> {
+  const collection = stateCollection();
+  const [metaDocs, progressDocs] = await Promise.all([
+    fetchKindDocs(collection, 'meta'),
+    fetchKindDocs(collection, 'progress'),
   ]);
+  return { metaDocs, progressDocs };
+}
+
+interface MergedRemoteMeta {
+  settings?: Settings;
+  settingsUpdatedAt: number;
+  activity: DailyActivity;
+  favorites: FavoriteItem[];
+  notebook: NotebookWord[];
+  favoriteTombstones: TombstoneMap;
+  notebookTombstones: TombstoneMap;
+  clearedAt: number;
+}
+
+function mergeRemoteMeta(docs: CloudDoc[]): MergedRemoteMeta {
+  // 先算所有 meta 文档里最新的「清空学习记录」时间：只有 clearedAt 不早于它的文档，
+  // 其 activity 才是清空之后的数据；更旧的文档是清空前的快照，不能把旧打卡并回来。
+  let clearedAt = 0;
+  docs.forEach((doc) => {
+    const stamp = Number(doc.clearedAt) || 0;
+    if (stamp > clearedAt) {
+      clearedAt = stamp;
+    }
+  });
+
+  // 排序保证多份重复文档的合并结果与读取顺序无关
+  const ordered = docs
+    .slice()
+    .sort((first, second) => String(first._id).localeCompare(String(second._id)));
+
+  let settings: Settings | undefined;
+  let settingsUpdatedAt = 0;
+  let settingsRank = '';
+  let activity: DailyActivity = {};
+  let favorites: FavoriteItem[] = [];
+  let notebook: NotebookWord[] = [];
+  let favoriteTombstones: TombstoneMap = {};
+  let notebookTombstones: TombstoneMap = {};
+
+  ordered.forEach((doc) => {
+    if (isRecord(doc.settings)) {
+      const candidate = normalizeSettings(doc.settings as Partial<Settings>);
+      const candidateAt = Number(doc.settingsUpdatedAt) || 0;
+      const rank = `${candidateAt}|${JSON.stringify(candidate)}`;
+      if (!settings || rank > settingsRank) {
+        settings = candidate;
+        settingsUpdatedAt = candidateAt;
+        settingsRank = rank;
+      }
+    }
+
+    const docClearedAt = Number(doc.clearedAt) || 0;
+    if (clearedAt === 0 || docClearedAt >= clearedAt) {
+      activity = mergeActivityStates(activity, isRecord(doc.activity) ? (doc.activity as DailyActivity) : {}).merged;
+    }
+
+    const favoriteResult = mergeFavoriteStates(
+      favorites,
+      doc.favorites,
+      favoriteTombstones,
+      doc.favoriteTombstones,
+    );
+    favorites = favoriteResult.merged;
+    favoriteTombstones = favoriteResult.tombstones;
+
+    const notebookResult = mergeNotebookStates(
+      notebook,
+      doc.notebook,
+      notebookTombstones,
+      doc.notebookTombstones,
+    );
+    notebook = notebookResult.merged;
+    notebookTombstones = notebookResult.tombstones;
+  });
+
+  return {
+    settings,
+    settingsUpdatedAt,
+    activity,
+    favorites,
+    notebook,
+    favoriteTombstones,
+    notebookTombstones,
+    clearedAt,
+  };
+}
+
+function mergeRemoteProgress(docs: CloudDoc[], minClearedAt: number): ProgressMap {
+  const merged: ProgressMap = {};
+  docs.forEach((doc) => {
+    // 清空之前写入的分片不再参与合并（旧数据没有 clearedAt 字段，视为 0）
+    if (minClearedAt > 0 && (Number(doc.clearedAt) || 0) < minClearedAt) {
+      return;
+    }
+    if (!isRecord(doc.data)) {
+      return;
+    }
+    Object.keys(doc.data).forEach((key) => {
+      const candidate = doc.data[key] as ChunkProgress;
+      const next = mergeChunkRecords(merged[key], candidate);
+      if (next) {
+        merged[key] = next;
+      }
+    });
+  });
+  return merged;
+}
+
+function applyRemote(remote: RemoteState): void {
+  const remoteMeta = mergeRemoteMeta(remote.metaDocs);
+
+  const localClearedBefore = loadClearedAt();
+  if (remoteMeta.clearedAt > localClearedBefore) {
+    // 其他设备清空了学习记录且比本地更晚：本地旧进度/打卡一并清掉，再合并
+    withInternalWrite(() => {
+      saveProgress({});
+      saveActivity({});
+    });
+    saveClearedAt(remoteMeta.clearedAt);
+  }
 
   const pendingClear = loadPendingClearAt() > 0;
+  // 本地刚清空尚未上传成功时，不能把云端的旧进度又并回来
+  const skipLearningMerge = pendingClear && localClearedBefore >= remoteMeta.clearedAt;
 
-  if (!pendingClear) {
-    let remoteProgress: ProgressMap = {};
-    progressRes.data.forEach((doc: any) => {
-      remoteProgress = { ...remoteProgress, ...(doc.data || {}) };
+  if (remoteMeta.settings && remoteMeta.settingsUpdatedAt > loadSettingsUpdatedAt()) {
+    withInternalWrite(() => {
+      saveSettings(remoteMeta.settings as Settings, remoteMeta.settingsUpdatedAt);
     });
-    const { merged, changed } = mergeProgress(loadProgress(), remoteProgress);
-    if (changed) {
-      saveProgress(merged);
-    }
   }
 
-  const meta = metaRes.data[0] as any;
-  if (!meta) {
+  const favoritesResult = mergeFavoriteStates(
+    loadFavorites(),
+    remoteMeta.favorites,
+    loadFavoriteTombstones(),
+    remoteMeta.favoriteTombstones,
+  );
+  if (favoritesResult.changed || favoritesResult.tombstonesChanged) {
+    withInternalWrite(() => {
+      if (favoritesResult.changed) {
+        saveFavorites(favoritesResult.merged);
+      }
+      if (favoritesResult.tombstonesChanged) {
+        saveFavoriteTombstones(favoritesResult.tombstones);
+      }
+    });
+  }
+
+  const notebookResult = mergeNotebookStates(
+    loadNotebook(),
+    remoteMeta.notebook,
+    loadNotebookTombstones(),
+    remoteMeta.notebookTombstones,
+  );
+  if (notebookResult.changed || notebookResult.tombstonesChanged) {
+    withInternalWrite(() => {
+      if (notebookResult.changed) {
+        saveNotebook(notebookResult.merged);
+      }
+      if (notebookResult.tombstonesChanged) {
+        saveNotebookTombstones(notebookResult.tombstones);
+      }
+    });
+  }
+
+  if (skipLearningMerge) {
     return;
   }
-  if (!pendingClear) {
-    const { merged, changed } = mergeActivity(loadActivity(), meta.activity || {});
-    if (changed) {
-      saveActivity(merged);
-    }
-  }
-  if (!pendingClear) {
-    const localFavorites = loadFavorites();
-    const remoteFavorites: FavoriteItem[] = Array.isArray(meta.favorites) ? meta.favorites : [];
-    const favoriteMap = new Map<string, FavoriteItem>();
-    localFavorites.forEach((item) => favoriteMap.set(item.key, item));
-    remoteFavorites.forEach((item) => {
-      if (!item || !item.key) {
-        return;
-      }
-      const existing = favoriteMap.get(item.key);
-      if (!existing || Number(item.addedAt) > existing.addedAt) {
-        favoriteMap.set(item.key, {
-          key: item.key,
-          word: item.word || '',
-          chunk: item.chunk || '',
-          cn: item.cn || '',
-          addedAt: Number(item.addedAt) || 0,
-        });
-      }
+
+  const remoteProgress = mergeRemoteProgress(
+    remote.progressDocs,
+    Math.max(remoteMeta.clearedAt, loadClearedAt()),
+  );
+  const progressResult = mergeProgressStates(loadProgress(), remoteProgress);
+  if (progressResult.changed) {
+    withInternalWrite(() => {
+      saveProgress(progressResult.merged);
     });
-    const mergedFavorites = Array.from(favoriteMap.values()).sort((a, b) => b.addedAt - a.addedAt);
-    const favoritesChanged =
-      mergedFavorites.length !== localFavorites.length ||
-      mergedFavorites.some((item, index) => item.key !== localFavorites[index]?.key);
-    if (favoritesChanged) {
-      saveFavorites(mergedFavorites);
-    }
-
-    const localNotebook = loadNotebook();
-    const { merged: mergedNotebook, changed: notebookChanged } = mergeNotebook(localNotebook, meta.notebook);
-    if (notebookChanged) {
-      saveNotebook(mergedNotebook);
-    }
   }
 
-  const remoteSettingsAt = Number(meta.settingsUpdatedAt) || 0;
-  if (meta.settings && remoteSettingsAt > loadSettingsUpdatedAt()) {
-    saveSettings(meta.settings as Settings);
+  const activityResult = mergeActivityStates(loadActivity(), remoteMeta.activity);
+  if (activityResult.changed) {
+    withInternalWrite(() => {
+      saveActivity(activityResult.merged);
+    });
   }
 }
 
-// 把本地数据整体写入云端（meta + 进度分片）
-async function doPush(): Promise<void> {
-  const collection = db().collection(COLLECTION);
-  const [metaRes, progressRes] = await Promise.all([
-    collection.where({ kind: 'meta' }).get(),
-    collection.where({ kind: 'progress' }).get(),
-  ]);
+// 条件更新：只有云端文档的 rev 仍是读取时的值才写入，成功返回 true；
+// 旧数据没有 rev 字段时做一次性升级（写入后携带 rev）。
+async function writeWithCas(
+  collection: any,
+  canonical: CloudDoc,
+  updateData: Record<string, unknown>,
+): Promise<boolean> {
+  let result: any;
+  if (hasStoredRev(canonical)) {
+    result = await collection
+      .where({ _id: canonical._id, rev: canonical.rev })
+      .update({ data: updateData });
+  } else {
+    result = await collection.doc(canonical._id).update({ data: updateData });
+  }
+  const updated = Number(result?.stats?.updated) || 0;
+  return updated > 0;
+}
 
-  const now = Date.now();
-  const metaPayload = {
+async function pushMeta(collection: any, remoteDocs: CloudDoc[], now: number): Promise<boolean> {
+  const payload = {
     kind: 'meta',
     settings: loadSettings(),
     activity: loadActivity(),
     favorites: loadFavorites(),
     notebook: loadNotebook(),
+    favoriteTombstones: pruneTombstones(loadFavoriteTombstones(), now),
+    notebookTombstones: pruneTombstones(loadNotebookTombstones(), now),
+    clearedAt: loadClearedAt(),
     settingsUpdatedAt: loadSettingsUpdatedAt(),
     updatedAt: now,
   };
-  const metaId = (metaRes.data[0] as any)?._id;
+  const canonical = pickCanonical(remoteDocs);
+  if (!canonical) {
+    await collection.add({ data: { ...payload, rev: 1 } });
+    return true;
+  }
+  // update 对嵌套对象是合并语义：用 command.set 整体替换，清空的字段才会真正消失
+  const command = database().command;
+  const updateData = {
+    kind: 'meta',
+    settings: command.set(payload.settings),
+    activity: command.set(payload.activity),
+    favorites: command.set(payload.favorites),
+    notebook: command.set(payload.notebook),
+    favoriteTombstones: command.set(payload.favoriteTombstones),
+    notebookTombstones: command.set(payload.notebookTombstones),
+    clearedAt: payload.clearedAt,
+    settingsUpdatedAt: payload.settingsUpdatedAt,
+    updatedAt: now,
+    rev: revOf(canonical) + 1,
+  };
+  return writeWithCas(collection, canonical, updateData);
+}
 
-  const shardIds = new Map<number, string>();
-  progressRes.data.forEach((doc: any) => {
-    shardIds.set(Number(doc.shard), doc._id);
-  });
-
+async function pushProgress(collection: any, remoteDocs: CloudDoc[], now: number): Promise<boolean> {
   const progress = loadProgress();
   const buckets: ProgressMap[] = Array.from({ length: SHARD_COUNT }, () => ({}));
   Object.keys(progress).forEach((key) => {
     buckets[shardOf(key)][key] = progress[key];
   });
 
-  const tasks: Promise<unknown>[] = [
-    metaId ? collection.doc(metaId).set({ data: metaPayload }) : collection.add({ data: metaPayload }),
-  ];
+  const docsByShard: CloudDoc[][] = Array.from({ length: SHARD_COUNT }, () => []);
+  remoteDocs.forEach((doc) => {
+    const shard = Number(doc.shard);
+    if (Number.isInteger(shard) && shard >= 0 && shard < SHARD_COUNT) {
+      docsByShard[shard].push(doc);
+    }
+  });
+
+  const clearedAt = loadClearedAt();
+  const command = database().command;
+
   for (let shard = 0; shard < SHARD_COUNT; shard += 1) {
-    const payload = { kind: 'progress', shard, data: buckets[shard], updatedAt: now };
-    const id = shardIds.get(shard);
-    tasks.push(id ? collection.doc(id).set({ data: payload }) : collection.add({ data: payload }));
+    const bucket = buckets[shard];
+    const docs = docsByShard[shard];
+    const hasLocalKeys = Object.keys(bucket).length > 0;
+    if (!hasLocalKeys && docs.length === 0) {
+      continue;
+    }
+    const canonical = pickCanonical(docs);
+    if (!canonical) {
+      await collection.add({
+        data: {
+          kind: 'progress',
+          shard,
+          data: bucket,
+          clearedAt,
+          updatedAt: now,
+          rev: 1,
+        },
+      });
+      continue;
+    }
+    const ok = await writeWithCas(collection, canonical, {
+      kind: 'progress',
+      shard,
+      data: command.set(bucket),
+      clearedAt,
+      updatedAt: now,
+      rev: revOf(canonical) + 1,
+    });
+    if (!ok) {
+      return false;
+    }
   }
-  await Promise.all(tasks);
-
-  clearPendingClear();
-  writeLastSyncedAt(now);
-  setState({ status: 'success', lastSyncedAt: now, message: '同步完成' });
-  emitLocalChange('cloud');
+  return true;
 }
 
-// 手动/启动同步：先拉取合并，再把合并结果写回云端
-export async function syncNow(): Promise<void> {
-  if (!cloudReady() || syncing) {
+async function removeDuplicateDocs(
+  collection: any,
+  docs: CloudDoc[],
+  canonical: CloudDoc | null,
+): Promise<void> {
+  if (!canonical) {
     return;
   }
-  syncing = true;
-  setState({ status: 'syncing', message: '正在同步…' });
-  try {
-    await pullAndMerge();
-    await doPush();
-  } catch (error) {
-    console.error('[Cloud] 同步失败', error);
-    setState({ status: 'error', message: '同步失败，稍后自动重试' });
-  } finally {
-    syncing = false;
-  }
+  const extras = docs.filter((doc) => doc._id !== canonical._id);
+  await Promise.all(
+    extras.map(async (doc) => {
+      if (!hasStoredRev(doc)) {
+        return;
+      }
+      try {
+        // 只删除读取后未被其他设备改动过的重复文档，避免误删并发写入的新数据
+        await collection.where({ _id: doc._id, rev: doc.rev }).remove();
+      } catch (error) {
+        console.warn('[Sync] 清理重复文档失败', error);
+      }
+    }),
+  );
 }
 
-async function pushSoon(): Promise<void> {
-  if (!cloudReady()) {
-    return;
+async function pushState(remote: RemoteState): Promise<boolean> {
+  const collection = stateCollection();
+  const now = Date.now();
+
+  const metaOk = await pushMeta(collection, remote.metaDocs, now);
+  if (!metaOk) {
+    return false;
   }
-  if (syncing) {
-    schedulePush();
-    return;
+  const progressOk = await pushProgress(collection, remote.progressDocs, now);
+  if (!progressOk) {
+    return false;
   }
-  syncing = true;
-  setState({ status: 'syncing', message: '正在保存…' });
-  try {
-    await doPush();
-  } catch (error) {
-    console.error('[Cloud] 保存失败', error);
-    setState({ status: 'error', message: '保存失败，稍后自动重试' });
-  } finally {
-    syncing = false;
-  }
+
+  // 全部写入成功后再清理重复文档；失败也不影响数据，下次同步继续合并
+  const metaCanonical = pickCanonical(remote.metaDocs);
+  await removeDuplicateDocs(collection, remote.metaDocs, metaCanonical);
+  const shards = new Set<number>();
+  remote.progressDocs.forEach((doc) => {
+    const shard = Number(doc.shard);
+    if (Number.isInteger(shard)) {
+      shards.add(shard);
+    }
+  });
+  await Promise.all(
+    Array.from(shards).map((shard) => {
+      const docs = remote.progressDocs.filter((doc) => Number(doc.shard) === shard);
+      return removeDuplicateDocs(collection, docs, pickCanonical(docs));
+    }),
+  );
+  return true;
 }
 
-// 学习过程中的写入不会每次都上传，攒 5 秒后统一推送
-function schedulePush(): void {
-  if (!cloudReady()) {
+async function runSyncCycle(): Promise<void> {
+  let lastConflict: Error | null = null;
+  for (let round = 0; round < MAX_CONFLICT_ROUNDS; round += 1) {
+    const remote = await fetchRemoteState();
+    applyRemote(remote);
+    const ok = await pushState(remote);
+    if (ok) {
+      return;
+    }
+    lastConflict = new Error('云端数据已被其他设备更新，正在重试');
+    await sleep(120 * (round + 1));
+  }
+  throw lastConflict || new Error('同步冲突重试次数过多');
+}
+
+function scheduleRetry(): void {
+  if (retryTimer || !cloudReady() || suspended) {
+    return;
+  }
+  const delay = retryDelay;
+  retryDelay = Math.min(RETRY_MAX_MS, retryDelay * 2);
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    if (!initialized) {
+      void initCloudSync();
+    } else {
+      void pump('正在同步…');
+    }
+  }, delay);
+}
+
+function schedulePush(delay: number = DEBOUNCE_MS): void {
+  if (!cloudReady() || suspended) {
     return;
   }
   if (pushTimer) {
@@ -318,13 +605,93 @@ function schedulePush(): void {
   }
   pushTimer = setTimeout(() => {
     pushTimer = null;
-    void pushSoon();
-  }, DEBOUNCE_MS);
+    void pump('正在保存…');
+  }, delay);
 }
 
-// 回到前台时同步一次，避免多台设备数据差异过大
+// 所有同步入口（首次进入 / 回前台 / 本地变更防抖 / 失败重试 / 手动同步）都走同一条
+// 「先拉取并合并，再带版本号写回」的流程，本地旧快照不会再直接覆盖其他设备的新数据。
+async function pump(syncMessage: string): Promise<void> {
+  if (!cloudReady() || suspended) {
+    return;
+  }
+  if (syncing) {
+    rerunRequested = true;
+    return;
+  }
+  syncing = true;
+  setState({ ...state, status: 'syncing', message: syncMessage });
+
+  const run = async (): Promise<void> => {
+    let succeeded = false;
+    let pendingAtStart = 0;
+    try {
+      pendingAtStart = loadPendingClearAt();
+      await runSyncCycle();
+      if (suspended) {
+        return;
+      }
+
+      // 同步期间若用户又点了一次「清空」，保留 pendingClearAt 交给下一轮上传
+      if (pendingAtStart > 0 && loadPendingClearAt() === pendingAtStart) {
+        clearPendingClear();
+      }
+
+      const syncedAt = Date.now();
+      try {
+        Taro.setStorageSync(LAST_SYNC_KEY, syncedAt);
+      } catch (error) {
+        console.error('[Sync] 写入同步时间失败', error);
+      }
+      retryDelay = RETRY_BASE_MS;
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      succeeded = true;
+      setState({ status: 'success', lastSyncedAt: syncedAt, message: '同步完成' });
+      emitLocalChange('cloud');
+    } catch (error) {
+      if (suspended) {
+        console.warn('[Sync] 同步已暂停', error);
+        return;
+      }
+      console.error('[Sync] 同步失败', error);
+      setState({ status: 'error', lastSyncedAt: state.lastSyncedAt, message: '同步失败，将自动重试' });
+      scheduleRetry();
+    } finally {
+      syncing = false;
+      if (succeeded && rerunRequested) {
+        rerunRequested = false;
+        schedulePush(0);
+      } else if (!succeeded) {
+        rerunRequested = false;
+      }
+    }
+  };
+
+  const task = run();
+  activePumpPromise = task;
+  try {
+    await task;
+  } finally {
+    if (activePumpPromise === task) {
+      activePumpPromise = null;
+    }
+  }
+}
+
+export function syncNow(): Promise<void> {
+  return initCloudSync();
+}
+
 export function syncOnShow(): void {
-  if (!cloudReady()) {
+  if (!cloudReady() || suspended) {
+    return;
+  }
+  if (!initialized) {
+    // 上次初始化失败（极少见）时，回到前台再试一次
+    void initCloudSync();
     return;
   }
   const now = Date.now();
@@ -332,45 +699,79 @@ export function syncOnShow(): void {
     return;
   }
   lastShowSyncAt = now;
-  void syncNow();
+  void pump('正在同步…');
+}
+
+// 注销账号等「永久停用同步」的场景：先停定时器、等当前一轮同步收尾，调用方随后才可删除云端数据。
+// 若注销失败，调用 resumeSync() 恢复。
+export async function suspendSync(): Promise<void> {
+  if (suspended) {
+    return;
+  }
+  suspended = true;
+  rerunRequested = false;
+  if (pushTimer) {
+    clearTimeout(pushTimer);
+    pushTimer = null;
+  }
+  if (retryTimer) {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+  }
+  retryDelay = RETRY_BASE_MS;
+  if (activePumpPromise) {
+    try {
+      await activePumpPromise;
+    } catch (error) {
+      console.warn('[Sync] 等待同步停止时出错', error);
+    }
+  }
+  initialized = false;
+  setState({ status: 'disabled', lastSyncedAt: 0, message: '云同步已停用' });
+}
+
+export function resumeSync(): void {
+  if (!suspended) {
+    return;
+  }
+  suspended = false;
+  void initCloudSync();
 }
 
 export function initCloudSync(): Promise<void> {
-  if (initialized) {
+  if (suspended) {
     return Promise.resolve();
   }
-  initialized = true;
-
-  const lastSyncedAt = readLastSyncedAt();
-
-  if (!CLOUD_ENV_ID) {
-    setState({ status: 'disabled', lastSyncedAt, message: '云环境未配置' });
+  if (!cloudReady()) {
+    setState({ status: 'disabled', lastSyncedAt: state.lastSyncedAt, message: '云同步未启用' });
     return Promise.resolve();
   }
-  if (process.env.TARO_ENV !== 'weapp' || typeof wx === 'undefined' || !wx.cloud) {
-    setState({ status: 'disabled', lastSyncedAt, message: '当前环境不支持云同步' });
-    return Promise.resolve();
-  }
-
-  try {
-    wx.cloud.init({ env: CLOUD_ENV_ID, traceUser: true });
-  } catch (error) {
-    console.error('[Cloud] 初始化失败', error);
-    setState({ status: 'error', lastSyncedAt, message: '云开发初始化失败' });
-    return Promise.resolve();
-  }
-
-  setState({ status: 'idle', lastSyncedAt, message: '已连接微信云' });
-
-  onLocalChange((kind) => {
-    if (kind === 'cloud') {
-      return;
+  if (!initialized) {
+    try {
+      wx.cloud.init({ env: CLOUD_ENV_ID, traceUser: true });
+    } catch (error) {
+      console.error('[Sync] 云开发初始化失败', error);
+      setState({
+        status: 'error',
+        lastSyncedAt: state.lastSyncedAt,
+        message: '云同步初始化失败，稍后自动重试',
+      });
+      scheduleRetry();
+      return Promise.resolve();
     }
-    schedulePush();
-  });
-
-  // 初始同步完成后再返回，方便外部（如词库）在云就绪后刷新数据
-  return syncNow()
-    .then(() => undefined)
-    .catch(() => undefined);
+    initialized = true;
+  }
+  if (!listenerBound) {
+    listenerBound = true;
+    onLocalChange((kind) => {
+      if (kind === 'cloud' || internalWriteDepth > 0) {
+        return;
+      }
+      schedulePush();
+    });
+  }
+  if (state.status === 'disabled' || state.status === 'error') {
+    setState({ status: 'idle', lastSyncedAt: readLastSyncedAt(), message: '已连接微信云' });
+  }
+  return pump('正在同步…');
 }

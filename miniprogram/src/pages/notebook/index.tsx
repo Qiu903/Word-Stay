@@ -1,11 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Image, Input, Text, View } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useWords } from '@/context/words';
 import { getCoreChunk } from '@/utils/learning';
-import { loadNotebook, removeNotebookWord, updateNotebookWord } from '@/utils/notebook';
+import { loadNotebook, removeNotebookWord, updateNotebookLookups, updateNotebookWord } from '@/utils/notebook';
 import type { NotebookWord } from '@/utils/notebook';
+import { lookupWords } from '@/utils/ocrLookup';
 import type { Word } from '@/types/word';
 import editIcon from '@/assets/icons/edit.png';
 import styles from './index.module.scss';
@@ -16,6 +17,10 @@ function formatDate(timestamp: number): string {
   return `${date.getMonth() + 1}/${date.getDate()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+// 生词卡不做虚拟列表：一次先渲染一页，点「加载更多」再追加，
+// 避免卡片越攒越多时首次进入/每次显示都同步渲染全部节点。
+const CARDS_PAGE_SIZE = 20;
+
 const NotebookPage: React.FC = () => {
   const { words } = useWords();
   const libraryMap = useMemo(() => {
@@ -25,11 +30,51 @@ const NotebookPage: React.FC = () => {
   }, [words]);
 
   const [items, setItems] = useState<NotebookWord[]>(() => loadNotebook());
+  const [limit, setLimit] = useState(CARDS_PAGE_SIZE);
   const [editingId, setEditingId] = useState('');
   const [draft, setDraft] = useState('');
+  // 每批发起的词典查询带一个代号：迟到的旧响应不能覆盖新的生词本内容
+  const lookupRunRef = useRef(0);
+
+  // 对还没有词典信息的生词卡（含历史保存的卡片）异步补全释义与拼写校验
+  const lookupAndApply = (words: string[]) => {
+    const runId = ++lookupRunRef.current;
+    lookupWords(words)
+      .then(({ items: map }) => {
+        if (runId !== lookupRunRef.current) {
+          return;
+        }
+        const keys = Object.keys(map);
+        if (!keys.length) {
+          // 查询失败不会写缓存，卡片保持“待补全”，下次进入生词本会再试
+          return;
+        }
+        const updates: Record<string, { phonetic?: string; translation?: string; valid?: boolean }> = {};
+        keys.forEach((key) => {
+          updates[key] = {
+            phonetic: map[key].phonetic || undefined,
+            translation: map[key].translation || undefined,
+            valid: map[key].valid,
+          };
+        });
+        setItems(updateNotebookLookups(updates));
+      })
+      .catch(() => undefined);
+  };
 
   useDidShow(() => {
-    setItems(loadNotebook());
+    const loaded = loadNotebook();
+    setItems(loaded);
+    setLimit(CARDS_PAGE_SIZE);
+    const missing = loaded
+      .filter((item) => item.translation === undefined && item.valid === undefined)
+      .map((item) => item.word);
+    if (missing.length) {
+      lookupAndApply(missing);
+    } else {
+      // 本次显示没有待补全项：让此前仍在飞行的查询结果失效
+      lookupRunRef.current += 1;
+    }
   });
 
   const startEdit = (item: NotebookWord) => {
@@ -48,7 +93,18 @@ const NotebookPage: React.FC = () => {
       Taro.showToast({ title: '单词不能为空', icon: 'none' });
       return;
     }
-    setItems(updateNotebookWord(id, next));
+    const { items: updated, saved } = updateNotebookWord(id, next);
+    if (!saved) {
+      return;
+    }
+    setItems(updated);
+    const changed = updated.find((item) => item.id === id);
+    if (changed && changed.translation === undefined && changed.valid === undefined) {
+      // 修改后的词清掉了旧释义：立刻重新查一次，而不是等下次进入页面
+      lookupAndApply([changed.word]);
+    } else {
+      lookupRunRef.current += 1;
+    }
     cancelEdit();
     Taro.showToast({ title: '已修改', icon: 'none' });
   };
@@ -64,7 +120,11 @@ const NotebookPage: React.FC = () => {
         if (!result.confirm) {
           return;
         }
-        setItems(removeNotebookWord(item.id));
+        const { items: nextItems, saved } = removeNotebookWord(item.id);
+        if (!saved) {
+          return;
+        }
+        setItems(nextItems);
         if (editingId === item.id) {
           cancelEdit();
         }
@@ -85,6 +145,8 @@ const NotebookPage: React.FC = () => {
   const openDetail = (word: string) => {
     Taro.navigateTo({ url: `/pages/detail/index?word=${encodeURIComponent(word)}` });
   };
+
+  const visibleItems = items.slice(0, limit);
 
   return (
     <View className={styles.page}>
@@ -116,7 +178,7 @@ const NotebookPage: React.FC = () => {
         </View>
       ) : (
         <View className={styles.list}>
-          {items.map((item) => {
+          {visibleItems.map((item) => {
             const editing = editingId === item.id;
             const isPhrase = /\s/.test(item.word);
             const entry = !isPhrase ? libraryMap.get(item.word.toLowerCase()) : undefined;
@@ -167,7 +229,20 @@ const NotebookPage: React.FC = () => {
                       )}
                     </>
                   ) : (
-                    <Text className={styles.tagOut}>{isPhrase ? '词组卡片' : '词库未收录'}</Text>
+                    <>
+                      <Text className={item.valid === false ? styles.tagWarn : styles.tagOut}>
+                        {isPhrase
+                          ? '词组卡片'
+                          : item.valid === false
+                            ? '疑似拼写错误'
+                            : item.valid
+                              ? '真实单词 · 词库未收录'
+                              : '词库未收录'}
+                      </Text>
+                      {item.phonetic && (
+                        <Text className={styles.phonetic}>/{item.phonetic}/</Text>
+                      )}
+                    </>
                   )}
                   {item.raw && item.raw !== item.word && (
                     <Text className={styles.rawText}>原识别 {item.raw}</Text>
@@ -187,11 +262,20 @@ const NotebookPage: React.FC = () => {
                     )}
                   </>
                 ) : (
-                  <Text className={styles.outHint}>
-                    {isPhrase
-                      ? '已作为词组卡片保存，可点「修改」继续校对拼写。'
-                      : '当前词库没有收录这个词，已作为生词卡保留，可点「修改」继续校对。'}
-                  </Text>
+                  <>
+                    {item.translation && (
+                      <Text className={styles.dictLine}>词典释义：{item.translation}</Text>
+                    )}
+                    <Text className={styles.outHint}>
+                      {item.valid === false
+                        ? '英文词典里没有找到这个词，可能是拼写有误，点「修改」校对一下。'
+                        : item.translation
+                          ? '该词暂未收录进词块随身记词库，已附上词典释义供参考，可点「修改」继续校对。'
+                          : isPhrase
+                            ? '已作为词组卡片保存，可点「修改」继续校对拼写。'
+                            : '当前词库没有收录这个词，已作为生词卡保留，可点「修改」继续校对。'}
+                    </Text>
+                  </>
                 )}
 
                 <View className={styles.cardFoot}>
@@ -205,6 +289,13 @@ const NotebookPage: React.FC = () => {
               </View>
             );
           })}
+          {visibleItems.length < items.length && (
+            <View className={styles.loadMoreCards} onClick={() => setLimit(limit + CARDS_PAGE_SIZE)}>
+              <Text className={styles.loadMoreCardsText}>
+                加载更多（已显示 {visibleItems.length} / {items.length} 张）
+              </Text>
+            </View>
+          )}
           <View className={styles.moreEntry} onClick={goScan}>
             <Text className={styles.moreEntryText}>继续拍照识词</Text>
           </View>

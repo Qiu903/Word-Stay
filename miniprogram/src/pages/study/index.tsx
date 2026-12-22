@@ -20,6 +20,7 @@ import { isFavorite, toggleFavorite } from '@/utils/favorites';
 import { buildSession, bumpActivity, flattenChunks, getExamples, rateChunk } from '@/utils/learning';
 import { playPronunciation } from '@/utils/audio';
 import { tap, impact } from '@/utils/haptics';
+import { onLocalChange } from '@/utils/syncBus';
 import {
   loadActivity,
   loadProgress,
@@ -64,7 +65,9 @@ const StudyPage: React.FC = () => {
   const [choice, setChoice] = useState<string | null>(null);
   const [choiceCorrect, setChoiceCorrect] = useState(false);
   const [nav, setNav] = useState({ statusBar: 20, bar: 44 });
-  const [progress, setProgress] = useState(() => loadProgress());
+  // 进度只作为「触发重渲染」的状态使用：真正的读写都从 loadProgress() 现取，
+  // 避免云同步合并后页面里的旧 progress 快照把新数据覆盖掉。
+  const [, setProgress] = useState(() => loadProgress());
   // 会话在词库就绪后由下方 effect 构建；先放空，避免用种子词库生成错误的会话
   const [session, setSession] = useState<SessionItem[]>([]);
   const [index, setIndex] = useState(0);
@@ -82,6 +85,15 @@ const StudyPage: React.FC = () => {
   const revealLockRef = useRef(0);
   // 延迟翻页定时器：评分后先停留当前词卡，稍后再切换
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // 云同步拉取合并后会改写本地进度/设置（其他设备更新的排期等），
+  // 这里订阅本地存储变更，保证评分始终基于最新数据，不会用页面旧快照覆盖同步结果。
+  useEffect(() => {
+    return onLocalChange(() => {
+      setProgress(loadProgress());
+      setSettings(loadSettings());
+    });
+  }, []);
 
   const current = session[index];
   // 新学 / 今日学习：词块释义直接展示（今日学习里交错的复习卡也不遮盖）；
@@ -160,13 +172,15 @@ const StudyPage: React.FC = () => {
     }
   }, []);
 
-  // 切换词块后自动朗读一次单词（可在设置里关闭）
+  // 切换词块后自动朗读一次单词（可在设置里关闭）。
+  // 依赖当前词块标识而不是 session 数组：评分「忘记」向末尾追加同词块重练时不会重播当前单词。
+  const currentKey = current ? current.key : '';
   useEffect(() => {
     if (finished || !current || !settings.autoSpeak) {
       return;
     }
     playPronunciation(current.word.word, settings.accent, settings.speakRepeatWord);
-  }, [index, session, settings.autoSpeak, settings.accent, settings.speakRepeatWord]);
+  }, [index, currentKey, settings.autoSpeak, settings.accent, settings.speakRepeatWord]);
 
   // 每切换一张词卡都重置揭示状态，保证每张卡都要重新点「查看答案」
   useEffect(() => {
@@ -228,7 +242,7 @@ const StudyPage: React.FC = () => {
   };
 
   const updateStudySettings = (patch: Partial<Settings>) => {
-    const next = saveSettings({ ...settings, ...patch });
+    const next = saveSettings({ ...loadSettings(), ...patch });
     setSettings(next);
   };
 
@@ -253,22 +267,15 @@ const StudyPage: React.FC = () => {
       Taro.showToast({ title: '当前没有词块', icon: 'none' });
       return;
     }
-    const word = current.word.word;
-    const chunk = current.chunk.chunk;
-    Taro.showModal({
-      title: '纠错',
-      content: `纠错通道还在完善中。已记下当前内容：「${word}${chunk ? ` · ${chunk}` : ''}」，可先复制后发给开发者。谢谢你愿意帮忙挑错。`,
-      confirmText: '复制信息',
-      cancelText: '关闭',
-      confirmColor: '#b04a2f',
-    })
-      .then((result) => {
-        if (!result.confirm) {
-          return;
-        }
-        Taro.setClipboardData({ data: `词住会纠错：${word} / ${chunk}` }).catch(() => undefined);
-      })
-      .catch(() => undefined);
+    const query = [
+      `word=${encodeURIComponent(current.word.word)}`,
+      `chunk=${encodeURIComponent(current.chunk.chunk)}`,
+      `cn=${encodeURIComponent(current.chunk.cn || '')}`,
+      `mode=${encodeURIComponent(mode)}`,
+    ].join('&');
+    Taro.navigateTo({ url: `/pages/report/index?${query}` }).catch(() => {
+      Taro.showToast({ title: '打开纠错页失败，请重试', icon: 'none' });
+    });
   };
 
   // 点击「查看答案」：换卡后 400ms 内忽略，避免评分时的手快连击把下一张卡直接揭开
@@ -288,7 +295,7 @@ const StudyPage: React.FC = () => {
     setPendingRating(rating);
     impact();
 
-    const nextProgress = rateChunk(progress, current, rating);
+    const nextProgress = rateChunk(loadProgress(), current, rating);
     saveProgress(nextProgress);
     saveActivity(bumpActivity(loadActivity()));
     setProgress(nextProgress);
@@ -327,7 +334,7 @@ const StudyPage: React.FC = () => {
     setRatedIndexes((previous) => ({ ...previous, [index]: true }));
     setPendingRating(null);
 
-    const nextProgress = rateChunk(progress, current, rating);
+    const nextProgress = rateChunk(loadProgress(), current, rating);
     saveProgress(nextProgress);
     saveActivity(bumpActivity(loadActivity()));
     setProgress(nextProgress);
@@ -578,7 +585,7 @@ const StudyPage: React.FC = () => {
           <Text className={styles.summaryKicker}>SESSION COMPLETE</Text>
           <Text className={styles.summaryTitle}>恭喜你，又完成了一组！</Text>
           <Text className={styles.summaryText}>
-            共 {session.length} 个词块。记住多少不重要，明天还会再见到它们。
+            共 {session.length} 个词块。记住多少不重要，下次复习还会见到它们。
           </Text>
           <Text className={styles.summaryMeta}>
             用时 {formatDuration(elapsed)} · 认识率{' '}
@@ -715,7 +722,7 @@ const StudyPage: React.FC = () => {
                   onClick={() => handleRate('again')}
                 >
                   <Text className={styles.ratingTitle}>不认识</Text>
-                  <Text className={styles.ratingHint}>明天再来</Text>
+            <Text className={styles.ratingHint}>本轮再练一次</Text>
                 </View>
                 <View
                   className={classnames(
