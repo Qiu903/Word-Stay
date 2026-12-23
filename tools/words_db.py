@@ -118,8 +118,14 @@ def init_db(conn: sqlite3.Connection) -> None:
 
 
 def import_payload(conn: sqlite3.Connection, payload: dict, source: str = "json",
-                   status: str = "published") -> int:
-    """把一份完整 payload 同步进工作库；同考试同词先删后插，重复导入幂等。"""
+                   status: str | None = None) -> int:
+    """把一份完整 payload 同步进工作库；同考试同词先删后插，重复导入幂等。
+
+    status 为 None（默认）时：已有词条保留原审核状态，新词条以 draft 导入。
+    显式传入 STATUSES 中的状态时，本次导入的词条统一设为该状态。
+    """
+    if status is not None and status not in STATUSES:
+        raise ValueError("未知审核状态：%r（可选：%s）" % (status, " / ".join(STATUSES)))
     exams = payload.get("exams") or chunklib.DEFAULT_EXAMS
     count = 0
     with conn:
@@ -133,11 +139,15 @@ def import_payload(conn: sqlite3.Connection, payload: dict, source: str = "json"
             for entry in (payload.get("words") or {}).get(exam["key"], []):
                 head = entry["word"]
                 existing = conn.execute(
-                    "SELECT freq, source FROM words WHERE exam = ? AND word_norm = ?",
+                    "SELECT freq, source, status FROM words WHERE exam = ? AND word_norm = ?",
                     (exam["key"], head.lower()),
                 ).fetchone()
                 freq = existing["freq"] if existing else None
                 word_source = existing["source"] if existing and existing["source"] else source
+                if status is None:
+                    word_status = existing["status"] if existing else "draft"
+                else:
+                    word_status = status
                 conn.execute(
                     "DELETE FROM words WHERE exam = ? AND word_norm = ?",
                     (exam["key"], head.lower()),
@@ -150,7 +160,7 @@ def import_payload(conn: sqlite3.Connection, payload: dict, source: str = "json"
                         exam["key"], head, head.lower(),
                         phonetic.get("uk"), phonetic.get("us"),
                         json.dumps(entry.get("senses") or [], ensure_ascii=False),
-                        status, word_source, freq,
+                        word_status, word_source, freq,
                     ),
                 )
                 word_id = cursor.lastrowid
@@ -198,14 +208,16 @@ def export_payload(conn: sqlite3.Connection, include_unready: bool = False) -> t
             if not include_unready and row["id"] not in ready_ids:
                 skipped += 1
                 continue
-            entry: dict = {"word": row["word"]}
             phonetic = {}
             for accent in ("uk", "us"):
                 value = row["phonetic_" + accent]
-                if value:
+                if isinstance(value, str) and value.strip():
                     phonetic[accent] = value
-            if phonetic:
-                entry["phonetic"] = phonetic
+            if len(phonetic) != 2:
+                # 小程序 Word.phonetic.uk / us 必填，导出不生成缺音标的数据
+                skipped += 1
+                continue
+            entry: dict = {"word": row["word"], "phonetic": phonetic}
             entry["senses"] = json.loads(row["senses"])
 
             chunks = []
@@ -268,6 +280,8 @@ def main(argv: list[str] | None = None) -> int:
     importer = sub.add_parser("import-json", help="把完整词库 JSON 同步进工作库")
     importer.add_argument("path", help="words.json 路径")
     importer.add_argument("--force", action="store_true", help="校验有错也导入")
+    importer.add_argument("--status", choices=STATUSES, default=None,
+                          help="显式设置本次导入词条的审核状态（默认：新词 draft，旧词保留原状态）")
 
     exporter = sub.add_parser("export-json", help="导出成 words.json")
     exporter.add_argument("path", help="输出路径")
@@ -296,18 +310,24 @@ def main(argv: list[str] | None = None) -> int:
                 print("\n未导入：先修掉上面的错误（或加 --force）。")
                 return 1
             init_db(conn)
-            count = import_payload(conn, payload)
-            print("已导入 %d 个词条 → %s" % (count, db_path))
+            count = import_payload(conn, payload, status=args.status)
+            note = ("全部设为 %s" % args.status) if args.status else "新词 draft、旧词保留原状态"
+            print("已导入 %d 个词条 → %s（%s）" % (count, db_path, note))
             return 0
 
         if args.command == "export-json":
             payload, skipped = export_payload(conn, include_unready=args.all)
             output = Path(args.path)
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+            try:
+                output.parent.mkdir(parents=True, exist_ok=True)
+                chunklib.atomic_write_text(output, text, encoding="utf-8")
+            except OSError as exc:
+                print("写入失败，原文件未改动：%s" % exc)
+                return 1
             stats = chunklib.validate(payload).stats or {}
             print("已写出 %s" % output)
-            print("  词条 %d · 词组 %d · 例句 %d（跳过未完成 %d）"
+            print("  词条 %d · 词组 %d · 例句 %d（跳过未完成或缺音标 %d）"
                   % (stats.get("words", 0), stats.get("chunks", 0), stats.get("examples", 0), skipped))
             return 0
 
@@ -324,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
             if payload == other:
                 stats = chunklib.validate(payload).stats or {}
-                print("一致：工作库与 %s 相同（词条 %d / 词组 %d / 例句 %d，未完成 %d）"
+                print("一致：工作库与 %s 相同（词条 %d / 词组 %d / 例句 %d，未完成或缺音标 %d）"
                       % (args.path, stats.get("words", 0), stats.get("chunks", 0),
                          stats.get("examples", 0), skipped))
                 return 0
@@ -336,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
             report = chunklib.validate(payload)
             chunklib.print_report(report, source="%s（导出视图）" % db_path)
             if skipped:
-                print("另有 %d 个未完成词条未参与校验。" % skipped)
+                print("另有 %d 个未完成或缺音标的词条未参与校验。" % skipped)
             return 0 if report.ok() else 1
     finally:
         conn.close()

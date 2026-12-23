@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
 from collections import OrderedDict
 from pathlib import Path
@@ -123,8 +124,15 @@ def clean_word(word: object) -> dict | None:
     item = {"word": head}
 
     phonetic = word.get("phonetic")
-    if isinstance(phonetic, dict):
-        item["phonetic"] = _pick(phonetic, PHONETIC_KEYS)
+    if not isinstance(phonetic, dict):
+        raise ValueError("%s：缺少 phonetic，需要 uk / us 两个非空音标字符串" % head)
+    cleaned_phonetic = {}
+    for accent in PHONETIC_KEYS:
+        value = phonetic.get(accent)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("%s：缺少有效音标 phonetic.%s" % (head, accent))
+        cleaned_phonetic[accent] = value
+    item["phonetic"] = cleaned_phonetic
 
     senses = word.get("senses")
     if isinstance(senses, list):
@@ -192,8 +200,8 @@ def split_bucket(letter: str, words: list[dict], version: str) -> list[dict]:
     return documents
 
 
-def split_payloads(payloads: list[str], output_jsonl: Path) -> list[tuple[Path, int]]:
-    """文件超过控制台可导入体积时，按行拆成多个分片文件。"""
+def plan_part_files(payloads: list[str], output_jsonl: Path) -> list[tuple[Path, str, int]]:
+    """文件超过控制台可导入体积时，计算分片的路径与内容（不写盘）。"""
     total = sum(len(payload.encode("utf-8")) + 1 for payload in payloads)
     if total <= MAX_IMPORT_FILE_BYTES:
         return []
@@ -212,13 +220,34 @@ def split_payloads(payloads: list[str], output_jsonl: Path) -> list[tuple[Path, 
     if current:
         groups.append(current)
 
-    results = []
+    results: list[tuple[Path, str, int]] = []
     for index, group in enumerate(groups, 1):
         path = output_jsonl.with_name("%s.part%d%s" % (output_jsonl.stem, index, output_jsonl.suffix))
-        with path.open("w", encoding="utf-8", newline="\n") as handle:
-            handle.write("\n".join(group) + "\n")
-        results.append((path, len(group)))
+        results.append((path, "\n".join(group) + "\n", len(group)))
     return results
+
+
+def split_payloads(payloads: list[str], output_jsonl: Path) -> list[tuple[Path, int]]:
+    """把超过控制台可导入体积的内容写成多个分片文件（逐个原子写入）。"""
+    results = []
+    for path, text, count in plan_part_files(payloads, output_jsonl):
+        chunklib.atomic_write_text(path, text, newline="\n")
+        results.append((path, count))
+    return results
+
+
+def stale_part_files(output_jsonl: Path, part_files: list[tuple[Path, int]]) -> list[Path]:
+    """找出编号形式、看起来是历史分片的文件；只报告，不删除（避免误删无关文件）。"""
+    current = {path.name for path, _count in part_files}
+    pattern = re.compile(
+        re.escape(output_jsonl.stem) + r"\.part\d+" + re.escape(output_jsonl.suffix) + r"$"
+    )
+    stale = []
+    if output_jsonl.parent.is_dir():
+        for entry in output_jsonl.parent.iterdir():
+            if entry.is_file() and pattern.fullmatch(entry.name) and entry.name not in current:
+                stale.append(entry)
+    return sorted(stale)
 
 
 def build_documents(raw: dict, version: str) -> list[dict]:
@@ -300,24 +329,35 @@ def main(argv: list[str] | None = None) -> int:
         print("\n--check-only：未写文件。")
         return 0 if report.ok() else 1
 
-    documents = build_documents(raw, args.version)
+    try:
+        documents = build_documents(raw, args.version)
+    except ValueError as exc:
+        print("\n未导出：%s" % exc)
+        return 1
     total_words = sum(len(doc["words"]) for doc in documents)
 
     # JSONL：每行一个文档，云开发控制台导入多记录的推荐格式
     # newline="\n"：强制 LF，避免 Windows 下写成 CRLF 导致导入解析异常
     payloads = [json.dumps(doc, ensure_ascii=False) for doc in documents]
-    output_jsonl.parent.mkdir(parents=True, exist_ok=True)
-    with output_jsonl.open("w", encoding="utf-8", newline="\n") as handle:
-        handle.write("\n".join(payloads) + "\n")
+    part_specs = plan_part_files(payloads, output_jsonl)
+    try:
+        output_jsonl.parent.mkdir(parents=True, exist_ok=True)
+        output_json.parent.mkdir(parents=True, exist_ok=True)
+        # 先把 JSONL、数组备份和全部分片写成临时文件并落盘，全部成功后才开始替换
+        writes: list[tuple[Path, str, str, str | None]] = [
+            (output_jsonl, "\n".join(payloads) + "\n", "utf-8", "\n"),
+            # 数组 JSON：同样内容，方便人工查看 / 留底
+            (output_json, json.dumps(documents, ensure_ascii=False, indent=2), "utf-8", None),
+        ]
+        writes.extend((path, text, "utf-8", "\n") for path, text, _count in part_specs)
+        chunklib.atomic_write_texts(writes)
+        part_files: list[tuple[Path, int]] = [(path, count) for path, _text, count in part_specs]
+    except OSError as exc:
+        print("\n写入失败，输出未完整更新（本次临时文件已清理）：%s" % exc)
+        return 1
 
-    # 清掉上次遗留的分片，避免导入时选错旧文件
-    for stale in output_jsonl.parent.glob(output_jsonl.stem + ".part*"):
-        stale.unlink()
-    part_files = split_payloads(payloads, output_jsonl)
-
-    # 数组 JSON：同样内容，方便人工查看 / 留底
-    with output_json.open("w", encoding="utf-8") as handle:
-        json.dump(documents, handle, ensure_ascii=False, indent=2)
+    # 不再用 glob 删除历史分片：只报告本次未生成的编号分片，由使用者确认后清理
+    stale_parts = stale_part_files(output_jsonl, part_files)
 
     jsonl_size = output_jsonl.stat().st_size / 1024
     print("\n已导出：")
@@ -335,6 +375,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print("\n下一步：微信开发者工具 -> 云开发 -> 数据库 -> 集合 word_library -> 导入 ->")
         print("       选上面的 .jsonl 文件，冲突处理选「插入」。")
+    if stale_parts:
+        print("\n注意：发现历史遗留分片（本次未生成，未自动删除，请确认后手动清理，避免误导入）：")
+        for path in stale_parts:
+            print("  %s" % path)
     return 0
 
 

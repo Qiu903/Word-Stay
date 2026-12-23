@@ -40,13 +40,15 @@ const IntroModal: React.FC<IntroModalProps> = ({ visible, onClose }) => {
       return;
     }
     try {
-      Taro.hideTabBar({ animation: false });
+      // H5/部分端没有 tabBar，或原生调用失败时会返回 rejected Promise；
+      // 只 try/catch 拦不住异步拒绝，这里同时吞掉 Promise 异常。
+      Promise.resolve(Taro.hideTabBar({ animation: false })).catch(() => undefined);
     } catch {
       /* ignore */
     }
     return () => {
       try {
-        Taro.showTabBar({ animation: false });
+        Promise.resolve(Taro.showTabBar({ animation: false })).catch(() => undefined);
       } catch {
         /* ignore */
       }
@@ -58,7 +60,7 @@ const IntroModal: React.FC<IntroModalProps> = ({ visible, onClose }) => {
   }
 
   // 阻止卡片内部点击冒泡到遮罩，避免误关
-  const stop = (event: any) => {
+  const stop = (event: { stopPropagation?: () => void }) => {
     if (event && typeof event.stopPropagation === 'function') {
       event.stopPropagation();
     }

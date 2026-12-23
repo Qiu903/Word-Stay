@@ -169,8 +169,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if report.ok() else 1
 
     js = build_js(raw if isinstance(raw, dict) else {})
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(js, encoding="utf-8")
+    try:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        chunklib.atomic_write_text(output_path, js, encoding="utf-8")
+    except OSError as exc:
+        print("\n写入失败，原文件未改动：%s" % exc)
+        return 1
 
     stats = report.stats or {}
     print("\n已生成 %s" % output_path)

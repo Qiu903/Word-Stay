@@ -89,7 +89,9 @@ const WrongbookPage: React.FC = () => {
               <View className={styles.wordHead}>
                 <View className={styles.wordMain}>
                   <Text className={styles.word}>{item.word.word}</Text>
-                  <Text className={styles.phonetic}>{item.word.phonetic.uk}</Text>
+                  {item.word.phonetic?.uk && (
+                    <Text className={styles.phonetic}>{item.word.phonetic.uk}</Text>
+                  )}
                 </View>
                 <View className={styles.badges}>
                   {record.wrong > 0 && <Text className={styles.badgeWrong}>忘 {record.wrong}</Text>}

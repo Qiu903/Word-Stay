@@ -162,7 +162,9 @@ const LibraryPage: React.FC = () => {
               <View className={styles.rowMain}>
                 <View className={styles.wordLine}>
                   <Text className={styles.word}>{word.word}</Text>
-                  <Text className={styles.phonetic}>{word.phonetic.uk}</Text>
+                  {word.phonetic?.uk && (
+                    <Text className={styles.phonetic}>{word.phonetic.uk}</Text>
+                  )}
                 </View>
                 <View className={styles.chunkLine}>
                   <Text className={styles.coreTag}>{core.core ? '核心' : '词块'}</Text>

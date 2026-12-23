@@ -224,7 +224,7 @@ const NotebookPage: React.FC = () => {
                   {entry ? (
                     <>
                       <Text className={styles.tagLib}>词库已收录</Text>
-                      {entry.phonetic.uk && (
+                      {entry.phonetic?.uk && (
                         <Text className={styles.phonetic}>{entry.phonetic.uk}</Text>
                       )}
                     </>

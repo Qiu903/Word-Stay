@@ -77,11 +77,14 @@ test('rateChunk: good 阶段 +1 并按间隔排期，不改动入参', () => {
   assert.equal(record.learnedAt, TODAY);
   assert.equal(record.correct, 1);
   assert.equal(typeof record.updatedAt, 'number');
+  assert.match(record.revision, /^\d{4}-\d{2}-\d{2}\|\d{16}\|rating:[a-z0-9]{8}$/);
 
   const again = rateChunk(next, item, 'good');
   assert.equal(again[item.key].stage, 2);
   assert.equal(again[item.key].nextReview, addDays(TODAY, 2));
   assert.equal(again[item.key].correct, 2);
+  // 每次评分都是新版本，即使同一毫秒内连续评分也不会复用
+  assert.notEqual(again[item.key].revision, record.revision);
   // 旧 map 没被原地修改
   assert.equal(next[item.key].stage, 1);
 });

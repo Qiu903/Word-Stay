@@ -86,6 +86,75 @@ test('mergeChunkRecords：缺省一侧直接返回另一侧', () => {
   assert.equal(mergeChunkRecords(undefined, undefined), undefined);
 });
 
+test('mergeChunkRecords：计数与 updatedAt 的合并结果不能反过来改变选主（结合律回归）', () => {
+  // 审查时的反例：旧实现中 merge(merge(a,b),c).stage=3，而 merge(a,merge(b,c)).stage=2
+  const a = chunk({ lastReview: '2026-12-18', updatedAt: 1005, stage: 3, correct: 2, fuzzy: 2, wrong: 1 });
+  const b = chunk({ lastReview: '2026-12-12', updatedAt: 1267, stage: 5, correct: 3, fuzzy: 2, wrong: 0 });
+  const c = chunk({ lastReview: '2026-12-18', updatedAt: 1057, stage: 2, correct: 3, fuzzy: 0, wrong: 1 });
+
+  const left = mergeChunkRecords(mergeChunkRecords(a, b), c);
+  const right = mergeChunkRecords(a, mergeChunkRecords(b, c));
+  assert.deepEqual(left, right);
+  assert.equal(left?.stage, 2);
+  assert.equal(left?.correct, 3);
+  assert.equal(left?.fuzzy, 2);
+  assert.equal(left?.wrong, 1);
+  // 合并后的结果再与任一输入合并都不应变化
+  assert.deepEqual(mergeChunkRecords(left, a), left);
+  assert.deepEqual(mergeChunkRecords(left, b), left);
+  assert.deepEqual(mergeChunkRecords(left, c), left);
+});
+
+test('mergeChunkRecords：带 revision 的新记录按版本选主并从胜者保留排期', () => {
+  const older = chunk({ revision: '2026-12-18|0000000000002000|rating:aaaa0000', updatedAt: 2000, stage: 5, correct: 9 });
+  const newer = chunk({ revision: '2026-12-18|0000000000009000|rating:zzzz0000', updatedAt: 9000, stage: 2, correct: 1 });
+  const merged = mergeChunkRecords(older, newer);
+  assert.equal(merged?.stage, 2);
+  assert.equal(merged?.nextReview, newer.nextReview);
+  assert.equal(merged?.revision, newer.revision);
+  assert.equal(merged?.correct, 9);
+  assert.equal(merged?.updatedAt, 9000);
+  // 合并后的 revision 不因计数/updatedAt 改写，反向与再合并都一致
+  assert.deepEqual(merged, mergeChunkRecords(newer, older));
+  assert.deepEqual(mergeChunkRecords(merged, older), merged);
+});
+
+test('mergeChunkRecords：随机三路输入均满足交换律与结合律（可交换半格性质）', () => {
+  let seed = 20261223;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+  const int = (max: number) => Math.floor(random() * max);
+  const pick = <T,>(items: T[]): T => items[int(items.length)];
+  const dates = ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19'];
+
+  for (let round = 0; round < 300; round += 1) {
+    const make = () => {
+      const reviewed = pick(dates);
+      return chunk({
+        lastReview: reviewed,
+        nextReview: pick(dates),
+        learnedAt: pick(dates),
+        updatedAt: [1000, 1005, 1057, 1267, 2000][int(5)],
+        stage: int(7),
+        correct: int(4),
+        fuzzy: int(3),
+        wrong: int(3),
+        ...(random() < 0.5 ? { revision: `${reviewed}|${String(int(5000)).padStart(16, '0')}|rating:${int(99999999).toString(36).padEnd(8, '0')}` } : {}),
+      });
+    };
+    const a = make();
+    const b = make();
+    const c = make();
+    const left = mergeChunkRecords(mergeChunkRecords(a, b), c);
+    const right = mergeChunkRecords(a, mergeChunkRecords(b, c));
+    assert.deepEqual(left, right);
+    assert.deepEqual(left, mergeChunkRecords(mergeChunkRecords(a, c), b));
+    assert.deepEqual(left, mergeChunkRecords(left, c));
+  }
+});
+
 test('mergeProgressStates：只合并差异记录并正确报告 changed', () => {
   const shared = chunk();
   const onlyLocal = chunk({ key: 'local::x', word: 'local', chunk: 'x' });

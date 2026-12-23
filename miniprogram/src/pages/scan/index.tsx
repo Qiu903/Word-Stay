@@ -61,31 +61,42 @@ const canUseCloudContainer = (): boolean =>
       typeof (wx.cloud as { callContainer?: unknown }).callContainer === 'function',
   );
 
-function callOcrContainer(options: {
-  path: string;
-  method: 'GET' | 'POST';
-  data?: Record<string, unknown>;
-  timeout?: number;
-}): Promise<ContainerResponse> {
+function callOcrContainer(
+  options: {
+    path: string;
+    method: 'GET' | 'POST';
+    data?: Record<string, unknown>;
+    timeout?: number;
+  },
+  scope?: CancelScope,
+): Promise<ContainerResponse> {
   // callContainer 网关超时上限 15 秒，设更大也不会生效
   const timeout = options.timeout ?? 15000;
   return new Promise((resolve, reject) => {
+    if (scope?.cancelled) {
+      reject(new RecognitionCancelled());
+      return;
+    }
     let settled = false;
-    const timer = setTimeout(() => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      reject(new Error('callContainer:fail timeout'));
-    }, timeout);
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const onCancel = () => {
+      finish(() => reject(new RecognitionCancelled()));
+    };
     const finish = (action: () => void) => {
       if (settled) {
         return;
       }
       settled = true;
-      clearTimeout(timer);
+      if (timer) {
+        clearTimeout(timer);
+      }
+      scope?.listeners.delete(onCancel);
       action();
     };
+    scope?.listeners.add(onCancel);
+    timer = setTimeout(() => {
+      finish(() => reject(new Error('callContainer:fail timeout')));
+    }, timeout);
     // 身份由云托管网关注入的 X-WX-OPENID 提供，客户端不再携带任何共享密钥
     const header: Record<string, string> = { 'X-WX-SERVICE': OCR_CLOUD_SERVICE };
     if (options.data) {
@@ -127,7 +138,53 @@ function parseContainerPayload(data: unknown): PageOcrResponse | null {
 
 // 拍照原图动辄几 MB、宽度 2000px 以上，转 base64 后请求体会过大被网关拦下；
 // 统一压到 1600px 宽的 JPEG 再转 base64（实测一页约 0.5MB），仍然过大时再降一档
-async function compressImageTo(imagePath: string, quality: number, width: number): Promise<string> {
+function withCancel<T>(task: Promise<T>, scope?: CancelScope): Promise<T> {
+  if (!scope) {
+    return task;
+  }
+  if (scope.cancelled) {
+    task.catch(() => undefined);
+    return Promise.reject(new RecognitionCancelled());
+  }
+  return new Promise<T>((resolve, reject) => {
+    let settled = false;
+    const cleanup = () => scope.listeners.delete(onCancel);
+    const onCancel = () => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      cleanup();
+      reject(new RecognitionCancelled());
+    };
+    scope.listeners.add(onCancel);
+    task.then(
+      (value) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        cleanup();
+        resolve(value);
+      },
+      (error) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        cleanup();
+        reject(error);
+      },
+    );
+  });
+}
+
+async function compressImageTo(
+  imagePath: string,
+  quality: number,
+  width: number,
+  scope?: CancelScope,
+): Promise<string> {
   const wxCtx = wx as {
     compressImage?: (params: Record<string, unknown>) => void;
   };
@@ -135,46 +192,163 @@ async function compressImageTo(imagePath: string, quality: number, width: number
     return imagePath;
   }
   try {
-    const compressed = await new Promise<{ tempFilePath?: string }>((resolve, reject) => {
-      wxCtx.compressImage!({
-        src: imagePath,
-        quality,
-        compressedWidth: width,
-        success: (res: { tempFilePath?: string }) => resolve(res || {}),
-        fail: (err: { errMsg?: string }) =>
-          reject(new Error((err && err.errMsg) || 'compressImage:fail')),
-      });
-    });
+    const compressed = await withCancel(
+      new Promise<{ tempFilePath?: string }>((resolve, reject) => {
+        wxCtx.compressImage!({
+          src: imagePath,
+          quality,
+          compressedWidth: width,
+          success: (res: { tempFilePath?: string }) => resolve(res || {}),
+          fail: (err: { errMsg?: string }) =>
+            reject(new Error((err && err.errMsg) || 'compressImage:fail')),
+        });
+      }),
+      scope,
+    );
     return compressed.tempFilePath || imagePath;
-  } catch {
+  } catch (err) {
+    if (err instanceof RecognitionCancelled) {
+      throw err;
+    }
     // 压缩失败时退回原图
     return imagePath;
   }
 }
 
-async function readFileBase64(filePath: string): Promise<string> {
+async function readFileBase64(filePath: string, scope?: CancelScope): Promise<string> {
   const wxCtx = wx as {
     getFileSystemManager: () => {
       readFile: (params: Record<string, unknown>) => void;
     };
   };
-  return new Promise<string>((resolve, reject) => {
-    wxCtx.getFileSystemManager().readFile({
-      filePath,
-      encoding: 'base64',
-      success: (res: { data?: string }) => resolve(String((res && res.data) || '')),
-      fail: (err: { errMsg?: string }) =>
-        reject(new Error((err && err.errMsg) || 'readFile:fail')),
-    });
-  });
+  return withCancel(
+    new Promise<string>((resolve, reject) => {
+      wxCtx.getFileSystemManager().readFile({
+        filePath,
+        encoding: 'base64',
+        success: (res: { data?: string }) => resolve(String((res && res.data) || '')),
+        fail: (err: { errMsg?: string }) =>
+          reject(new Error((err && err.errMsg) || 'readFile:fail')),
+      });
+    }),
+    scope,
+  );
 }
 
-async function readImageBase64(imagePath: string): Promise<string> {
-  const normalPath = await compressImageTo(imagePath, 80, 1600);
-  let base64 = await readFileBase64(normalPath);
-  if (base64.length > 1200000) {
-    const smallerPath = await compressImageTo(imagePath, 70, 1200);
-    const smallerBase64 = await readFileBase64(smallerPath);
+// 原图尺寸过大时先拒绝，避免本地压缩/解码把内存打满
+const MAX_SOURCE_IMAGE_PIXELS = 100_000_000;
+
+function estimateBase64Length(byteSize: number): number {
+  return Math.ceil(byteSize / 3) * 4;
+}
+
+function assertChunkCount(base64Length: number): void {
+  const total = Math.max(1, Math.ceil(base64Length / OCR_CHUNK_SIZE));
+  if (total > OCR_MAX_CHUNK_COUNT) {
+    // 服务端分片上限 100 片（约 8MB base64）。在读取整图/上传前就报错。
+    throw new Error('图片过大，请靠近一些或裁剪后再拍');
+  }
+}
+
+async function getImageDimensions(
+  imagePath: string,
+  scope?: CancelScope,
+): Promise<{ width: number; height: number } | null> {
+  const wxCtx = wx as {
+    getImageInfo?: (params: Record<string, unknown>) => void;
+  };
+  if (typeof wxCtx.getImageInfo !== 'function') {
+    return null;
+  }
+  try {
+    const info = await withCancel(
+      new Promise<{ width?: number; height?: number }>((resolve, reject) => {
+        wxCtx.getImageInfo!({
+          src: imagePath,
+          success: (res: { width?: number; height?: number }) => resolve(res || {}),
+          fail: (err: { errMsg?: string }) =>
+            reject(new Error((err && err.errMsg) || 'getImageInfo:fail')),
+        });
+      }),
+      scope,
+    );
+    return { width: Number(info.width) || 0, height: Number(info.height) || 0 };
+  } catch (err) {
+    if (err instanceof RecognitionCancelled) {
+      throw err;
+    }
+    return null;
+  }
+}
+
+async function getCompressedFileSize(filePath: string): Promise<number> {
+  try {
+    const fs = wx.getFileSystemManager() as {
+      stat?: (params: Record<string, unknown>) => void;
+    };
+    if (typeof fs.stat !== 'function') {
+      return 0;
+    }
+    return await new Promise<number>((resolve) => {
+      fs.stat!({
+        path: filePath,
+        success: (res: { stats?: { size?: number } }) => resolve(Number(res?.stats?.size) || 0),
+        fail: () => resolve(0),
+      });
+    });
+  } catch {
+    return 0;
+  }
+}
+
+interface PreparedImage {
+  path: string;
+  // 用压缩后文件大小估算的 base64 长度；0 表示当前环境无法 stat，需要在读取后兜底
+  expectedLength: number;
+}
+
+async function prepareImageForOcr(imagePath: string, scope?: CancelScope): Promise<PreparedImage> {
+  ensureActive(scope);
+  const dimensions = await getImageDimensions(imagePath, scope);
+  ensureActive(scope);
+  if (dimensions && dimensions.width * dimensions.height > MAX_SOURCE_IMAGE_PIXELS) {
+    throw new Error('图片尺寸过大，请裁剪或降低拍摄分辨率后再试');
+  }
+
+  let chosenPath = await compressImageTo(imagePath, 80, 1600, scope);
+  ensureActive(scope);
+  let size = await getCompressedFileSize(chosenPath);
+  // 正常路径只需读一次压缩图；stat 能提前判断时，先把尺寸选好再读，避免整图 base64 读两份。
+  if (size > 0 && estimateBase64Length(size) > 1200000) {
+    const smallerPath = await compressImageTo(imagePath, 70, 1200, scope);
+    ensureActive(scope);
+    const smallerSize = await getCompressedFileSize(smallerPath);
+    if (smallerSize > 0 && smallerSize < size) {
+      chosenPath = smallerPath;
+      size = smallerSize;
+    }
+  }
+  if (size > 0) {
+    const expectedLength = estimateBase64Length(size);
+    assertChunkCount(expectedLength);
+    return { path: chosenPath, expectedLength };
+  }
+  return { path: chosenPath, expectedLength: 0 };
+}
+
+async function readPreparedImage(
+  imagePath: string,
+  prepared: PreparedImage,
+  scope?: CancelScope,
+): Promise<string> {
+  let base64 = await readFileBase64(prepared.path, scope);
+  ensureActive(scope);
+  // 无法 stat 的旧基础库兜底：读取后仍有更小尺寸就再试一次
+  if (prepared.expectedLength === 0 && base64.length > 1200000) {
+    const smallerPath = await compressImageTo(imagePath, 70, 1200, scope);
+    ensureActive(scope);
+    const smallerBase64 = await readFileBase64(smallerPath, scope);
+    ensureActive(scope);
     if (smallerBase64 && smallerBase64.length < base64.length) {
       base64 = smallerBase64;
     }
@@ -182,6 +356,7 @@ async function readImageBase64(imagePath: string): Promise<string> {
   if (!base64) {
     throw new Error('图片读取失败，请重新选择照片');
   }
+  assertChunkCount(base64.length);
   return base64;
 }
 
@@ -193,22 +368,26 @@ async function callOcrContainerWithRetry(
     data?: Record<string, unknown>;
     timeout?: number;
   },
+  scope?: CancelScope,
   retries = 2,
 ): Promise<ContainerResponse> {
   let lastError: unknown;
   let lastResponse: ContainerResponse | null = null;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
     try {
-      const res = await callOcrContainer(options);
+      const res = await callOcrContainer(options, scope);
       if (!isTransientStatus(res.statusCode) || attempt === retries) {
         return res;
       }
       lastResponse = res;
     } catch (err) {
+      if (err instanceof RecognitionCancelled) {
+        throw err;
+      }
       lastError = err;
     }
     if (attempt < retries) {
-      await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+      await sleep(1500 * (attempt + 1), scope);
     }
   }
   if (lastResponse) {
@@ -228,12 +407,68 @@ const OCR_TRANSIENT_STATUS = new Set([502, 503, 504]);
 const OCR_WARMUP_DEADLINE_MS = 45000;
 const OCR_WARMUP_INTERVAL_MS = 1500;
 
-class RecognitionCancelled extends Error {}
+interface CancelScope {
+  cancelled: boolean;
+  listeners: Set<() => void>;
+}
 
-function ensureActive(shouldContinue?: () => boolean): void {
-  if (shouldContinue && !shouldContinue()) {
-    throw new RecognitionCancelled('cancelled');
+class RecognitionCancelled extends Error {
+  constructor() {
+    super('cancelled');
+    this.name = 'RecognitionCancelled';
   }
+}
+
+function createCancelScope(): CancelScope {
+  return { cancelled: false, listeners: new Set() };
+}
+
+function cancelScope(scope: CancelScope | null): void {
+  if (!scope || scope.cancelled) {
+    return;
+  }
+  scope.cancelled = true;
+  const listeners = Array.from(scope.listeners);
+  scope.listeners.clear();
+  listeners.forEach((listener) => listener());
+}
+
+function ensureActive(scope?: CancelScope): void {
+  if (scope?.cancelled) {
+    throw new RecognitionCancelled();
+  }
+}
+
+function sleep(ms: number, scope?: CancelScope): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    if (scope?.cancelled) {
+      reject(new RecognitionCancelled());
+      return;
+    }
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const cleanup = () => scope?.listeners.delete(onCancel);
+    const onCancel = () => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      if (timer) {
+        clearTimeout(timer);
+      }
+      cleanup();
+      reject(new RecognitionCancelled());
+    };
+    scope?.listeners.add(onCancel);
+    timer = setTimeout(() => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      cleanup();
+      resolve();
+    }, ms);
+  });
 }
 
 function isTransientStatus(statusCode: number): boolean {
@@ -242,13 +477,16 @@ function isTransientStatus(statusCode: number): boolean {
 
 // 等待云托管实例就绪：冷启动期间网关的 502/503/504 与探活超时都继续等，
 // 直到 /api/health 返回 200 再开始上传分片，避免用户看到「识别服务返回 503」。
-async function waitForOcrService(shouldContinue?: () => boolean): Promise<void> {
+async function waitForOcrService(scope?: CancelScope): Promise<void> {
   const deadline = Date.now() + OCR_WARMUP_DEADLINE_MS;
   while (true) {
-    ensureActive(shouldContinue);
+    ensureActive(scope);
     let fatalError: Error | null = null;
     try {
-      const res = await callOcrContainer({ path: '/api/health', method: 'GET', timeout: 8000 });
+      const res = await callOcrContainer(
+        { path: '/api/health', method: 'GET', timeout: 8000 },
+        scope,
+      );
       const data = parseContainerPayload(res.data) as { ok?: boolean; error?: string } | null;
       if (res.statusCode === 200 && data && data.ok) {
         return;
@@ -268,42 +506,43 @@ async function waitForOcrService(shouldContinue?: () => boolean): Promise<void> 
     if (Date.now() >= deadline) {
       throw new Error('识别服务启动超时，请稍后重试');
     }
-    await new Promise((resolve) => setTimeout(resolve, OCR_WARMUP_INTERVAL_MS));
+    await sleep(OCR_WARMUP_INTERVAL_MS, scope);
   }
 }
 
 async function recognizePageByCloud(
   imagePath: string,
   layout: LayoutMode,
-  shouldContinue?: () => boolean,
+  scope?: CancelScope,
 ): Promise<PageOcrResponse> {
-  const base64 = await readImageBase64(imagePath);
-  ensureActive(shouldContinue);
-  await waitForOcrService(shouldContinue);
+  await waitForOcrService(scope);
+  // 服务就绪后再读图，避免在冷启动等待期间一直持有整张图的 base64。
+  const prepared = await prepareImageForOcr(imagePath, scope);
+  const base64 = await readPreparedImage(imagePath, prepared, scope);
+  ensureActive(scope);
   const uploadId = `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
   const total = Math.max(1, Math.ceil(base64.length / OCR_CHUNK_SIZE));
-  if (total > OCR_MAX_CHUNK_COUNT) {
-    // 服务端分片上限 100 片（约 8MB base64）。走到这里通常是压缩失败退回了原图。
-    throw new Error('图片过大，请靠近一些或裁剪后再拍');
-  }
   let jobId = '';
   for (let index = 0; index < total; index += 1) {
-    ensureActive(shouldContinue);
+    ensureActive(scope);
     const chunk = base64.slice(index * OCR_CHUNK_SIZE, (index + 1) * OCR_CHUNK_SIZE);
-    const res = await callOcrContainerWithRetry({
-      path: '/api/page-ocr-chunk',
-      method: 'POST',
-      data: {
-        upload_id: uploadId,
-        chunk_index: index,
-        chunk_total: total,
-        chunk_base64: chunk,
-        layout,
-        lexicon_id: 'cizhuhui',
-        filename: 'page.jpg',
+    const res = await callOcrContainerWithRetry(
+      {
+        path: '/api/page-ocr-chunk',
+        method: 'POST',
+        data: {
+          upload_id: uploadId,
+          chunk_index: index,
+          chunk_total: total,
+          chunk_base64: chunk,
+          layout,
+          lexicon_id: 'cizhuhui',
+          filename: 'page.jpg',
+        },
+        timeout: 15000,
       },
-      timeout: 15000,
-    });
+      scope,
+    );
     const data = parseContainerPayload(res.data) as
       | { ok?: boolean; error?: string; job_id?: string; received?: number }
       | null;
@@ -314,7 +553,7 @@ async function recognizePageByCloud(
       jobId = data.job_id;
     }
   }
-  ensureActive(shouldContinue);
+  ensureActive(scope);
   if (!jobId) {
     throw new Error('图片上传未完成，请重试');
   }
@@ -322,17 +561,23 @@ async function recognizePageByCloud(
   const deadline = Date.now() + OCR_POLL_DEADLINE_MS;
   let attempts = 0;
   while (Date.now() < deadline) {
-    await new Promise((resolve) => setTimeout(resolve, attempts === 0 ? 800 : 1200));
+    await sleep(attempts === 0 ? 800 : 1200, scope);
     attempts += 1;
-    ensureActive(shouldContinue);
+    ensureActive(scope);
     let res: ContainerResponse;
     try {
-      res = await callOcrContainer({
-        path: `/api/page-ocr-result/${jobId}`,
-        method: 'GET',
-        timeout: 15000,
-      });
-    } catch {
+      res = await callOcrContainer(
+        {
+          path: `/api/page-ocr-result/${jobId}`,
+          method: 'GET',
+          timeout: 15000,
+        },
+        scope,
+      );
+    } catch (err) {
+      if (err instanceof RecognitionCancelled) {
+        throw err;
+      }
       continue;
     }
     const data = parseContainerPayload(res.data) as
@@ -377,33 +622,56 @@ const ScanPage: React.FC = () => {
   const [manualText, setManualText] = useState('');
   // 每次识别/页面卸载都会自增：用于丢弃过期请求的 setState，避免旧图结果覆盖新状态
   const requestIdRef = useRef(0);
+  const activeScopeRef = useRef<CancelScope | null>(null);
+  const statusScopeRef = useRef<CancelScope | null>(null);
 
   const refreshServiceStatus = async () => {
-    if (!canUseCloudContainer()) {
+    cancelScope(statusScopeRef.current);
+    const scope = createCancelScope();
+    statusScopeRef.current = scope;
+    try {
+      if (!canUseCloudContainer()) {
+        setServiceOnline(false);
+        return;
+      }
+      // 页面打开时的探活同时起到预热作用；冷启动期间多试几次，避免误显示「未连接」
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          const res = await callOcrContainer(
+            { path: '/api/health', method: 'GET', timeout: 8000 },
+            scope,
+          );
+          ensureActive(scope);
+          const data = parseContainerPayload(res.data) as { ok?: boolean } | null;
+          if (res.statusCode === 200 && data && data.ok) {
+            setServiceOnline(true);
+            return;
+          }
+          if (!isTransientStatus(res.statusCode)) {
+            setServiceOnline(false);
+            return;
+          }
+        } catch (err) {
+          if (err instanceof RecognitionCancelled) {
+            return;
+          }
+          // 冷启动或网络异常：稍后重试
+        }
+        if (attempt < 2) {
+          await sleep(3000, scope);
+        }
+      }
+      ensureActive(scope);
       setServiceOnline(false);
-      return;
-    }
-    // 页面打开时的探活同时起到预热作用；冷启动期间多试几次，避免误显示「未连接」
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      try {
-        const res = await callOcrContainer({ path: '/api/health', method: 'GET', timeout: 8000 });
-        const data = parseContainerPayload(res.data) as { ok?: boolean } | null;
-        if (res.statusCode === 200 && data && data.ok) {
-          setServiceOnline(true);
-          return;
-        }
-        if (!isTransientStatus(res.statusCode)) {
-          setServiceOnline(false);
-          return;
-        }
-      } catch {
-        // 冷启动或网络异常：稍后重试
+    } catch (err) {
+      if (!(err instanceof RecognitionCancelled)) {
+        console.warn('[Scan] 识别服务探活中断', err);
       }
-      if (attempt < 2) {
-        await new Promise((resolve) => setTimeout(resolve, 3000));
+    } finally {
+      if (statusScopeRef.current === scope) {
+        statusScopeRef.current = null;
       }
     }
-    setServiceOnline(false);
   };
 
   useDidShow(() => {
@@ -411,8 +679,12 @@ const ScanPage: React.FC = () => {
   });
 
   useUnload(() => {
-    // 页面卸载后不再接受任何识别结果
+    // 页面卸载后既丢弃迟到结果，也立刻中止重试/轮询/探活等待
     requestIdRef.current += 1;
+    cancelScope(activeScopeRef.current);
+    cancelScope(statusScopeRef.current);
+    activeScopeRef.current = null;
+    statusScopeRef.current = null;
   });
 
   const goNotebook = () => {
@@ -424,6 +696,27 @@ const ScanPage: React.FC = () => {
       Taro.showToast({ title: '正在识别，请稍候', icon: 'none' });
       return;
     }
+    if (results.length > 0) {
+      let confirmed = false;
+      try {
+        const modal = await Taro.showModal({
+          title: '重新选图？',
+          content:
+            savedCount > 0
+              ? '当前列表已保存过。重新选图会清空当前结果。'
+              : '当前列表中的单词尚未保存，重新选图会清空。',
+          confirmText: '继续选图',
+          cancelText: '取消',
+        });
+        confirmed = Boolean(modal.confirm);
+      } catch {
+        return;
+      }
+      if (!confirmed) {
+        return;
+      }
+    }
+    const pickedAtRequestId = requestIdRef.current;
     try {
       const res = await Taro.chooseMedia({
         count: 1,
@@ -434,6 +727,9 @@ const ScanPage: React.FC = () => {
       });
       const file = res.tempFiles && res.tempFiles[0];
       if (!file || !file.tempFilePath) {
+        return;
+      }
+      if (pickedAtRequestId !== requestIdRef.current) {
         return;
       }
       setImagePath(file.tempFilePath);
@@ -465,7 +761,10 @@ const ScanPage: React.FC = () => {
 
   // 识别/手动添加/切换候选词后用离线词典补全释义与合法性；带按词缓存，来回切换时即时恢复
   const lookupCacheRef = useRef<Record<string, OcrWordLookupItem>>({});
-  const enrichLookups = async (targets: { key: string; text: string }[]) => {
+  const enrichLookups = async (
+    targets: { key: string; text: string }[],
+    isStillCurrent?: () => boolean,
+  ) => {
     const clean = targets
       .map((item) => ({ key: item.key, text: item.text.trim() }))
       .filter((item) => item.text);
@@ -510,6 +809,9 @@ const ScanPage: React.FC = () => {
       return;
     }
     const { items: fetched, failed } = await lookupWords(missing);
+    if (isStillCurrent && !isStillCurrent()) {
+      return;
+    }
     if (!failed) {
       Object.keys(fetched).forEach((key) => {
         lookupCacheRef.current[key] = fetched[key];
@@ -528,15 +830,18 @@ const ScanPage: React.FC = () => {
       setError('当前环境无法调用识别服务，请在小程序内使用。');
       return;
     }
+    cancelScope(activeScopeRef.current);
+    const scope = createCancelScope();
+    activeScopeRef.current = scope;
     const requestId = ++requestIdRef.current;
-    const isCurrent = () => requestIdRef.current === requestId;
+    const isCurrent = () => requestIdRef.current === requestId && !scope.cancelled;
     setRecognizing(true);
     setError('');
     setResults([]);
     setSavedCount(0);
     setFilteredCount(0);
     try {
-      const payload = await recognizePageByCloud(imagePath, layout, isCurrent);
+      const payload = await recognizePageByCloud(imagePath, layout, scope);
       if (!isCurrent()) {
         return;
       }
@@ -552,7 +857,10 @@ const ScanPage: React.FC = () => {
       const filtered = Number(payload.filtered_count) || 0;
       setResults(items);
       setFilteredCount(filtered);
-      void enrichLookups(items.map((item) => ({ key: item.key, text: item.text })));
+      void enrichLookups(
+        items.map((item) => ({ key: item.key, text: item.text })),
+        isCurrent,
+      );
       if (items.length === 0) {
         setError(
           filtered > 0
@@ -592,6 +900,9 @@ const ScanPage: React.FC = () => {
         setError(rawMessage || '识别失败，请稍后重试');
       }
     } finally {
+      if (activeScopeRef.current === scope) {
+        activeScopeRef.current = null;
+      }
       if (isCurrent()) {
         setRecognizing(false);
       }
@@ -613,6 +924,7 @@ const ScanPage: React.FC = () => {
           : item,
       ),
     );
+    setSavedCount(0);
   };
 
   const applyText = (key: string, text: string) => {
@@ -632,6 +944,7 @@ const ScanPage: React.FC = () => {
     );
     // 切换候选词/原识别后重新取词典释义与合法性（命中缓存时立即恢复）
     void enrichLookups([{ key, text }]);
+    setSavedCount(0);
   };
 
   const handleWordBlur = (key: string, text: string) => {
@@ -644,10 +957,15 @@ const ScanPage: React.FC = () => {
 
   const removeResult = (key: string) => {
     setResults((prev) => prev.filter((item) => item.key !== key));
+    setSavedCount(0);
   };
 
   // 手动补加没识别上的单词/词组，加入待保存列表，和识别结果一起保存到生词本
   const handleManualAdd = () => {
+    if (recognizing) {
+      Taro.showToast({ title: '正在识别，请稍候', icon: 'none' });
+      return;
+    }
     const word = manualText.trim();
     if (!word) {
       Taro.showToast({ title: '请输入单词或词组', icon: 'none' });
@@ -669,6 +987,7 @@ const ScanPage: React.FC = () => {
     };
     setResults((prev) => [...prev, item]);
     setManualText('');
+    setSavedCount(0);
     void enrichLookups([{ key: item.key, text: item.text }]);
     Taro.showToast({ title: '已添加到列表', icon: 'none' });
   };
@@ -705,6 +1024,7 @@ const ScanPage: React.FC = () => {
         duration: 2000,
       });
     } else {
+      setSavedCount(0);
       Taro.showToast({ title: '这些词已在生词本中', icon: 'none' });
     }
   };
@@ -1011,7 +1331,10 @@ const ScanPage: React.FC = () => {
             onInput={(event) => setManualText(event.detail.value)}
             onConfirm={handleManualAdd}
           />
-          <View className={styles.manualBtn} onClick={handleManualAdd}>
+          <View
+            className={classnames(styles.manualBtn, recognizing && styles.btnDisabled)}
+            onClick={handleManualAdd}
+          >
             <Text className={styles.manualBtnText}>添加</Text>
           </View>
         </View>

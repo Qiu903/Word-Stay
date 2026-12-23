@@ -64,10 +64,19 @@ export function pruneTombstones(tombstones: TombstoneMap, now = Date.now()): Tom
 }
 
 // ---------------------------------------------------------------------------
-// 学习进度：同一条词块记录按「最近一次复习时间 → 记录时间 → 总练习次数 → 稳定性」
-// 选出一份作为排期依据；正确/模糊/忘记三项计数取两侧最大值，避免一台设备刚答对的
-// 计数被另一台设备的旧记录整条覆盖。
+// 学习进度：同一条词块记录选一份排期（stage/nextReview/...），正确/模糊/忘记
+// 三项计数取两侧最大值，避免一台设备刚答对的计数被另一台设备整条覆盖。
+//
+// 关键约束：合并必须满足交换律、结合律、幂等。旧实现用「最大后的计数 + 最大后的
+// updatedAt」重新计算下一条记录的排序键，结果 merge(merge(a,b),c) 会让合并产生的
+// 计数影响后续选主，可能得到和 merge(a,merge(b,c)) 不同的 stage。
+// 现在排序只使用随胜者原样保留的 revision（最后评分事件的身份 + 时间），合并时
+// 永远取两个 revision 中较大的一个；其他合并字段不参与排序。
 // ---------------------------------------------------------------------------
+
+function pad(value: number, width: number): string {
+  return String(value).padStart(width, '0');
+}
 
 function totalAttempts(record: ChunkProgress): number {
   return (
@@ -77,8 +86,17 @@ function totalAttempts(record: ChunkProgress): number {
   );
 }
 
-function chunkScheduleKey(record: ChunkProgress): string {
-  const pad = (value: number, width: number) => String(value).padStart(width, '0');
+// 老数据没有 revision：由其不可变快照内容生成一个确定性版本并随合并结果保存。
+// 原始排序意图（lastReview → updatedAt → 练习次数 → 稳定性）保持不变。
+function legacyChunkRevision(record: ChunkProgress): string {
+  const extras = JSON.stringify([
+    record.key || '',
+    record.word || '',
+    record.chunk || '',
+    toFiniteNumber(record.correct),
+    toFiniteNumber(record.fuzzy),
+    toFiniteNumber(record.wrong),
+  ]);
   return [
     record.lastReview || '',
     pad(toFiniteNumber(record.updatedAt), 16),
@@ -86,7 +104,14 @@ function chunkScheduleKey(record: ChunkProgress): string {
     pad(toFiniteNumber(record.stage), 4),
     record.nextReview || '',
     record.learnedAt || '',
+    extras,
   ].join('|');
+}
+
+function chunkRevision(record: ChunkProgress): string {
+  return typeof record.revision === 'string' && record.revision
+    ? record.revision
+    : legacyChunkRevision(record);
 }
 
 export function mergeChunkRecords(
@@ -99,9 +124,11 @@ export function mergeChunkRecords(
   if (!remote) {
     return local;
   }
-  const localKey = chunkScheduleKey(local);
-  const remoteKey = chunkScheduleKey(remote);
-  const winner = localKey >= remoteKey ? local : remote;
+  const localKey = chunkRevision(local);
+  const remoteKey = chunkRevision(remote);
+  const localWins = localKey >= remoteKey;
+  const winner = localWins ? local : remote;
+  const winnerRevision = localWins ? localKey : remoteKey;
 
   const learnedCandidates = [local.learnedAt, remote.learnedAt]
     .filter((value): value is string => Boolean(value))
@@ -114,6 +141,7 @@ export function mergeChunkRecords(
     fuzzy: Math.max(toFiniteNumber(local.fuzzy), toFiniteNumber(remote.fuzzy)),
     wrong: Math.max(toFiniteNumber(local.wrong), toFiniteNumber(remote.wrong)),
     learnedAt: learnedCandidates[0] || winner.learnedAt || '',
+    revision: winnerRevision,
   };
   if (updatedAt > 0) {
     merged.updatedAt = updatedAt;
@@ -136,7 +164,8 @@ function chunkEqual(first: ChunkProgress | undefined, second: ChunkProgress | un
     first.correct === second.correct &&
     first.fuzzy === second.fuzzy &&
     first.wrong === second.wrong &&
-    toFiniteNumber(first.updatedAt) === toFiniteNumber(second.updatedAt)
+    toFiniteNumber(first.updatedAt) === toFiniteNumber(second.updatedAt) &&
+    chunkRevision(first) === chunkRevision(second)
   );
 }
 
@@ -144,11 +173,28 @@ export function mergeProgressStates(
   local: ProgressMap,
   remote: ProgressMap,
 ): { merged: ProgressMap; changed: boolean } {
-  const merged: ProgressMap = { ...local };
+  const merged: ProgressMap = {};
   let changed = false;
+  // 只在本机存在的老记录也补上 revision，保证两个方向的合并结果结构完全一致。
+  Object.keys(local).forEach((key) => {
+    const record = local[key];
+    if (record && !record.revision) {
+      merged[key] = { ...record, revision: chunkRevision(record) };
+      changed = true;
+    } else {
+      merged[key] = record;
+    }
+  });
   Object.keys(remote || {}).forEach((key) => {
-    const next = mergeChunkRecords(local[key], remote[key]);
-    if (next && !chunkEqual(next, local[key])) {
+    const combined = mergeChunkRecords(local[key], remote[key]);
+    // 仅云端存在的旧记录合并时并不会进入真正的双输入合并（会直接返回原对象），
+    // 这里同样给它补算并写入 revision，保证首次合并后再次合并 changed=false。
+    const next = combined && !combined.revision
+      ? { ...combined, revision: chunkRevision(combined) }
+      : combined;
+    // 老记录参与合并后要立刻把推得的 revision 落盘；否则本地下次仍从无版本状态
+    // 重新推版本，changed 也会被误报为 false，导致版本迁移永远不会被保存。
+    if (next && (!chunkEqual(next, local[key]) || next.revision !== local[key]?.revision)) {
       merged[key] = next;
       changed = true;
     }

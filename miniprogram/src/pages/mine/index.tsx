@@ -7,7 +7,7 @@ import { useLearningData } from '@/hooks/useLearningData';
 import { getStats } from '@/utils/learning';
 import { lastNDays } from '@/utils/date';
 import { clearLearning } from '@/utils/storage';
-import { getSyncState, isCloudVerified, resumeSync, subscribeSyncState, syncNow } from '@/utils/cloudSync';
+import { getSyncState, isCloudVerified, subscribeSyncState, syncNow } from '@/utils/cloudSync';
 import { cloudReady } from '@/config/cloud';
 import type { SyncState } from '@/utils/cloudSync';
 import {
@@ -271,27 +271,19 @@ const MinePage: React.FC = () => {
         if (!result.confirm) {
           return;
         }
-        if (!cloudReady() || !isCloudVerified()) {
-          Taro.showToast({ title: '云环境未就绪', icon: 'none' });
-          return;
-        }
         setDeleting(true);
         return deleteAccount()
           .then(() => {
             Taro.showToast({ title: '已注销', icon: 'success' });
-            setTimeout(() => {
-              Taro.showTabBar({ animation: false }).catch(() => undefined);
-              Taro.clearStorageSync();
-              // 删除成功后本地已是全新状态，恢复云同步（用新的空档案重建云端记录）；
-              // 否则模块里的 suspended 会一直保留到小程序冷启动，新进度无法备份。
-              resumeSync();
-              Taro.reLaunch({ url: '/pages/home/index' });
-            }, 600);
+            // 本地清空、恢复同步已在 deleteAccount 收到云端成功回执后立即完成，
+            // 这里不再延迟，避免等待期间退出小程序导致旧本地数据再次上传。
+            Taro.showTabBar({ animation: false }).catch(() => undefined);
+            Taro.reLaunch({ url: '/pages/home/index' });
           })
           .catch((error: any) =>
             Taro.showModal({
-              title: '注销未完成',
-              content: (error && error.message) || '请稍后再试，本机数据已保留。',
+              title: error && error.accountDeletionPending ? '注销待确认' : '注销未完成',
+              content: (error && error.message) || '请稍后再试。',
               showCancel: false,
               confirmText: '知道了',
             }).catch(() => undefined),

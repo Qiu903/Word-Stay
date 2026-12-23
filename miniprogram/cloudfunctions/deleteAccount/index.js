@@ -5,8 +5,9 @@ const cloud = require('wx-server-sdk')
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV })
 
-// 反馈集合也按 _openid 归当前用户所有，注销时一并删除（可能含用户主动填写的联系方式）
-const COLLECTIONS = ['user_state', 'user_profile', 'word_feedback', 'app_feedback']
+// 反馈集合也按 _openid 归当前用户所有，注销时一并删除（可能含用户主动填写的联系方式）；
+// feedback_limits 是反馈云函数为每位用户保存的频控状态，同属账号数据，也必须一并删除
+const COLLECTIONS = ['user_state', 'user_profile', 'word_feedback', 'app_feedback', 'feedback_limits']
 // 新头像上传路径：avatars/<user_profile 文档 _id>/<时间>-<随机>.<ext>
 // 只有路径属于本人资料文档的头像才允许删除，防止客户端把别人的 cloud:// fileID 写进自己的资料后借注销删除。
 const AVATAR_DIR = 'avatars'

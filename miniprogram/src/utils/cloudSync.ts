@@ -3,6 +3,7 @@ import type { ChunkProgress, DailyActivity, ProgressMap, Settings } from '@/type
 import { CLOUD_ENV_ID, cloudReady } from '@/config/cloud';
 import {
   clearPendingClear,
+  isAccountDeletionPending,
   loadActivity,
   loadClearedAt,
   loadPendingClearAt,
@@ -189,6 +190,8 @@ async function fetchKindDocs(collection: any, kind: 'meta' | 'progress'): Promis
   for (let page = 0; page < MAX_REMOTE_PAGES; page += 1) {
     const result: any = await collection
       .where({ kind })
+      // skip 分页必须有稳定顺序，否则其他设备并发写入时可能跨页重复/漏读
+      .orderBy('_id', 'asc')
       .skip(page * REMOTE_PAGE_SIZE)
       .limit(REMOTE_PAGE_SIZE)
       .get();
@@ -337,10 +340,17 @@ function applyRemote(remote: RemoteState): void {
   // 本地刚清空尚未上传成功时，不能把云端的旧进度又并回来
   const skipLearningMerge = pendingClear && localClearedBefore >= remoteMeta.clearedAt;
 
-  if (remoteMeta.settings && remoteMeta.settingsUpdatedAt > loadSettingsUpdatedAt()) {
-    withInternalWrite(() => {
-      saveSettings(remoteMeta.settings as Settings, remoteMeta.settingsUpdatedAt);
-    });
+  if (remoteMeta.settings) {
+    const localSettings = loadSettings();
+    const localAt = loadSettingsUpdatedAt();
+    const remoteRank = `${remoteMeta.settingsUpdatedAt}|${JSON.stringify(remoteMeta.settings)}`;
+    const localRank = `${localAt}|${JSON.stringify(localSettings)}`;
+    // 时间相同时用同样的字典序规则收敛到同一份设置，不能两端各留各的
+    if (remoteRank > localRank) {
+      withInternalWrite(() => {
+        saveSettings(remoteMeta.settings as Settings, remoteMeta.settingsUpdatedAt);
+      });
+    }
   }
 
   const favoritesResult = mergeFavoriteStates(
@@ -581,7 +591,7 @@ async function runSyncCycle(): Promise<void> {
 }
 
 function scheduleRetry(): void {
-  if (retryTimer || !cloudReady() || suspended) {
+  if (retryTimer || !cloudReady() || suspended || isAccountDeletionPending()) {
     return;
   }
   const delay = retryDelay;
@@ -597,7 +607,7 @@ function scheduleRetry(): void {
 }
 
 function schedulePush(delay: number = DEBOUNCE_MS): void {
-  if (!cloudReady() || suspended) {
+  if (!cloudReady() || suspended || isAccountDeletionPending()) {
     return;
   }
   if (pushTimer) {
@@ -612,7 +622,7 @@ function schedulePush(delay: number = DEBOUNCE_MS): void {
 // 所有同步入口（首次进入 / 回前台 / 本地变更防抖 / 失败重试 / 手动同步）都走同一条
 // 「先拉取并合并，再带版本号写回」的流程，本地旧快照不会再直接覆盖其他设备的新数据。
 async function pump(syncMessage: string): Promise<void> {
-  if (!cloudReady() || suspended) {
+  if (!cloudReady() || suspended || isAccountDeletionPending()) {
     return;
   }
   if (syncing) {
@@ -628,7 +638,7 @@ async function pump(syncMessage: string): Promise<void> {
     try {
       pendingAtStart = loadPendingClearAt();
       await runSyncCycle();
-      if (suspended) {
+      if (suspended || isAccountDeletionPending()) {
         return;
       }
 
@@ -686,7 +696,7 @@ export function syncNow(): Promise<void> {
 }
 
 export function syncOnShow(): void {
-  if (!cloudReady() || suspended) {
+  if (!cloudReady() || suspended || isAccountDeletionPending()) {
     return;
   }
   if (!initialized) {
@@ -706,6 +716,12 @@ export function syncOnShow(): void {
 // 若注销失败，调用 resumeSync() 恢复。
 export async function suspendSync(): Promise<void> {
   if (suspended) {
+    initialized = false;
+    setState({
+      status: 'disabled',
+      lastSyncedAt: 0,
+      message: isAccountDeletionPending() ? '注销待确认，云同步已暂停' : '云同步已停用',
+    });
     return;
   }
   suspended = true;
@@ -727,11 +743,16 @@ export async function suspendSync(): Promise<void> {
     }
   }
   initialized = false;
-  setState({ status: 'disabled', lastSyncedAt: 0, message: '云同步已停用' });
+  setState({
+    status: 'disabled',
+    lastSyncedAt: 0,
+    message: isAccountDeletionPending() ? '注销待确认，云同步已暂停' : '云同步已停用',
+  });
 }
 
 export function resumeSync(): void {
-  if (!suspended) {
+  // 注销结果未确认前绝不恢复同步，否则旧本地数据会把刚删除的云端资料重新推上去。
+  if (isAccountDeletionPending()) {
     return;
   }
   suspended = false;
@@ -739,7 +760,9 @@ export function resumeSync(): void {
 }
 
 export function initCloudSync(): Promise<void> {
-  if (suspended) {
+  // 注销待确认时仍允许初始化 wx.cloud：重试注销依赖 isCloudVerified()，
+  // 但初始化后必须停在同步入口之外。
+  if (suspended && !isAccountDeletionPending()) {
     return Promise.resolve();
   }
   if (!cloudReady()) {
@@ -760,6 +783,14 @@ export function initCloudSync(): Promise<void> {
       return Promise.resolve();
     }
     initialized = true;
+  }
+  if (isAccountDeletionPending()) {
+    setState({
+      status: 'disabled',
+      lastSyncedAt: state.lastSyncedAt,
+      message: '注销待确认，云同步已暂停',
+    });
+    return Promise.resolve();
   }
   if (!listenerBound) {
     listenerBound = true;

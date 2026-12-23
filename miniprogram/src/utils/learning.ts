@@ -203,6 +203,10 @@ export function rateChunk(progress: ProgressMap, item: SessionItem, rating: Rati
   }
 
   const intervals = [1, 1, 2, 4, 7, 15, 30];
+  const updatedAt = Date.now();
+  // 每次评分生成新版本：日期 + 时间戳 + 随机数。多设备同毫秒评分时由随机后缀
+  // 确定唯一胜者；合并不再依赖会被 max 改写的计数和 updatedAt 来选排期。
+  const nonce = Math.random().toString(36).slice(2, 10).padEnd(8, '0');
   const next: ChunkProgress = {
     key: item.key,
     word: item.word.word,
@@ -214,7 +218,8 @@ export function rateChunk(progress: ProgressMap, item: SessionItem, rating: Rati
     correct: (existing ? existing.correct : 0) + (rating === 'good' ? 1 : 0),
     fuzzy: (existing ? existing.fuzzy : 0) + (rating === 'hard' ? 1 : 0),
     wrong: (existing ? existing.wrong : 0) + (rating === 'again' ? 1 : 0),
-    updatedAt: Date.now(),
+    updatedAt,
+    revision: `${today}|${String(updatedAt).padStart(16, '0')}|rating:${nonce}`,
   };
 
   return {

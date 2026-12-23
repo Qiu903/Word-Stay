@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Image, Switch, Text, View } from '@tarojs/components';
 import type { ITouchEvent } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useDidHide, useRouter, useUnload } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useWords } from '@/context/words';
 import ProgressBar from '@/components/ProgressBar';
@@ -18,8 +18,9 @@ import starOutlineIcon from '@/assets/icons/star-outline.png';
 import starFilledIcon from '@/assets/icons/star-filled.png';
 import { isFavorite, toggleFavorite } from '@/utils/favorites';
 import { buildSession, bumpActivity, flattenChunks, getExamples, rateChunk } from '@/utils/learning';
-import { playPronunciation } from '@/utils/audio';
+import { playPronunciation, stopPronunciation } from '@/utils/audio';
 import { tap, impact } from '@/utils/haptics';
+import { resolveStudyNext } from '@/utils/studyFlow';
 import { onLocalChange } from '@/utils/syncBus';
 import {
   loadActivity,
@@ -94,6 +95,14 @@ const StudyPage: React.FC = () => {
       setSettings(loadSettings());
     });
   }, []);
+
+  // 离开或隐藏学习页时停止自动朗读（含尚未执行的重复朗读计时器）
+  useDidHide(() => {
+    stopPronunciation();
+  });
+  useUnload(() => {
+    stopPronunciation();
+  });
 
   const current = session[index];
   // 新学 / 今日学习：词块释义直接展示（今日学习里交错的复习卡也不遮盖）；
@@ -362,7 +371,19 @@ const StudyPage: React.FC = () => {
 
   const goNext = () => {
     cancelPendingAdvance();
-    if (index + 1 >= session.length) {
+    // 最后一张已作答就结算：选择题走「下一个词块」按钮，普通评分可能在
+    // 自动翻页前被左滑取消，这两种情况都必须能进入结算页。
+    const action = resolveStudyNext(
+      index,
+      session.length,
+      Boolean(ratedIndexes[index] || pendingRating),
+    );
+    if (action === 'finish') {
+      busyRef.current = false;
+      setFinished(true);
+      return;
+    }
+    if (action === 'blocked') {
       Taro.showToast({ title: '已经是最后一个词块', icon: 'none' });
       return;
     }
@@ -622,7 +643,9 @@ const StudyPage: React.FC = () => {
           >
             <View className={styles.wordRow}>
               <Text className={styles.word}>{current.word.word}</Text>
-              <Text className={styles.phonetic}>{current.word.phonetic.uk}</Text>
+              {current.word.phonetic?.uk && (
+                <Text className={styles.phonetic}>{current.word.phonetic.uk}</Text>
+              )}
               <AudioButton
                 text={current.word.word}
                 accent={settings.accent}

@@ -7,6 +7,26 @@ declare const wx: any;
 // 作者反馈邮箱：云端提交失败时的兜底联系方式
 export const AUTHOR_EMAIL = '1484052468@qq.com';
 
+// 反馈统一走 submitFeedback 云函数：由服务端校验字段与频率，客户端不再直接写集合
+const FEEDBACK_FUNCTION = 'submitFeedback';
+
+export class FeedbackError extends Error {
+  code: string;
+
+  constructor(code: string, message: string) {
+    super(message);
+    this.name = 'FeedbackError';
+    this.code = code;
+  }
+}
+
+function readCloudFailure(result: any, fallback: string): never {
+  const code = result && typeof result.code === 'string' ? result.code : 'FAILED';
+  const message =
+    result && typeof result.message === 'string' && result.message ? result.message : fallback;
+  throw new FeedbackError(code, message);
+}
+
 // 词块纠错反馈集合：权限设为「仅创建者可读写」，小程序端可直接新增，
 // 作者在云开发控制台 → 数据库 → word_feedback 查看全部反馈
 export const FEEDBACK_COLLECTION = 'word_feedback';
@@ -63,27 +83,29 @@ export function buildFeedbackText(input: FeedbackInput): string {
   return lines.join('\n');
 }
 
-// 云端不可用或写入失败时抛出错误，由页面提示重试并给出复制兜底
+// 云端不可用或写入失败时抛出错误，由页面提示重试并给出复制兜底。
+// 仅提交用户可见的业务字段；_openid、指纹、服务端时间与频控状态由云函数生成。
 export async function submitFeedback(input: FeedbackInput): Promise<void> {
   if (!cloudReady() || !isCloudVerified()) {
     throw new Error('cloud-unavailable');
   }
-  const db = wx.cloud.database();
-  await db.collection(FEEDBACK_COLLECTION).add({
+  const res = await wx.cloud.callFunction({
+    name: FEEDBACK_FUNCTION,
     data: {
+      kind: 'word',
       word: input.word,
       chunk: input.chunk,
       cn: input.cn,
-      key: `${input.word}::${input.chunk}`,
       type: input.type,
-      typeLabel: feedbackTypeLabel(input.type),
-      content: input.content.trim(),
-      contact: input.contact.trim(),
+      content: input.content,
+      contact: input.contact,
       mode: input.mode,
-      page: 'study',
-      createdAt: db.serverDate(),
     },
   });
+  const result = res && res.result;
+  if (!result || result.ok !== true) {
+    readCloudFailure(result, '提交失败，请稍后重试');
+  }
 }
 
 export type AppFeedbackType = 'suggestion' | 'experience' | 'issue' | 'other';
@@ -128,17 +150,19 @@ export async function submitAppFeedback(input: AppFeedbackInput): Promise<void> 
   if (!cloudReady() || !isCloudVerified()) {
     throw new Error('cloud-unavailable');
   }
-  const db = wx.cloud.database();
-  await db.collection(APP_FEEDBACK_COLLECTION).add({
+  const res = await wx.cloud.callFunction({
+    name: FEEDBACK_FUNCTION,
     data: {
+      kind: 'app',
       type: input.type,
-      typeLabel: appFeedbackTypeLabel(input.type),
-      content: input.content.trim(),
-      contact: input.contact.trim(),
-      page: 'mine',
-      createdAt: db.serverDate(),
+      content: input.content,
+      contact: input.contact,
     },
   });
+  const result = res && res.result;
+  if (!result || result.ok !== true) {
+    readCloudFailure(result, '提交失败，请稍后重试');
+  }
 }
 
 // ---------- 客户端提交频控 ----------
@@ -178,11 +202,13 @@ function loadGuardState(): GuardState {
   }
 }
 
-function saveGuardState(state: GuardState): void {
+function saveGuardState(state: GuardState): boolean {
   try {
     Taro.setStorageSync(GUARD_KEY, JSON.stringify(state));
+    return true;
   } catch (error) {
     console.warn('[Feedback] 写入提交频控失败', error);
+    return false;
   }
 }
 
@@ -194,6 +220,13 @@ export type FeedbackGuardResult =
   | { allowed: true }
   | { allowed: false; reason: 'cooldown'; waitSeconds: number }
   | { allowed: false; reason: 'duplicate' };
+
+export interface FeedbackGuardTicket {
+  fingerprint: string;
+  at: number;
+  previous: GuardState;
+  persisted: boolean;
+}
 
 export function checkFeedbackGuard(fingerprint: string): FeedbackGuardResult {
   const now = Date.now();
@@ -222,6 +255,47 @@ export function markFeedbackSubmitted(fingerprint: string): void {
     .slice(-(MAX_GUARD_RECORDS - 1));
   records.push({ fp: fingerprint, at: now });
   saveGuardState({ lastAt: now, records });
+}
+
+// 提交前同步占用本地频控：检查 + 写入在同一次事件循环内完成，
+// 防止连点或跨页面同时发起的提交都通过检查。提交失败用 rollbackFeedbackGuard 恢复。
+export function reserveFeedbackGuard(
+  fingerprint: string,
+): { allowed: true; ticket: FeedbackGuardTicket } | Exclude<FeedbackGuardResult, { allowed: true }> {
+  const checked = checkFeedbackGuard(fingerprint);
+  if (!checked.allowed) {
+    return checked;
+  }
+  const state = loadGuardState();
+  const now = Date.now();
+  const previous: GuardState = {
+    lastAt: state.lastAt,
+    records: state.records.map((record) => ({ ...record })),
+  };
+  const records = state.records
+    .filter((record) => now - record.at < DUPLICATE_WINDOW_MS)
+    .slice(-(MAX_GUARD_RECORDS - 1));
+  records.push({ fp: fingerprint, at: now });
+  const persisted = saveGuardState({ lastAt: now, records });
+  return {
+    allowed: true,
+    ticket: { fingerprint, at: now, previous, persisted },
+  };
+}
+
+// 只有本次占用仍是当前频控状态时才回滚；若期间已有其他提交推进状态，不覆盖新记录。
+export function rollbackFeedbackGuard(ticket: FeedbackGuardTicket): void {
+  if (!ticket.persisted) {
+    return;
+  }
+  const state = loadGuardState();
+  const ownsCurrent =
+    state.lastAt === ticket.at &&
+    state.records.some((record) => record.fp === ticket.fingerprint && record.at === ticket.at);
+  if (!ownsCurrent) {
+    return;
+  }
+  saveGuardState(ticket.previous);
 }
 
 export function feedbackGuardMessage(

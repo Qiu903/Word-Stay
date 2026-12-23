@@ -26,6 +26,22 @@ let activePlayer: Taro.InnerAudioContext | null = null;
 let h5Audio: HTMLAudioElement | null = null;
 // 每次播放递增，旧请求的回调失效，避免上一次的失败降级 / 重复播放覆盖新播放
 let playToken = 0;
+// 朗读链里的等待计时器（重复间隔 / 失败换源 / 延迟销毁）统一登记，
+// 停止朗读或页面隐藏时一并清理，避免离开页面后又自动响起
+const playbackTimers = new Set<ReturnType<typeof setTimeout>>();
+
+function schedulePlayback(callback: () => void, delay: number): void {
+  const timer = setTimeout(() => {
+    playbackTimers.delete(timer);
+    callback();
+  }, delay);
+  playbackTimers.add(timer);
+}
+
+function clearPlaybackTimers(): void {
+  playbackTimers.forEach((timer) => clearTimeout(timer));
+  playbackTimers.clear();
+}
 
 // 消费端再做一次边界归一：防止 settings 被篡改或旧数据异常（0/负数/NaN/超大）导致永不播或播太多
 function normalizeRepeat(value: unknown): number {
@@ -50,6 +66,29 @@ function stopActivePlayer(): void {
   } catch (error) {
     // 实例可能已被销毁，忽略
   }
+}
+
+function stopH5Audio(): void {
+  const audio = h5Audio;
+  if (!audio) {
+    return;
+  }
+  audio.onended = null;
+  audio.onerror = null;
+  try {
+    audio.pause();
+    audio.currentTime = 0;
+  } catch (error) {
+    // 尚未装载音频或浏览器限制时忽略
+  }
+}
+
+// 主动停止当前朗读并取消尚未执行的重复 / 换源 / 播放链
+export function stopPronunciation(): void {
+  playToken += 1;
+  clearPlaybackTimers();
+  stopActivePlayer();
+  stopH5Audio();
 }
 
 // 本地音频缓存：同一 URL 只下载一次。
@@ -111,7 +150,19 @@ function fetchLocalAudio(url: string): Promise<string | null> {
       if (!localAudioCache.has(url) && localAudioCache.size >= MAX_LOCAL_AUDIO_CACHE) {
         const oldest = localAudioCache.keys().next();
         if (!oldest.done) {
+          const evictedPath = localAudioCache.get(oldest.value);
           localAudioCache.delete(oldest.value);
+          // 临时文件不再被缓存引用后主动删除，避免长期使用堆积占用用户空间
+          if (evictedPath && evictedPath !== res.tempFilePath) {
+            try {
+              Taro.getFileSystemManager().unlink({
+                filePath: evictedPath,
+                fail: () => {},
+              });
+            } catch (error) {
+              // 文件可能已被系统回收，忽略
+            }
+          }
         }
       }
       localAudioCache.set(url, res.tempFilePath);
@@ -154,7 +205,7 @@ function playH5(url: string, fallback: string | undefined, repeat: number): void
       remaining -= 1;
       if (remaining > 0) {
         // 播完一遍，停一个间隙再重播同一地址（src 已设置，无需重设）
-        setTimeout(() => {
+        schedulePlayback(() => {
           if (!isCurrent()) {
             return;
           }
@@ -172,7 +223,7 @@ function playH5(url: string, fallback: string | undefined, repeat: number): void
       }
       if (canFallback && fallback) {
         // 主源失败，降级到备用源；重复链不中断，备用源播完仍按 remaining 继续
-        setTimeout(() => playOnce(fallback, false), 200);
+        schedulePlayback(() => playOnce(fallback, false), 200);
       } else {
         clearHandlers();
       }
@@ -189,7 +240,7 @@ function playH5(url: string, fallback: string | undefined, repeat: number): void
         return;
       }
       if (canFallback && fallback) {
-        setTimeout(() => playOnce(fallback, false), 200);
+        schedulePlayback(() => playOnce(fallback, false), 200);
       }
     });
   };
@@ -221,14 +272,14 @@ function playWeapp(url: string, fallback: string | undefined, repeat: number): v
       remaining -= 1;
       if (remaining <= 0) {
         // 最后一遍播完：异步销毁，避免在自身回调里销毁实例
-        setTimeout(() => {
+        schedulePlayback(() => {
           if (isCurrent() && activePlayer === player) {
             stopActivePlayer();
           }
         }, 0);
         return;
       }
-      setTimeout(() => {
+      schedulePlayback(() => {
         if (isCurrent()) {
           start(index, src);
         }
@@ -243,7 +294,7 @@ function playWeapp(url: string, fallback: string | undefined, repeat: number): v
       console.warn('[Audio] 播放失败', { src, errCode: res?.errCode, errMsg: res?.errMsg });
       stopActivePlayer();
       // 当前音源不可用（含下载到的其实是错误页）：换下一个音源，已播遍数保留
-      setTimeout(() => {
+      schedulePlayback(() => {
         if (isCurrent()) {
           load(index + 1);
         }
@@ -304,6 +355,8 @@ export function playPronunciation(text: string, accent: Accent = 'uk', repeat = 
   const primary = getAudioUrl(value, accent);
   const fallback = getBaiduTtsUrl(value);
 
+  // 新的朗读会替换旧朗读：清理旧计时器、旧播放器和旧的 H5 音频
+  stopPronunciation();
   if (isH5) {
     playH5(primary, fallback, times);
   } else {

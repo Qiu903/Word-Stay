@@ -367,9 +367,14 @@ def main(argv: list[str] | None = None) -> int:
             entry.clear()
             entry.update(ordered)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     import json
-    output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    try:
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        chunklib.atomic_write_text(output_path, text, encoding="utf-8")
+    except OSError as exc:
+        print("\n写入失败，原文件未改动：%s" % exc)
+        return 1
     stats = report.stats or {}
     print("\n已写出 %s" % output_path)
     print("  词条 %d · 词组 %d · 例句 %d"

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Text, View } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useDidHide, useRouter, useUnload } from '@tarojs/taro';
 import classnames from 'classnames';
 import { useWords } from '@/context/words';
 import { useLearningData } from '@/hooks/useLearningData';
@@ -11,6 +11,7 @@ import ExampleList from '@/components/ExampleList';
 import ProgressBar from '@/components/ProgressBar';
 import AudioButton from '@/components/AudioButton';
 import WordsLoading from '@/components/WordsLoading';
+import { stopPronunciation } from '@/utils/audio';
 import styles from './index.module.scss';
 
 type ChunkTone = 'new' | 'learning' | 'due' | 'mastered';
@@ -42,6 +43,10 @@ const DetailPage: React.FC = () => {
   );
 
   const today = useToday();
+
+  // 离开或隐藏页面时停止朗读，防止重复朗读的计时器在后台继续触发
+  useDidHide(() => stopPronunciation());
+  useUnload(() => stopPronunciation());
 
   // 词库未就绪时先不判定「找不到」，否则种子词库会把云端词误判为不存在
   if (loading) {
@@ -87,9 +92,16 @@ const DetailPage: React.FC = () => {
           <AudioButton text={word.word} accent={settings.accent} repeat={settings.speakRepeatWord} />
           <Text className={classnames(styles.status, statusClass)}>{getStatusLabel(status)}</Text>
         </View>
-        <Text className={styles.phonetic}>
-          UK {word.phonetic.uk} &nbsp;/&nbsp; US {word.phonetic.us}
-        </Text>
+        {(word.phonetic?.uk || word.phonetic?.us) && (
+          <Text className={styles.phonetic}>
+            {[
+              word.phonetic?.uk ? `UK ${word.phonetic.uk}` : '',
+              word.phonetic?.us ? `US ${word.phonetic.us}` : '',
+            ]
+              .filter(Boolean)
+              .join(' / ')}
+          </Text>
+        )}
       </View>
 
       <View className={styles.senses}>

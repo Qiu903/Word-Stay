@@ -12,7 +12,7 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --test tests/syncMerge.test.ts tests/learning.test.ts tests/version.test.ts",
+    "test": "node --test tests/syncMerge.test.ts tests/learning.test.ts tests/version.test.ts tests/studyFlow.test.ts",
     "build:weapp": "taro build --type weapp",
     "build:alipay": "taro build --type alipay",
     "build:tt": "taro build --type tt",

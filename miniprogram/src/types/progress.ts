@@ -13,6 +13,10 @@ export interface ChunkProgress {
   wrong: number;
   // 最近一次评分的时间戳（毫秒）：云同步在同日多设备冲突时用它决定排期归属
   updatedAt?: number;
+  // 不可变的记录版本（最后评分事件的稳定标识）。多设备合并时排期只以它决胜；
+  // updatedAt / 三项计数是可以取最大值的合并字段，不能再拿它们参与排序，
+  // 否则合并结果会因结合顺序不同而选出不同的 stage。
+  revision?: string;
 }
 
 export type ProgressMap = Record<string, ChunkProgress>;

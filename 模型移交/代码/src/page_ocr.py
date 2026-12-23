@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 from . import config
 from .charset import Charset
@@ -33,6 +33,32 @@ def denoise(image: Image.Image, size: int = 3) -> Image.Image:
     return image.filter(ImageFilter.MedianFilter(size))
 
 
+# 整页预处理的最长边上限。24MP 照片在 float64 归一化/分位数运算下可能吃掉 1G 实例的
+# 全部内存，所以服务端与命令行入口都先在 PIL 里等比缩小到该尺寸，再进入 numpy 运算。
+MAX_PAGE_SIDE = 2400
+
+
+def load_page_image_with_size(
+    image_path: Path, max_side: int = MAX_PAGE_SIDE
+) -> tuple[Image.Image, tuple[int, int]]:
+    """读入灰度页面，按 EXIF 方向校正，并把超大图的最长边等比缩到 max_side。
+
+    这一步只做 PIL 解码/缩放，不分配整图 float64 中间数组；必须在白场归一化等运算之前调用。
+    同时返回缩放前的整页 (宽, 高)：接口对外仍报告原图像素尺寸，切词框再按比例映射回去。
+    """
+    with Image.open(image_path) as opened:
+        image = ImageOps.exif_transpose(opened).convert("L")
+        page_size = image.size
+        if max_side is not None and max(image.size) > max_side:
+            image.thumbnail((max_side, max_side), Image.LANCZOS)
+        return image, page_size
+
+
+def load_page_image(image_path: Path, max_side: int = MAX_PAGE_SIDE) -> Image.Image:
+    image, _ = load_page_image_with_size(image_path, max_side)
+    return image
+
+
 def normalize_illumination(gray: np.ndarray, percentile: float = 90.0) -> np.ndarray:
     """白场归一化：把光照不均的拍照页面拉回均匀白底。
 
@@ -40,10 +66,20 @@ def normalize_illumination(gray: np.ndarray, percentile: float = 90.0) -> np.nda
     再按这个白场做除法。手机拍的照片常有阴影和暗角，局部均值跟不上大范围渐变，
     白场归一化能跟上，之后用全局 Otsu 就够了。
     """
-    row_white = np.maximum(np.percentile(gray, percentile, axis=1, keepdims=True), 1.0)
-    step = np.clip(gray * 255.0 / row_white, 0, 255)
-    col_white = np.maximum(np.percentile(step, percentile, axis=0, keepdims=True), 1.0)
-    return np.clip(step * 255.0 / col_white, 0, 255)
+    # 全程 float32 + 原地运算：避免 gray*255.0 之类的表达式把整图提升成 float64，
+    # 同时不再为每一步/每个轴保留多余的整图临时数组（1G 实例上这是关键差距）。
+    work = gray.astype(np.float32, copy=True)
+    row_white = np.percentile(work, percentile, axis=1, keepdims=True).astype(np.float32)
+    np.maximum(row_white, 1.0, out=row_white)
+    work *= np.float32(255.0)
+    work /= row_white
+    np.clip(work, 0.0, 255.0, out=work)
+    col_white = np.percentile(work, percentile, axis=0, keepdims=True).astype(np.float32)
+    np.maximum(col_white, 1.0, out=col_white)
+    work *= np.float32(255.0)
+    work /= col_white
+    np.clip(work, 0.0, 255.0, out=work)
+    return work
 
 
 def otsu_threshold(values: np.ndarray) -> int:
@@ -385,7 +421,7 @@ def prepare_page(
     keep_rules: bool = False,
 ):
     """去噪 → 倾斜校正 → 白场归一化 → 二值化 → 清格线，返回切分需要的几份图。"""
-    image = Image.open(image_path).convert("L")
+    image = load_page_image(image_path)
     image = denoise(image)
 
     angle = estimate_skew(image) if deskew else 0.0

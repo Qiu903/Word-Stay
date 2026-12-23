@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from dataclasses import dataclass, field
 
 # ---------------------------------------------------------------- 常量
@@ -234,14 +235,15 @@ def _validate_word(
     if " " in head:
         report.warn(where, "word 含空格（%r），确认不是词组" % head)
 
-    # 音标
+    # 音标：小程序 Word 类型要求 phonetic.uk / phonetic.us 必填，页面直接读取，
+    # 缺任何一个都会在运行时抛 TypeError，因此这里按错误处理，不能只警告放行。
     phonetic = word.get("phonetic")
     if not isinstance(phonetic, dict):
-        report.warn(where, "缺少 phonetic.uk / phonetic.us，卡片音标位会空着")
+        report.error(where, "缺少 phonetic，需要 uk / us 两个非空音标字符串")
     else:
         for accent in ("uk", "us"):
             if not _as_str(phonetic.get(accent)):
-                report.warn(where, "缺少音标 %s，卡片会显示空白" % accent)
+                report.error(where, "缺少有效音标 phonetic.%s（必须是非空字符串）" % accent)
 
     # 义项
     senses = word.get("senses")
@@ -391,6 +393,60 @@ def _validate_examples(
 def load_json(path: str) -> object:
     with open(path, "r", encoding="utf-8-sig") as handle:
         return json.load(handle)
+
+
+def atomic_write_text(
+    path: str | os.PathLike[str],
+    text: str,
+    *,
+    encoding: str = "utf-8",
+    newline: str | None = None,
+) -> None:
+    """原子写单个文本文件：同目录唯一临时文件 → flush/fsync/close → os.replace。
+
+    写入或替换失败时删除本次创建的临时文件，原来的目标文件保持不变。
+    """
+    atomic_write_texts([(path, text, encoding, newline)])
+
+
+def atomic_write_texts(
+    items: list[tuple[str | os.PathLike[str], str, str, str | None]]
+) -> None:
+    """一组文本先全部写入各自同目录临时文件并落盘，再逐个 os.replace。
+
+    临时文件写入阶段失败：清理本次创建的全部临时文件，所有目标保持原样。
+    替换阶段失败：之前已替换的目标是完整的新文件，尚未替换的目标保持原样。
+    临时文件只由本次调用创建并持有路径，绝不按通配符删除其它文件。
+    """
+    staged: list[tuple[str, str]] = []
+    try:
+        for path, text, encoding, newline in items:
+            target = os.fspath(path)
+            directory = os.path.dirname(os.path.abspath(target)) or "."
+            prefix = "." + os.path.basename(target) + "."
+            fd, tmp_path = tempfile.mkstemp(prefix=prefix, suffix=".tmp", dir=directory)
+            staged.append((target, tmp_path))
+            try:
+                with os.fdopen(fd, "w", encoding=encoding, newline=newline) as handle:
+                    fd = -1  # 文件对象已接管描述符
+                    handle.write(text)
+                    handle.flush()
+                    os.fsync(handle.fileno())
+            except BaseException:
+                if fd != -1:
+                    try:
+                        os.close(fd)
+                    except OSError:
+                        pass
+                raise
+        for target, tmp_path in staged:
+            os.replace(tmp_path, target)
+    finally:
+        for _target, tmp_path in staged:
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
 
 
 def format_report(report: Report, source: str = "") -> str:

@@ -23,6 +23,8 @@ export const STORAGE_KEYS = {
   notebookTombstones: `${PREFIX}:notebookTombstones`,
   // 最近一次「清空学习记录」的时间：云端清空后其他设备也要清掉本地旧进度
   clearedAt: `${PREFIX}:clearedAt`,
+  // 注销请求已发出但本地尚未确认清理：存在时必须暂停云同步并重试注销
+  accountDeletionPending: `${PREFIX}:accountDeletionPending`,
   // 词库本地缓存：微信单条 storage 上限约 1MB，全量词库按首字母拆成多个 key
   wordCacheMeta: `${PREFIX}:wordCache:meta`,
   wordCacheLetter: (letter: string) => `${PREFIX}:wordCache:${letter}`,
@@ -72,6 +74,30 @@ function notifyWriteFailure(key: string, error: unknown): void {
     });
   } catch (toastError) {
     console.error('[Storage] 提示存储失败信息时出错', toastError);
+  }
+}
+
+// 注销进行中/结果未确认的持久标记：在云端确认并清空本地之前，任何云同步都不能启动。
+export function isAccountDeletionPending(): boolean {
+  try {
+    return Boolean(Taro.getStorageSync(STORAGE_KEYS.accountDeletionPending));
+  } catch (error) {
+    console.error('[Storage] 读取注销状态失败', error);
+    return true;
+  }
+}
+
+export function setAccountDeletionPending(pending: boolean): boolean {
+  try {
+    if (pending) {
+      Taro.setStorageSync(STORAGE_KEYS.accountDeletionPending, Date.now());
+    } else {
+      Taro.removeStorageSync(STORAGE_KEYS.accountDeletionPending);
+    }
+    return true;
+  } catch (error) {
+    console.error('[Storage] 更新注销状态失败', error);
+    return false;
   }
 }
 

@@ -18,7 +18,8 @@ let words: Word[] = SEED_WORDS;
 let source: WordSource = 'seed';
 let cachedVersion = '';
 let ready = false;
-let inflight: Promise<void> | null = null;
+let initPromise: Promise<void> | null = null;
+let refreshInflight: Promise<void> | null = null;
 let readyGuard: ReturnType<typeof setTimeout> | null = null;
 
 const wordListeners = new Set<WordListener>();
@@ -223,17 +224,32 @@ async function refreshFromCloud(): Promise<void> {
 }
 
 function runRefresh(): Promise<void> {
-  if (inflight) {
-    return inflight;
+  if (refreshInflight) {
+    return refreshInflight;
   }
-  inflight = refreshFromCloud()
+  const task = refreshFromCloud()
     .catch((error) => {
       console.error('[WordStore] 云端词库拉取失败', error);
     })
     .finally(() => {
-      inflight = null;
+      if (refreshInflight === task) {
+        refreshInflight = null;
+      }
     });
-  return inflight;
+  refreshInflight = task;
+  return task;
+}
+
+function startReadyGuard(): void {
+  if (ready || readyGuard) {
+    return;
+  }
+  // 云端初始化/拉取迟迟没有结果时才用种子兜底，期间保持 loading，避免页面误以为
+  // 24 个示例词就是完整词库。
+  readyGuard = setTimeout(() => {
+    readyGuard = null;
+    markReady();
+  }, READY_GUARD_MS);
 }
 
 /**
@@ -241,36 +257,39 @@ function runRefresh(): Promise<void> {
  * 没有缓存时给云端最多 READY_GUARD_MS，超时先用种子词库兜底。
  */
 export function ensureWords(): Promise<void> {
+  if (initPromise) {
+    return initPromise;
+  }
   if (ready) {
     return Promise.resolve();
   }
-  if (inflight) {
-    return inflight;
-  }
 
-  inflight = (async () => {
+  const task = (async () => {
     const cached = loadWordCache();
     if (cached && cached.words.length > 0) {
       cachedVersion = cached.version;
       setWords(cached.words, 'cache');
       markReady();
-    } else {
-      // 没有本地缓存：先等云端，超时再展示种子词库
-      readyGuard = setTimeout(() => {
-        readyGuard = null;
-        markReady();
-      }, READY_GUARD_MS);
+      if (isCloudVerified()) {
+        await runRefresh();
+      }
+      return;
     }
 
-    // 云已验证就立即拉取；否则等 app 在 initCloudSync 完成后调用 refreshWords()
+    // 没有本地缓存：等待 app 在云初始化完成后触发 refreshWords()，或超时兜底。
+    startReadyGuard();
+    // 若调用时云已就绪，立即拉取；否则保持 loading（不再同步 markReady）。
     if (isCloudVerified()) {
       await runRefresh();
+      markReady();
     }
-    markReady();
   })();
 
-  return inflight.finally(() => {
-    inflight = null;
+  initPromise = task;
+  return task.finally(() => {
+    if (initPromise === task) {
+      initPromise = null;
+    }
   });
 }
 

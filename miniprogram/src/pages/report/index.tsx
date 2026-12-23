@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Input, Text, Textarea, View } from '@tarojs/components';
 import Taro, { useRouter } from '@tarojs/taro';
 import classnames from 'classnames';
@@ -6,11 +6,12 @@ import {
   AUTHOR_EMAIL,
   FEEDBACK_TYPES,
   buildFeedbackText,
-  checkFeedbackGuard,
+  FeedbackError,
   feedbackFingerprint,
   feedbackGuardMessage,
   feedbackTypeLabel,
-  markFeedbackSubmitted,
+  reserveFeedbackGuard,
+  rollbackFeedbackGuard,
   submitFeedback,
 } from '@/utils/feedback';
 import type { FeedbackType } from '@/utils/feedback';
@@ -50,6 +51,8 @@ const ReportPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [failed, setFailed] = useState(false);
+  // state 更新是异步的，连点时用同步 ref 立即上锁，避免两个请求同时通过检查
+  const submitLockRef = useRef(false);
   const targetWord = word || manualWord.trim();
 
   const goBack = () => {
@@ -68,7 +71,7 @@ const ReportPage: React.FC = () => {
   };
 
   const handleSubmit = async () => {
-    if (submitting) {
+    if (submitLockRef.current) {
       return;
     }
     const input = currentInput();
@@ -87,23 +90,30 @@ const ReportPage: React.FC = () => {
       input.type,
       input.content,
     ]);
-    const guard = checkFeedbackGuard(fingerprint);
-    if (!guard.allowed) {
-      Taro.showToast({ title: feedbackGuardMessage(guard), icon: 'none' });
+    const reservation = reserveFeedbackGuard(fingerprint);
+    if (!reservation.allowed) {
+      Taro.showToast({ title: feedbackGuardMessage(reservation), icon: 'none' });
       return;
     }
+    // 频控已在提交前占用；网络失败时回滚，让用户可以修正后重试
+    submitLockRef.current = true;
     setSubmitting(true);
     setFailed(false);
     try {
       await submitFeedback(input);
-      markFeedbackSubmitted(fingerprint);
       tap();
       setSubmitted(true);
     } catch (error) {
+      rollbackFeedbackGuard(reservation.ticket);
       console.warn('[Report] 提交纠错失败', error);
-      setFailed(true);
-      Taro.showToast({ title: '提交失败，请重试或复制发给作者', icon: 'none' });
+      if (error instanceof FeedbackError) {
+        Taro.showToast({ title: error.message, icon: 'none' });
+      } else {
+        setFailed(true);
+        Taro.showToast({ title: '提交失败，请重试或复制发给作者', icon: 'none' });
+      }
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };
