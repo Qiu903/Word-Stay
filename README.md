@@ -2,7 +2,7 @@
 
 以「词块」为最小单位、按间隔复习推进的英语学习微信小程序。学习进度、设置与收藏存储在微信云开发（按用户 openid 隔离），没有自建账号体系；未配置云环境时自动降级为纯本地模式。
 
-## 当前状态（2026-12-20）
+## 当前状态（2026-12-22）
 
 - **词库**：3060 个单词 / 5718 个词组 / 17154 条例句，每个词组都有简单 / 正常 / 高级三档例句
 - **端**：微信小程序（主）、H5 预览
@@ -13,7 +13,7 @@
   - 复习四选一选择题、错词强化、收藏本
   - 单词与词组独立朗读遍数（1–5 遍），词组优先有道 TTS
   - 拍照识别手写英文单词（整页切分 + CNN+CTC 词级模型 + 词表纠错），已部署到微信云托管并通过 `callContainer` 免域名调用；自动略去疑似乱码词，未收录词可查离线词典释义/拼写校验，识别结果可校对、选候选词、手动补加并保存为可编辑生词卡
-  - 5 套主题、学习统计与连续天数
+  - 单一「暖纸活字」主题、学习统计与连续天数
   - 云同步、头像昵称、账号注销
   - 纠错反馈（学习页菜单 → 纠错，或「我的」→ 纠错反馈，提交到云数据库 `word_feedback`）与体验反馈（「我的」→ 体验反馈，提交到 `app_feedback`），作者均在云开发控制台查看；客户端带提交频控（两次成功提交间隔 ≥30 秒，相同内容 24 小时内去重）
 - **技术栈**：Taro 4.3.3 + React 18 + TypeScript + SCSS Modules（Webpack5）；手写识词服务为 Python 3.10 + PyTorch CPU + Pillow/NumPy
@@ -36,17 +36,18 @@
 │  └─ cloud_words_library*.json  # 云端导入产物（JSON Lines / 分片 / 数组备份）
 ├─ tools/                        # 词库工具链（Python 标准库 + Node）
 ├─ 模型移交/                     # 手写单词识别模型、代码与云端部署文件
-│  ├─ 模型/                      # word_ctc.pt / word_ctc.onnx / word_ctc.int8.onnx / charset.json
-│  ├─ 代码/                      # page_ocr.py 等源码 + serve.py HTTP 服务（含分片/异步/词典接口）
-│  ├─ 词表/                      # lexicon_general.txt / lexicon_cizhuhui.txt / english_words.txt
+│  ├─ 模型/                      # word_ctc.pt / word_ctc.onnx / word_ctc.int8.onnx / charset.json / model_meta.json
+│  ├─ 代码/                      # serve.py（分片/异步/词典接口）、page_ocr.py 等源码、tests/、miniapp_reference/
+│  ├─ 词表/                      # lexicon_cizhuhui.txt / lexicon_general.txt / english_words.txt
 │  │                             # dict_compact.json（离线英汉释义，ECDICT 159,572 词）及许可文件
 │  ├─ 验证样例/                  # 真实页面照片与词图真值
 │  ├─ 交接说明.md                # 模型训练/数据/评测/交接细节
 │  ├─ Dockerfile / .dockerignore # 云托管镜像构建（python:3.10-slim + CPU torch + 非 root 用户）
-│  └─ cizhuhui-ocr-deploy.zip    # 云托管控制台「上传代码包」用的压缩包
+│  └─ cloudbaserc.json           # CloudBase MCP 部署配置（envId / 服务名）
+├─ 品牌设计/                     # logo、搜一搜海报等品牌素材（PNG/SVG/HTML）
 ├─ prototype/                    # 旧版网页原型，仅作历史参考，已停止维护
 ├─ project.config.json           # 微信开发者工具导入配置（miniprogramRoot 指向 miniprogram/dist）
-└─ README.md / 交接工作.md / 词库导入指南.md / 设计文档
+└─ README.md                     # 项目总说明（模型细节见 模型移交/交接说明.md）
 ```
 
 ## 快速开始
@@ -164,19 +165,19 @@ npm run build:h5         # 产物输出到 miniprogram/dist-h5
 | 项目 | 当前值 |
 | --- | --- |
 | 服务 | `cizhuhui-ocr`（环境 `cloud1-d4gda1doc74a9ff54`，地域上海） |
-| 版本 | `cizhuhui-ocr-005`（流量 100%） |
+| 版本 | `cizhuhui-ocr-010`（镜像 `...:cizhuhui-ocr-010-20261222115540`，2026-12-22 11:55 部署，状态 `normal`，流量 100%） |
 | 默认域名 | `https://cizhuhui-ocr-368746-11-1557516514.sh.run.tcloudbase.com`（仅测试用；**已关闭公网访问**，浏览器/curl 返回 403 `SERVICE_FORBIDDEN`） |
 | 访问方式 | 仅 `MINIAPP`：小程序通过 `wx.cloud.callContainer`（`config.env = cloud1-...`、`header["X-WX-SERVICE"] = "cizhuhui-ocr"`）走微信内部通道调用，**无需配置服务器合法域名**；微信网关自动注入 `X-WX-OPENID` 等用户信息头 |
 | 规格 | 0.5核 1GB（推理约 13~15s/页；想更快可在控制台升 1核2G）；最小实例 0、最大实例 1；持续 30 分钟无请求自动缩容到 0 |
 | 镜像 | `python:3.10-slim` + CPU 版 `torch==2.4.1` + `pillow==12.3.0` + `numpy==2.2.6`；以非 root 用户 `appuser`(uid 10001) 运行；镜像约 1.4GB |
 | 端口 | 8080 |
 | 环境变量 | 不需要配置任何鉴权 token（旧 `OCR_AUTH_TOKEN`、`OCR_REQUIRE_OPENID` 已废弃并从代码移除，请从云托管环境变量里删除）；可选：`OCR_HOST`、`PORT/OCR_PORT`、`OCR_MODEL`、`OCR_LEXICON_DIR`、`OCR_DICT_PATH`、`OCR_DEVICE`、`OCR_CORS_ORIGIN`；`OCR_DEV_ALLOW_ANONYMOUS` 仅本地调试用，云托管**严禁**设置 |
-| 部署包 | `模型移交/cizhuhui-ocr-deploy.zip`（9.2MB，ASCII 路径布局：`Dockerfile`、`serve.py`、`src/`、`model/word_ctc.pt`、`lexicons/{lexicon_cizhuhui,lexicon_general,english_words,dict_compact}.json/txt` 与许可文件） |
+| 部署包 | 当前直接以 `模型移交/` 目录作为构建上下文（`模型移交/Dockerfile` 引用 `代码/serve.py`、`代码/src/`、`模型/word_ctc.pt`、`词表/`）；旧版 `cizhuhui-ocr-deploy.zip` 已删除 |
 
 **部署/更新方式**
 
-- 控制台：云托管 → 服务 `cizhuhui-ocr` → 新建版本 → 上传 `cizhuhui-ocr-deploy.zip`，目标目录留空、Dockerfile 选「有」名称 `Dockerfile`，服务端口 8080，删除旧环境变量 `OCR_AUTH_TOKEN`、`OCR_REQUIRE_OPENID`（不要设置 `OCR_DEV_ALLOW_ANONYMOUS`）；规格 0.5核1G（或 1核2G），最小 0 最大 1（上传/任务状态为进程内存储，必须保持最大实例 1）。
-- 也可以用 CloudBase MCP（本机已登录授权时）：`manageCloudRun deploy` 指向含 `Dockerfile` 的部署目录，并在 `serverConfig` 里带上 `EnvParams`、`OpenAccessTypes:["MINIAPP"]`、实例数等配置；部署后用 `queryCloudRun detail` 核验版本、访问类型与配置。
+- 当前实际方式（CloudBase MCP，本机已登录授权）：`manageCloudRun deploy` 指向 `模型移交/` 目录（`BuildDir="."`、`Dockerfile="Dockerfile"`），并在 `serverConfig` 里带上 `EnvParams`、`OpenAccessTypes:["MINIAPP"]`、规格 0.5核1G、最小 0 最大 1、端口 8080；部署后用 `queryCloudRun detail` 核验版本、状态、访问类型、实例数与环境变量（当前 `EnvParams` 为空对象 `{}`）。
+- 控制台方式：云托管 → 服务 `cizhuhui-ocr` → 新建版本 → 上传按 `模型移交/` 目录布局重新打包的代码包；Dockerfile 选「有」名称 `Dockerfile`（或 `模型移交/Dockerfile`），构建目录 `模型移交`，服务端口 8080；删除旧环境变量 `OCR_AUTH_TOKEN`、`OCR_REQUIRE_OPENID`（不要设置 `OCR_DEV_ALLOW_ANONYMOUS`）；最小 0 最大 1（上传/任务状态为进程内存储，必须保持最大实例 1）。
 - 每次部署/改配置都会触发新版本并让实例至少再运行 30 分钟（缩容冷却），频繁部署会增加核时消耗。
 
 **监控告警（腾讯云可观测平台，已配置）**
@@ -196,7 +197,7 @@ npm run build:h5         # 产物输出到 miniprogram/dist-h5
 
 - **身份鉴权**：客户端不再保存任何共享密钥。服务只信任微信云托管网关在 `callContainer` 请求中注入的 `X-WX-OPENID`（或 `X-WX-FROM-OPENID`）请求头；缺少身份头的业务请求一律返回 401，任务/上传状态按 openid 归属校验，换人查询返回 404「任务不存在或已过期」。
 - **访问范围**：云托管访问类型必须保持仅 `MINIAPP`，不要绑定公网域名；服务按 `X-WX-OPENID` 限流；本地匿名开发模式（`OCR_DEV_ALLOW_ANONYMOUS=1`）只按 IP 限流，只能在 127.0.0.1 本机调试使用。
-- **限流与并发上限**（进程内存滑动窗口）：`/api/page-ocr`、`/api/word-ocr` 每个身份 ≤6 次/分；分片 ≤120 次/分、发起识别 ≤6 次/分、结果轮询 ≤180 次/分、词典查询 ≤120 次/分；同时排队任务 ≤4、同时在传上传 ≤32、同时在处理的业务请求 ≤4（信号量，超出返回 429）；排队任务 2 分钟未完成标记超时；单连接读写超时 30 秒。
+- **限流与并发上限**（进程内存滑动窗口）：`/api/page-ocr`、`/api/word-ocr` 每个身份 ≤6 次/分；分片 ≤120 次/分、发起识别 ≤6 次/分、结果轮询 ≤180 次/分、词典查询 ≤120 次/分；同时排队任务 ≤4、同时在传上传 ≤8（同一用户 ≤2，超出淘汰本人最旧分片）、同时在处理的业务请求 ≤4（信号量，超出返回 429）；排队任务 2 分钟未完成标记超时；单连接读写超时 30 秒。
 - **幂等**：`upload_id` 收齐分片后保留 `upload_id → job_id` 映射（TTL 10 分钟），客户端重发最后一片会拿回同一个 `job_id`，不会重复起任务。
 - **输入限制**：单图 ≤8MB、分辨率 ≤2400 万像素（只读图片头校验，防解压炸弹）、单片 base64 ≤100,000 字符、分片数 ≤100；临时文件后缀白名单、识别后立即删除；`torch.load(..., weights_only=True)`。
 - **信息暴露**：对外只返回统一中文错误提示（“识别失败，请稍后重试”等），详细异常只写服务端日志；日志过滤只记录数量，不打印用户手写字词；`/api/health` 只返回 `{ok, service}`；响应带 `Cache-Control: no-store` 与 `X-Content-Type-Options: nosniff`。
@@ -246,8 +247,8 @@ Remove-Item Env:OCR_DEV_ALLOW_ANONYMOUS -ErrorAction SilentlyContinue
 **已做过的验证**
 
 - 本地安全/流程回归（修复前记录）：健康检查 200 且无通配 CORS；非法 JSON 返回通用“请求不是合法的 JSON”不泄露异常；分片上传 8 片（单片请求体 80,160B）→ 异步识别 18 词；换 openid 查任务返回“任务不存在或已过期”；30MP 图片被拒；超长分片被拒；OPTIONS 无 `Access-Control-Allow-Origin`；`/api/word-lookup` 对 `abide / uphold / dwelt` 返回正确音标与释义、`blorpt` 判 `valid=false`。
-- 修复后（2026-12-20）：`tsc --noEmit` 通过；同步合并纯函数 `node --test tests/syncMerge.test.ts` 13 项通过；`serve.py` 通过 `py_compile`。真机、云端权限与并发仍需按下方清单验证。
-- 云端（历史记录）：`cizhuhui-ocr-005` 状态 normal、流量 100%、访问类型仅 `MINIAPP`、公网域名 403 `SERVICE_FORBIDDEN`。修复后需重新部署并按下方“安全加固”核对环境变量。
+- 修复后（2026-12-20）：`tsc --noEmit` 通过；同步合并纯函数 `node --test tests/syncMerge.test.ts` 13 项通过；`serve.py` 通过 `py_compile`。
+- 2026-12-22 复验：`npm run typecheck` 通过；`npm test` 24 项全部通过（`syncMerge` / `learning` / `version`）；`miniprogram/dist` 已重新构建（含 503 探活与重试）；CloudBase MCP 核验 `cizhuhui-ocr-010` 状态 `normal`、流量 100%、访问类型仅 `MINIAPP`、规格 0.5核1G、最小 0 最大 1、端口 8080、环境变量为空、构建日志显示已打包当前 `模型移交/代码/serve.py`。真机端到端仍需按下方清单验证。
 
 **常见问题定位**
 
